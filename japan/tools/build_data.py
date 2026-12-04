@@ -12,7 +12,17 @@ PRIVATE = re.compile(r"passport|booking ref|reservation number|passenger name", 
 
 def main(rdir, centres_path):
     places, legs, sources, notes = {}, {}, {}, []
+    # Files not yet cleared by an audit stay out of the site. One glob pattern per line in research/hold.txt.
+    hold_path, held = os.path.join(rdir, "hold.txt"), set()
+    if os.path.exists(hold_path):
+        for pat in open(hold_path, encoding="utf-8").read().splitlines():
+            pat = pat.split("#")[0].strip()
+            if pat:
+                held |= set(glob.glob(os.path.join(rdir, "out", pat)))
     for f in sorted(glob.glob(os.path.join(rdir, "out", "*.json"))):
+        if f in held:
+            print("held back, not audited yet:", os.path.basename(f))
+            continue
         d = json.load(open(f, encoding="utf-8"))
         if "places" not in d:
             continue

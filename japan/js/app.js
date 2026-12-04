@@ -5,7 +5,7 @@
   var main = document.getElementById('main'), sheet = document.getElementById('sheet'), toastEl = document.getElementById('toast');
   var state = load(), route = null, undo = [], maps = [], mapCfgs = [], sheetFn = null, pending = null, toastT = null;
   var MODE = { rail: 'Local train', shinkansen: 'Shinkansen', 'limited-express': 'Limited express', bus: 'Bus', ferry: 'Ferry', jetfoil: 'Jetfoil', walk: 'Walk', taxi: 'Taxi', shuttle: 'Shuttle', monorail: 'Monorail', metro: 'Metro', coach: 'Coach' };
-  var TYPES = 'walk architecture industry rail food cafe stay festival nature museum transport viewpoint bath market weather photo boat'.split(' ');
+  var TYPES = 'walk architecture industry rail food cafe stay festival nature museum transport viewpoint bath market weather photo boat cars'.split(' ');
   var FIT = { high: 'High fit', good: 'Good fit', detour: 'Detour', optional: 'Optional' };
   var PACE = { gentle: 'Gentle', light: 'Light', medium: 'Medium', full: 'Full' };
 

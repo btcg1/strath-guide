@@ -345,6 +345,10 @@
     var sadoIn = r.stays.filter(function (s) { return s.stage === 's3'; })[0];
     if (sadoIn) { var before = r.stays[r.stays.indexOf(sadoIn) - 1], after = r.stays.filter(function (s) { return s.stage === 's4'; })[0]; if (before && after) out.push({ id: 'yamato', kind: 'Luggage', title: 'Forward the main case to ' + name(after.block) + ' (arrives ' + fmt(after.checkIn) + ')', when: 'Send from ' + name(before.block) + ' on ' + fmt(before.checkIn) + ', or earlier from Soga after wash 1', note: 'Port-to-hotel service ended in 2026. Ask the receiving hotel and Yamato about lead time.', status: 'unverified' }); }
     if (r.days.some(function (x) { return x.plan && x.plan.id === 'tokyo-gcans'; })) out.push({ id: 'gcans', kind: 'Activity', title: 'G-Cans tour', when: 'Check the booking rules', note: 'Access without a car is in the research leg.', status: 'dated' });
+    var nz = r.days.filter(function (x) { return x.plan && x.plan.id === 'tokyo-nissan-zama'; })[0];
+    if (nz) { var m5 = addMonths(nz.date.slice(0, 8) + '05', -1); out.push({ id: 'nissan-heritage', kind: 'Activity', title: 'Nissan Heritage Collection tour, ' + fmt(nz.date), when: 'The calendar for the next month opens at noon JST on the 5th, so ' + fmt(m5, true), date: m5, note: 'Booking only. Then book Isuzu Plaza for the afternoon at least two business days ahead.', status: 'official-latest' }); }
+    var yc = r.days.filter(function (x) { return x.plan && x.plan.id === 'yaizu-cars'; })[0];
+    if (yc) out.push({ id: 'suzuki-plaza', kind: 'Activity', title: 'Suzuki Plaza visit, ' + fmt(yc.date), when: 'When its booking calendar for that month opens (January 2027 opened on 29 Oct 2026)', note: 'Booking only, free. Yamaha Communication Plaza needs no booking.', status: 'official-latest' });
     out.push({ id: 'ekinet', kind: 'Rail', title: 'Reserved seats on long trains', when: 'About one month ahead at 10:00 JST on Eki-net (check)', note: 'Compare ticketless discounts before buying.', status: 'unverified' });
     out.forEach(function (b) { var s = state.bookings[b.id] || {}; b.done = !!s.done; b.price = s.price; b.memo = s.memo || ''; });
     return out;
