@@ -113,6 +113,23 @@
     d.innerHTML = '<svg width="0" height="0"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComponentTransfer in="n" result="m"><feFuncA type="table" tableValues="1 1 .55 1"/></feComponentTransfer><feComposite in="d" in2="m" operator="in"/></filter></svg>';
     document.body.appendChild(d);
   })();
+  /* Swipe the day photo left or right to change day. Arrow keys do the same on a desktop. */
+  (function swipe() {
+    var sx = 0, sy = 0, el = null, dx = 0, on = false;
+    var go = function (k) { var a = document.querySelector('[data-k="' + k + '"]'); if (a) location.hash = a.getAttribute('href'); };
+    main.addEventListener('pointerdown', function (e) { var ph = e.target.closest && e.target.closest('[data-swipe]'); if (!ph || e.button > 0 || e.target.closest('a')) return; el = ph.closest('.dcard'); sx = e.clientX; sy = e.clientY; dx = 0; on = false; });
+    main.addEventListener('pointermove', function (e) {
+      if (!el) return; dx = e.clientX - sx;
+      if (!on && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - sy)) on = true;
+      if (on && !calm) { el.style.transition = 'none'; el.style.transform = 'translateX(' + dx * 0.6 + 'px) rotate(' + dx / 80 + 'deg)'; }
+    });
+    var end = function () { if (!el) return; var c = el; el = null; c.style.transition = ''; c.style.transform = ''; if (on && Math.abs(dx) > 60) go(dx < 0 ? 'dnext' : 'dprev'); };
+    main.addEventListener('pointerup', end); main.addEventListener('pointercancel', end);
+    document.addEventListener('keydown', function (e) {
+      if (!/^#\/itinerary\/days/.test(location.hash) || sheet.open || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return;
+      if (e.key === 'ArrowRight') go('dnext'); else if (e.key === 'ArrowLeft') go('dprev');
+    });
+  })();
   function renderSummary() {
     var B = N.budget(route, state), probs = route.conflicts.filter(function (c) { return c.level === 'problem'; }).length;
     var html = '<span class="chip ' + (route.balance === 0 ? 'ok' : 'problem') + '">' + route.total + ' of 30 nights</span>' +
@@ -506,17 +523,26 @@
 
   VIEWS.itinerary = function (h) {
     var sub = h.arg || 'days', tabs = [['days', 'Days'], ['nights', 'Nights'], ['budget', 'Budget'], ['laundry', 'Laundry'], ['bookings', 'Bookings'], ['export', 'Export']];
-    var html = '<h2>My itinerary</h2><nav class="seg" aria-label="Itinerary sections">' + tabs.map(function (t) { return '<a href="#/itinerary/' + t[0] + '" ' + (t[0] === sub ? 'aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>';
-    return html + (IT[sub] || IT.days)();
+    var html = '<h2' + (sub === 'days' ? ' class="vh"' : '') + '>My itinerary</h2><nav class="seg" aria-label="Itinerary sections">' + tabs.map(function (t) { return '<a href="#/itinerary/' + t[0] + '" ' + (t[0] === sub ? 'aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>';
+    return html + (IT[sub] || IT.days)(h);
   };
   var IT = {};
-  IT.days = function () {
-    var probs = route.conflicts.filter(function (c) { return c.level === 'problem'; });
-    var h = '<p>' + route.days.length + ' dates, ' + route.total + ' nights, ' + route.tokyoFull + ' full Tokyo days. Longest laundry gap ' + route.laundry.longest + ' days. ' + (probs.length ? '<a href="#/route/issues">' + probs.length + ' problem' + (probs.length > 1 ? 's' : '') + ' to fix</a>.' : 'No route problems.') + '</p>';
-    h += '<details class="panel" style="border-top:1px solid var(--rule)"><summary>Jump to a date</summary><div class="in"><div class="row">' + route.days.map(function (x) { return '<a class="btn small" href="#d-' + x.date + '" data-act="jump" data-d="' + x.date + '">' + N.fmt(x.date) + '</a>'; }).join('') + '</div></div></details>';
-    h += holidayPanel();
-    var bk = N.bookings(route, state);
-    return h + '<div class="days">' + route.days.map(function (x) { return dayCard(x, bk); }).join('') + '</div>';
+  IT.days = function (h) {
+    var ds = route.days.map(function (x) { return x.date; });
+    if (h && ds.indexOf(h.arg2) >= 0) curDay = h.arg2;
+    if (ds.indexOf(curDay) < 0) curDay = ds[0];
+    var i = ds.indexOf(curDay), dir = prevDayIdx == null || prevDayIdx === i ? 0 : (i > prevDayIdx ? 1 : -1);
+    prevDayIdx = i;
+    var bk = N.bookings(route, state), prev = ds[i - 1], next = ds[i + 1];
+    var prog = '<p class="dprog" aria-hidden="true">' + ds.map(function (d, k) { return '<i class="' + (k === i ? 'cur' : state.done && state.done[d] ? 'done' : '') + '"></i>'; }).join('') + '</p>';
+    var nav = '<nav class="dnav" aria-label="Days">' + (prev ? '<a class="btn" href="#/itinerary/days/' + prev + '">Previous day</a>' : '<span class="btn ghost" aria-hidden="true"></span>') +
+      (next ? '<a class="btn primary" href="#/itinerary/days/' + next + '">Next day</a>' : '<a class="btn primary" href="#/itinerary/budget">See the budget</a>') + '</nav>';
+    var all = '<details class="panel alldays"' + (wide() ? ' open' : '') + '><summary>All ' + ds.length + ' days</summary><div class="in"><ol class="dgrid">' + route.days.map(function (x, k) {
+      return '<li><a href="#/itinerary/days/' + x.date + '" class="' + (k === i ? 'cur' : '') + (state.done && state.done[x.date] ? ' done' : '') + '"' + (k === i ? ' aria-current="date"' : '') + '><span class="dd">' + N.fmt(x.date).replace(/^\w+ /, '') + '</span><span class="dk" lang="ja">' + esc(x.night ? jaName(x.night.block) : '成田') + '</span></a></li>';
+    }).join('') + '</ol></div></details>';
+    var html = prog + '<div class="deck" data-dir="' + dir + '">' + route.days.map(function (x) { return dayCard(x, bk); }).join('') + '</div>' + nav + all + holidayPanel();
+    justStamped = null;
+    return html;
   };
   function holidayPanel() {
     var cal = M.calendar || [];
@@ -634,49 +660,145 @@
       return '<a href="' + esc(N.mapsUrl(b.p)) + '" target="_blank" rel="noopener">' + esc(CHAIN[b.p.chain]) + '</a> (' + esc(where) + ')';
     }).join(', ') + '. ' + (items.some(function (b) { return !CHAIN_NEAR[b.p.chain]; }) ? '<span class="muted">Chain branches from OpenStreetMap, ' + st('unverified') + ' Straight-line distances.</span>' : '') + '</p>';
   }
+  /* ---------- day deck: one big card per day, details behind tiles ---------- */
+  var curDay = null, prevDayIdx = null, openTile = {}, justStamped = null;
+  var ICON = {
+    choose: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6"/><path d="M12 8.5v7M8.5 12h7"/>',
+    stay: '<path d="M3 19v-8h18v8M3 15h18M6 11V8.5h5V11"/>',
+    see: '<path d="M3.5 5.5c5.5 1.2 11.5 1.2 17 0M5 9h14M7.5 6.3V20M16.5 6.3V20"/>',
+    eat: '<path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0zM13 3.5l-3.5 7M18 4.5l-5.5 6"/>',
+    walk: '<path d="M4 20c4-1 3-6 7-7s4-6 9-8"/><circle cx="4" cy="20" r="1.4"/><circle cx="20" cy="5" r="1.4"/>',
+    move: '<rect x="5" y="3.5" width="14" height="13" rx="2.5"/><path d="M5 10.5h14M8.5 20.5l2-4M15.5 20.5l-2-4"/><circle cx="8.5" cy="13.5" r=".6"/><circle cx="15.5" cy="13.5" r=".6"/>',
+    note: '<path d="M12 4.5v9"/><circle cx="12" cy="18" r=".9"/><path d="M12 1.8l10 18.4H2z"/>'
+  };
+  function icon(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>'; }
+  function isFood(id) { var t = (P[id] && P[id].types) || []; return t.indexOf('food') >= 0 || t.indexOf('cafe') >= 0; }
+  function firstPhoto(ids) { for (var i = 0; i < ids.length; i++) if (R.photos[ids[i]]) return ids[i]; return null; }
+  function stagesOn(date) {
+    return M.stages.filter(function (s) {
+      var ss = stageStays(s.id), d;
+      if (ss.length) d = ss[0].checkIn;
+      else { var before = route.stays.filter(function (x) { return +x.stage.slice(1) < s.n; }); d = before.length ? before[before.length - 1].checkOut : route.days[0].date; }
+      return d === date;
+    });
+  }
+  /* Walking routes: the day's places split into groups that sit within 2.5 km of the one before, each group as a Google Maps walking route. */
+  function walkRoutes(ids) {
+    var pts = ids.map(function (id) { return P[id]; }).filter(function (p) { return p && p.lat != null && p.lng != null; }), groups = [], g = [];
+    pts.forEach(function (p) { if (g.length && N.km(g[g.length - 1].lat, g[g.length - 1].lng, p.lat, p.lng) > 2.5) { groups.push(g); g = []; } g.push(p); });
+    if (g.length) groups.push(g);
+    return groups.filter(function (x) { return x.length > 1; }).map(function (x) {
+      var q = function (p) { return p.lat + ',' + p.lng; }, mid = x.slice(1, -1).slice(0, 9);
+      return { from: x[0].name, to: x[x.length - 1].name, n: x.length, url: 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=' + q(x[0]) + '&destination=' + q(x[x.length - 1]) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(q).join('|')) : '') };
+    });
+  }
+  function plList(ids, x, mine) {
+    return ids.length ? '<ul class="prows" aria-label="' + (mine ? 'My places' : 'Places') + '">' + ids.map(function (id) { return prow(id, x, mine); }).join('') + '</ul>' : '';
+  }
+  /* One place with its note. Notes save as you type, in this browser only. */
+  function prow(id, x, mine) {
+    var c = mine ? state.custom.filter(function (y) { return y.id === id; })[0] : null, s = mine ? {} : (state.places[id] || {});
+    var nm = mine ? c.name : P[id].name, nt = (mine ? c.note : s.note) || '', cl = !mine && N.closedOn(P[id], x.date), key = x.date + '-' + id;
+    var url = mine ? (c.url || (c.addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.addr) : '')) : '';
+    return '<li class="prow' + (cl ? ' closed' : '') + (s.st === 'pick' || mine ? ' mine' : '') + '"><div class="pr1">' +
+      (mine ? (url ? '<a class="pn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(nm) + '</a>' : '<span class="pn">' + esc(nm) + '</span>') + '<span class="tag short">Mine</span>' : '<button class="pn" data-act="place" data-id="' + id + '">' + esc(nm) + (cl ? ' (closed)' : '') + '</button>') +
+      '<span class="pacts"><button class="btn small quiet" data-act="pnote" data-key="' + key + '" aria-expanded="false" aria-controls="pe-' + key + '">' + (nt ? 'Edit note' : 'Add note') + '</button>' +
+      (mine ? '<button class="btn small quiet" data-act="custom-del" data-id="' + esc(id) + '">Remove</button>' : '') + '</span></div>' +
+      '<p class="pnote" id="pt-' + key + '"' + (nt ? '' : ' hidden') + '>' + esc(nt) + '</p>' +
+      '<div class="pnedit" id="pe-' + key + '" hidden><label class="vh" for="pn-' + key + '">Note for ' + esc(nm) + '</label><textarea id="pn-' + key + '" rows="2" data-bind="pnote" data-id="' + esc(id) + '" data-mine="' + (mine ? 1 : '') + '" data-key="' + key + '" placeholder="Your note, saved in this browser">' + esc(nt) + '</textarea></div></li>';
+  }
+  function qadd(x, kind) {
+    var k = x.date + '-' + kind;
+    return '<form class="qadd" data-d="' + x.date + '" data-b="' + (x.night ? x.night.block : '') + '" data-type="' + (kind === 'eat' ? 'food' : 'note') + '"><p class="qh">' + (kind === 'eat' ? 'Add my own food stop' : 'Add my own place') + '</p>' +
+      '<label class="vh" for="qn-' + k + '">Name</label><input id="qn-' + k + '" name="name" type="text" placeholder="Name" required>' +
+      '<label class="vh" for="qu-' + k + '">Google Maps link, optional</label><input id="qu-' + k + '" name="url" type="url" placeholder="Google Maps link (optional)">' +
+      '<label class="vh" for="qt-' + k + '">Note, optional</label><input id="qt-' + k + '" name="note" type="text" placeholder="Note (optional)">' +
+      '<button class="btn" type="submit">Add to this day</button></form>';
+  }
   function dayCard(x, bk) {
     var blk = x.night ? x.night.block : 'tokyo', stay = x.night ? M.blocks[x.night.block].stay : null;
-    var thumb = (x.plan.places || []).filter(function (id) { return R.photos[id]; })[0];
     var w = route.laundry.nights[x.i], t = x.transfer, kip = t && !t.missing && (x.type === 'transfer' || x.type === 'arrival');
-    var tt = '<span class="tt">' + esc(x.title) + '</span>', base = '<span class="base">' + (x.night ? 'Night: ' + esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight ZG053 16:55' : 'No bed') + '</span>';
-    var h = '<article class="day type-' + x.type + (kip ? ' kip' : '') + '" id="d-' + x.date + '" style="--c:' + colour(blk) + '">';
-    if (kip) {
-      /* Travel day as a kippu ticket: date stub, perforation, from and to, time and fare with its status. */
-      var ends = (t.key || '').split('>'), fromJa = jaName(ends[0]), toJa = jaName(ends[1]);
-      h += '<header class="kippu"><div class="stub"><time datetime="' + x.date + '">' + N.fmt(x.date) + '</time><span class="dn">Day ' + (x.i + 1) + ' of 31</span></div>' +
-        '<div class="tkt"><p class="tk-top">' + tt + base + '</p>' +
-        '<p class="fromto"><span class="from">' + (fromJa ? '<b lang="ja">' + esc(fromJa) + '</b>' : '') + '<small>' + esc(N.name(ends[0])) + '</small></span><span class="arw" aria-hidden="true"></span><span class="vh"> to </span>' +
-        '<span class="to">' + (toJa ? '<b lang="ja">' + esc(toJa) + '</b>' : '') + '<small>' + esc(N.name(ends[1])) + '</small></span></p>' +
-        '<p class="fare"><span>' + esc(MODE[t.mode] || 'Travel') + ', about ' + hm(t.min) + '</span><span class="yen">' + N.yen(t.yen) + '</span>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + (t.jr ? '<span class="small muted">JR East pass eligible (judgement)</span>' : '') + '</p></div></header>';
-    } else h += '<header><time datetime="' + x.date + '">' + N.fmt(x.date) + '</time><span class="dn">Day ' + (x.i + 1) + ' of 31</span>' + tt + base + '</header>';
-    if (thumb) h += '<div class="thumb">' + pimg(R.photos[thumb], { sizes: '140px', extra: ' onerror="this.parentNode.remove()"' }) + '</div>';
-    h += '<h3>' + esc(x.plan.title) + '</h3>';
-    if (x.type === 'arrival') h += '<p class="small"><b>' + esc(M.trip.out.flight) + '</b> ' + esc(M.trip.out.from) + ' ' + esc(M.trip.out.dep) + ' to ' + esc(M.trip.out.to) + ' ' + esc(M.trip.out.arr) + '.</p>';
-    if (x.type === 'flight') h += '<p class="small"><b>' + esc(M.trip.ret.flight) + '</b> ' + esc(M.trip.ret.from) + ' ' + esc(M.trip.ret.dep) + ' to ' + esc(M.trip.ret.to) + ' ' + esc(M.trip.ret.arr) + '.</p><p class="flag info small"><b>Target arrival 14:00 to 14:15.</b> Counter cutoff 15:55. Backup: Skyliner from Ueno or the limousine bus.</p>';
-    x.leave.forEach(function (l) { h += '<p class="small"><b>Before leaving ' + esc(N.name(l.from)) + ':</b> ' + esc(l.title) + (l.note ? '. ' + esc(l.note) : '') + '</p>'; });
-    if (x.transfer) h += transferHtml(x.transfer, true, kip);
-    if (x.stopover) h += '<p class="flag info small"><b>' + esc(x.stopover.title) + ' (+' + Math.round(x.stopover.extraMin / 60 * 10) / 10 + ' h, about ' + N.yen(x.stopover.extraYen + x.stopover.lockerYen) + ' more)</b> ' + st(x.stopover.status) + ' ' + esc(x.stopover.note) + ' ' + esc(x.stopover.ticket) + '</p>';
-    if (x.plan.note) h += '<p class="small">' + esc(x.plan.note) + '</p>';
-    if (x.editStale) h += '<p class="flag warn small"><b>Your edit for this date was made for another route</b> (' + esc(x.editStale.ctx.split(':')[1].split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + x.date + '">Discard the old edit</button></p>';
-    if (x.edited) h += slotsHtml(x);
-    else {
-      if (x.places.length) h += '<ul class="pl" aria-label="Places">' + x.places.map(function (id) { var s = state.places[id] || {}; var cl = N.closedOn(P[id], x.date); return '<li class="' + (cl ? 'closed' : '') + (s.st === 'pick' ? ' mine' : '') + '"><button data-act="place" data-id="' + id + '">' + esc(P[id].name) + (cl ? ' (closed)' : '') + '</button></li>'; }).join('') + '</ul>';
-      x.custom.forEach(function (c) { h += '<p class="small"><b>My place:</b> ' + esc(c.name) + (c.url ? ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener">Maps</a>' : '') + (c.note ? '. ' + esc(c.note) : '') + '</p>'; });
-    }
-    h += '<p class="row"><button class="btn small" data-act="ed-open" data-d="' + x.date + '" data-k="edo-' + x.date + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button>' + (x.edited ? ' <span class="tag short">Edited by you</span>' : '') + '</p>';
-    x.closures.forEach(function (c) { h += '<p class="flag"><b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 6 draft gives Odate three nights so the railbike falls on Thursday.' : '') + '</p>'; });
-    x.cal.forEach(function (k) { h += k.full ? '<p class="flag hol ' + k.c.level + ' small"><b>Holiday watch: ' + esc(k.c.title) + '</b> ' + st(k.c.status) + ' ' + esc(k.c.body) + '</p>' : '<p class="hol-short small"><b>Holiday watch:</b> ' + esc(k.c.short) + ' <a href="#/itinerary/days" data-act="jump" data-d="hol">More</a></p>'; });
-    h += lookout(x);
-    x.events.forEach(function (e) { h += '<p class="flag ' + (e.here ? 'ok' : 'warn') + ' small"><b>' + esc(e.ev.title) + '</b> ' + st(e.ev.status) + ' ' + esc(e.ev.note) + ' ' + (e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '</p>'; });
-    x.legs.forEach(function (l) { h += '<details><summary>Day outing: ' + esc(l.title) + ' ' + st(l.status) + '</summary><div class="in">' + legHtml(l) + '</div></details>'; });
-    bk.filter(function (b) { return b.date === x.date; }).forEach(function (b) { h += '<p class="flag info small"><b>Booking action:</b> ' + esc(b.title) + '. ' + esc(b.when) + '</p>'; });
-    h += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ' (judgement)</span>' : '') + (stay ? '<span>Stay: ' + esc(stay.name) + (stay.toilet === 'shared' ? ' (shared toilet)' : '') + '</span>' : '') + (w && w.wash ? '<span><b>Laundry tonight:</b> ' + esc(N.facLabel(w.f)) + '</span>' : '') + '</p>';
-    if (x.plan.luggage) h += '<p class="small"><b>Luggage:</b> ' + esc(x.plan.luggage) + '</p>';
+    var places = x.places || [], see = places.filter(function (id) { return !isFood(id); }), food = places.filter(isFood);
+    var myFood = x.custom.filter(function (c) { return c.type === 'food' || c.type === 'cafe'; }).map(function (c) { return c.id; }), mySee = x.custom.filter(function (c) { return myFood.indexOf(c.id) < 0; }).map(function (c) { return c.id; });
+    var hero = firstPhoto(see) || firstPhoto(food) || firstPhoto(x.plan.places || []), ph = hero && R.photos[hero];
+    var tiles = [], add = function (k, label, sub, body, flag) { tiles.push({ k: k, label: label, sub: sub, body: body, flag: flag }); };
+    var D = x.date;
+
+    var st0 = stagesOn(D);
+    if (st0.length) add('choose', 'Choose', st0.map(function (s) { return s.romaji.split(',')[0]; }).join(', '), st0.map(function (s) {
+      var c = N.chosen(state, s.id), os = s.options.filter(function (o) { return optStatus(s.id, o.id) !== 'no' || c.opt.id === o.id; });
+      return '<p class="eyebrow">Stage ' + s.n + '</p><h4>' + esc(s.title) + '</h4><div class="minis">' + os.map(function (o) {
+        var p2 = R.photos[o.photo];
+        return '<button class="mini' + (c.opt.id === o.id ? ' cur' : '') + '" data-act="opt" data-s="' + s.id + '" data-o="' + o.id + '"><span class="mph">' + (p2 ? pimg(p2, { sizes: '220px', alt: '' }) : '<span lang="ja">' + esc(o.ja) + '</span>') + '</span><span class="ml">' + esc(o.label) + '</span>' + (c.opt.id === o.id ? '<span class="tag ' + (c.draft ? 'draft' : 'inroute') + '">' + (c.draft ? 'In route, draft' : 'In route') + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+    }).join(''), !!st0.filter(function (s) { return N.chosen(state, s.id).draft; }).length);
+
+    var sb = '';
+    if (stay) sb += '<p class="big">' + esc(stay.name) + '</p>';
+    sb += '<dl class="facts"><dt>Tonight</dt><dd>' + (x.night ? esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight ZG053 16:55' : 'No bed') + '</dd>' +
+      (stay ? '<dt>Toilet</dt><dd>' + (stay.toilet === 'shared' ? 'Shared' : 'Private') + '</dd>' : '') +
+      (w && w.wash ? '<dt>Laundry</dt><dd><b>Tonight:</b> ' + esc(N.facLabel(w.f)) + '</dd>' : '') + '</dl>';
+    if (x.plan.luggage) sb += '<p class="small"><b>Luggage:</b> ' + esc(x.plan.luggage) + '</p>';
     if (x.stay && (x.type === 'full' || x.type === 'tokyo' || x.type === 'karuizawa')) {
-      var pl = M.plans[x.stay.block], others = (pl && pl.days || []).filter(function (t) { return !x.plan || t.id !== x.plan.id; });
-      if (others.length) h += '<details><summary>Other plans for this day</summary><div class="in"><div class="row">' + others.map(function (t) { return '<button class="btn small" data-act="pin" data-d="' + x.date + '" data-t="' + t.id + '">' + esc(t.title) + '</button>'; }).join('') + '</div>' + (state.dayPlan && state.dayPlan[x.date] ? '<p><button class="btn small quiet" data-act="pin" data-d="' + x.date + '" data-t="">Let the planner choose again</button></p>' : '') + '</div></details>';
-      if (x.stay.block === 'tokyo') h += '<p><button class="btn small" data-act="karuizawa" data-d="' + x.date + '" data-k="kz-' + x.date + '" aria-pressed="' + (state.karuizawa === x.date) + '">' + (state.karuizawa === x.date ? 'Karuizawa day trip is on (tap to remove)' : 'Make this a Karuizawa day trip') + '</button></p>';
+      var pl = M.plans[x.stay.block], others = (pl && pl.days || []).filter(function (tp) { return !x.plan || tp.id !== x.plan.id; });
+      if (others.length) sb += '<h4>Other plans for this day</h4><div class="row">' + others.map(function (tp) { return '<button class="btn small" data-act="pin" data-d="' + D + '" data-t="' + tp.id + '">' + esc(tp.title) + '</button>'; }).join('') + '</div>' + (state.dayPlan && state.dayPlan[D] ? '<p><button class="btn small quiet" data-act="pin" data-d="' + D + '" data-t="">Let the planner choose again</button></p>' : '');
+      if (x.stay.block === 'tokyo') sb += '<p><button class="btn small" data-act="karuizawa" data-d="' + D + '" data-k="kz-' + D + '" aria-pressed="' + (state.karuizawa === D) + '">' + (state.karuizawa === D ? 'Karuizawa day trip is on (tap to remove)' : 'Make this a Karuizawa day trip') + '</button></p>';
     }
+    add('stay', 'Stay', stay ? stay.name.replace(/^Hotel /, '') : (x.night ? N.name(x.night.block) : 'No bed'), sb, w && w.wash ? 'wash' : '');
+
+    var se = '';
+    if (x.editStale) se += '<p class="flag warn small"><b>Your edit for this date was made for another route</b> (' + esc(x.editStale.ctx.split(':')[1].split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + D + '">Discard the old edit</button></p>';
+    if (x.edited) se += slotsHtml(x);
+    else {
+      se += plList(see, x);
+    }
+    se += plList(mySee, x, true) + qadd(x, 'see');
+    se += '<label class="f" for="dn-' + D + '">My note for this day</label><textarea id="dn-' + D + '" rows="2" data-bind="daynote" data-d="' + D + '" placeholder="Anything for this day, saved in this browser">' + esc((state.dayNote || {})[D] || '') + '</textarea>';
+    se += '<p class="row"><button class="btn small" data-act="ed-open" data-d="' + D + '" data-k="edo-' + D + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button>' + (x.edited ? ' <span class="tag short">Edited by you</span>' : '') + '</p>';
+    var nSee = see.length + mySee.length;
+    add('see', 'See', x.edited ? 'Your plan' : nSee + ' place' + (nSee === 1 ? '' : 's'), se, x.editStale ? 'warn' : '');
+
+    var lk = lookout(x);
+    add('eat', 'Eat', food.length ? P[food[0]].name.replace(/\s*\(.*$/, '') : myFood.length ? 'Your picks' : lk ? 'Lookout' : 'Add a stop', (x.edited ? '' : plList(food, x)) + plList(myFood, x, true) + lk + qadd(x, 'eat'), '');
+
+    var wr = walkRoutes(places), wb = '';
+    if (x.plan.note) wb += '<p>' + esc(x.plan.note) + '</p>';
+    wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ' (judgement)</span>' : '') + '</p>';
+    if (wr.length) wb += '<div class="row">' + wr.map(function (r) { return '<a class="btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Straight-line groups within 2.5 km (judgement).</p>';
+    add('walk', 'Walk', x.plan.walk ? x.plan.walk.replace(/^about /, '') : (PACE[x.plan.pace] || 'Plan'), wb, '');
+
+    var mv = '';
+    if (x.type === 'arrival') mv += '<p class="small"><b>' + esc(M.trip.out.flight) + '</b> ' + esc(M.trip.out.from) + ' ' + esc(M.trip.out.dep) + ' to ' + esc(M.trip.out.to) + ' ' + esc(M.trip.out.arr) + '.</p>';
+    if (x.type === 'flight') mv += '<p class="small"><b>' + esc(M.trip.ret.flight) + '</b> ' + esc(M.trip.ret.from) + ' ' + esc(M.trip.ret.dep) + ' to ' + esc(M.trip.ret.to) + ' ' + esc(M.trip.ret.arr) + '.</p><p class="flag info small"><b>Target arrival 14:00 to 14:15.</b> Counter cutoff 15:55. Backup: Skyliner from Ueno or the limousine bus.</p>';
+    x.leave.forEach(function (l) { mv += '<p class="small"><b>Before leaving ' + esc(N.name(l.from)) + ':</b> ' + esc(l.title) + (l.note ? '. ' + esc(l.note) : '') + '</p>'; });
+    if (t) mv += transferHtml(t, true, kip);
+    if (x.stopover) mv += '<p class="flag info small"><b>' + esc(x.stopover.title) + ' (+' + Math.round(x.stopover.extraMin / 60 * 10) / 10 + ' h, about ' + N.yen(x.stopover.extraYen + x.stopover.lockerYen) + ' more)</b> ' + st(x.stopover.status) + ' ' + esc(x.stopover.note) + ' ' + esc(x.stopover.ticket) + '</p>';
+    x.legs.forEach(function (l) { mv += '<details><summary>Day outing: ' + esc(l.title) + ' ' + st(l.status) + '</summary><div class="in">' + legHtml(l) + '</div></details>'; });
+    if (mv) add('move', 'Move', t && t.min ? hm(t.min) : x.type === 'flight' ? 'Flight' : x.legs.length ? 'Outing' : 'Travel', mv, t && t.missing ? 'warn' : '');
+
+    var nb = '', nn = 0;
+    x.closures.forEach(function (c) { nn++; nb += '<p class="flag"><b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 6 draft gives Odate three nights so the railbike falls on Thursday.' : '') + '</p>'; });
+    x.events.forEach(function (e) { nn++; nb += '<p class="flag ' + (e.here ? 'ok' : 'warn') + ' small"><b>' + esc(e.ev.title) + '</b> ' + st(e.ev.status) + ' ' + esc(e.ev.note) + ' ' + (e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '</p>'; });
+    x.cal.forEach(function (k) { nn++; nb += k.full ? '<p class="flag hol ' + k.c.level + ' small"><b>Holiday watch: ' + esc(k.c.title) + '</b> ' + st(k.c.status) + ' ' + esc(k.c.body) + '</p>' : '<p class="hol-short small"><b>Holiday watch:</b> ' + esc(k.c.short) + ' <a href="#/itinerary/days" data-act="jump" data-d="hol">More</a></p>'; });
+    bk.filter(function (b) { return b.date === D; }).forEach(function (b) { nn++; nb += '<p class="flag info small"><b>Booking action:</b> ' + esc(b.title) + '. ' + esc(b.when) + '</p>'; });
+    if (nn) add('note', 'Heads up', nn + ' note' + (nn > 1 ? 's' : ''), nb, x.closures.length ? 'problem' : 'warn');
+
+    var open = openTile[D] || '', ends = t ? (t.key || '').split('>') : [], done = state.done && state.done[D];
+    var h = '<article class="day dcard type-' + x.type + '" id="d-' + D + '" style="--c:' + colour(blk) + '"' + (D === curDay ? '' : ' hidden') + '>';
+    h += '<div class="dc-ph' + (ph ? '' : ' nophoto') + '" data-swipe>' + (ph ? pimg(ph, { big: true, sizes: '(min-width: 900px) 1060px, 100vw', eager: D === curDay }) : '') +
+      '<p class="tate" lang="ja" aria-hidden="true">' + esc(x.night ? jaName(x.night.block) : '成田') + '</p>' +
+      '<time class="dc-date" datetime="' + D + '"><span class="dd">' + +D.slice(8) + '</span><span class="mm">' + N.fmt(D).split(' ')[2] + '</span><span class="ww">' + N.fmt(D).split(' ')[0] + '</span></time>' +
+      (D === curDay ? (x.i > 0 ? '<a class="dc-arw prev" href="#/itinerary/days/' + route.days[x.i - 1].date + '" data-k="dprev" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>' : '') + (x.i < route.days.length - 1 ? '<a class="dc-arw next" href="#/itinerary/days/' + route.days[x.i + 1].date + '" data-k="dnext" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' : '') : '') +
+      (done ? '<span class="done-stamp' + (justStamped === D ? ' press' : '') + '" aria-hidden="true"><span lang="ja">済</span></span>' : '') +
+      '<div class="dc-tx"><p class="eyebrow">Day ' + (x.i + 1) + ' of ' + route.days.length + '</p><h3>' + esc(x.plan.title) + '</h3><p class="dc-sub"><span class="tt">' + esc(x.title) + '</span> <span class="base">' + (x.night ? 'Night: ' + esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight home' : 'No bed') + '</span></p></div>' +
+      (ph ? '<p class="dc-credit">Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></p>' : '') + '</div>';
+    if (kip) h += '<div class="kippu slim"><div class="tkt"><p class="fromto"><span class="from"><b lang="ja">' + esc(jaName(ends[0])) + '</b><small>' + esc(N.name(ends[0])) + '</small></span><span class="arw" aria-hidden="true"></span><span class="vh"> to </span><span class="to"><b lang="ja">' + esc(jaName(ends[1])) + '</b><small>' + esc(N.name(ends[1])) + '</small></span></p>' +
+      '<p class="fare"><span>' + esc(MODE[t.mode] || 'Travel') + ', about ' + hm(t.min) + '</span><span class="yen">' + N.yen(t.yen) + '</span>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</p></div></div>';
+    h += '<div class="tiles" role="group" aria-label="Plan this day">' + tiles.map(function (tl, i) {
+      return '<button class="tile t-' + tl.k + (tl.flag ? ' f-' + tl.flag : '') + '" style="--i:' + i + '" data-act="tile" data-d="' + D + '" data-t="' + tl.k + '" aria-expanded="' + (open === tl.k) + '" aria-controls="p-' + D + '-' + tl.k + '">' + icon(tl.k) + '<span class="tl">' + tl.label + '</span><span class="ts">' + esc(tl.sub) + '</span></button>';
+    }).join('') + '</div>';
+    h += tiles.map(function (tl) { return '<section class="dpanel' + (open === tl.k ? ' open' : '') + '" id="p-' + D + '-' + tl.k + '" aria-label="' + tl.label + '"><div class="dpi"><div class="dpc">' + tl.body + '</div></div></section>'; }).join('');
+    h += '<p class="dc-done"><button class="btn' + (done ? '' : ' primary') + '" data-act="done" data-d="' + D + '" aria-pressed="' + !!done + '">' + (done ? 'Planned. Tap to reopen' : 'Mark this day planned') + '</button></p>';
     return h + '</article>';
   }
   IT.nights = function () {
@@ -885,11 +1007,22 @@
       case 'custom-del': commit(function (s) { s.custom = s.custom.filter(function (c) { return c.id !== d.id; }); }, 'Removed.'); break;
       case 'srcf': state.srcFilter = d.v; save(); render(); break;
       case 'hero-pause': heroPaused = !heroPaused; b.setAttribute('aria-pressed', String(heroPaused)); b.textContent = heroPaused ? 'Play' : 'Pause'; startHero(); break;
-      case 'goday': e.preventDefault(); jumpTo = d.d; if (location.hash === '#/itinerary/days') render(); else location.hash = '#/itinerary/days'; break;
+      case 'goday': e.preventDefault(); location.hash = '#/itinerary/days/' + d.d; break;
+      case 'pnote': { var pe = document.getElementById('pe-' + d.key); if (pe) { pe.hidden = !pe.hidden; b.setAttribute('aria-expanded', String(!pe.hidden)); if (!pe.hidden) pe.querySelector('textarea').focus(); } break; }
+      case 'tile': { var on = openTile[d.d] === d.t ? '' : d.t; openTile[d.d] = on; var card = document.getElementById('d-' + d.d); if (card) { card.querySelectorAll('.tile').forEach(function (x) { x.setAttribute('aria-expanded', String(x.dataset.t === on)); }); card.querySelectorAll('.dpanel').forEach(function (x) { x.classList.toggle('open', x.id === 'p-' + d.d + '-' + on); }); } break; }
+      case 'done': { var was = !!(state.done && state.done[d.d]); justStamped = was ? null : d.d; commit(function (s) { s.done = s.done || {}; if (was) delete s.done[d.d]; else s.done[d.d] = true; }, was ? 'Day reopened.' : 'Day marked as planned.'); break; }
       case 'jump': e.preventDefault(); var el = document.getElementById('d-' + d.d); if (el) { el.scrollIntoView(); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } break;
     }
   });
   document.addEventListener('submit', function (e) {
+    if (e.target.classList && e.target.classList.contains('qadd')) {
+      e.preventDefault();
+      var qf = e.target, qd = new FormData(qf), q = {}; qd.forEach(function (v, k) { q[k] = String(v).trim(); });
+      if (!q.name) { toast('Give it a name first.'); return; }
+      if (q.url && !/^https?:\/\//.test(q.url)) q.url = 'https://' + q.url;
+      commit(function (s) { s.custom.push({ id: 'c-' + Date.now().toString(36), name: q.name, url: q.url, note: q.note, date: qf.dataset.d, block: qf.dataset.b, type: qf.dataset.type, status: 'idea' }); }, 'Added ' + q.name + ' to ' + N.fmt(qf.dataset.d) + '.');
+      return;
+    }
     if (e.target.id !== 'customform') return;
     e.preventDefault();
     var fd = new FormData(e.target), o = {}; fd.forEach(function (v, k) { o[k] = String(v).trim(); });
@@ -909,6 +1042,8 @@
     var live = e.type === 'input';
     switch (bd) {
       case 'note': if (live) { state.notes[t.dataset.s] = t.value; save(); } break;
+      case 'pnote': if (live) { var pid = t.dataset.id, pv = t.value; if (t.dataset.mine) { var cc = state.custom.filter(function (c) { return c.id === pid; })[0]; if (cc) cc.note = pv; } else state.places[pid] = Object.assign({}, state.places[pid], { note: pv }); save(); var ptx = document.getElementById('pt-' + t.dataset.key); if (ptx) { ptx.textContent = pv; ptx.hidden = !pv; } } break;
+      case 'daynote': if (live) { state.dayNote = state.dayNote || {}; state.dayNote[t.dataset.d] = t.value; save(); } break;
       case 'disc-q': if (live) { state.disc = Object.assign({}, state.disc, { q: t.value }); clearTimeout(typing); typing = setTimeout(function () { save(); render(); var x = document.getElementById('dq'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 350); } break;
       case 'srcq': if (live) { state.srcQ = t.value; clearTimeout(typing); typing = setTimeout(function () { save(); render(); var x = document.getElementById('sq'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 350); } break;
       case 'ed-q': if (live) { edQ = t.value; clearTimeout(edT); edT = setTimeout(function () { if (!sheet.open || !sheetFn) return; var sc = sheet.scrollTop; sheet.innerHTML = sheetFn(); sheet.scrollTop = sc; var x = document.getElementById('ed-q'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 300); } break;

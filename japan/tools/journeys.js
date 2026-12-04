@@ -6,6 +6,8 @@ function ok(c, m) { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; }
 const stays = p => p.evaluate(() => NBAPP.route().stays.map(s => s.block + ':' + s.checkIn + ':' + s.nights).join(' '));
 const R = p => p.evaluate(() => { const r = NBAPP.route(); return { total: r.total, days: r.days.length, tokyo: r.tokyoFull, longest: r.laundry.longest, washes: r.laundry.washes.length, conflicts: r.conflicts.map(c => c.text) }; });
 const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(250); };
+// Day deck (Dec 2026): open a day, then the tile whose panel holds the control. Only navigation, no check is relaxed.
+const openDay = async (p, d, tile) => { await go(p, '#/itinerary/days/' + d); const sel = '#d-' + d + ' [data-act="tile"][data-t="' + tile + '"]'; if (tile && await p.getAttribute(sel, 'aria-expanded') !== 'true') { await p.click(sel); await p.waitForTimeout(600); } };
 
 (async () => {
   const b = await chromium.launch();
@@ -113,6 +115,7 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   await go(p, '#/itinerary/days');
   const tdays = await p.$$eval('[data-act="karuizawa"]', a => a.map(x => x.dataset.d));
   const tk0 = (await R(p)).tokyo;
+  await openDay(p, tdays[0], 'stay');
   await p.click('[data-act="karuizawa"][data-d="' + tdays[0] + '"]'); await p.waitForTimeout(300);
   const tk1 = (await R(p)).tokyo;
   ok(tk1 === tk0 - 1, 'J3 Karuizawa day is not a Tokyo day: ' + tk0 + ' to ' + tk1);
@@ -231,7 +234,7 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
 
   /* J8 day editing */
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
-  await go(p, '#/itinerary/days');
+  await openDay(p, '2027-05-18', 'see');
   await p.click('[data-act="ed-open"][data-d="2027-05-18"]'); await p.waitForTimeout(300);
   ok(await p.isVisible('#sheet[open] .edl'), 'J8 arrival day opens in the editor with seeded slots');
   ok(await p.evaluate(() => !NBAPP.state().dayEdit['2027-05-18']), 'J8 opening the editor changes nothing');
@@ -263,7 +266,7 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   await p.reload(); await p.waitForTimeout(400);
   ok(await p.evaluate(() => !!NBAPP.state().dayEdit['2027-05-18']), 'J8 edit survives refresh');
   // travel day edit, then change branch so it no longer fits
-  await go(p, '#/itinerary/days');
+  await openDay(p, '2027-05-19', 'see');
   await p.click('[data-act="ed-open"][data-d="2027-05-19"]'); await p.waitForTimeout(300);
   await p.click('#sheet [data-act="ed-add"]'); await p.waitForTimeout(300);
   await p.click('#sheet [data-act="close"]');
@@ -279,7 +282,7 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   await go(p, '#/itinerary/export');
   const md8 = await p.inputValue('#mdout');
   ok(/Day edited by me/.test(md8) && /Lunch 09:15/.test(md8), 'J8 export lists slots and times');
-  await go(p, '#/itinerary/days');
+  await openDay(p, '2027-05-18', 'see');
   await p.click('[data-act="ed-open"][data-d="2027-05-18"]'); await p.waitForTimeout(300);
   await p.screenshot({ path: OUT + '/editor-' + width + '.png' });
   await p.click('#sheet [data-act="ed-reset"]'); await p.waitForTimeout(300);
@@ -288,6 +291,8 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   /* layout checks */
   for (const v of ['#/route/s3', '#/itinerary/days', '#/discover/ogi', '#/itinerary/budget']) {
     await go(p, v); await p.waitForTimeout(300);
+    // Measure at rest: wait for entry animations under 2 s (the slow photo zoom is left running). Same check, no tolerance added.
+    await p.evaluate(() => Promise.all(document.getAnimations().filter(x => (x.effect && x.effect.getComputedTiming().endTime || 0) < 2000).map(x => x.finished.catch(() => null))));
     const small = await p.evaluate(() => [...document.querySelectorAll('#main button, #main a.btn, #main select, #main input:not([type=checkbox]):not([type=file]), .tabs a')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.height < 44 || r.width < 44) && !e.closest('.leaflet-container, .credit, p, li, td, dd, summary'); }).slice(0, 5).map(e => e.tagName + ':' + (e.textContent || e.id).trim().slice(0, 20) + ':' + Math.round(e.getBoundingClientRect().height)));
     const sw = await p.evaluate(() => document.documentElement.scrollWidth);
     ok(sw <= width && small.length === 0, 'layout ' + v + ' scrollWidth ' + sw + ' small targets ' + JSON.stringify(small));
