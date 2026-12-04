@@ -21,9 +21,10 @@
   function yen(n) { return n == null ? 'unknown' : '¥' + Math.round(n).toLocaleString('en-US'); }
   function sgd(n) { return n == null ? 'unknown' : 'S$' + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
 
+  var SLOTS = [['morning', 'Morning'], ['lunch', 'Lunch'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['any', 'Any time']];
   function defaultState() {
     return { v: 1, choice: {}, status: {}, nights: {}, places: {}, custom: [], notes: {}, dayPlan: {}, karuizawa: null,
-      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: {}, centre: {}, privateExport: false, seen: {} };
+      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: {}, centre: {}, privateExport: false, seen: {}, dayEdit: {} };
   }
 
   function option(stage, id) { for (var i = 0; i < stage.options.length; i++) if (stage.options[i].id === id) return stage.options[i]; return null; }
@@ -181,8 +182,23 @@
       var ids = (day.plan.places || []).slice();
       day.leave.forEach(function (l) { (l.places || []).forEach(function (p) { if (ids.indexOf(p) < 0) ids.push(p); }); });
       Object.keys(state.places).forEach(function (id) { var s = state.places[id], pp = P[id]; if (!pp || s.date !== dt || s.st === 'no' || ids.indexOf(id) >= 0) return; var bl = [pp.block].concat(pp.alsoBlocks || []); if (r.stays.some(function (st) { return bl.indexOf(st.block) >= 0 && dt >= st.checkIn && dt <= st.checkOut; })) ids.push(id); });
-      day.places = ids.filter(function (id) { return P[id]; });
+      /* Bases this day touches, and a key so an edit made for one route is not applied to another */
+      var bset = [];
+      day.leave.forEach(function (l) { if (bset.indexOf(l.from) < 0) bset.push(l.from); });
+      [x.arrive && x.prev ? x.prev.block : null, day.night ? day.night.block : null, day.stay ? day.stay.block : null, day.type === 'flight' ? 'tokyo' : null].forEach(function (b) { if (b && bset.indexOf(b) < 0) bset.push(b); });
+      day.blocks = bset;
+      day.ctx = day.type + ':' + bset.join(',');
       day.custom = state.custom.filter(function (c) { return c.date === dt; });
+      var ed = (state.dayEdit || {})[dt];
+      if (ed && ed.ctx !== day.ctx) { day.editStale = ed; ed = null; }
+      if (ed) {
+        var items = ed.items.filter(function (it) { return P[it.id] || day.custom.some(function (c) { return c.id === it.id; }); }).map(function (it) { return Object.assign({}, it); });
+        ids.forEach(function (id) { var s = state.places[id]; if (P[id] && s && s.date === dt && !items.some(function (it) { return it.id === id; })) items.push({ id: id, slot: 'any' }); });
+        day.custom.forEach(function (c) { if (!items.some(function (it) { return it.id === c.id; })) items.push({ id: c.id, slot: 'any' }); });
+        day.items = items; day.edited = true;
+        ids = items.filter(function (it) { return P[it.id]; }).map(function (it) { return it.id; });
+      }
+      day.places = ids.filter(function (id) { return P[id]; });
       day.places.forEach(function (id) { var c = closedOn(P[id], dt); if (c) day.closures.push({ id: id, text: P[id].name + ': ' + c }); });
       M.events.forEach(function (ev) {
         var hit = ev.date ? (dt >= ev.date && dt <= (ev.dateEnd || ev.date)) : (ev.weekday === day.wd && day.night && ev.near.indexOf(day.night.block) >= 0);
@@ -399,8 +415,20 @@
       x.leave.forEach(function (l) { line('- Before leaving ' + name(l.from) + ': ' + l.title + (l.note ? '. ' + l.note : '')); });
       line('- Plan: ' + x.plan.title + (x.plan.note ? '. ' + x.plan.note : ''));
       if (x.plan.luggage) line('- Luggage: ' + x.plan.luggage);
-      x.places.forEach(function (id) { var p = P[id]; line('  - ' + p.name + ' (' + p.ja + '). ' + (p.address || '') + '. Maps: ' + mapsUrl(p) + (p.mapsKind === 'area' ? ' (area overview)' : '')); });
-      x.custom.forEach(function (c) { line('  - My place: ' + c.name + (c.url ? ' ' + c.url : '') + (priv && c.note ? '. Note: ' + c.note : '')); });
+      function placeLine(id, pre) { var p = P[id]; line(pre + p.name + ' (' + p.ja + '). ' + (p.address || '') + '. Maps: ' + mapsUrl(p) + (p.mapsKind === 'area' ? ' (area overview)' : '')); }
+      function customLine(c, pre) { line(pre + 'My place: ' + c.name + (c.url ? ' ' + c.url : '') + (priv && c.note ? '. Note: ' + c.note : '')); }
+      if (x.edited) {
+        line('- Day edited by me:');
+        SLOTS.forEach(function (sl) {
+          x.items.filter(function (it) { return it.slot === sl[0]; }).forEach(function (it) {
+            var pre = '  - ' + sl[1] + (it.time ? ' ' + it.time : '') + ': ', c = x.custom.filter(function (cc) { return cc.id === it.id; })[0];
+            if (P[it.id]) placeLine(it.id, pre); else if (c) customLine(c, pre);
+          });
+        });
+      } else {
+        x.places.forEach(function (id) { placeLine(id, '  - '); });
+        x.custom.forEach(function (c) { customLine(c, '  - '); });
+      }
       x.closures.forEach(function (c) { line('- Closed: ' + c.text); });
       x.events.forEach(function (e) { line('- Event: ' + e.ev.title + ' (' + STATUS_LABEL[e.ev.status] + '). ' + (e.here ? 'You are nearby.' : 'You are in ' + name(e.base) + '. ' + e.ev.fix)); });
       x.legs.forEach(function (l) { if (l.lastReturn) line('- Last return: ' + l.lastReturn); });
@@ -440,7 +468,7 @@
     return L.join('\n');
   }
 
-  window.NB = { M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
+  window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
     add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
     buildRoute: buildRoute, budget: budget, bookings: bookings, mapsUrl: mapsUrl, km: km, placeState: placeState, preview: preview,
     exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor };

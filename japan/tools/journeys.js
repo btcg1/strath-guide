@@ -203,6 +203,61 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   ok(srcCount, 'J7 every researched leg in the route has sources and a validity period');
   await p.screenshot({ path: OUT + '/budget-' + width + '.png', fullPage: false });
 
+  /* J8 day editing */
+  await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
+  await go(p, '#/itinerary/days');
+  await p.click('[data-act="ed-open"][data-d="2027-05-18"]'); await p.waitForTimeout(300);
+  ok(await p.isVisible('#sheet[open] .edl'), 'J8 Sawara arrival day opens in the editor with seeded slots');
+  ok(await p.evaluate(() => !NBAPP.state().dayEdit['2027-05-18']), 'J8 opening the editor changes nothing');
+  await p.selectOption('#ed-slot-add', 'evening');
+  const addId = await p.$eval('#sheet [data-act="ed-add"]', b => b.dataset.id);
+  await p.click('#sheet [data-act="ed-add"][data-id="' + addId + '"]'); await p.waitForTimeout(300);
+  let ed = await p.evaluate(() => NBAPP.state().dayEdit['2027-05-18']);
+  ok(ed && ed.items.some(i => i.id === addId && i.slot === 'evening'), 'J8 added ' + addId + ' to the evening');
+  ok(await p.evaluate(id => (NBAPP.state().places[id] || {}).date === '2027-05-18', addId), 'J8 added place becomes a dated pick');
+  const morning = ed.items.filter(i => i.slot === 'morning' || i.slot === 'afternoon').map(i => i.id);
+  const tid = morning[morning.length - 1];
+  await p.fill('[id="et-' + tid + '"]', '09:15'); await p.press('[id="et-' + tid + '"]', 'Tab'); await p.waitForTimeout(300);
+  ed = await p.evaluate(() => NBAPP.state().dayEdit['2027-05-18']);
+  const it = ed.items.find(i => i.id === tid), first = ed.items.find(i => i.slot === it.slot);
+  ok(it.time === '09:15' && first.id === tid, 'J8 timed item sorts to the top of its slot');
+  await p.selectOption('[id="es-' + tid + '"]', 'lunch'); await p.waitForTimeout(300);
+  ok(await p.evaluate(id => NBAPP.state().dayEdit['2027-05-18'].items.find(i => i.id === id).slot === 'lunch', tid), 'J8 slot change saved');
+  const two = await p.evaluate(() => { const its = NBAPP.state().dayEdit['2027-05-18'].items; for (const s of ['morning', 'afternoon', 'evening', 'lunch']) { const x = its.filter(i => i.slot === s); if (x.length > 1) return x.map(i => i.id); } return null; });
+  if (two) { await p.click('[data-act="ed-move"][data-id="' + two[1] + '"][data-dir="-1"]'); await p.waitForTimeout(300);
+    const after = await p.evaluate(sl => NBAPP.state().dayEdit['2027-05-18'].items.map(i => i.id), null);
+    ok(after.indexOf(two[1]) < after.indexOf(two[0]), 'J8 move earlier works'); }
+  const delId = await p.evaluate(() => NBAPP.state().dayEdit['2027-05-18'].items[0].id);
+  await p.click('[data-act="ed-del"][data-id="' + delId + '"]'); await p.waitForTimeout(300);
+  ok(await p.evaluate(id => !NBAPP.state().dayEdit['2027-05-18'].items.some(i => i.id === id), delId), 'J8 remove works');
+  const esw = await p.evaluate(() => document.getElementById('sheet').scrollWidth <= document.getElementById('sheet').clientWidth + 1);
+  ok(esw, 'J8 editor has no sideways scroll');
+  await p.click('#sheet [data-act="close"]');
+  ok((await p.textContent('#d-2027-05-18')).includes('Edited by you') && (await p.textContent('#d-2027-05-18')).includes('09:15'), 'J8 day card shows slots and times');
+  await p.reload(); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => !!NBAPP.state().dayEdit['2027-05-18']), 'J8 edit survives refresh');
+  // travel day edit, then change branch so it no longer fits
+  await go(p, '#/itinerary/days');
+  await p.click('[data-act="ed-open"][data-d="2027-05-19"]'); await p.waitForTimeout(300);
+  await p.click('#sheet [data-act="ed-add"]'); await p.waitForTimeout(300);
+  await p.click('#sheet [data-act="close"]');
+  const picked = await p.evaluate(() => Object.keys(NBAPP.state().places).filter(k => NBAPP.state().places[k].date === '2027-05-19'));
+  await p.evaluate(() => { const s = NBAPP.state(); s.choice.s1 = 'east'; NBAPP.render(); });
+  await p.waitForTimeout(300);
+  ok((await p.textContent('#d-2027-05-19')).includes('made for another route'), 'J8 edit for an old route is flagged, not applied');
+  const pk = await p.evaluate(ids => ids.map(id => { const ps = NB.placeState(id, NBAPP.route(), NBAPP.state()); return id + ':' + ps.st + ':' + ps.dateOk + ':' + (ps.scheduled.indexOf('2027-05-19') >= 0); }), picked);
+  ok(pk.length && pk.every(x => /:pick:/.test(x) && (/:true:true$/.test(x) || /:false:false$/.test(x))), 'J8 picks from that edit are kept, and scheduled only if they still fit: ' + pk.join(' '));
+  await p.click('[data-act="ed-discard"][data-d="2027-05-19"]'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !NBAPP.state().dayEdit['2027-05-19']), 'J8 old edit discarded');
+  await go(p, '#/itinerary/export');
+  const md8 = await p.inputValue('#mdout');
+  ok(/Day edited by me/.test(md8) && /Lunch 09:15/.test(md8), 'J8 export lists slots and times');
+  await go(p, '#/itinerary/days');
+  await p.click('[data-act="ed-open"][data-d="2027-05-18"]'); await p.waitForTimeout(300);
+  await p.screenshot({ path: OUT + '/editor-' + width + '.png' });
+  await p.click('#sheet [data-act="ed-reset"]'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !NBAPP.state().dayEdit['2027-05-18']), 'J8 reset goes back to the planner plan');
+
   /* layout checks */
   for (const v of ['#/route/s3', '#/itinerary/days', '#/discover/ogi', '#/itinerary/budget']) {
     await go(p, v); await p.waitForTimeout(300);

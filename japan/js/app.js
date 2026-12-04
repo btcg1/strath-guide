@@ -421,6 +421,91 @@
     var bk = N.bookings(route, state);
     return h + '<div class="days">' + route.days.map(function (x) { return dayCard(x, bk); }).join('') + '</div>';
   };
+  /* ---------- day editing ---------- */
+  var SLOTS = N.SLOTS, edQ = '', edAll = false, edSlot = 'morning', edT = null;
+  function dayOf(dt) { return route.days.filter(function (d) { return d.date === dt; })[0]; }
+  function itemName(x, it) { if (P[it.id]) return P[it.id].name; var c = state.custom.filter(function (cc) { return cc.id === it.id; })[0]; return c ? c.name : it.id; }
+  function seedItems(x) {
+    if (x.edited) return x.items.map(function (it) { return Object.assign({}, it); });
+    var out = [], food = 0, plain = x.places.filter(function (id) { var t = P[id].types; return !(t.indexOf('food') >= 0 || t.indexOf('cafe') >= 0 || t.indexOf('bath') >= 0); }), half = Math.ceil(plain.length / 2);
+    x.places.forEach(function (id) {
+      var t = P[id].types, slot;
+      if (t.indexOf('bath') >= 0) slot = 'evening';
+      else if (t.indexOf('food') >= 0) slot = food++ ? 'evening' : 'lunch';
+      else if (t.indexOf('cafe') >= 0) slot = 'afternoon';
+      else slot = plain.indexOf(id) < half ? 'morning' : 'afternoon';
+      out.push({ id: id, slot: slot });
+    });
+    x.custom.forEach(function (c) { out.push({ id: c.id, slot: 'any' }); });
+    return out;
+  }
+  function editDay(dt, fn, msg) {
+    var x = dayOf(dt); if (!x) return;
+    commit(function (s) {
+      s.dayEdit = s.dayEdit || {};
+      var ed = s.dayEdit[dt];
+      if (!ed || ed.ctx !== x.ctx) ed = s.dayEdit[dt] = { ctx: x.ctx, items: seedItems(x) };
+      fn(ed, s);
+    }, msg);
+  }
+  function sortSlot(items, slot) {
+    var idx = [], its = [];
+    items.forEach(function (it, i) { if (it.slot === slot) { idx.push(i); its.push(it); } });
+    var timed = its.filter(function (it) { return it.time; }).sort(function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; }), rest = its.filter(function (it) { return !it.time; });
+    timed.concat(rest).forEach(function (it, k) { items[idx[k]] = it; });
+  }
+  function slotsHtml(x) {
+    return '<div class="slots">' + SLOTS.map(function (sl) {
+      var its = x.items.filter(function (it) { return it.slot === sl[0]; }); if (!its.length) return '';
+      return '<div class="sl"><h4>' + sl[1] + '</h4><ul class="plain">' + its.map(function (it) {
+        var t = it.time ? '<span class="tm">' + esc(it.time) + '</span> ' : '';
+        if (P[it.id]) { var cl = N.closedOn(P[it.id], x.date); return '<li class="' + (cl ? 'closed' : '') + '">' + t + '<button class="btn quiet small" data-act="place" data-id="' + it.id + '">' + esc(P[it.id].name) + (cl ? ' (closed)' : '') + '</button></li>'; }
+        var c = x.custom.filter(function (cc) { return cc.id === it.id; })[0]; if (!c) return '';
+        return '<li>' + t + '<b>My place:</b> ' + esc(c.name) + (c.url ? ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener">Maps</a>' : '') + (c.note ? '<br><span class="small muted">' + esc(c.note) + '</span>' : '') + '</li>';
+      }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+  }
+  function dayEditor(dt) {
+    var x = dayOf(dt);
+    if (!x) return sheetHead('Edit day') + '<div class="sheet-body"><p>This date is not in the trip.</p></div>';
+    var items = seedItems(x), used = items.map(function (it) { return it.id; });
+    var h = sheetHead('Edit ' + N.fmt(dt), esc(x.plan.title)) + '<div class="sheet-body stack">' +
+      '<p class="small muted">Changes save as you go and can be undone. Bases for this day: ' + esc(x.blocks.map(N.name).join(', ')) + '. ' + (x.edited ? 'This day is edited by you.' : 'This is the planner\'s plan. Your first change saves it as your own.') + '</p>';
+    SLOTS.forEach(function (sl) {
+      var its = items.filter(function (it) { return it.slot === sl[0]; });
+      h += '<section class="slot"><h3>' + sl[1] + ' <span class="small muted">(' + its.length + ')</span></h3>';
+      if (!its.length) h += '<p class="small muted">Nothing here yet.</p>';
+      else h += '<ol class="edl">' + its.map(function (it, k) {
+        var nm = itemName(x, it), id = esc(it.id), cl = P[it.id] && N.closedOn(P[it.id], dt);
+        return '<li><div class="nm"><span>' + esc(nm) + (P[it.id] ? '' : ' <span class="tag">My place</span>') + (cl ? ' <span class="tag no">Closed: ' + esc(cl) + '</span>' : '') + '</span>' +
+          '<button class="btn small st-no" data-act="ed-del" data-d="' + dt + '" data-id="' + id + '" aria-label="Remove ' + esc(nm) + ' from this day">Remove</button></div><div class="ctl">' +
+          '<label class="vh" for="et-' + id + '">Time for ' + esc(nm) + '</label><input id="et-' + id + '" type="time" data-bind="ed-time" data-d="' + dt + '" data-id="' + id + '" data-k="et-' + id + '" value="' + esc(it.time || '') + '">' +
+          '<label class="vh" for="es-' + id + '">Slot for ' + esc(nm) + '</label><select id="es-' + id + '" data-bind="ed-slot" data-d="' + dt + '" data-id="' + id + '" data-k="es-' + id + '">' + SLOTS.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === it.slot ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+          '<button class="btn small" data-act="ed-move" data-d="' + dt + '" data-id="' + id + '" data-dir="-1" data-k="eu-' + id + '" aria-label="Move ' + esc(nm) + ' earlier"' + (k === 0 ? ' disabled' : '') + '>&uarr;</button>' +
+          '<button class="btn small" data-act="ed-move" data-d="' + dt + '" data-id="' + id + '" data-dir="1" data-k="ed-' + id + '" aria-label="Move ' + esc(nm) + ' later"' + (k === its.length - 1 ? ' disabled' : '') + '>&darr;</button></div></li>';
+      }).join('') + '</ol>';
+      h += '</section>';
+    });
+    var q = edQ.toLowerCase();
+    var cands = R.places.filter(function (p) {
+      if (used.indexOf(p.id) >= 0 || (state.places[p.id] || {}).st === 'no') return false;
+      var near = [p.block].concat(p.alsoBlocks || []).some(function (b) { return x.blocks.indexOf(b) >= 0; });
+      if (!edAll && !near) return false;
+      return !q || (p.name + ' ' + p.ja + ' ' + p.town + ' ' + p.types.join(' ')).toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) { var na = x.blocks.indexOf(a.block) >= 0 ? 0 : 1, nb = x.blocks.indexOf(b.block) >= 0 ? 0 : 1; return na - nb || 'hgdo'.indexOf(a.fit[0]) - 'hgdo'.indexOf(b.fit[0]); });
+    var shown = cands.slice(0, 40);
+    var mine = state.custom.filter(function (c) { return used.indexOf(c.id) < 0 && (!q || c.name.toLowerCase().indexOf(q) >= 0); });
+    h += '<section class="slot add"><h3>Add a place</h3><div class="filters">' +
+      '<div><label class="f" for="ed-slot-add">Add to</label><select id="ed-slot-add" data-bind="ed-addslot" data-k="ed-addslot">' + SLOTS.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === edSlot ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="wide"><label class="f" for="ed-q">Search</label><input id="ed-q" type="search" data-bind="ed-q" data-d="' + dt + '" value="' + esc(edQ) + '" placeholder="Name, town or type"></div></div>' +
+      '<label class="row" style="gap:10px"><input type="checkbox" data-bind="ed-all" data-k="ed-all" ' + (edAll ? 'checked' : '') + ' style="width:24px;height:24px"> Show places from every base, not only ' + esc(x.blocks.map(N.name).join(' and ')) + '</label>' +
+      '<p class="small muted">' + cands.length + ' place' + (cands.length === 1 ? '' : 's') + (cands.length > shown.length ? ', first ' + shown.length + ' shown. Search to narrow.' : '.') + '</p>' +
+      '<ul class="plain addl">' + shown.map(function (p) { return '<li><button class="btn small" data-act="ed-add" data-d="' + dt + '" data-id="' + esc(p.id) + '" aria-label="Add ' + esc(p.name) + '">Add</button><span><b>' + esc(p.name) + '</b> <span class="small muted">' + esc(p.town) + ', ' + esc(N.name(p.block)) + '. ' + esc(FIT[p.fit] || p.fit) + '. ' + esc(p.types.join(', ')) + '</span>' + (N.closedOn(p, dt) ? ' <span class="tag no">Closed that day</span>' : '') + '</span></li>'; }).join('') + '</ul>' +
+      (mine.length ? '<h4>My own places</h4><ul class="plain addl">' + mine.map(function (c) { return '<li><button class="btn small" data-act="ed-add" data-d="' + dt + '" data-id="' + esc(c.id) + '" aria-label="Add ' + esc(c.name) + '">Add</button><span><b>' + esc(c.name) + '</b> <span class="small muted">' + (c.date ? 'Now on ' + N.fmt(c.date) + '. Adding moves it here.' : 'Unassigned') + '</span></span></li>'; }).join('') + '</ul>' : '<p class="small muted">Your own places from Discover also show here.</p>') + '</section>';
+    h += '<div class="row"><button class="btn primary" data-act="close">Done</button>' + (x.edited ? '<button class="btn" data-act="ed-reset" data-d="' + dt + '">Go back to the planner\'s plan</button>' : '') + '</div></div>';
+    return h;
+  }
+
   function dayCard(x, bk) {
     var blk = x.night ? x.night.block : 'tokyo', stay = x.night ? M.blocks[x.night.block].stay : null;
     var thumb = (x.plan.places || []).filter(function (id) { return R.photos[id]; })[0];
@@ -433,8 +518,13 @@
     x.leave.forEach(function (l) { h += '<p class="small"><b>Before leaving ' + esc(N.name(l.from)) + ':</b> ' + esc(l.title) + (l.note ? '. ' + esc(l.note) : '') + '</p>'; });
     if (x.transfer) h += transferHtml(x.transfer, true);
     if (x.plan.note) h += '<p class="small">' + esc(x.plan.note) + '</p>';
-    if (x.places.length) h += '<ul class="pl" aria-label="Places">' + x.places.map(function (id) { var s = state.places[id] || {}; var cl = N.closedOn(P[id], x.date); return '<li class="' + (cl ? 'closed' : '') + (s.st === 'pick' ? ' mine' : '') + '"><button data-act="place" data-id="' + id + '">' + esc(P[id].name) + (cl ? ' (closed)' : '') + '</button></li>'; }).join('') + '</ul>';
-    x.custom.forEach(function (c) { h += '<p class="small"><b>My place:</b> ' + esc(c.name) + (c.url ? ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener">Maps</a>' : '') + (c.note ? '. ' + esc(c.note) : '') + '</p>'; });
+    if (x.editStale) h += '<p class="flag warn small"><b>Your edit for this date was made for another route</b> (' + esc(x.editStale.ctx.split(':')[1].split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + x.date + '">Discard the old edit</button></p>';
+    if (x.edited) h += slotsHtml(x);
+    else {
+      if (x.places.length) h += '<ul class="pl" aria-label="Places">' + x.places.map(function (id) { var s = state.places[id] || {}; var cl = N.closedOn(P[id], x.date); return '<li class="' + (cl ? 'closed' : '') + (s.st === 'pick' ? ' mine' : '') + '"><button data-act="place" data-id="' + id + '">' + esc(P[id].name) + (cl ? ' (closed)' : '') + '</button></li>'; }).join('') + '</ul>';
+      x.custom.forEach(function (c) { h += '<p class="small"><b>My place:</b> ' + esc(c.name) + (c.url ? ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener">Maps</a>' : '') + (c.note ? '. ' + esc(c.note) : '') + '</p>'; });
+    }
+    h += '<p class="row"><button class="btn small" data-act="ed-open" data-d="' + x.date + '" data-k="edo-' + x.date + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button>' + (x.edited ? ' <span class="tag short">Edited by you</span>' : '') + '</p>';
     x.closures.forEach(function (c) { h += '<p class="flag"><b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 4 Akita base moves this day to Thursday.' : '') + '</p>'; });
     x.events.forEach(function (e) { h += '<p class="flag ' + (e.here ? 'ok' : 'warn') + ' small"><b>' + esc(e.ev.title) + '</b> ' + st(e.ev.status) + ' ' + esc(e.ev.note) + ' ' + (e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '</p>'; });
     x.legs.forEach(function (l) { h += '<details><summary>Day outing: ' + esc(l.title) + ' ' + st(l.status) + '</summary><div class="in">' + legHtml(l) + '</div></details>'; });
@@ -617,7 +707,7 @@
       case 'fixport': startUse(d.s, d.o); break;
       case 'centre': state.centre[d.key] = +d.i; save(); render(); break;
       case 'intro-ok': state.seen.intro = 1; save(); if (b.tagName !== 'A') render(); break;
-      case 'pin': commit(function (s) { s.dayPlan = s.dayPlan || {}; if (d.t) s.dayPlan[d.d] = d.t; else delete s.dayPlan[d.d]; }, d.t ? 'Plan set for ' + N.fmt(d.d) + '.' : 'Planner will choose.'); break;
+      case 'pin': commit(function (s) { s.dayPlan = s.dayPlan || {}; if (d.t) s.dayPlan[d.d] = d.t; else delete s.dayPlan[d.d]; if (s.dayEdit) delete s.dayEdit[d.d]; }, d.t ? 'Plan set for ' + N.fmt(d.d) + '.' : 'Planner will choose.'); break;
       case 'karuizawa': commit(function (s) { s.karuizawa = s.karuizawa === d.d ? null : d.d; }, state.karuizawa === d.d ? 'Karuizawa removed.' : 'Karuizawa added. It does not count as a Tokyo day.'); break;
       case 'flight-unknown': commit(function (s) { s.budget.flightSgd = null; }, 'Flight cost set to unknown.'); break;
       case 'bk-done': commit(function (s) { var x = s.bookings[d.id] || {}; x.done = !x.done; s.bookings[d.id] = x; }); break;
@@ -625,6 +715,26 @@
       case 'copy-md': { var t = N.exportMd(route, state, { includePrivate: state.privateExport }); if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('Markdown copied.'); }, function () { toast('Copy blocked. Select the preview text instead.'); }); else toast('Copy blocked. Select the preview text instead.'); break; }
       case 'dl-json': download('northbound-2027-backup.json', JSON.stringify(state, null, 1), 'application/json'); break;
       case 'undo': doUndo(); break;
+      case 'ed-open': edQ = ''; edAll = false; edSlot = 'morning'; openSheet(function () { return dayEditor(d.d); }); break;
+      case 'ed-add': editDay(d.d, function (ed, s) {
+        ed.items.push({ id: d.id, slot: edSlot });
+        if (P[d.id]) { var pp = s.places[d.id] || {}; if (!pp.st || pp.st === 'no') pp.st = 'pick'; pp.date = d.d; s.places[d.id] = pp; }
+        else s.custom.forEach(function (c) { if (c.id === d.id) c.date = d.d; });
+        Object.keys(s.dayEdit).forEach(function (o) { if (o !== d.d) s.dayEdit[o].items = s.dayEdit[o].items.filter(function (it) { return it.id !== d.id || P[d.id]; }); });
+      }, 'Added to ' + N.fmt(d.d) + '.'); break;
+      case 'ed-del': editDay(d.d, function (ed, s) {
+        ed.items = ed.items.filter(function (it) { return it.id !== d.id; });
+        if (s.places[d.id] && s.places[d.id].date === d.d) s.places[d.id].date = null;
+        s.custom.forEach(function (c) { if (c.id === d.id && c.date === d.d) c.date = ''; });
+      }, 'Removed from this day. Picks stay in your list.'); break;
+      case 'ed-move': editDay(d.d, function (ed) {
+        var its = ed.items, i = its.findIndex(function (it) { return it.id === d.id; }); if (i < 0) return;
+        var j = i, step = +d.dir; do { j += step; } while (j >= 0 && j < its.length && its[j].slot !== its[i].slot);
+        if (j < 0 || j >= its.length) return;
+        var t = its[i]; its[i] = its[j]; its[j] = t;
+      }); break;
+      case 'ed-reset': commit(function (s) { if (s.dayEdit) delete s.dayEdit[d.d]; }, 'Back to the planner\'s plan for ' + N.fmt(d.d) + '.'); break;
+      case 'ed-discard': commit(function (s) { if (s.dayEdit) delete s.dayEdit[d.d]; }, 'Old edit discarded.'); break;
       case 'reset': openSheet(function () { return sheetHead('Reset to the clean draft') + '<div class="sheet-body stack"><p>This clears your choices, picks, notes, custom places and budget entries from this browser. You can undo straight after, but a backup is safer.</p><div class="row"><button class="btn" data-act="dl-json">Download backup first</button><button class="btn danger" data-act="reset-go">Reset everything</button><button class="btn" data-act="close">Cancel</button></div></div>'; }); break;
       case 'reset-go': closeSheet(); commit(function (s) { var f = N.defaultState(); Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, f); s.seen = { intro: 1 }; }, 'Reset to the clean draft.'); break;
       case 'custom-edit': state.editCustom = d.id; save(); render(); var fm = document.getElementById('customform'); if (fm) fm.scrollIntoView(); break;
@@ -656,6 +766,7 @@
       case 'note': if (live) { state.notes[t.dataset.s] = t.value; save(); } break;
       case 'disc-q': if (live) { state.disc = Object.assign({}, state.disc, { q: t.value }); clearTimeout(typing); typing = setTimeout(function () { save(); render(); var x = document.getElementById('dq'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 350); } break;
       case 'srcq': if (live) { state.srcQ = t.value; clearTimeout(typing); typing = setTimeout(function () { save(); render(); var x = document.getElementById('sq'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 350); } break;
+      case 'ed-q': if (live) { edQ = t.value; clearTimeout(edT); edT = setTimeout(function () { if (!sheet.open || !sheetFn) return; var sc = sheet.scrollTop; sheet.innerHTML = sheetFn(); sheet.scrollTop = sc; var x = document.getElementById('ed-q'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 300); } break;
       case 'bk-memo': if (live) { var bm = state.bookings[t.dataset.id] || {}; bm.memo = t.value; state.bookings[t.dataset.id] = bm; save(); } break;
     }
     if (live) return;
@@ -670,6 +781,10 @@
       case 'wash': commit(function (s) { if (t.value === 'auto') delete s.wash[t.dataset.d]; else s.wash[t.dataset.d] = t.value === 'wash'; }); break;
       case 'bk-price': commit(function (s) { var x = s.bookings[t.dataset.id] || {}; x.price = t.value === '' ? null : +t.value; s.bookings[t.dataset.id] = x; }); break;
       case 'private': state.privateExport = t.checked; save(); render(); break;
+      case 'ed-addslot': edSlot = t.value; break;
+      case 'ed-all': edAll = t.checked; sheet.innerHTML = sheetFn(); break;
+      case 'ed-slot': editDay(t.dataset.d, function (ed) { var i = ed.items.findIndex(function (it) { return it.id === t.dataset.id; }); if (i < 0) return; var it = ed.items.splice(i, 1)[0]; it.slot = t.value; ed.items.push(it); sortSlot(ed.items, it.slot); }); break;
+      case 'ed-time': editDay(t.dataset.d, function (ed) { var it = ed.items.filter(function (x) { return x.id === t.dataset.id; })[0]; if (!it) return; if (t.value) it.time = t.value; else delete it.time; sortSlot(ed.items, it.slot); }); break;
       case 'pv-port': pending.usePort = t.checked; sheet.innerHTML = previewSheet(); break;
       case 'pv-bal': pending.useBal = t.checked; sheet.innerHTML = previewSheet(); break;
       case 'import': {

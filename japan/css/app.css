@@ -267,3 +267,23 @@ label.f { display: block; font-weight: 600; font-size: .9rem; margin: 8px 0 3px;
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 @media print { .tabs, .top, .toast { display: none; } main { margin: 0; padding: 0; } }
 .opt .ph img + .nophoto { display: none; }
+
+/* Day editing */
+.slots { display: grid; gap: 8px; margin: 8px 0; }
+@media (min-width: 760px) { .slots { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+.slots .sl { border-left: 3px solid var(--c, var(--rule)); padding: 2px 0 2px 10px; }
+.slots h4 { margin: 0 0 2px; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.slots li { padding: 2px 0; }
+.tm { font-variant-numeric: tabular-nums; font-weight: 700; }
+.slot { border-top: 1px solid var(--rule); padding-top: 10px; }
+.slot h3 { margin: 0 0 6px; }
+.edl { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.edl li { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: 8px 10px; }
+.edl .nm { font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ctl input[type="time"], .ctl select { min-height: 44px; }
+.ctl input[type="time"] { width: 108px; }
+.ctl select { width: 104px; }
+.btn[disabled] { opacity: .4; cursor: default; }
+.addl li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-top: 1px solid var(--rule); }
+.addl li .btn { flex: none; }
