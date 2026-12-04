@@ -79,7 +79,9 @@
     });
     r.days.forEach(function (x) { if (x.transfer && x.transfer.missing) conflicts.push({ kind: 'transfer', level: 'warn', text: 'No transfer data for ' + x.transfer.label + ' on ' + fmt(x.date) + '.' }); });
     r.laundry = laundry(r, state);
-    if (r.laundry.longest > 5) conflicts.push({ kind: 'laundry', level: 'warn', text: 'Longest laundry gap is ' + r.laundry.longest + ' days.' });
+    if (r.laundry.longest > 5) conflicts.push({ kind: 'laundry', level: 'warn', text: 'Longest laundry gap is ' + r.laundry.longest + ' days, even with coin laundry.' });
+    var ig = r.laundry.inroomGaps.filter(function (g) { return g.days > 5; });
+    if (ig.length) conflicts.push({ kind: 'laundry', level: 'warn', text: 'In-room washer rule broken: ' + ig.map(function (g) { return g.days + ' days from ' + fmt(g.from) + ' to ' + fmt(g.to); }).join(', ') + '. The rule is 5 days at most. Coin laundry is the last resort in between.' });
     return r;
   }
   function portName(p) { return p === 'naoetsu' ? 'Naoetsu (Ogi ferry)' : 'Niigata (Ryotsu ferry)'; }
@@ -243,30 +245,60 @@
       var stay = st && M.blocks[st.block].stay;
       nights.push({ i: i, date: dt, block: st && st.block, f: stay ? stay.washer : 'none', note: stay ? stay.washNote || '' : '' });
     }
+    /* Benny's rule (4 Dec 2026): a room with its own washer-dryer at most 5 days apart.
+       Hotel coin laundry may fill a longer gap, but only as a last resort. */
     function facility(n) { return n.f === 'inroom' || n.f === 'coin'; }
+    function nextUsable(i) { for (var j = i + 1; j < nights.length; j++) if (facility(nights[j]) && state.wash[nights[j].date] !== false) return j; return M.trip.nights; }
     var last = 0, washes = [];
     nights.forEach(function (n, i) {
       var manual = state.wash[n.date], gap = i - last, wash = false;
       if (manual === true) wash = true;
       else if (manual === false) wash = false;
-      else if (facility(n)) {
-        var nextF = -1; for (var j = i + 1; j < nights.length; j++) if (facility(nights[j]) && state.wash[nights[j].date] !== false) { nextF = j; break; }
-        var horizon = nextF < 0 ? M.trip.nights : nextF;
-        wash = (n.f === 'inroom' && gap >= 3) || gap >= 4 || (gap >= 2 && horizon - last > 5);
-      }
+      else if (n.f === 'inroom') wash = gap >= 3 || (gap >= 1 && nextUsable(i) - last > 5);
+      /* coin: only on the last night that keeps the gap at 5 days or less */
+      else if (n.f === 'coin') wash = gap >= 1 && nextUsable(i) - last > 5;
       n.wash = wash; n.manual = manual != null;
+      n.lastResort = wash && !n.manual && n.f === 'coin';   /* chosen by the fallback rule, not by Benny */
+      n.ownPlan = wash && n.manual && !facility(n);          /* Benny's own wash on a night with no known laundry */
       if (wash) { washes.push(n); last = i; }
     });
-    var gaps = [], prev = 0;
-    washes.forEach(function (w) { gaps.push({ from: add(M.trip.start, prev), to: w.date, days: w.i - prev }); prev = w.i; });
-    gaps.push({ from: add(M.trip.start, prev), to: M.trip.end, days: M.trip.nights - prev });
+    function gapsOf(idx) {
+      var out = [], prev = 0;
+      idx.forEach(function (i) { out.push({ from: add(M.trip.start, prev), to: nights[i].date, days: i - prev, a: prev, b: i }); prev = i; });
+      out.push({ from: add(M.trip.start, prev), to: M.trip.end, days: M.trip.nights - prev, a: prev, b: M.trip.nights });
+      return out;
+    }
+    var gaps = gapsOf(washes.map(function (w) { return w.i; }));
     var longest = Math.max.apply(null, gaps.map(function (g) { return g.days; }));
+    /* in-room gaps count nights in rooms with a washer, planned wash or not */
+    var inroomGaps = gapsOf(nights.filter(function (n) { return n.f === 'inroom'; }).map(function (n) { return n.i; }));
+    function andList(xs) { return xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs[0] || ''; }
+    /* a gap of g days needs ceil(g / 5) - 1 more stops, about one every 5 days */
+    inroomGaps.forEach(function (g) {
+      if (g.days <= 5) return;
+      var need = Math.ceil(g.days / 5) - 1, picks = [], seen = {};
+      for (var k = 1; k <= need; k++) {
+        var n = nights[Math.min(g.a + 5 * k, g.b - 1)];
+        if (n && n.block && !seen[n.block]) { seen[n.block] = 1; picks.push(name(n.block).split(',')[0] + ' (around ' + fmt(n.date) + ')'); }
+      }
+      var coin = washes.filter(function (w) { return w.lastResort && w.i >= g.a && w.i < g.b; });
+      g.need = need;
+      g.fix = 'To meet the rule you need at least ' + need + ' more stay' + (need === 1 ? '' : 's') + ' with an in-room washer-dryer in this stretch, about one every 5 days' +
+        (picks.length ? ', for example in ' + andList(picks) : '') + '.' +
+        (coin.length ? ' Until then, coin laundry on ' + andList(coin.map(function (w) { return fmt(w.date); })) + ' keeps the overall wash gap at 5 days or less, as a last resort.' : '');
+    });
+    var longestInroom = Math.max.apply(null, inroomGaps.map(function (g) { return g.days; }));
     gaps.forEach(function (g) {
       if (g.days <= 5) return;
-      var opts = nights.filter(function (n) { return n.date > g.from && n.date < g.to && facility(n); });
-      g.fix = opts.length ? 'Wash on ' + fmt(opts[Math.floor(opts.length / 2)].date) + ' (' + name(opts[Math.floor(opts.length / 2)].block) + ', ' + facLabel(opts[Math.floor(opts.length / 2)].f) + ').' : 'No hotel in this stretch has a known washer. Choose a hotel with laundry or find a town coin laundry near the hotel.';
+      /* only nights with laundry that are not set to skip */
+      var opts = nights.filter(function (n) { return n.i > g.a && n.i < g.b && facility(n) && state.wash[n.date] !== false; });
+      var need = Math.ceil(g.days / 5) - 1;
+      var pick = opts.filter(function (n) { return n.i <= g.a + 5; }).pop() || opts[0];
+      g.fix = pick ? (need > 1 ? 'Plan at least ' + need + ' washes in this stretch. ' : '') + 'Wash on ' + fmt(pick.date) + ' (' + name(pick.block) + ', ' + facLabel(pick.f) + ').' :
+        'No usable laundry in this stretch (or every laundry night is set to skip). Choose a hotel with laundry or find a town coin laundry near the hotel.';
     });
-    return { nights: nights, washes: washes, gaps: gaps, longest: longest, coinCount: washes.filter(function (w) { return w.f === 'coin'; }).length };
+    return { nights: nights, washes: washes, gaps: gaps, longest: longest, inroomGaps: inroomGaps, longestInroom: longestInroom,
+      coinCount: washes.filter(function (w) { return w.f === 'coin'; }).length };
   }
   function facLabel(f) { return { inroom: 'in-room washer', coin: 'shared coin laundry', none: 'no laundry', unknown: 'laundry not checked' }[f] || f; }
 
@@ -466,8 +498,10 @@
     });
     line('');
     line('## Laundry');
-    line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days.');
+    line('Rule: a room with its own washer-dryer at most 5 days apart. Hotel coin laundry is a last resort.');
+    line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.lastResort ? ', last resort' : '') + (w.ownPlan ? ', your own plan, no laundry known here' : '') + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days. Longest gap between in-room washers ' + r.laundry.longestInroom + ' days.');
     r.laundry.gaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- Gap ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). Fix: ' + g.fix); });
+    r.laundry.inroomGaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- No in-room washer ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). ' + g.fix); });
     line('');
     line('## Bookings and release times');
     bk.forEach(function (b) { line('- [' + (b.done ? 'x' : ' ') + '] ' + b.kind + ': ' + b.title + '. ' + b.when + '. ' + b.note + (b.price ? ' Paid ' + yen(+b.price) + '.' : '') + (b.url ? ' ' + b.url : '') + (priv && b.memo ? ' Note: ' + b.memo : '')); });
