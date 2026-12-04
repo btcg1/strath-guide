@@ -304,3 +304,5 @@ label.f { display: block; font-weight: 600; font-size: .9rem; margin: 8px 0 3px;
 .ref .rb > .btn.quiet { padding-left: 0; padding-right: 0; justify-content: flex-start; text-align: left; }
 .ref .rl { display: flex; flex-wrap: wrap; gap: 6px; }
 .ref .cr { font-size: .72rem; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+.lookout { margin: 6px 0; }
+.lookout a { display: inline-block; padding: 8px 0; }

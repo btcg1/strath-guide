@@ -532,6 +532,29 @@
     return h;
   }
 
+  /* Chain lookout: nearest branch of each chain within 3.5 km of the day's places, hotel or base stations. Mentai Park items show on nights in their base. */
+  var CHAIN = { marugame: 'Marugame Seimen', hanamaru: 'Hanamaru Udon', freshness: 'Freshness Burger', 'mentai-park': 'Mentai Park Izu', 'mentai-shop': 'Mentai Park Ito shop' };
+  var CHAIN_NEAR = { 'mentai-park': 'optional detour from Mishima', 'mentai-shop': 'taxi from Hatoya' };
+  function lookout(x) {
+    var anchors = [], best = {}, nb = x.night ? x.night.block : null;
+    (x.places || []).forEach(function (id) { var p = P[id]; if (p && !p.chain && p.lat) anchors.push(p); });
+    if (nb) {
+      var sp = M.blocks[nb].stay && P[M.blocks[nb].stay.place];
+      if (sp) anchors.push(sp);
+      R.centres.forEach(function (c) { if (c.block === nb && !/Narita/.test(c.name)) anchors.push(c); });
+    }
+    R.places.forEach(function (p) {
+      if (!p.chain) return;
+      if (CHAIN_NEAR[p.chain]) { if (p.block === nb) best[p.chain] = { p: p }; return; }
+      anchors.forEach(function (a) { var d = N.km(a.lat, a.lng, p.lat, p.lng); if (d <= 3.5 && (!best[p.chain] || d < best[p.chain].d)) best[p.chain] = { p: p, a: a, d: d }; });
+    });
+    var items = Object.keys(CHAIN).filter(function (k) { return best[k]; }).map(function (k) { return best[k]; });
+    if (!items.length) return '';
+    return '<p class="small lookout"><b>Lookout:</b> ' + items.map(function (b) {
+      var where = CHAIN_NEAR[b.p.chain] || (b.d < 0.2 ? 'by ' + b.a.name : 'about ' + (Math.round(b.d * 10) / 10) + ' km from ' + b.a.name);
+      return '<a href="' + esc(N.mapsUrl(b.p)) + '" target="_blank" rel="noopener">' + esc(CHAIN[b.p.chain]) + '</a> (' + esc(where) + ')';
+    }).join(', ') + '. ' + (items.some(function (b) { return !CHAIN_NEAR[b.p.chain]; }) ? '<span class="muted">Chain branches from OpenStreetMap, ' + st('unverified') + ' Straight-line distances.</span>' : '') + '</p>';
+  }
   function dayCard(x, bk) {
     var blk = x.night ? x.night.block : 'tokyo', stay = x.night ? M.blocks[x.night.block].stay : null;
     var thumb = (x.plan.places || []).filter(function (id) { return R.photos[id]; })[0];
@@ -554,6 +577,7 @@
     h += '<p class="row"><button class="btn small" data-act="ed-open" data-d="' + x.date + '" data-k="edo-' + x.date + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button>' + (x.edited ? ' <span class="tag short">Edited by you</span>' : '') + '</p>';
     x.closures.forEach(function (c) { h += '<p class="flag"><b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 6 draft gives Odate three nights so the railbike falls on Thursday.' : '') + '</p>'; });
     x.cal.forEach(function (k) { h += k.full ? '<p class="flag hol ' + k.c.level + ' small"><b>Holiday watch: ' + esc(k.c.title) + '</b> ' + st(k.c.status) + ' ' + esc(k.c.body) + '</p>' : '<p class="hol-short small"><b>Holiday watch:</b> ' + esc(k.c.short) + ' <a href="#/itinerary/days" data-act="jump" data-d="hol">More</a></p>'; });
+    h += lookout(x);
     x.events.forEach(function (e) { h += '<p class="flag ' + (e.here ? 'ok' : 'warn') + ' small"><b>' + esc(e.ev.title) + '</b> ' + st(e.ev.status) + ' ' + esc(e.ev.note) + ' ' + (e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '</p>'; });
     x.legs.forEach(function (l) { h += '<details><summary>Day outing: ' + esc(l.title) + ' ' + st(l.status) + '</summary><div class="in">' + legHtml(l) + '</div></details>'; });
     bk.filter(function (b) { return b.date === x.date; }).forEach(function (b) { h += '<p class="flag info small"><b>Booking action:</b> ' + esc(b.title) + '. ' + esc(b.when) + '</p>'; });
@@ -635,6 +659,7 @@
       if (show === 'out') return !ps.inRoute;
       if (show === 'no') return s.st === 'no';
       if (show === 'new') return p.isNew;
+      if (show === 'lookout') return !!p.chain;
       return true;
     }).sort(function (a, b) { var ia = routeBlocks.indexOf(a.block), ib = routeBlocks.indexOf(b.block); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || 'hgdo'.indexOf(a.fit[0]) - 'hgdo'.indexOf(b.fit[0]); });
     var allBlocks = Object.keys(M.blocks).filter(function (b) { return R.places.some(function (p) { return p.block === b; }); });
@@ -642,7 +667,7 @@
       '<div class="filters"><div class="wide"><label class="f" for="dq">Search</label><input id="dq" type="search" data-bind="disc-q" value="' + esc(f.q || '') + '" placeholder="Name, Japanese name or town"></div>' +
       '<div><label class="f" for="db">Base</label><select id="db" data-bind="disc-block"><option value="">All bases</option><optgroup label="In my route">' + routeBlocks.filter(function (b, i) { return routeBlocks.indexOf(b) === i; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup><optgroup label="Other bases">' + allBlocks.filter(function (b) { return routeBlocks.indexOf(b) < 0; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup></select></div>' +
       '<div><label class="f" for="dt">Type</label><select id="dt" data-bind="disc-type"><option value="">All types</option>' + TYPES.map(function (t) { return '<option' + (type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>' +
-      '<div><label class="f" for="ds">Show</label><select id="ds" data-bind="disc-show">' + [['all', 'All except not interested'], ['route', 'In my route'], ['pick', 'Picked'], ['short', 'Shortlisted'], ['sched', 'On a day plan'], ['unassigned', 'Picked but unassigned'], ['closed', 'Closed on its day'], ['out', 'Out of the active route'], ['no', 'Not interested'], ['new', 'New leads']].map(function (o) { return '<option value="' + o[0] + '"' + (show === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>';
+      '<div><label class="f" for="ds">Show</label><select id="ds" data-bind="disc-show">' + [['all', 'All except not interested'], ['route', 'In my route'], ['pick', 'Picked'], ['short', 'Shortlisted'], ['sched', 'On a day plan'], ['unassigned', 'Picked but unassigned'], ['closed', 'Closed on its day'], ['out', 'Out of the active route'], ['no', 'Not interested'], ['new', 'New leads'], ['lookout', 'Chain lookout (udon, burgers, mentaiko)']].map(function (o) { return '<option value="' + o[0] + '"' + (show === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>';
     if (blk) html += '<div class="panel">' + mapBox('disc-' + blk, [blk], 'Map: ' + N.name(blk)) + '</div>';
     else html += '<p class="small muted">Choose a base to see its 5 km map.</p>';
     html += '<details class="panel" style="border-top:1px solid var(--rule)" ' + (state.editCustom ? 'open' : '') + '><summary>Add my own place or note</summary><div class="in" style="padding-left:0">' + customForm() + '</div></details>';

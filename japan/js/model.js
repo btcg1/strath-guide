@@ -425,7 +425,7 @@
         days: [{ id: 'yaizu-port', title: 'Ogawa port morning and katsuo tataki lunch', places: ['ogawa-port', 'yaizu-uogashi-shokudo', 'yaizu-port', 'yaizu-nagisa', 'yaizu-sakana-center'], walk: 'about 7 km', pace: 'medium', leg: 'day-yaizu-port', note: 'Nagisa: order the まぐろ・かつお刺身定食 (¥1,950), which includes katsuo no tataki. Weekday last order 14:30.' }]
       },
       ito: {
-        arrive: { title: 'Atami stop, then the original Hatoya', places: ['atami-kiunkaku', 'ito-station', 'ito-hatoya'], walk: 'about 3 km', pace: 'gentle', leg: 'yaizu-ito', note: 'Hatoya shuttle from Ito Station every 30 min, 12:30 to 17:00. Arrive early for the bath and the building.' },
+        arrive: { title: 'Atami stop, then the original Hatoya', places: ['atami-kiunkaku', 'ito-station', 'ito-hatoya'], walk: 'about 3 km', pace: 'gentle', leg: 'yaizu-ito', note: 'Hatoya shuttle from Ito Station every 30 min, 12:30 to 17:00. Arrive early for the bath and the building. Optional: Mentai Park Izu is about 1.5 km from Izu-Nitta Station on the Sunzu Line from Mishima, which you pass on the way. Open 9:30 to 17:30 on weekdays and 9:00 to 18:00 on weekends, free entry. It adds about 2 h (judgement), so it costs the early Hatoya bath. The Mentai Park Ito shop (10:00 to 16:30) is a taxi ride from Hatoya, today or before you leave tomorrow.' },
         days: [],
         leave: [{ title: 'Tokaikan and Matsukawa', places: ['ito-tokaikan', 'ito-matsukawa'], note: 'Before the train to Tokyo.' }]
       },

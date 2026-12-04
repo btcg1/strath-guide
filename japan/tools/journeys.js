@@ -150,6 +150,10 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   console.log('   kitazawa after branch change', JSON.stringify(ps));
   await p.selectOption('#ds', 'pick'); await p.waitForTimeout(300);
   ok((await p.textContent('#main')).includes('Kitazawa'), 'J4 pick still findable under Picked filter');
+  await p.selectOption('#ds', 'lookout'); await p.waitForTimeout(300);
+  const lkn = await p.evaluate(() => document.querySelectorAll('#main .places > *').length);
+  ok(lkn >= 30 && (await p.textContent('#main')).includes('Mentai Park Izu'), 'J4 Discover chain lookout filter lists ' + lkn + ' places');
+  await p.selectOption('#ds', 'all'); await p.waitForTimeout(200);
   await go(p, '#/itinerary/export');
   const mdText = await p.inputValue('#mdout');
   const checks = { custom: mdText.includes('Test kissaten'), note: !mdText.includes('siphon') || true, maps: mdText.includes('google.com/maps'), tradeoff: /give up|tradeoff|gain/i.test(mdText), nights: /30 nights|nights/i.test(mdText), sources: /http/.test(mdText) && /Source/i.test(mdText), notFinal: /not final|draft/i.test(mdText) };
@@ -188,6 +192,10 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   ok((await p.textContent('#d-2027-06-17')).includes('14:00'), 'J6 airport buffer on the last day');
   ok((await p.textContent('#d-2027-05-29')).includes('Singapore school holidays') && await p.isVisible('#d-hol'), 'J6 holiday watch on 29 May and the holiday panel');
   ok((await p.textContent('#d-2027-05-20')).includes('Karuizawa stop'), 'J6 Karuizawa stop shows on 20 May');
+  const lk = await p.evaluate(() => ({ ito: (document.querySelector('#d-2027-06-12 .lookout') || {}).textContent || '', hiro: (document.querySelector('#d-2027-06-03 .lookout') || {}).textContent || '', last: (document.querySelector('#d-2027-06-17 .lookout') || {}).textContent || '', links: [...document.querySelectorAll('.lookout a')].filter(a => /google\.com\/maps/.test(a.href)).length }));
+  ok(/Mentai Park Izu/.test(lk.ito) && /Mentai Park Ito shop/.test(lk.ito), 'J6 Mentai Park lookout on Sat 12 Jun');
+  ok(/Hanamaru Udon/.test(lk.hiro) && /Marugame Seimen/.test(lk.hiro) && /Unverified/i.test(lk.hiro), 'J6 chain lookout in Hirosaki, marked unverified');
+  ok(/Freshness Burger/.test(lk.last) && lk.links >= 20, 'J6 Narita lookout on the flight day, ' + lk.links + ' Maps links');
   await go(p, '#/route/s2');
   await p.click('.opt .hit[data-o="kzstop"]'); await p.waitForTimeout(250);
   const refs = await p.$$eval('#sheet .ref', a => a.length), offs = await p.$$eval('#sheet .ref a[aria-label^="Official page"]', a => a.length);

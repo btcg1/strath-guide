@@ -6,7 +6,7 @@ Writes data/research.js. Research files themselves stay out of the repo.
 import glob, json, os, re, sys
 
 KEEP_PLACE = ("id name ja block alsoBlocks town types fit isNew lat lng coordSource address mapsQuery mapsKind hours closed "
-              "fee feeYen time access effort special photoTip order backup hotel status sources notes").split()
+              "fee feeYen time access effort special photoTip order backup hotel status sources notes chain").split()
 PRIVATE = re.compile(r"passport|booking ref|reservation number|passenger name", re.I)
 
 
