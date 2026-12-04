@@ -241,38 +241,43 @@
   function hotelsFor(block) {
     return Object.keys(P).map(function (id) { return P[id]; })
       .filter(function (p) { return p.hotel && (p.block === block || (p.alsoBlocks || []).indexOf(block) >= 0); })
-      .sort(function (a, b) { return (WASH[a.hotel.washer] === 'inroom' ? 0 : 1) - (WASH[b.hotel.washer] === 'inroom' ? 0 : 1) || (a.name < b.name ? -1 : 1); });
+      .sort(function (a, b) { return rank(a) - rank(b) || (a.name < b.name ? -1 : 1); });
+    function rank(p) { return WASH[p.hotel.washer] === 'inroom' ? 0 : p.hotel.laundryService === 'yes' ? 1 : 2; }
   }
   function stayOf(block, state) {
     var base = M.blocks[block].stay, id = state && state.hotel && state.hotel[block], p = id && P[id];
-    if (!p || !p.hotel) return base;
+    if (!p || !p.hotel) {
+      var bp = base.place && P[base.place];
+      return bp && bp.hotel && bp.hotel.laundryService === 'yes' && !base.service ? Object.assign({}, base, { service: true, serviceNote: bp.hotel.laundryServiceNote || '' }) : base;
+    }
     var h = p.hotel, own = h.rateYen != null;
     return { place: p.id, name: p.name, room: h.room || '', toilet: h.toilet, washer: WASH[h.washer] || 'unknown',
       washNote: (h.washer === 'in-room washer' ? 'Washer in the room, no dryer in the room. ' : h.washer === 'free shared washer' ? 'Free shared washer. ' : '') + (h.drying ? 'Drying: ' + h.drying : ''),
       rateYen: own ? h.rateYen : base.rateYen, rateStatus: own ? (p.status || 'dated') : (base.rateYen != null ? 'judgement' : null),
       rateNote: own ? (h.rateNote || '') : 'Planning figure from the draft stay, not this hotel. ' + (h.rateNote || 'No checked rate for this hotel yet.'),
-      chosen: true, booking: h.booking || null };
+      service: h.laundryService === 'yes', serviceNote: h.laundryServiceNote || '', chosen: true, booking: h.booking || null };
   }
-  function washShort(w) { return { 'in-room washer-dryer': 'washer-dryer in room', 'in-room washer': 'washer in room, no dryer', 'coin laundry': 'coin laundry', 'free shared washer': 'shared washer', 'none': 'no laundry' }[w] || 'laundry not checked'; }
+  function washShort(w, svc) { return (svc === 'yes' ? (w === 'in-room washer-dryer' || w === 'in-room washer' ? '' : 'laundry service, ') : '') + ({ 'in-room washer-dryer': 'washer-dryer in room', 'in-room washer': 'washer in room, no dryer', 'coin laundry': 'coin laundry', 'free shared washer': 'shared washer', 'none': 'no laundry' }[w] || 'laundry not checked'); }
 
   function laundry(r, state) {
     var nights = [];
     for (var i = 0; i < M.trip.nights; i++) {
       var dt = add(M.trip.start, i), st = null;
       r.stays.forEach(function (s) { if (s.checkIn <= dt && dt < s.checkOut) st = s; });
-      var stay = st && stayOf(st.block, state);
-      nights.push({ i: i, date: dt, block: st && st.block, f: stay ? stay.washer : 'none', note: stay ? stay.washNote || '' : '' });
+      var stay = st && stayOf(st.block, state), f = stay ? stay.washer : 'none';
+      if (stay && stay.service && f !== 'inroom' && add(dt, 1) < st.checkOut) f = 'service';   /* hand in next morning, back that evening */
+      nights.push({ i: i, date: dt, block: st && st.block, f: f, note: stay ? (f === 'service' ? stay.serviceNote || '' : stay.washNote || '') : '' });
     }
     /* Benny's rule (4 Dec 2026, changed 5 Dec 2026): a washer in the room at least every 5 days, unless that costs
        "a hefty amount of money" more. Then hotel coin laundry is fine. A wash at least every 5 days either way. */
-    function facility(n) { return n.f === 'inroom' || n.f === 'coin'; }
+    function facility(n) { return n.f === 'inroom' || n.f === 'service' || n.f === 'coin'; }
     function nextUsable(i) { for (var j = i + 1; j < nights.length; j++) if (facility(nights[j]) && state.wash[nights[j].date] !== false) return j; return M.trip.nights; }
     var last = 0, washes = [];
     nights.forEach(function (n, i) {
       var manual = state.wash[n.date], gap = i - last, wash = false;
       if (manual === true) wash = true;
       else if (manual === false) wash = false;
-      else if (n.f === 'inroom') wash = gap >= 3 || (gap >= 1 && nextUsable(i) - last > 5);
+      else if (n.f === 'inroom' || n.f === 'service') wash = gap >= 3 || (gap >= 1 && nextUsable(i) - last > 5);
       /* coin: only on the last night that keeps the gap at 5 days or less */
       else if (n.f === 'coin') wash = gap >= 1 && nextUsable(i) - last > 5;
       n.wash = wash; n.manual = manual != null;
@@ -289,7 +294,7 @@
     var gaps = gapsOf(washes.map(function (w) { return w.i; }));
     var longest = Math.max.apply(null, gaps.map(function (g) { return g.days; }));
     /* in-room gaps count nights in rooms with a washer, planned wash or not */
-    var inroomGaps = gapsOf(nights.filter(function (n) { return n.f === 'inroom'; }).map(function (n) { return n.i; }));
+    var inroomGaps = gapsOf(nights.filter(function (n) { return n.f === 'inroom' || n.f === 'service'; }).map(function (n) { return n.i; }));
     var longestInroom = Math.max.apply(null, inroomGaps.map(function (g) { return g.days; }));
     gaps.forEach(function (g) {
       if (g.days <= 5) return;
@@ -303,7 +308,7 @@
     return { nights: nights, washes: washes, gaps: gaps, longest: longest, inroomGaps: inroomGaps, longestInroom: longestInroom,
       coinCount: washes.filter(function (w) { return w.f === 'coin'; }).length };
   }
-  function facLabel(f) { return { inroom: 'in-room washer', coin: 'shared coin laundry', none: 'no laundry', unknown: 'laundry not checked' }[f] || f; }
+  function facLabel(f) { return { inroom: 'in-room washer', service: 'hotel laundry service', coin: 'shared coin laundry', none: 'no laundry', unknown: 'laundry not checked' }[f] || f; }
 
   function budget(r, state) {
     var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, lines = [];
@@ -333,6 +338,8 @@
     line('luggage', 'Luggage forwarding and lockers', B.luggageYen, 'estimate', 'Yamato to Niigata plus station lockers.', 'Daily');
     line('data', 'Mobile data (eSIM)', B.dataYen, 'estimate', '', 'Daily');
     line('laundry', 'Coin laundry', r.laundry.coinCount * B.washYen, 'estimate', r.laundry.coinCount + ' coin wash' + (r.laundry.coinCount === 1 ? '' : 'es') + ' at about ' + yen(B.washYen) + '.', 'Daily');
+    var svc = r.laundry.washes.filter(function (w) { return w.f === 'service'; }).length;
+    if (svc) line('laundry-service', 'Hotel laundry service', null, 'unknown', svc + ' wash' + (svc === 1 ? '' : 'es') + ' by the hotel. No hotel page lists a price, so type what you pay.', 'Daily');
     line('contingency', 'Disruption contingency', B.contingencyYen, 'estimate', 'Ferry cancellation, a missed bus, an extra night.', 'Reserve');
     var groundYen = 0, unknown = [];
     lines.forEach(function (l) { if (l.yen == null) unknown.push(l.label); else groundYen += l.yen; });
@@ -501,7 +508,7 @@
     });
     line('');
     line('## Laundry');
-    line('Rule: a washer in the room at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days.');
+    line('Rule: a washer in the room or a hotel laundry service at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days.');
     line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.ownPlan ? ', your own plan, no laundry known here' : '') + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days. Longest gap between in-room washers ' + r.laundry.longestInroom + ' days.');
     r.laundry.gaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- Gap ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). Fix: ' + g.fix); });
     line('');

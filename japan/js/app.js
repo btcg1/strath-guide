@@ -336,14 +336,14 @@
     return '<p class="hotel-pick"><button class="btn' + (on || draft ? '' : ' primary') + '" data-act="hotel-pick" data-b="' + esc(p.block) + '" data-id="' + esc(p.id) + '" aria-pressed="' + (on || draft) + '">' +
       (on ? 'Your hotel in ' + where : draft ? 'Draft stay in ' + where : 'Use as my hotel in ' + where) + '</button>' +
       (on ? ' <button class="btn quiet small" data-act="hotel-pick" data-b="' + esc(p.block) + '" data-id="">Back to the draft stay</button>' : '') +
-      '<span class="small muted"> Laundry here: ' + esc(N.washShort(p.hotel.washer)) + '. The laundry rule and budget use the hotel you choose.</span></p>';
+      '<span class="small muted"> Laundry here: ' + esc(N.washShort(p.hotel.washer, p.hotel.laundryService)) + '. The laundry rule and budget use the hotel you choose.</span></p>';
   }
   function hotelSelect(block) {
     var base = M.blocks[block].stay, hs = N.hotelsFor(block).filter(function (p) { return p.id !== base.place; }), cur = state.hotel && state.hotel[block] || '';
     if (!hs.length) return '';
     return '<label class="f small" for="ht-' + block + '">Choose the hotel</label><select class="ht-sel" id="ht-' + block + '" data-bind="hotel" data-b="' + block + '">' +
       '<option value=""' + (cur ? '' : ' selected') + '>Draft stay: ' + esc(base.name) + '</option>' +
-      hs.map(function (p) { return '<option value="' + esc(p.id) + '"' + (cur === p.id ? ' selected' : '') + '>' + esc(p.name) + ' (' + esc(N.washShort(p.hotel.washer)) + ')</option>'; }).join('') + '</select>';
+      hs.map(function (p) { return '<option value="' + esc(p.id) + '"' + (cur === p.id ? ' selected' : '') + '>' + esc(p.name) + ' (' + esc(N.washShort(p.hotel.washer, p.hotel.laundryService)) + ')</option>'; }).join('') + '</select>';
   }
   function openPlace(id) {
     sheetPrev = sheet.open && sheetFn ? sheetFn : null;
@@ -945,8 +945,8 @@
   };
   IT.laundry = function () {
     var L = route.laundry;
-    var h = '<section class="panel"><h3>' + L.washes.length + ' washes, longest gap ' + L.longest + ' days</h3><p class="small">Rule: a washer in the room at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days. Auto plan: wash in the room when it has been 3 days, and use coin laundry on the last night that keeps the gap at 5 days or less. Override any night below.</p>' +
-      '<p class="small muted">Longest stretch without a washer in the room: ' + L.longestInroom + ' days. Coin laundry covers it.</p>' +
+    var h = '<section class="panel"><h3>' + L.washes.length + ' washes, longest gap ' + L.longest + ' days</h3><p class="small">Rule: a washer in the room or a hotel laundry service at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days. Auto plan: wash in the room when it has been 3 days, and use coin laundry on the last night that keeps the gap at 5 days or less. Override any night below.</p>' +
+      '<p class="small muted">A hotel laundry service needs a full day there: hand it in at the front desk in the morning and collect it in the evening. Longest stretch without a washer in the room or a laundry service: ' + L.longestInroom + ' days' + (L.longestInroom > 5 ? '. Coin laundry covers it.' : '.') + '</p>' +
       L.gaps.filter(function (g) { return g.fix; }).map(function (g) { return '<p class="flag warn"><b>' + g.days + '-day gap</b> from ' + N.fmt(g.from) + ' to ' + N.fmt(g.to) + '. ' + esc(g.fix) + '</p>'; }).join('') + '</section>';
     h += '<section class="panel"><div class="cmp-wrap" tabindex="0" role="region" aria-label="Laundry by night"><table class="tbl"><thead><tr><th>Night</th><th>Base</th><th>Laundry</th><th>Plan</th></tr></thead><tbody>' + L.nights.map(function (n) {
       var v = state.wash[n.date] === true ? 'wash' : state.wash[n.date] === false ? 'skip' : 'auto';
