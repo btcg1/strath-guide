@@ -507,7 +507,7 @@
 
     events: [
       { id: 'tenjin', place: 'tsuruoka-tenjin', date: '2027-05-25', near: ['tsuruoka', 'sakata'], title: 'Tsuruoka Tenjin (Bakemono) festival', status: 'dated', note: 'The city says it is every 25 May. 2027 programme due around April 2027. 2026 main parade was at 14:00.', fix: 'Choose the 3-night Aikawa Sado option or start Sado later, and base in Sakata or Tsuruoka by 25 May.' },
-      { id: 'chagu', place: 'morioka-chagu-chagu', date: '2027-06-12', near: ['morioka', 'ichinoseki', 'osawa'], title: 'Chagu Chagu Umakko horse procession', status: 'dated', note: 'Sat 12 June 2027 per a Takizawa City listing. That is the Hatoya to Tokyo day in the draft.', fix: 'Seeing it costs Hatoya or a Tokyo day. Explicit opt-in only.' },
+      { id: 'chagu', place: 'morioka-chagu-chagu', date: '2027-06-12', near: ['morioka', 'ichinoseki', 'osawa'], title: 'Chagu Chagu Umakko horse procession', status: 'dated', note: 'Sat 12 June 2027 per a Takizawa City listing. That is the Yaizu to Hatoya day in the draft.', fix: 'Seeing it costs Hatoya or a Tokyo day. Explicit opt-in only.' },
       { id: 'tatehana', place: 'hachinohe-tatehana', weekday: 0, morning: true, near: ['hachinohe'], title: 'Tatehana Wharf Sunday Morning Market', status: 'official-latest', note: 'Sundays, sunrise to about 8:30, March to December (2026 season).', fix: 'Sleep in Hachinohe on a Saturday night. Stage 6 draft or Three Ichinoseki nights do this.' }
     ],
 
