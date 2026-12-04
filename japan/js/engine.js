@@ -80,8 +80,6 @@
     r.days.forEach(function (x) { if (x.transfer && x.transfer.missing) conflicts.push({ kind: 'transfer', level: 'warn', text: 'No transfer data for ' + x.transfer.label + ' on ' + fmt(x.date) + '.' }); });
     r.laundry = laundry(r, state);
     if (r.laundry.longest > 5) conflicts.push({ kind: 'laundry', level: 'warn', text: 'Longest laundry gap is ' + r.laundry.longest + ' days, even with coin laundry.' });
-    var ig = r.laundry.inroomGaps.filter(function (g) { return g.days > 5; });
-    if (ig.length) conflicts.push({ kind: 'laundry', level: 'warn', text: 'In-room washer rule broken: ' + ig.map(function (g) { return g.days + ' days from ' + fmt(g.from) + ' to ' + fmt(g.to); }).join(', ') + '. The rule is 5 days at most. Coin laundry is the last resort in between.' });
     return r;
   }
   function portName(p) { return p === 'naoetsu' ? 'Naoetsu (Ogi ferry)' : 'Niigata (Ryotsu ferry)'; }
@@ -265,8 +263,8 @@
       var stay = st && stayOf(st.block, state);
       nights.push({ i: i, date: dt, block: st && st.block, f: stay ? stay.washer : 'none', note: stay ? stay.washNote || '' : '' });
     }
-    /* Benny's rule (4 Dec 2026): a room with its own washer-dryer at most 5 days apart.
-       Hotel coin laundry may fill a longer gap, but only as a last resort. */
+    /* Benny's rule (4 Dec 2026, changed 5 Dec 2026): wash at least every 5 days. A cheaper hotel with coin laundry
+       is preferred over a dearer room with its own washer. The auto plan still washes in the room when it can. */
     function facility(n) { return n.f === 'inroom' || n.f === 'coin'; }
     function nextUsable(i) { for (var j = i + 1; j < nights.length; j++) if (facility(nights[j]) && state.wash[nights[j].date] !== false) return j; return M.trip.nights; }
     var last = 0, washes = [];
@@ -292,21 +290,6 @@
     var longest = Math.max.apply(null, gaps.map(function (g) { return g.days; }));
     /* in-room gaps count nights in rooms with a washer, planned wash or not */
     var inroomGaps = gapsOf(nights.filter(function (n) { return n.f === 'inroom'; }).map(function (n) { return n.i; }));
-    function andList(xs) { return xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs[0] || ''; }
-    /* a gap of g days needs ceil(g / 5) - 1 more stops, about one every 5 days */
-    inroomGaps.forEach(function (g) {
-      if (g.days <= 5) return;
-      var need = Math.ceil(g.days / 5) - 1, picks = [], seen = {};
-      for (var k = 1; k <= need; k++) {
-        var n = nights[Math.min(g.a + 5 * k, g.b - 1)];
-        if (n && n.block && !seen[n.block]) { seen[n.block] = 1; picks.push(name(n.block).split(',')[0] + ' (around ' + fmt(n.date) + ')'); }
-      }
-      var coin = washes.filter(function (w) { return w.lastResort && w.i >= g.a && w.i < g.b; });
-      g.need = need;
-      g.fix = 'To meet the rule you need at least ' + need + ' more stay' + (need === 1 ? '' : 's') + ' with an in-room washer-dryer in this stretch, about one every 5 days' +
-        (picks.length ? ', for example in ' + andList(picks) : '') + '.' +
-        (coin.length ? ' Until then, coin laundry on ' + andList(coin.map(function (w) { return fmt(w.date); })) + ' keeps the overall wash gap at 5 days or less, as a last resort.' : '');
-    });
     var longestInroom = Math.max.apply(null, inroomGaps.map(function (g) { return g.days; }));
     gaps.forEach(function (g) {
       if (g.days <= 5) return;
@@ -518,10 +501,9 @@
     });
     line('');
     line('## Laundry');
-    line('Rule: a room with its own washer-dryer at most 5 days apart. Hotel coin laundry is a last resort.');
-    line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.lastResort ? ', last resort' : '') + (w.ownPlan ? ', your own plan, no laundry known here' : '') + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days. Longest gap between in-room washers ' + r.laundry.longestInroom + ' days.');
+    line('Rule: wash at least every 5 days. You prefer the cheaper hotel, so coin laundry at the hotel is fine. A washer in the room is a bonus when it costs no more.');
+    line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.ownPlan ? ', your own plan, no laundry known here' : '') + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days. Longest gap between in-room washers ' + r.laundry.longestInroom + ' days.');
     r.laundry.gaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- Gap ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). Fix: ' + g.fix); });
-    r.laundry.inroomGaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- No in-room washer ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). ' + g.fix); });
     line('');
     line('## Bookings and release times');
     bk.forEach(function (b) { line('- [' + (b.done ? 'x' : ' ') + '] ' + b.kind + ': ' + b.title + '. ' + b.when + '. ' + b.note + (b.price ? ' Paid ' + yen(+b.price) + '.' : '') + (b.url ? ' ' + b.url : '') + (priv && b.memo ? ' Note: ' + b.memo : '')); });
