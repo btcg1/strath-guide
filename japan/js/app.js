@@ -945,7 +945,7 @@
   };
   IT.laundry = function () {
     var L = route.laundry;
-    var h = '<section class="panel"><h3>' + L.washes.length + ' washes, longest gap ' + L.longest + ' days</h3><p class="small">Rule: wash at least every 5 days. You prefer the cheaper hotel, so coin laundry at the hotel is fine. A washer in the room is a bonus when it costs no more. Auto plan: wash in the room when it has been 3 days, and use coin laundry on the last night that keeps the gap at 5 days or less. Override any night below.</p>' +
+    var h = '<section class="panel"><h3>' + L.washes.length + ' washes, longest gap ' + L.longest + ' days</h3><p class="small">Rule: a washer in the room at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days. Auto plan: wash in the room when it has been 3 days, and use coin laundry on the last night that keeps the gap at 5 days or less. Override any night below.</p>' +
       '<p class="small muted">Longest stretch without a washer in the room: ' + L.longestInroom + ' days. Coin laundry covers it.</p>' +
       L.gaps.filter(function (g) { return g.fix; }).map(function (g) { return '<p class="flag warn"><b>' + g.days + '-day gap</b> from ' + N.fmt(g.from) + ' to ' + N.fmt(g.to) + '. ' + esc(g.fix) + '</p>'; }).join('') + '</section>';
     h += '<section class="panel"><div class="cmp-wrap" tabindex="0" role="region" aria-label="Laundry by night"><table class="tbl"><thead><tr><th>Night</th><th>Base</th><th>Laundry</th><th>Plan</th></tr></thead><tbody>' + L.nights.map(function (n) {

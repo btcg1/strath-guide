@@ -263,8 +263,8 @@
       var stay = st && stayOf(st.block, state);
       nights.push({ i: i, date: dt, block: st && st.block, f: stay ? stay.washer : 'none', note: stay ? stay.washNote || '' : '' });
     }
-    /* Benny's rule (4 Dec 2026, changed 5 Dec 2026): wash at least every 5 days. A cheaper hotel with coin laundry
-       is preferred over a dearer room with its own washer. The auto plan still washes in the room when it can. */
+    /* Benny's rule (4 Dec 2026, changed 5 Dec 2026): a washer in the room at least every 5 days, unless that costs
+       "a hefty amount of money" more. Then hotel coin laundry is fine. A wash at least every 5 days either way. */
     function facility(n) { return n.f === 'inroom' || n.f === 'coin'; }
     function nextUsable(i) { for (var j = i + 1; j < nights.length; j++) if (facility(nights[j]) && state.wash[nights[j].date] !== false) return j; return M.trip.nights; }
     var last = 0, washes = [];
@@ -314,7 +314,7 @@
     }
     r.stays.forEach(function (st) {
       var s = stayOf(st.block, state), rate = s.rateYen;
-      line('room:' + st.block, 'Room: ' + s.name + ', ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), rate == null ? null : rate * st.nights, s.rateStatus === 'official-latest' ? 'quoted' : 'estimate', s.rateNote || '', 'Rooms');
+      line('room:' + st.block, 'Room: ' + s.name + ', ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), rate == null ? null : rate * st.nights, (s.rateStatus === 'official-latest' || s.rateStatus === 'pub2027') ? 'quoted' : 'estimate', s.rateNote || '', 'Rooms');
     });
     var rail = 0, railQ = true, kz = 0;
     r.days.forEach(function (x) { if (x.transfer && !x.transfer.missing) { rail += x.transfer.yen || 0; if (!x.transfer.firm) railQ = false; } });
@@ -501,7 +501,7 @@
     });
     line('');
     line('## Laundry');
-    line('Rule: wash at least every 5 days. You prefer the cheaper hotel, so coin laundry at the hotel is fine. A washer in the room is a bonus when it costs no more.');
+    line('Rule: a washer in the room at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days.');
     line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.ownPlan ? ', your own plan, no laundry known here' : '') + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days. Longest gap between in-room washers ' + r.laundry.longestInroom + ' days.');
     r.laundry.gaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- Gap ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). Fix: ' + g.fix); });
     line('');
