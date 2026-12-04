@@ -224,13 +224,31 @@
       (opts.full ? '<h4>Sources</h4><ul class="small ticks">' + srcLinks(p.sources) + '</ul>' : '') +
       '<p class="where">' + placeWhere(id) + '</p></div><div class="acts">' + placeActions(id) + '</div></article>';
   }
-  function openPlace(id) { openSheet(function () { var p = P[id]; return sheetHead(p.name, '<span lang="ja">' + esc(p.ja) + '</span>') + '<div class="sheet-body">' + placeCard(id, { full: true }) + '</div>'; }); }
+  var sheetPrev = null;
+  function openPlace(id) {
+    sheetPrev = sheet.open && sheetFn ? sheetFn : null;
+    var back = sheetPrev;
+    openSheet(function () { var p = P[id]; return sheetHead(p.name, '<span lang="ja">' + esc(p.ja) + '</span>') + '<div class="sheet-body">' + (back ? '<p><button class="btn small" data-act="sheet-back">Back to the option</button></p>' : '') + placeCard(id, { full: true }) + '</div>'; });
+  }
+  /* Photos and links for the places named in an option bullet */
+  function officialSrc(p) { var best = null; (p.sources || []).forEach(function (sid) { var x = N.SRC[sid]; if (x && !best && (x.status === 'pub2027' || x.status === 'official-latest')) best = x; }); return best; }
+  function refList(sid, oid, k, i) {
+    var rf = M.refs && M.refs[sid + '.' + oid], ids = (rf && rf[k] && rf[k][i] || []).filter(function (id) { return P[id]; });
+    if (!ids.length) return '';
+    return '<ul class="refs">' + ids.map(function (id) {
+      var p = P[id], ph = R.photos[id], off = officialSrc(p);
+      return '<li class="ref">' + (ph ? '<img src="' + esc(ph.src.replace('/960px-', '/330px-')) + '" alt="' + esc(ph.caption) + '" width="88" height="66" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '<span class="rt" aria-hidden="true">No photo yet</span>' +
+        '<div class="rb"><button class="btn quiet small" data-act="place" data-id="' + esc(id) + '">' + esc(p.name) + '</button>' +
+        '<span class="rl"><a class="btn small" href="' + esc(N.mapsUrl(p)) + '" target="_blank" rel="noopener" aria-label="Google Maps: ' + esc(p.name) + '">Map</a>' + (off ? '<a class="btn small" href="' + esc(off.url) + '" target="_blank" rel="noopener" aria-label="Official page: ' + esc(p.name) + '">Official page</a>' : '') + '</span>' +
+        (ph ? '<span class="cr">Photo: ' + esc(ph.author) + ', ' + esc(ph.license) + ', <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">Commons</a></span>' : '') + '</div></li>';
+    }).join('') + '</ul>';
+  }
 
   /* ---------- sheet ---------- */
   function sheetHead(title, sub) { return '<div class="sheet-head"><h2 id="sheet-title">' + esc(title) + (sub ? ' <span class="small muted" style="font-weight:400">' + sub + '</span>' : '') + '</h2><button class="btn" data-act="close" aria-label="Close">Close</button></div>'; }
   function openSheet(fn) { sheetFn = fn; sheet.innerHTML = fn(); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; mountMaps(sheet); var f = sheet.querySelector('h2'); if (f) { f.setAttribute('tabindex', '-1'); f.focus(); } }
   function closeSheet() { if (sheet.open) sheet.close(); sheetFn = null; pending = null; }
-  sheet.addEventListener('close', function () { sheetFn = null; pending = null; });
+  sheet.addEventListener('close', function () { sheetFn = null; pending = null; sheetPrev = null; });
 
   function optionSheet(sid, oid) {
     var stage = N.STAGE[sid], o = N.option(stage, oid), pv = N.preview(state, sid, oid), bl = blocksOf(o);
@@ -240,7 +258,7 @@
     var html = sheetHead(o.label, '<span lang="ja">' + esc(o.ja) + '</span>') + '<div class="sheet-body stack">' + photo(o.photo) +
       '<p>' + optTags(sid, o) + '</p><p><b>' + esc(o.verdict) + '</b></p>' + statusButtons(sid, oid) +
       '<p class="small muted">Opening this sheet does not change your route. Use in my route shows what moves before anything changes.</p>' +
-      '<div class="two"><div><h3>What you gain</h3><ul class="ticks">' + o.gains.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></div><div><h3>What you give up</h3><ul class="ticks">' + o.loses.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></div></div>' +
+      '<div class="two"><div><h3>What you gain</h3><ul class="ticks">' + o.gains.map(function (g, i) { return '<li>' + esc(g) + refList(sid, oid, 'g', i) + '</li>'; }).join('') + '</ul></div><div><h3>What you give up</h3><ul class="ticks">' + o.loses.map(function (g, i) { return '<li>' + esc(g) + refList(sid, oid, 'l', i) + '</li>'; }).join('') + '</ul></div></div>' +
       '<dl class="facts"><dt>Best for you if</dt><dd>' + esc(o.bestIf) + '</dd><dt>Nights</dt><dd>' + esc(basesText(o)) + '</dd><dt>Cost</dt><dd>' + esc(o.cost) + '</dd><dt>Extra time</dt><dd>' + esc(o.time) + '</dd><dt>Hotel moves</dt><dd>' + o.moves + '</dd><dt>Weakest link</dt><dd>' + esc(o.weak) + '</dd><dt>Later stages</dt><dd>' + esc(o.later) + '</dd></dl>' +
       (my.length ? '<h3>Dates if you use it</h3><ul class="ticks">' + my.map(function (s) { return '<li>' + esc(N.name(s.block)) + ': ' + N.fmt(s.checkIn) + ' to ' + N.fmt(s.checkOut) + ', ' + nights(s.nights) + '</li>'; }).join('') + '</ul>' + (pv.after.balance ? '<p class="flag warn small">With this option alone the route has ' + pv.after.total + ' nights. Use in my route offers a night change to rebalance.</p>' : '') : '') +
       (tr.length ? '<h3>Transfers</h3>' + tr.map(function (x) { return '<p class="small" style="margin:8px 0 0"><b>' + N.fmt(x.date) + '</b></p>' + transferHtml(x.transfer, true); }).join('') : '');
@@ -336,7 +354,7 @@
     var sid = N.STAGE[h.arg] ? h.arg : (h.arg === 'issues' ? (state.stage || 's1') : (state.stage || 's1'));
     if (N.STAGE[h.arg]) state.stage = h.arg;
     var stage = N.STAGE[sid], c = N.chosen(state, sid), html = '';
-    if (!state.seen.intro) html += '<section class="panel intro-card"><h2>Start from a complete draft</h2><p>This opens with a full 30-night working draft from Narita to Narita. Go stage by stage, tap any option to inspect it without changing your route, then keep or change it. Everything saves in this browser only.</p><p><b>Hardest tradeoff in the draft:</b> Sado gets five nights and Tokyo four full days, so the north moves fast at two nights a base. Odate\'s one full day is a Wednesday, when Kosaka Rail Park is closed. Stage 4 Akita base fixes that but costs the Tsuruoka day.</p><div class="row"><button class="btn primary" data-act="intro-ok">Start at stage 1</button><a class="btn" href="#/itinerary/days" data-act="intro-ok">See the dated itinerary</a></div></section>';
+    if (!state.seen.intro) html += '<section class="panel intro-card"><h2>Start from a complete draft</h2><p>This opens with a full 30-night working draft from Narita to Narita. Go stage by stage, tap any option to inspect it without changing your route, then keep or change it. Everything saves in this browser only.</p><p><b>Hardest tradeoff in the draft:</b> Odate gets three nights so the railbike falls on a Thursday, when Kosaka Rail Park is open, and Tokyo drops to three full days to pay for it. To keep the Tatehana Sunday market, Hirosaki is one night, so Takayama Inari is out. Stage 6 Two Hirosaki nights swaps those two.</p><div class="row"><button class="btn primary" data-act="intro-ok">Start at stage 1</button><a class="btn" href="#/itinerary/days" data-act="intro-ok">See the dated itinerary</a></div></section>';
     html += rail(sid);
     if (h.arg === 'issues' || route.conflicts.some(function (x) { return x.level === 'problem'; })) html += issuesPanel();
     html += '<details class="panel" ' + (route.balance ? 'open' : '') + ' style="border-top:1px solid var(--rule)"><summary>Night editor: ' + route.total + ' of 30 nights</summary><div class="in" style="padding-left:0">' + nightEditor() + '</div></details>';
@@ -418,9 +436,17 @@
     var probs = route.conflicts.filter(function (c) { return c.level === 'problem'; });
     var h = '<p>' + route.days.length + ' dates, ' + route.total + ' nights, ' + route.tokyoFull + ' full Tokyo days. Longest laundry gap ' + route.laundry.longest + ' days. ' + (probs.length ? '<a href="#/route/issues">' + probs.length + ' problem' + (probs.length > 1 ? 's' : '') + ' to fix</a>.' : 'No route problems.') + '</p>';
     h += '<details class="panel" style="border-top:1px solid var(--rule)"><summary>Jump to a date</summary><div class="in"><div class="row">' + route.days.map(function (x) { return '<a class="btn small" href="#d-' + x.date + '" data-act="jump" data-d="' + x.date + '">' + N.fmt(x.date) + '</a>'; }).join('') + '</div></div></details>';
+    h += holidayPanel();
     var bk = N.bookings(route, state);
     return h + '<div class="days">' + route.days.map(function (x) { return dayCard(x, bk); }).join('') + '</div>';
   };
+  function holidayPanel() {
+    var cal = M.calendar || [];
+    return '<details class="panel hols" id="d-hol" open><summary>Holidays and school breaks (' + cal.length + ')</summary><div class="in"><ul class="plain">' + cal.map(function (c) {
+      var src = (c.sources || []).map(function (id) { var x = N.SRC[id]; return x ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.publisher) + '</a>' : ''; }).filter(Boolean).join(', ');
+      return '<li class="hol-row ' + c.level + '"><b>' + esc(c.title) + '</b> <span class="muted small">' + esc(c.when) + '</span> ' + st(c.status) + '<br><span class="small">' + esc(c.body) + (src ? ' Source: ' + src + '.' : '') + '</span></li>';
+    }).join('') + '</ul></div></details>';
+  }
   /* ---------- day editing ---------- */
   var SLOTS = N.SLOTS, edQ = '', edAll = false, edSlot = 'morning', edT = null;
   function dayOf(dt) { return route.days.filter(function (d) { return d.date === dt; })[0]; }
@@ -517,6 +543,7 @@
     if (x.type === 'flight') h += '<p class="small"><b>' + esc(M.trip.ret.flight) + '</b> ' + esc(M.trip.ret.from) + ' ' + esc(M.trip.ret.dep) + ' to ' + esc(M.trip.ret.to) + ' ' + esc(M.trip.ret.arr) + '.</p><p class="flag info small"><b>Target arrival 14:00 to 14:15.</b> Counter cutoff 15:55. Backup: Skyliner from Ueno or the limousine bus.</p>';
     x.leave.forEach(function (l) { h += '<p class="small"><b>Before leaving ' + esc(N.name(l.from)) + ':</b> ' + esc(l.title) + (l.note ? '. ' + esc(l.note) : '') + '</p>'; });
     if (x.transfer) h += transferHtml(x.transfer, true);
+    if (x.stopover) h += '<p class="flag info small"><b>' + esc(x.stopover.title) + ' (+' + Math.round(x.stopover.extraMin / 60 * 10) / 10 + ' h, about ' + N.yen(x.stopover.extraYen + x.stopover.lockerYen) + ' more)</b> ' + st(x.stopover.status) + ' ' + esc(x.stopover.note) + ' ' + esc(x.stopover.ticket) + '</p>';
     if (x.plan.note) h += '<p class="small">' + esc(x.plan.note) + '</p>';
     if (x.editStale) h += '<p class="flag warn small"><b>Your edit for this date was made for another route</b> (' + esc(x.editStale.ctx.split(':')[1].split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + x.date + '">Discard the old edit</button></p>';
     if (x.edited) h += slotsHtml(x);
@@ -525,7 +552,8 @@
       x.custom.forEach(function (c) { h += '<p class="small"><b>My place:</b> ' + esc(c.name) + (c.url ? ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener">Maps</a>' : '') + (c.note ? '. ' + esc(c.note) : '') + '</p>'; });
     }
     h += '<p class="row"><button class="btn small" data-act="ed-open" data-d="' + x.date + '" data-k="edo-' + x.date + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button>' + (x.edited ? ' <span class="tag short">Edited by you</span>' : '') + '</p>';
-    x.closures.forEach(function (c) { h += '<p class="flag"><b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 4 Akita base moves this day to Thursday.' : '') + '</p>'; });
+    x.closures.forEach(function (c) { h += '<p class="flag"><b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 6 draft gives Odate three nights so the railbike falls on Thursday.' : '') + '</p>'; });
+    x.cal.forEach(function (k) { h += k.full ? '<p class="flag hol ' + k.c.level + ' small"><b>Holiday watch: ' + esc(k.c.title) + '</b> ' + st(k.c.status) + ' ' + esc(k.c.body) + '</p>' : '<p class="hol-short small"><b>Holiday watch:</b> ' + esc(k.c.short) + ' <a href="#/itinerary/days" data-act="jump" data-d="hol">More</a></p>'; });
     x.events.forEach(function (e) { h += '<p class="flag ' + (e.here ? 'ok' : 'warn') + ' small"><b>' + esc(e.ev.title) + '</b> ' + st(e.ev.status) + ' ' + esc(e.ev.note) + ' ' + (e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '</p>'; });
     x.legs.forEach(function (l) { h += '<details><summary>Day outing: ' + esc(l.title) + ' ' + st(l.status) + '</summary><div class="in">' + legHtml(l) + '</div></details>'; });
     bk.filter(function (b) { return b.date === x.date; }).forEach(function (b) { h += '<p class="flag info small"><b>Booking action:</b> ' + esc(b.title) + '. ' + esc(b.when) + '</p>'; });
@@ -691,6 +719,7 @@
     switch (a) {
       case 'opt': openSheet(function () { return optionSheet(d.s, d.o); }); break;
       case 'place': openPlace(d.id); break;
+      case 'sheet-back': if (sheetPrev) { var bf = sheetPrev; sheetPrev = null; openSheet(bf); } break;
       case 'close': closeSheet(); break;
       case 'close-nav': closeSheet(); break;
       case 'use': startUse(d.s, d.o); break;

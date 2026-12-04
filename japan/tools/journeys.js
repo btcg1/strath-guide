@@ -100,14 +100,15 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   ok(fer3 === '2027-05-28', 'J3 ferry off Sado moves to 28 May: ' + fer3);
   const tenjin = await p.evaluate(() => NBAPP.route().days.filter(d => d.events.length).map(d => d.date + ':' + d.events.map(e => e.ev.id + (e.here ? '+here' : '+away')).join('/')).join(' '));
   console.log('   events', tenjin);
-  // Hatoya move: s7 sathatoya
+  // Four Tokyo days: s7 tokyo5 takes a night from Hachinohe
   await go(p, '#/route/s7');
-  await p.click('.opt .hit[data-o="sathatoya"]'); await p.waitForTimeout(200);
+  await p.click('.opt .hit[data-o="tokyo5"]'); await p.waitForTimeout(200);
   await p.click('#sheet [data-act="use"]'); await p.waitForTimeout(300);
-  ok(await p.isVisible('#sheet [data-act="apply"]'), 'J3 Hatoya change gets a preview');
+  ok(await p.isVisible('#sheet [data-act="apply"]'), 'J3 Tokyo change gets a preview');
   await p.click('#sheet [data-act="apply"]'); await p.waitForTimeout(300);
   const r3c = await R(p);
-  console.log('   after sathatoya', await stays(p), 'tokyo', r3c.tokyo, 'total', r3c.total);
+  console.log('   after tokyo5', await stays(p), 'tokyo', r3c.tokyo, 'total', r3c.total);
+  ok(r3c.total === 30 && r3c.tokyo === 4, 'J3 four full Tokyo days with 30 nights: ' + r3c.tokyo + ', ' + r3c.total);
   // Karuizawa
   await go(p, '#/itinerary/days');
   const tdays = await p.$$eval('[data-act="karuizawa"]', a => a.map(x => x.dataset.d));
@@ -172,13 +173,30 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   /* J6 */
   await p.evaluate(() => { localStorage.clear(); }); await p.reload(); await p.waitForTimeout(400);
   const r6 = await R(p);
-  ok(r6.days === 31 && r6.total === 30 && r6.tokyo === 4, 'J6 31 dates, 30 nights, 4 Tokyo days');
+  ok(r6.days === 31 && r6.total === 30 && r6.tokyo === 3, 'J6 31 dates, 30 nights, 3 full Tokyo days');
+  const d6 = await p.evaluate(() => { const r = NBAPP.route(); const rb = r.days.filter(d => d.places.includes('odate-railbike'))[0]; const th = r.days.filter(d => d.events.some(e => e.ev.id === 'tatehana' && e.here))[0]; const kz = r.days.filter(d => d.stopover)[0];
+    return { rb: rb ? rb.date + ':' + rb.wd : '', th: th ? th.date + ':' + th.wd : '', kz: kz ? kz.date : '', hol: r.days.filter(d => d.cal.length).length }; });
+  ok(d6.rb && !/:3$/.test(d6.rb), 'J6 railbike day is not a Wednesday: ' + d6.rb);
+  ok(/:0$/.test(d6.th), 'J6 Tatehana is on a Sunday with a Hachinohe night before it: ' + d6.th);
+  ok(d6.kz === '2027-05-21', 'J6 Karuizawa stop on the Takada travel day: ' + d6.kz);
+  ok(d6.hol >= 20, 'J6 holiday notes on ' + d6.hol + ' days');
   const pl = await p.evaluate(() => NBAPP.route().days.map(d => d.places.join(' ')).join(' '));
-  for (const id of ['yaizu-nagisa', 'ito-hatoya', 'fujieda-rairaitei', 'morioka-azumaya-ekimae', 'tokyo-biryani-osawa']) ok(pl.includes(id), 'J6 ' + id + ' scheduled');
+  for (const id of ['yaizu-nagisa', 'ito-hatoya', 'fujieda-rairaitei', 'morioka-azumaya-honten', 'tokyo-biryani-osawa']) ok(pl.includes(id), 'J6 ' + id + ' scheduled');
   const bk = await p.evaluate(() => NB.bookings(NBAPP.route(), NBAPP.state()).map(b => b.title + ' | ' + b.when).join('\n'));
   ok(/Biryani[\s\S]*22:55/.test(bk), 'J6 Biryani release alarm in SGT');
   await go(p, '#/itinerary/days');
   ok((await p.textContent('#d-2027-06-17')).includes('14:00'), 'J6 airport buffer on the last day');
+  ok((await p.textContent('#d-2027-05-29')).includes('Singapore school holidays') && await p.isVisible('#d-hol'), 'J6 holiday watch on 29 May and the holiday panel');
+  ok((await p.textContent('#d-2027-05-21')).includes('Karuizawa stop'), 'J6 Karuizawa stop shows on 21 May');
+  await go(p, '#/route/s2');
+  await p.click('.opt .hit[data-o="kzstop"]'); await p.waitForTimeout(250);
+  const refs = await p.$$eval('#sheet .ref', a => a.length), offs = await p.$$eval('#sheet .ref a[aria-label^="Official page"]', a => a.length);
+  ok(refs >= 6 && offs >= 3, 'J6 option bullets list places with links: ' + refs + ' places, ' + offs + ' official pages');
+  await p.click('#sheet .ref [data-act="place"]'); await p.waitForTimeout(250);
+  ok(await p.isVisible('#sheet [data-act="sheet-back"]'), 'J6 place opened from a bullet has a back button');
+  await p.click('#sheet [data-act="sheet-back"]'); await p.waitForTimeout(250);
+  ok(await p.isVisible('#sheet .ref'), 'J6 back returns to the option sheet');
+  await p.click('#sheet [data-act="close"]'); await p.waitForTimeout(150);
   console.log('   laundry longest gap', r6.longest, 'washes', r6.washes);
   ok(r6.longest <= 5, 'J6 laundry gaps 5 days or less');
 

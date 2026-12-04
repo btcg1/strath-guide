@@ -287,3 +287,20 @@ label.f { display: block; font-weight: 600; font-size: .9rem; margin: 8px 0 3px;
 .btn[disabled] { opacity: .4; cursor: default; }
 .addl li { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-top: 1px solid var(--rule); }
 .addl li .btn { flex: none; }
+
+/* holiday watch */
+.flag.hol { border-left-style: double; border-left-width: 6px; }
+.hol-short { margin: 4px 0; color: var(--muted); }
+.hol-row { padding: 8px 0 8px 10px; border-left: 4px solid var(--sea); margin: 6px 0; }
+.hol-row.ok { border-color: var(--ok); } .hol-row.warn { border-color: var(--warn); }
+
+/* places named in option bullets */
+.refs { list-style: none; padding: 0; margin: 6px 0 12px; display: grid; gap: 10px; }
+.ref { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; align-items: start; }
+.ref img, .ref .rt { width: 88px; height: 66px; object-fit: cover; border-radius: 6px; background: var(--sea-2); }
+.ref .rt { display: flex; align-items: center; justify-content: center; text-align: center; font-size: .72rem; color: var(--muted); padding: 4px; }
+.ref img + .rt { display: none; }
+.ref .rb { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.ref .rb > .btn.quiet { padding-left: 0; padding-right: 0; justify-content: flex-start; text-align: left; }
+.ref .rl { display: flex; flex-wrap: wrap; gap: 6px; }
+.ref .cr { font-size: .72rem; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
