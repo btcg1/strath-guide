@@ -185,7 +185,7 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   ok(d6.kz === '2027-05-20', 'J6 Karuizawa stop on the Takada travel day: ' + d6.kz);
   ok(d6.hol >= 20, 'J6 holiday notes on ' + d6.hol + ' days');
   const pl = await p.evaluate(() => NBAPP.route().days.map(d => d.places.join(' ')).join(' '));
-  for (const id of ['yaizu-nagisa', 'ito-hatoya', 'fujieda-rairaitei', 'morioka-azumaya-honten', 'tokyo-biryani-osawa']) ok(pl.includes(id), 'J6 ' + id + ' scheduled');
+  for (const id of ['yaizu-nagisa', 'ito-hatoya', 'fujieda-rairaitei', 'morioka-azumaya-honten', 'tokyo-biryani-osawa', 'narita-kawatoyo', 'tokyo-unatetsu']) ok(pl.includes(id), 'J6 ' + id + ' scheduled');
   const bk = await p.evaluate(() => NB.bookings(NBAPP.route(), NBAPP.state()).map(b => b.title + ' | ' + b.when).join('\n'));
   ok(/Biryani[\s\S]*22:55/.test(bk), 'J6 Biryani release alarm in SGT');
   await go(p, '#/itinerary/days');

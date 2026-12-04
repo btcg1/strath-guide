@@ -551,7 +551,8 @@
     var items = Object.keys(CHAIN).filter(function (k) { return best[k]; }).map(function (k) { return best[k]; });
     if (!items.length) return '';
     return '<p class="small lookout"><b>Lookout:</b> ' + items.map(function (b) {
-      var where = CHAIN_NEAR[b.p.chain] || (b.d < 0.2 ? 'by ' + b.a.name : 'about ' + (Math.round(b.d * 10) / 10) + ' km from ' + b.a.name);
+      var an = b.a ? String(b.a.name).replace(/ \([^)]*\)$/, '') : '';
+      var where = CHAIN_NEAR[b.p.chain] || (b.d < 0.2 ? 'by ' + an : 'about ' + (Math.round(b.d * 10) / 10) + ' km from ' + an);
       return '<a href="' + esc(N.mapsUrl(b.p)) + '" target="_blank" rel="noopener">' + esc(CHAIN[b.p.chain]) + '</a> (' + esc(where) + ')';
     }).join(', ') + '. ' + (items.some(function (b) { return !CHAIN_NEAR[b.p.chain]; }) ? '<span class="muted">Chain branches from OpenStreetMap, ' + st('unverified') + ' Straight-line distances.</span>' : '') + '</p>';
   }
