@@ -37,9 +37,19 @@
     if (list) out.push('<ul class="ticks">' + list.join('') + '</ul>');
     return out.join('');
   }
+  /* Self-hosted photo with a 640 and 1280 px srcset. Falls back to the Commons thumbnail until a photo is self-hosted. */
+  function pimg(ph, o) {
+    if (!ph) return '';
+    o = o || {};
+    var L = ph.local, sz = ph.size;
+    return '<img src="' + esc(L ? (o.big ? L.hero : L.card) : ph.src) + '"' +
+      (L ? ' srcset="' + esc(L.card) + ' 640w, ' + esc(L.hero) + ' ' + (sz ? sz[0] : 1280) + 'w" sizes="' + (o.sizes || '100vw') + '"' : '') +
+      (sz ? ' width="' + sz[0] + '" height="' + sz[1] + '"' : '') + ' alt="' + esc(o.alt != null ? o.alt : ph.caption) + '"' +
+      (o.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (o.cls ? ' class="' + o.cls + '"' : '') + (o.extra || '') + '>';
+  }
   function photo(id, cls) {
     var ph = R.photos[id]; if (!ph) return '';
-    return '<figure class="ph ' + (cls || '') + '" style="margin:0"><img src="' + esc(ph.src) + '" alt="' + esc(ph.caption) + '" loading="lazy" decoding="async" onerror="this.closest(\'figure\').remove()">' +
+    return '<figure class="ph ' + (cls || '') + '" style="margin:0">' + pimg(ph, { sizes: '(min-width: 760px) 720px, 100vw', extra: ' onerror="this.closest(\'figure\').remove()"' }) +
       '<figcaption class="credit">' + esc(ph.caption) + '. Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author) + ', ' + esc(ph.license) + '</a></figcaption></figure>';
   }
   function srcLinks(ids) {
@@ -66,8 +76,43 @@
     main.innerHTML = v(h);
     if (sheet.open && sheetFn) { var sc = sheet.scrollTop; sheet.innerHTML = sheetFn(); sheet.scrollTop = sc; }
     mountMaps(document);
+    startHero();
     if (fk) { var el = document.querySelector('[data-k="' + fk.replace(/"/g, '') + '"]'); if (el) el.focus({ preventScroll: true }); }
+    if (jumpTo) { var jid = 'd-' + jumpTo; jumpTo = null; setTimeout(function () { var jd = document.getElementById(jid); if (jd) { jd.scrollIntoView(); jd.setAttribute('tabindex', '-1'); jd.focus({ preventScroll: true }); } }, 0); }
   }
+
+  /* ---------- look: hero crossfade, kanji font subset, ink filter ---------- */
+  var heroT = null, heroPaused = false, jumpTo = null;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function wide() { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : false; }
+  function startHero() {
+    clearInterval(heroT); heroT = null;
+    var imgs = main.querySelectorAll('.hero-ph img');
+    if (imgs.length < 2 || heroPaused || calm) return;
+    heroT = setInterval(function () {
+      if (document.hidden) return;
+      var cur = main.querySelector('.hero-ph img.on'), all = [].slice.call(main.querySelectorAll('.hero-ph img'));
+      if (!cur || all.length < 2) { clearInterval(heroT); return; }
+      var nx = all[(all.indexOf(cur) + 1) % all.length];
+      cur.classList.remove('on'); nx.classList.add('on');
+      var cap = main.querySelector('[data-hero-cap]'), by = main.querySelector('[data-hero-by]');
+      if (cap) cap.textContent = nx.getAttribute('data-cap');
+      if (by) { by.textContent = nx.getAttribute('data-by'); by.href = nx.getAttribute('data-page'); }
+    }, 6500);
+  }
+  (function look() {
+    var seen = {}, chars = '';
+    var add = function (s) { String(s || '').replace(/[　-鿿]/g, function (ch) { if (!seen[ch]) { seen[ch] = 1; chars += ch; } return ch; }); };
+    M.stages.forEach(function (s) { add(s.ja); s.options.forEach(function (o) { add(o.ja); }); });
+    Object.keys(M.blocks).forEach(function (b) { add(M.blocks[b].ja); });
+    add('北成田空港');
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&display=swap&text=' + encodeURIComponent(chars);
+    document.head.appendChild(l);
+    var d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg width="0" height="0"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComponentTransfer in="n" result="m"><feFuncA type="table" tableValues="1 1 .55 1"/></feComponentTransfer><feComposite in="d" in2="m" operator="in"/></filter></svg>';
+    document.body.appendChild(d);
+  })();
   function renderSummary() {
     var B = N.budget(route, state), probs = route.conflicts.filter(function (c) { return c.level === 'problem'; }).length;
     var html = '<span class="chip ' + (route.balance === 0 ? 'ok' : 'problem') + '">' + route.total + ' of 30 nights</span>' +
@@ -123,22 +168,53 @@
   }
 
   /* ---------- shared pieces ---------- */
-  function board(stage) {
+  var JA_EXTRA = { narita: '成田空港' };
+  function jaName(b) { return M.blocks[b] ? M.blocks[b].ja : (JA_EXTRA[b] || ''); }
+  function dm(d) { var p = d.split('-'); return +p[1] + '.' + +p[2]; }
+  function heroPhotos(stage) {
+    var c = N.chosen(state, stage.id), ids = [];
+    [c.opt].concat(stage.options).forEach(function (o) { if (o.photo && R.photos[o.photo] && ids.indexOf(o.photo) < 0 && (o === c.opt || optStatus(stage.id, o.id) !== 'no')) ids.push(o.photo); });
+    return ids.slice(0, 5);
+  }
+  /* Stage hero: photo crossfade, the stage's bases in vertical kanji, and the ekimeihyo board with the bases before and after. */
+  function stageHero(stage) {
     var ss = stageStays(stage.id), all = route.stays, first = ss[0], last = ss[ss.length - 1];
     var prev, next;
     if (first) { prev = all[all.indexOf(first) - 1]; next = all[all.indexOf(last) + 1]; }
     else { var before = all.filter(function (s) { return +s.stage.slice(1) < stage.n; }), after = all.filter(function (s) { return +s.stage.slice(1) > stage.n; }); prev = before[before.length - 1]; next = after[0]; }
-    var reg = M.regions[stage.region];
-    return '<header class="board" style="--line:' + reg.colour + ';--line-ink:' + reg.ink + '">' +
-      '<div class="top-row"><span class="no">' + String(stage.n).padStart(2, '0') + '</span><h2><span class="kanji" lang="ja">' + esc(stage.ja) + '</span><span class="romaji">' + esc(stage.romaji.toUpperCase()) + '</span></h2><span class="no" aria-hidden="true" style="visibility:hidden">00</span></div>' +
-      '<div class="stage-name">Stage ' + stage.n + ': ' + esc(stage.title) + '</div>' +
-      '<div class="band"><span class="prev">' + (prev ? esc(N.name(prev.block)) : 'Narita') + '</span><span class="next">' + (next ? esc(N.name(next.block)) : 'Narita, flight home') + '</span></div></header>';
+    var reg = M.regions[stage.region], ids = heroPhotos(stage);
+    var bases = ss.length ? ss.map(function (s) { return jaName(s.block); }) : [stage.ja.split('・')[0]];
+    var dates = first ? N.fmt(first.checkIn) + ' to ' + N.fmt(last.checkOut) + ', ' + nights(ss.reduce(function (a, s) { return a + s.nights; }, 0)) : 'No nights in this stage';
+    var h = '<section class="hero' + (ids.length ? '' : ' nophoto') + '" aria-labelledby="hero-h" style="--line:' + reg.colour + ';--line-ink:' + reg.ink + '">' +
+      '<div class="hero-ph">' + ids.map(function (id, i) { var ph = R.photos[id]; return pimg(ph, { big: true, sizes: '(min-width: 900px) 1060px, 100vw', eager: i === 0, cls: i === 0 ? 'on' : '', extra: ' data-cap="' + esc(ph.caption) + '" data-by="' + esc(ph.author + ', ' + ph.license) + '" data-page="' + esc(ph.page) + '"' }); }).join('') +
+      '<p class="tate n' + bases.length + '" lang="ja" aria-hidden="true">' + bases.map(esc).join('<br>') + '</p>' +
+      '<div class="hero-tx"><p class="eyebrow">Stage ' + stage.n + ' of ' + M.stages.length + '</p><h2 id="hero-h">' + esc(stage.title) + '</h2><p class="hero-dates">' + esc(dates) + '</p></div></div>' +
+      '<div class="eki"><div class="nm"><span class="kanji" lang="ja">' + esc(stage.ja) + '</span><span class="romaji">' + esc(stage.romaji.toUpperCase()) + '</span></div>' +
+      '<div class="band"><span class="prev"><span class="vh">Before: </span>' + (prev ? esc(N.name(prev.block)) : 'Narita') + '</span><span class="next"><span class="vh">After: </span>' + (next ? esc(N.name(next.block)) : 'Narita, flight home') + '</span></div></div>';
+    if (ids.length) {
+      var ph0 = R.photos[ids[0]];
+      h += '<div class="hero-cap"><p>In the photo: <span data-hero-cap>' + esc(ph0.caption) + '</span>. Photo: <a data-hero-by href="' + esc(ph0.page) + '" target="_blank" rel="noopener">' + esc(ph0.author + ', ' + ph0.license) + '</a></p>' +
+        (ids.length > 1 ? '<button class="btn small" data-act="hero-pause" aria-pressed="' + !!heroPaused + '">' + (heroPaused ? 'Play' : 'Pause') + '</button>' : '') + '</div>';
+    }
+    return h + '</section>';
   }
+  /* Stamp card. Each stage is an original round ink stamp: chosen stages are inked with their dates, drafts are an outline. */
   function rail(cur) {
-    return '<nav class="rail" aria-label="Stages">' + M.stages.map(function (s) {
-      var c = N.chosen(state, s.id), reg = M.regions[s.region];
-      return '<a href="#/route/' + s.id + '" ' + (s.id === cur ? 'aria-current="step"' : '') + ' class="' + (c.draft ? '' : 'chosen') + '" style="--c:' + reg.colour + ';--ci:' + reg.ink + '"><span class="dot">' + s.n + '</span><span class="nm" lang="ja">' + esc(s.ja.split('・')[0]) + '</span><span class="sub">' + (c.draft ? 'draft' : 'chosen') + '</span><span class="vh">Stage ' + s.n + ', ' + esc(s.title) + ', ' + (c.draft ? 'working draft' : 'chosen') + '</span></a>';
+    return '<nav class="stamps" aria-label="Stages">' + M.stages.map(function (s) {
+      var c = N.chosen(state, s.id), ss = stageStays(s.id), d = ss.length ? dm(ss[0].checkIn) + '-' + dm(ss[ss.length - 1].checkOut) : '';
+      return '<a href="#/route/' + s.id + '" ' + (s.id === cur ? 'aria-current="step"' : '') + ' class="' + (c.draft ? '' : 'chosen') + '">' +
+        '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="29"/><circle class="ring2" cx="32" cy="32" r="25.5"/>' +
+        '<text class="no" x="32" y="17">' + String(s.n).padStart(2, '0') + '</text><text class="kj" x="32" y="38" lang="ja">' + esc(s.ja.split('・')[0]) + '</text><text class="dt" x="32" y="51">' + esc(d) + '</text></svg>' +
+        '<span class="nm">' + esc(s.romaji.split(',')[0]) + '</span><span class="sub">' + (c.draft ? 'draft' : 'chosen') + '</span><span class="vh">Stage ' + s.n + ', ' + esc(s.title) + ', ' + (c.draft ? 'working draft' : 'chosen') + '</span></a>';
     }).join('') + '</nav>';
+  }
+  /* Whole trip as a route line. Each base is a station, nights are ticks, a tap opens that day in the itinerary. */
+  function lineMap(sid) {
+    var term = function (t) { return '<li><span class="term" style="--c:#A79E8F"><span class="dot"></span><span class="k" lang="ja">成田</span><span class="en">Narita, ' + t + '</span></span></li>'; };
+    return '<ol class="line-map">' + term('arrive') + route.stays.map(function (s) {
+      var tk = ''; for (var k = 0; k < s.nights; k++) tk += '<i></i>';
+      return '<li class="' + (s.stage === sid ? 'cur' : '') + '" style="--c:' + colour(s.block) + '"><a href="#/itinerary/days" data-act="goday" data-d="' + s.checkIn + '"><span class="dot"></span><span class="k" lang="ja">' + esc(jaName(s.block)) + '</span><span class="en">' + esc(N.name(s.block).split(',')[0]) + '<span class="d">' + N.fmt(s.checkIn).replace(/^\w+ /, '') + '<span class="tk" aria-hidden="true">' + tk + '</span><span class="vh">, ' + nights(s.nights) + '</span></span></span></a></li>';
+    }).join('') + term('fly home') + '</ol>';
   }
   function basesText(o) {
     if (!o.blocks.length) return o.id === 'niigatadirect' ? 'No mainland night' : 'No extra night';
@@ -161,11 +237,11 @@
       '<button class="btn" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + oid + '" data-k="short-' + sid + oid + '" aria-pressed="' + (s === 'short') + '">Shortlist</button>' +
       '<button class="btn st-no" data-act="ostatus" data-v="no" data-s="' + sid + '" data-o="' + oid + '" data-k="no-' + sid + oid + '" aria-pressed="' + (s === 'no') + '">Not interested</button></div>';
   }
-  function transferHtml(t, compact) {
+  function transferHtml(t, compact, onTicket) {
     if (!t) return '';
     if (t.missing) return '<div class="flag">No transfer data for ' + esc(t.label) + '. This pairing is not part of a researched route. Check the stage choices.</div>';
-    var leg = t.leg, h = '<div class="transfer"><p class="t1" style="margin:0">' + esc(MODE[t.mode] || t.mode || 'Travel') + ': ' + esc(t.label) + '</p>' +
-      '<p class="small" style="margin:2px 0">About ' + hm(t.min) + ', ' + N.yen(t.yen) + ' ' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + (t.jr ? ' <span class="small muted">JR East pass eligible (judgement)</span>' : '') + '</p>';
+    var leg = t.leg, h = '<div class="transfer' + (onTicket ? ' on-ticket' : '') + '">' + (onTicket ? '' : '<p class="t1" style="margin:0">' + esc(MODE[t.mode] || t.mode || 'Travel') + ': ' + esc(t.label) + '</p>' +
+      '<p class="small" style="margin:2px 0">About ' + hm(t.min) + ', ' + N.yen(t.yen) + ' ' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + (t.jr ? ' <span class="small muted">JR East pass eligible (judgement)</span>' : '') + '</p>');
     if (t.estNote) h += '<p class="small muted" style="margin:0">' + esc(t.estNote) + '</p>';
     if (leg) {
       h += '<details' + (compact ? '' : ' open') + '><summary>' + esc(leg.title) + ' ' + st(leg.status) + '</summary><div class="in"><ol class="steps">' + leg.steps.map(function (s) {
@@ -357,8 +433,10 @@
     if (!state.seen.intro) html += '<section class="panel intro-card"><h2>Start from a complete draft</h2><p>This opens with a full 30-night working draft from Narita to Narita. Go stage by stage, tap any option to inspect it without changing your route, then keep or change it. Everything saves in this browser only.</p><p><b>Hardest tradeoff in the draft:</b> Day 1 skips the Sawara hotel. You walk Sawara with the case in a station locker and sleep two nights in Choshi. That gives up West Chiba and the Soga in-room washer, and the Choshi to Takada day with the Karuizawa stop is about 8 hours. In return Odate gets three nights for the railbike, Hirosaki two for Takayama Inari, and the Tatehana market still falls on your Sunday. Tokyo has three full days.</p><div class="row"><button class="btn primary" data-act="intro-ok">Start at stage 1</button><a class="btn" href="#/itinerary/days" data-act="intro-ok">See the dated itinerary</a></div></section>';
     html += rail(sid);
     if (h.arg === 'issues' || route.conflicts.some(function (x) { return x.level === 'problem'; })) html += issuesPanel();
-    html += '<details class="panel" ' + (route.balance ? 'open' : '') + ' style="border-top:1px solid var(--rule)"><summary>Night editor: ' + route.total + ' of 30 nights</summary><div class="in" style="padding-left:0">' + nightEditor() + '</div></details>';
-    html += board(stage) + '<p>' + esc(stage.intro) + '</p>';
+    html += stageHero(stage);
+    html += '<details class="panel line"' + (wide() ? ' open' : '') + '><summary>Whole trip line: ' + route.stays.length + ' bases, ' + route.total + ' nights</summary><div class="in" style="padding-left:0">' + lineMap(sid) + '</div></details>';
+    html += '<details class="panel" ' + (route.balance ? 'open' : '') + '><summary>Night editor: ' + route.total + ' of 30 nights</summary><div class="in" style="padding-left:0">' + nightEditor() + '</div></details>';
+    html += '<p class="lede">' + esc(stage.intro) + '</p>';
     html += '<p>In your route: <b>' + esc(c.opt.label) + '</b> ' + (c.draft ? '<span class="tag draft">Working draft, not chosen yet</span>' : '<span class="tag inroute">Your choice</span>') + '</p>';
     var vis = stage.options.filter(function (o) { return optStatus(sid, o.id) !== 'no' || c.opt.id === o.id; }), hid = stage.options.filter(function (o) { return optStatus(sid, o.id) === 'no' && c.opt.id !== o.id; });
     html += '<div class="cards ' + (vis.length > 3 ? 'four' : '') + '">' + vis.map(function (o) { return optCard(sid, o); }).join('') + '</div>';
@@ -375,7 +453,7 @@
   function optCard(sid, o) {
     var c = N.chosen(state, sid), inr = c.opt.id === o.id, nn = o.blocks.reduce(function (a, b) { return a + b[1]; }, 0);
     return '<article class="opt ' + (inr ? 'inroute' : '') + '"><button class="hit" data-act="opt" data-s="' + sid + '" data-o="' + o.id + '" data-k="opt-' + sid + o.id + '" aria-label="Open details for ' + esc(o.label) + '">' +
-      '<div class="ph">' + (R.photos[o.photo] ? '<img src="' + esc(R.photos[o.photo].src) + '" alt="' + esc(R.photos[o.photo].caption) + '" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '<span class="nophoto" lang="ja" aria-hidden="true">' + esc(o.ja) + '</span></div>' +
+      '<div class="ph">' + pimg(R.photos[o.photo], { sizes: '(min-width: 1100px) 330px, (min-width: 640px) 46vw, 100vw', extra: ' onerror="this.remove()"' }) + '<span class="nophoto" lang="ja" aria-hidden="true">' + esc(o.ja) + '</span></div>' +
       '<div class="bd"><h3>' + esc(o.label) + '<span class="ja" lang="ja">' + esc(o.ja) + '</span></h3><div class="tags">' + optTags(sid, o) + '</div>' +
       '<p class="bases">' + esc(basesText(o)) + '</p><p>' + esc(o.verdict) + '</p>' +
       '<dl class="nums"><dt>Nights</dt><dd>' + nn + (o.balance ? ' (route rebalances)' : '') + '</dd><dt>Hotel moves</dt><dd>' + o.moves + '</dd><dt>Cost</dt><dd>' + esc(o.cost) + '</dd><dt>Time</dt><dd>' + esc(o.time) + '</dd></dl></div></button>' +
@@ -559,14 +637,24 @@
   function dayCard(x, bk) {
     var blk = x.night ? x.night.block : 'tokyo', stay = x.night ? M.blocks[x.night.block].stay : null;
     var thumb = (x.plan.places || []).filter(function (id) { return R.photos[id]; })[0];
-    var w = route.laundry.nights[x.i];
-    var h = '<article class="day type-' + x.type + '" id="d-' + x.date + '" style="--c:' + colour(blk) + '"><header><time datetime="' + x.date + '">' + N.fmt(x.date) + '</time><span class="dn">Day ' + (x.i + 1) + ' of 31</span><span class="tt">' + esc(x.title) + '</span><span class="base">' + (x.night ? 'Night: ' + esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight ZG053 16:55' : 'No bed') + '</span></header>';
-    if (thumb) h += '<div class="thumb"><img src="' + esc(R.photos[thumb].src) + '" alt="' + esc(R.photos[thumb].caption) + '" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>';
+    var w = route.laundry.nights[x.i], t = x.transfer, kip = t && !t.missing && (x.type === 'transfer' || x.type === 'arrival');
+    var tt = '<span class="tt">' + esc(x.title) + '</span>', base = '<span class="base">' + (x.night ? 'Night: ' + esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight ZG053 16:55' : 'No bed') + '</span>';
+    var h = '<article class="day type-' + x.type + (kip ? ' kip' : '') + '" id="d-' + x.date + '" style="--c:' + colour(blk) + '">';
+    if (kip) {
+      /* Travel day as a kippu ticket: date stub, perforation, from and to, time and fare with its status. */
+      var ends = (t.key || '').split('>'), fromJa = jaName(ends[0]), toJa = jaName(ends[1]);
+      h += '<header class="kippu"><div class="stub"><time datetime="' + x.date + '">' + N.fmt(x.date) + '</time><span class="dn">Day ' + (x.i + 1) + ' of 31</span></div>' +
+        '<div class="tkt"><p class="tk-top">' + tt + base + '</p>' +
+        '<p class="fromto"><span class="from">' + (fromJa ? '<b lang="ja">' + esc(fromJa) + '</b>' : '') + '<small>' + esc(N.name(ends[0])) + '</small></span><span class="arw" aria-hidden="true"></span><span class="vh"> to </span>' +
+        '<span class="to">' + (toJa ? '<b lang="ja">' + esc(toJa) + '</b>' : '') + '<small>' + esc(N.name(ends[1])) + '</small></span></p>' +
+        '<p class="fare"><span>' + esc(MODE[t.mode] || 'Travel') + ', about ' + hm(t.min) + '</span><span class="yen">' + N.yen(t.yen) + '</span>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + (t.jr ? '<span class="small muted">JR East pass eligible (judgement)</span>' : '') + '</p></div></header>';
+    } else h += '<header><time datetime="' + x.date + '">' + N.fmt(x.date) + '</time><span class="dn">Day ' + (x.i + 1) + ' of 31</span>' + tt + base + '</header>';
+    if (thumb) h += '<div class="thumb">' + pimg(R.photos[thumb], { sizes: '140px', extra: ' onerror="this.parentNode.remove()"' }) + '</div>';
     h += '<h3>' + esc(x.plan.title) + '</h3>';
     if (x.type === 'arrival') h += '<p class="small"><b>' + esc(M.trip.out.flight) + '</b> ' + esc(M.trip.out.from) + ' ' + esc(M.trip.out.dep) + ' to ' + esc(M.trip.out.to) + ' ' + esc(M.trip.out.arr) + '.</p>';
     if (x.type === 'flight') h += '<p class="small"><b>' + esc(M.trip.ret.flight) + '</b> ' + esc(M.trip.ret.from) + ' ' + esc(M.trip.ret.dep) + ' to ' + esc(M.trip.ret.to) + ' ' + esc(M.trip.ret.arr) + '.</p><p class="flag info small"><b>Target arrival 14:00 to 14:15.</b> Counter cutoff 15:55. Backup: Skyliner from Ueno or the limousine bus.</p>';
     x.leave.forEach(function (l) { h += '<p class="small"><b>Before leaving ' + esc(N.name(l.from)) + ':</b> ' + esc(l.title) + (l.note ? '. ' + esc(l.note) : '') + '</p>'; });
-    if (x.transfer) h += transferHtml(x.transfer, true);
+    if (x.transfer) h += transferHtml(x.transfer, true, kip);
     if (x.stopover) h += '<p class="flag info small"><b>' + esc(x.stopover.title) + ' (+' + Math.round(x.stopover.extraMin / 60 * 10) / 10 + ' h, about ' + N.yen(x.stopover.extraYen + x.stopover.lockerYen) + ' more)</b> ' + st(x.stopover.status) + ' ' + esc(x.stopover.note) + ' ' + esc(x.stopover.ticket) + '</p>';
     if (x.plan.note) h += '<p class="small">' + esc(x.plan.note) + '</p>';
     if (x.editStale) h += '<p class="flag warn small"><b>Your edit for this date was made for another route</b> (' + esc(x.editStale.ctx.split(':')[1].split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + x.date + '">Discard the old edit</button></p>';
@@ -796,6 +884,8 @@
       case 'custom-cancel': state.editCustom = null; save(); render(); break;
       case 'custom-del': commit(function (s) { s.custom = s.custom.filter(function (c) { return c.id !== d.id; }); }, 'Removed.'); break;
       case 'srcf': state.srcFilter = d.v; save(); render(); break;
+      case 'hero-pause': heroPaused = !heroPaused; b.setAttribute('aria-pressed', String(heroPaused)); b.textContent = heroPaused ? 'Play' : 'Pause'; startHero(); break;
+      case 'goday': e.preventDefault(); jumpTo = d.d; if (location.hash === '#/itinerary/days') render(); else location.hash = '#/itinerary/days'; break;
       case 'jump': e.preventDefault(); var el = document.getElementById('d-' + d.d); if (el) { el.scrollIntoView(); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } break;
     }
   });
