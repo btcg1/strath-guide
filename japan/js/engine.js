@@ -365,6 +365,40 @@
       unknown: unknown, cuts: cuts, lowerYen: groundYen - cutYen, lowerSgd: (groundYen - cutYen) / fx + ins + (flight || 0), pass: passCheck(r) };
   }
 
+  /* C9 (5 Dec 2026): the budget split by day. Same planning figures as budget(). A room figure you typed is
+     spread over its nights. Trip-wide items (taxi reserve, luggage, data, contingency, insurance, flights) stay apart,
+     and category figures you typed for other lines are not split by day, so the gap is shown, never hidden. */
+  function budgetByDay(r, state) {
+    var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, seenP = {}, rows = [], run = 0, sum = 0;
+    var coin = {}; r.laundry.washes.forEach(function (w) { if (w.f === 'coin') coin[w.date] = 1; });
+    function a(id, v) { return act[id] != null && act[id] !== '' ? +act[id] : v; }
+    r.days.forEach(function (x) {
+      var nt = x.night, s = nt && stayOf(nt.block, state), p = { room: 0, travel: 0, food: 0, fees: 0 }, unknown = [], mine = false;
+      if (nt) {
+        var ra = act['room:' + nt.block];
+        if (ra != null && ra !== '') { p.room = Math.round(+ra / nt.nights); mine = true; }
+        else if (s.rateYen == null) unknown.push('room rate');
+        else p.room = s.rateYen;
+      }
+      if (x.transfer && !x.transfer.missing) p.travel += x.transfer.yen || 0;
+      else if (x.transfer) unknown.push('transfer fare');
+      x.legs.forEach(function (l) { if (l.fareYen) p.travel += l.fareYen; });
+      if (x.stopover) p.travel += x.stopover.extraYen + x.stopover.lockerYen;
+      p.travel += B.localPerDay;
+      p.food = B.mealsPerDay - (nt && s.halfBoard ? B.dinnerYen : 0);
+      x.places.forEach(function (id) { if (!seenP[id] && P[id] && P[id].feeYen) { p.fees += P[id].feeYen; seenP[id] = 1; } });
+      if (coin[x.date]) p.fees += B.washYen;
+      var tot = p.room + p.travel + p.food + p.fees;
+      sum += tot; run += tot;
+      rows.push({ date: x.date, block: nt ? nt.block : (x.stay ? x.stay.block : null), title: x.title, stay: s ? s.name : null, parts: p, yen: tot, runSgd: run / fx, unknown: unknown, mine: mine, coin: !!coin[x.date] });
+    });
+    var wide = a('taxi', B.taxiYen) + a('luggage', B.luggageYen) + a('data', B.dataYen) + a('contingency', B.contingencyYen);
+    var full = budget(r, state), other = full.groundYen - sum - wide;
+    var top = rows.slice().sort(function (x, y) { return y.yen - x.yen; }).slice(0, 3).map(function (x) { return x.date; });
+    return { rows: rows, daysYen: sum, wideYen: wide, otherYen: other, groundYen: full.groundYen, fx: fx, top: top,
+      maxYen: Math.max.apply(null, rows.map(function (x) { return x.yen; }).concat([1])) };
+  }
+
   function passCheck(r) {
     var per = r.days.map(function (x) { return x.transfer && x.transfer.jr && x.transfer.yen ? x.transfer.yen : 0; });
     function best(n) { var m = 0, at = 0; for (var i = 0; i + n <= per.length; i++) { var s = 0; for (var k = i; k < i + n; k++) s += per[k]; if (s > m) { m = s; at = i; } } return { yen: m, from: add(M.trip.start, at), to: add(M.trip.start, at + n - 1) }; }
@@ -547,6 +581,6 @@
 
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
     add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
-    buildRoute: buildRoute, budget: budget, bookings: bookings, mapsUrl: mapsUrl, km: km, placeState: placeState, preview: preview,
+    buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, km: km, placeState: placeState, preview: preview,
     exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor };
 })();

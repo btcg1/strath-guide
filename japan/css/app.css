@@ -669,3 +669,9 @@ label.f { display: block; font-weight: 600; font-size: .9rem; margin: 8px 0 3px;
 .cmp .ht-sel { display: block; width: 100%; min-width: 12rem; margin-top: 4px; font-size: .875rem; }
 .cmp label.f.small { margin-top: 8px; }
 .hotel-pick .small { display: block; margin-top: 6px; }
+
+/* C9: budget by day */
+.bday tr.hot th, .bday tr.hot td { background: var(--warn-bg); }
+.bday .dbar { display: block; height: 4px; margin-top: 4px; background: var(--rule); border-radius: 2px; overflow: hidden; min-width: 56px; }
+.bday .dbar i { display: block; height: 100%; background: var(--ink); opacity: .55; }
+.bday tbody th a { white-space: nowrap; }
