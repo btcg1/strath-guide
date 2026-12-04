@@ -807,7 +807,7 @@
     if (stay) sb += '<p class="big">' + esc(stay.name) + '</p>';
     sb += '<dl class="facts"><dt>Tonight</dt><dd>' + (x.night ? esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight ZG053 16:55' : 'No bed') + '</dd>' +
       (stay ? '<dt>Toilet</dt><dd>' + (stay.toilet === 'shared' ? 'Shared' : 'Private') + '</dd>' : '') +
-      (w && w.wash ? '<dt>Laundry</dt><dd><b>Tonight:</b> ' + esc(N.facLabel(w.f)) + (w.lastResort ? ' (last resort)' : '') + '</dd>' : '') + '</dl>';
+      (w && w.wash ? '<dt>Laundry</dt><dd><b>Tonight:</b> ' + esc(N.facLabel(w.f)) + (w.lastResort ? ' (last resort)' : w.ownPlan ? ' (your own plan, no laundry known here)' : '') + '</dd>' : '') + '</dl>';
     if (x.plan.luggage) sb += '<p class="small"><b>Luggage:</b> ' + esc(x.plan.luggage) + '</p>';
     if (x.stay && (x.type === 'full' || x.type === 'tokyo' || x.type === 'karuizawa')) {
       var pl = M.plans[x.stay.block], others = (pl && pl.days || []).filter(function (tp) { return !x.plan || tp.id !== x.plan.id; });
@@ -935,7 +935,7 @@
       L.gaps.filter(function (g) { return g.fix; }).map(function (g) { return '<p class="flag warn"><b>' + g.days + '-day gap</b> from ' + N.fmt(g.from) + ' to ' + N.fmt(g.to) + '. ' + esc(g.fix) + '</p>'; }).join('') + '</section>';
     h += '<section class="panel"><div class="cmp-wrap" tabindex="0" role="region" aria-label="Laundry by night"><table class="tbl"><thead><tr><th>Night</th><th>Base</th><th>Laundry</th><th>Plan</th></tr></thead><tbody>' + L.nights.map(function (n) {
       var v = state.wash[n.date] === true ? 'wash' : state.wash[n.date] === false ? 'skip' : 'auto';
-      return '<tr' + (n.wash ? ' style="background:var(--ok-bg)"' : '') + '><td>' + N.fmt(n.date) + '</td><td>' + esc(n.block ? N.name(n.block) : 'none') + '</td><td>' + esc(N.facLabel(n.f)) + (n.note ? '<br><span class="small muted">' + esc(n.note) + '</span>' : '') + '</td><td>' + (n.wash ? '<b>Wash</b>' + (n.lastResort ? ' (last resort)' : '') + ' ' : '') + '<label class="vh" for="w-' + n.date + '">Laundry plan for ' + N.fmt(n.date) + '</label><select id="w-' + n.date + '" data-bind="wash" data-d="' + n.date + '" data-k="w-' + n.date + '"><option value="auto"' + (v === 'auto' ? ' selected' : '') + '>Auto</option><option value="wash"' + (v === 'wash' ? ' selected' : '') + '>Wash</option><option value="skip"' + (v === 'skip' ? ' selected' : '') + '>No wash</option></select></td></tr>';
+      return '<tr' + (n.wash ? ' style="background:var(--ok-bg)"' : '') + '><td>' + N.fmt(n.date) + '</td><td>' + esc(n.block ? N.name(n.block) : 'none') + '</td><td>' + esc(N.facLabel(n.f)) + (n.note ? '<br><span class="small muted">' + esc(n.note) + '</span>' : '') + '</td><td>' + (n.wash ? '<b>Wash</b>' + (n.lastResort ? ' (last resort)' : n.ownPlan ? ' (your own plan)' : '') + ' ' : '') + '<label class="vh" for="w-' + n.date + '">Laundry plan for ' + N.fmt(n.date) + '</label><select id="w-' + n.date + '" data-bind="wash" data-d="' + n.date + '" data-k="w-' + n.date + '"><option value="auto"' + (v === 'auto' ? ' selected' : '') + '>Auto</option><option value="wash"' + (v === 'wash' ? ' selected' : '') + '>Wash</option><option value="skip"' + (v === 'skip' ? ' selected' : '') + '>No wash</option></select></td></tr>';
     }).join('') + '</tbody></table></div></section>';
     return h;
   };

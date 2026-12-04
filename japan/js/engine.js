@@ -257,7 +257,9 @@
       else if (n.f === 'inroom') wash = gap >= 3 || (gap >= 1 && nextUsable(i) - last > 5);
       /* coin: only on the last night that keeps the gap at 5 days or less */
       else if (n.f === 'coin') wash = gap >= 1 && nextUsable(i) - last > 5;
-      n.wash = wash; n.manual = manual != null; n.lastResort = wash && n.f === 'coin';
+      n.wash = wash; n.manual = manual != null;
+      n.lastResort = wash && !n.manual && n.f === 'coin';   /* chosen by the fallback rule, not by Benny */
+      n.ownPlan = wash && n.manual && !facility(n);          /* Benny's own wash on a night with no known laundry */
       if (wash) { washes.push(n); last = i; }
     });
     function gapsOf(idx) {
@@ -270,20 +272,30 @@
     var longest = Math.max.apply(null, gaps.map(function (g) { return g.days; }));
     /* in-room gaps count nights in rooms with a washer, planned wash or not */
     var inroomGaps = gapsOf(nights.filter(function (n) { return n.f === 'inroom'; }).map(function (n) { return n.i; }));
+    function andList(xs) { return xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs[0] || ''; }
+    /* a gap of g days needs ceil(g / 5) - 1 more stops, about one every 5 days */
     inroomGaps.forEach(function (g) {
       if (g.days <= 5) return;
-      var seen = {}, bases = [];
-      nights.slice(g.a, g.b).forEach(function (n) { if (n.block && n.f !== 'inroom' && !seen[n.block]) { seen[n.block] = 1; bases.push(name(n.block).split(',')[0]); } });
+      var need = Math.ceil(g.days / 5) - 1, picks = [], seen = {};
+      for (var k = 1; k <= need; k++) {
+        var n = nights[Math.min(g.a + 5 * k, g.b - 1)];
+        if (n && n.block && !seen[n.block]) { seen[n.block] = 1; picks.push(name(n.block).split(',')[0] + ' (around ' + fmt(n.date) + ')'); }
+      }
       var coin = washes.filter(function (w) { return w.lastResort && w.i >= g.a && w.i < g.b; });
-      g.bases = bases;
-      g.fix = (coin.length ? 'Coin laundry on ' + coin.map(function (w) { return fmt(w.date); }).join(', ') + ' covers it as a last resort. ' : '') +
-        'To meet the rule, choose a hotel with an in-room washer-dryer in ' + (bases.length > 1 ? bases.slice(0, -1).join(', ') + ' or ' + bases[bases.length - 1] : bases[0] || 'this stretch') + '.';
+      g.need = need;
+      g.fix = 'To meet the rule you need at least ' + need + ' more stay' + (need === 1 ? '' : 's') + ' with an in-room washer-dryer in this stretch, about one every 5 days' +
+        (picks.length ? ', for example in ' + andList(picks) : '') + '.' +
+        (coin.length ? ' Until then, coin laundry on ' + andList(coin.map(function (w) { return fmt(w.date); })) + ' keeps the overall wash gap at 5 days or less, as a last resort.' : '');
     });
     var longestInroom = Math.max.apply(null, inroomGaps.map(function (g) { return g.days; }));
     gaps.forEach(function (g) {
       if (g.days <= 5) return;
-      var opts = nights.filter(function (n) { return n.date > g.from && n.date < g.to && facility(n); });
-      g.fix = opts.length ? 'Wash on ' + fmt(opts[Math.floor(opts.length / 2)].date) + ' (' + name(opts[Math.floor(opts.length / 2)].block) + ', ' + facLabel(opts[Math.floor(opts.length / 2)].f) + ').' : 'No hotel in this stretch has a known washer. Choose a hotel with laundry or find a town coin laundry near the hotel.';
+      /* only nights with laundry that are not set to skip */
+      var opts = nights.filter(function (n) { return n.i > g.a && n.i < g.b && facility(n) && state.wash[n.date] !== false; });
+      var need = Math.ceil(g.days / 5) - 1;
+      var pick = opts.filter(function (n) { return n.i <= g.a + 5; }).pop() || opts[0];
+      g.fix = pick ? (need > 1 ? 'Plan at least ' + need + ' washes in this stretch. ' : '') + 'Wash on ' + fmt(pick.date) + ' (' + name(pick.block) + ', ' + facLabel(pick.f) + ').' :
+        'No usable laundry in this stretch (or every laundry night is set to skip). Choose a hotel with laundry or find a town coin laundry near the hotel.';
     });
     return { nights: nights, washes: washes, gaps: gaps, longest: longest, inroomGaps: inroomGaps, longestInroom: longestInroom,
       coinCount: washes.filter(function (w) { return w.f === 'coin'; }).length };
@@ -487,7 +499,7 @@
     line('');
     line('## Laundry');
     line('Rule: a room with its own washer-dryer at most 5 days apart. Hotel coin laundry is a last resort.');
-    line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.lastResort ? ', last resort' : '') + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days. Longest gap between in-room washers ' + r.laundry.longestInroom + ' days.');
+    line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.lastResort ? ', last resort' : '') + (w.ownPlan ? ', your own plan, no laundry known here' : '') + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days. Longest gap between in-room washers ' + r.laundry.longestInroom + ' days.');
     r.laundry.gaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- Gap ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). Fix: ' + g.fix); });
     r.laundry.inroomGaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- No in-room washer ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). ' + g.fix); });
     line('');
