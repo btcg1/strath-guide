@@ -229,7 +229,7 @@ ul.ticks li { margin: 2px 0; }
 .opt { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .24s var(--ease), transform .24s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .opt:hover { box-shadow: 0 12px 28px rgba(30, 28, 25, .10); transform: translateY(-2px); } }
 .opt.inroute { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
-.opt .hit { all: unset; display: block; cursor: pointer; flex: 1; }
+.opt .hit { all: unset; display: flex; flex-direction: column; justify-content: flex-start; cursor: pointer; flex: 1; } /* a stretched button centres its content, so pin it to the top */
 .opt .hit:focus-visible { outline: 3px solid #E07B1E; outline-offset: -3px; }
 .opt .ph { aspect-ratio: 3 / 2; background: var(--paper); overflow: hidden; position: relative; }
 .opt .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
