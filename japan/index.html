@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northbound Japan 2027 route planner (Claude build)</title>
+<meta name="description" content="A choose-your-own-route planner for a 30-night solo trip through Sado and northern Honshu, 18 May to 17 June 2027.">
+<meta name="theme-color" content="#1D4F6E">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/route/s1"><span class="brand-mark" aria-hidden="true">北</span><span><b>Northbound 2027</b><small>Route planner, Claude build</small></span></a>
+  <div id="summary" class="summary" aria-live="polite"></div>
+</header>
+<nav class="tabs" aria-label="Main sections">
+  <a href="#/route" data-tab="route"><span class="ti" aria-hidden="true">◇</span>Route</a>
+  <a href="#/options" data-tab="options"><span class="ti" aria-hidden="true">☆</span>Options</a>
+  <a href="#/itinerary" data-tab="itinerary"><span class="ti" aria-hidden="true">▤</span>Itinerary</a>
+  <a href="#/discover" data-tab="discover"><span class="ti" aria-hidden="true">⌕</span>Discover</a>
+  <a href="#/research" data-tab="research"><span class="ti" aria-hidden="true">§</span>Research</a>
+</nav>
+<main id="main" tabindex="-1"><p class="loading">Loading the planner.</p></main>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="loading">This planner needs JavaScript. The research is also in the Markdown export.</p></noscript>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="data/research.js" defer></script>
+<script src="js/model.js" defer></script>
+<script src="js/engine.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

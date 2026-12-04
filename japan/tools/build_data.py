@@ -1,0 +1,54 @@
+"""Merge private research JSON into the public data file.
+
+Usage: python3 tools/build_data.py <research dir> <centres.json>
+Writes data/research.js. Research files themselves stay out of the repo.
+"""
+import glob, json, os, re, sys
+
+KEEP_PLACE = ("id name ja block alsoBlocks town types fit isNew lat lng coordSource address mapsQuery mapsKind hours closed "
+              "fee feeYen time access effort special photoTip order backup hotel status sources notes").split()
+PRIVATE = re.compile(r"passport|booking ref|reservation number|passenger name", re.I)
+
+
+def main(rdir, centres_path):
+    places, legs, sources, notes = {}, {}, {}, []
+    for f in sorted(glob.glob(os.path.join(rdir, "out", "*.json"))):
+        d = json.load(open(f, encoding="utf-8"))
+        if "places" not in d:
+            continue
+        for s in d["sources"]:
+            sources.setdefault(s["id"], s)
+        for p in d["places"]:
+            p = {k: p[k] for k in KEEP_PLACE if k in p}
+            old = places.get(p["id"])
+            if old:  # same venue from two regions: keep the richer record, join sources and blocks
+                keep, other = (old, p) if len(json.dumps(old)) >= len(json.dumps(p)) else (p, old)
+                keep["sources"] = sorted(set(keep["sources"]) | set(other["sources"]))
+                also = set(keep.get("alsoBlocks") or []) | set(other.get("alsoBlocks") or []) | {other["block"]}
+                also.discard(keep["block"])
+                if also:
+                    keep["alsoBlocks"] = sorted(also)
+                if "approx" in keep["coordSource"].lower() and "approx" not in other["coordSource"].lower():
+                    keep["lat"], keep["lng"], keep["coordSource"] = other["lat"], other["lng"], other["coordSource"]
+                p = keep
+            places[p["id"]] = p
+        for l in d["legs"]:
+            legs[l["id"]] = l
+        notes += d["notes"]
+    photos = {p["id"]: p for p in json.load(open(os.path.join(rdir, "out", "photos.json"), encoding="utf-8"))["photos"]}
+    centres = json.load(open(centres_path, encoding="utf-8"))
+    out = {"built": "2026-12-04", "places": list(places.values()), "legs": list(legs.values()),
+           "sources": list(sources.values()), "notes": notes, "photos": photos, "centres": centres}
+    text = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    hits = PRIVATE.findall(text)
+    if hits:
+        sys.exit(f"Private terms found, not writing: {set(hits)}")
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(here, "data", "research.js"), "w", encoding="utf-8") as fh:
+        fh.write("/* Built by tools/build_data.py from the research files. Do not edit by hand. */\n")
+        fh.write("window.NB_RESEARCH=" + text + ";\n")
+    print(f"{len(places)} places, {len(legs)} legs, {len(sources)} sources, {len(notes)} notes, {len(photos)} photos, {len(centres)} centres")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
