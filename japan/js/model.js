@@ -28,7 +28,7 @@
     blocks: {
       sawara: { name: 'Sawara', ja: '佐原', region: 'chiba', stay: { place: 'sawara-routeinn', name: 'Hotel Route-Inn Katori Sawara Ekimae', room: 'Single', washer: 'coin', rateYen: 9000, rateStatus: 'dated', rateNote: 'Compendium reference rate, 2 Dec 2026. Recheck for 18 May.' } },
       soga: { name: 'Soga, West Chiba', ja: '蘇我', region: 'chiba', flexible: true, stay: { place: 'soga-dormy', name: 'Dormy Inn Chiba City Soga', room: 'Residential Double (レジデンシャルダブル)', washer: 'inroom', washNote: 'In-room washer-dryer in this room category', rateYen: 11000, rateStatus: 'dated', rateNote: 'Compendium reference rate, 2 Dec 2026.' } },
-      choshi: { name: 'Choshi', ja: '銚子', region: 'chiba', stay: { name: 'Choshi station hotel (not chosen)', washer: 'unknown', rateYen: 9000, rateStatus: J, rateNote: 'Compendium rough figure. No hotel checked yet.' } },
+      choshi: { name: 'Choshi', ja: '銚子', region: 'chiba', stay: { place: 'choshi-sunrise', name: 'Hotel Sunrise Choshi', room: 'Single, 20 m2 with a semi-double bed', washer: 'coin', washNote: 'Paid coin laundry per hotel listings. Not checked.', rateYen: 9000, rateStatus: J, rateNote: 'Compendium rough figure for a Choshi station hotel. Sunrise rate not checked.' } },
       mito: { name: 'Mito', ja: '水戸', region: 'chiba', stay: { place: 'mito-toyoko', name: 'Toyoko Inn Mito Ekiminami-guchi', room: 'Single', washer: 'coin', rateYen: 8500, rateStatus: J, rateNote: 'Estimate. Toyoko member rate not checked.' } },
       kiryu: { name: 'Kiryu', ja: '桐生', region: 'chiba', stay: { place: 'kiryu-toyoko', name: 'Toyoko Inn Kiryu Ekiminami-guchi', room: 'Single', washer: 'coin', rateYen: 8190, rateStatus: 'dated', rateNote: 'Research quote, 4 Dec 2026.' } },
       aizu: { name: 'Aizuwakamatsu', ja: '会津若松', region: 'niigata', stay: { place: 'aizu-toyoko', name: 'Toyoko Inn Aizuwakamatsu Ekimae', room: 'Single', washer: 'coin', rateYen: 8000, rateStatus: J, rateNote: 'Estimate.' } },
@@ -58,40 +58,48 @@
     stages: [
       {
         id: 's1', n: 1, title: 'Chiba opening', ja: '千葉', romaji: 'Chiba', region: 'chiba',
-        intro: 'Land at Narita, sleep in Sawara, then pick a direction for two more Kanto nights.',
+        intro: 'Land at Narita and see Sawara, then pick where to spend the first Kanto nights.',
         options: [
-          { id: 'west', label: 'West Chiba', ja: '西千葉', rec: true, blocks: [['sawara', 1], ['soga', 2]], photo: 'chiba-central-library',
+          { id: 'choshi2', label: 'Sawara walk, then Choshi 2 nights', ja: '佐原・銚子', rec: true, blocks: [['choshi', 2]], photo: 'choshi-tokawa',
+            verdict: 'See Sawara with the case in a station locker, then two nights at Hotel Sunrise Choshi. Frees a night for Hirosaki, so Takayama Inari and Tatehana both fit.',
+            gains: ['Sawara canal and the Ino Tadataka museum on arrival day', 'Choshi Dentetsu ride to Tokawa\'s fishing lanes', 'Inubosaki lighthouse and Byobugaura cliffs', 'Yamasa soy sauce factory tour on Wed 19 May', 'A second Hirosaki night for Takayama Inari and the Tachineputa museum', 'A slow second night after the overnight flight'],
+            loses: ['Otaka\'s concrete library and culture hall', 'The suspended monorail', 'The Soga in-room washer, so wash 1 is coin laundry', 'A night in Sawara'],
+            bestIf: 'you want sea air, an easy start and every northern priority.',
+            cost: 'About the same. Rail to Takada about ¥2,900 more than from Soga (estimate). Sunrise room rate not checked.', time: 'About 1 h more to Takada than from Soga', moves: 1,
+            weak: 'Arrival day with the case. The large Sawara Station lockers take IC card only. Choshi to Takada with the Karuizawa stop is about 8 h.',
+            later: 'Dates from Takada to Hirosaki move a day earlier. Odate check-in is Mon 31 May, when the Akita dog room is closed, so the dogs move to Wed 2 Jun.' },
+          { id: 'west', label: 'West Chiba', ja: '西千葉', blocks: [['sawara', 1], ['soga', 2]], balance: [['hirosaki', -1]], photo: 'chiba-central-library',
             verdict: 'Concrete civic buildings, the hanging monorail and an early in-room wash. The easiest start for the Shinkansen north.',
             gains: ['Sachio Otaka\'s Chiba Prefectural Central Library and Culture Hall', 'Chiba Urban Monorail, a suspended line over the streets', 'Sakura City Hall and museum on the way from Sawara', 'Former Kemigawa Wireless Station from public ground', 'Dormy Inn Soga room with an in-room washer-dryer, wash 1'],
             loses: ['Tokawa fishing lanes and Choshi Dentetsu', 'A return visit to Oarai'],
             bestIf: 'you want architecture and a clean-clothes reset before Sado.',
             cost: 'Baseline', time: 'Baseline. Soga to Tokyo Station is under an hour.', moves: 2,
             weak: 'Nothing fragile. Kemigawa Wireless Station is an exterior view only.',
-            later: 'Shortest run to the Hokuriku Shinkansen for Takada. Wash 1 lands on day 3.' },
-          { id: 'east', label: 'East to Choshi', ja: '銚子', blocks: [['sawara', 1], ['choshi', 2]], photo: 'choshi-tokawa',
+            later: 'Shortest run to the Hokuriku Shinkansen for Takada. Wash 1 lands on day 3. Adds a night, so the planner takes one from Hirosaki and Takayama Inari drops out.' },
+          { id: 'east', label: 'Sawara night, then Choshi', ja: '銚子', blocks: [['sawara', 1], ['choshi', 2]], balance: [['hirosaki', -1]], photo: 'choshi-tokawa',
             verdict: 'A working harbour, a tiny old railway and cliff walks. Farther from the Shinkansen.',
             gains: ['Choshi Dentetsu ride to Tokawa\'s fishing lanes', 'Inubosaki lighthouse and Byobugaura cliffs', 'Yamasa soy sauce factory tour (closed Sundays)'],
             loses: ['Otaka\'s concrete library and culture hall', 'The Soga in-room washer, so wash 1 becomes coin laundry or waits', 'The suspended monorail'],
             bestIf: 'you want sea air and an old local line more than buildings.',
             cost: 'Rooms similar. About ¥2,500 more rail to Takada (estimate).', time: 'About 1 h more to Takada', moves: 2,
             weak: 'Choshi Port Tower is closed. Higeta factory tours are suspended. Check 2027 Choshi Dentetsu times.',
-            later: 'Longer day to Takada. No hotel chosen yet, so the first wash is unplanned until you pick one.' },
-          { id: 'north', label: 'North to Mito', ja: '水戸', blocks: [['sawara', 1], ['mito', 2]], photo: 'mito-art-tower',
+            later: 'Longer day to Takada. Adds a Sawara night, so the planner takes one from Hirosaki.' },
+          { id: 'north', label: 'North to Mito', ja: '水戸', blocks: [['sawara', 1], ['mito', 2]], balance: [['hirosaki', -1]], photo: 'mito-art-tower',
             verdict: 'Art Tower Mito, Nakaminato fish market and a look back at Oarai.',
             gains: ['Art Tower Mito by Arata Isozaki', 'Nakaminato fish market', 'Oarai Isosaki sea torii, to compare with your memory of Oarai'],
             loses: ['Chiba civic architecture and the monorail', 'The Soga washer', 'Something new, since you have been to Oarai'],
             bestIf: 'you want to compare Oarai now with your last visit.',
             cost: 'About ¥1,500 more rail (estimate). Toyoko member rate may help.', time: 'Sawara to Mito is a slow two-line trip', moves: 2,
             weak: 'Art Tower Mito is closed on Mondays. Sawara to Mito connections are thin.',
-            later: 'Mito also links north to Aizu if you pick the Aizu gateway.' },
+            later: 'Mito also links north to Aizu if you pick the Aizu gateway. Adds a night, taken from Hirosaki.' },
           { id: 'kiryu', label: 'Kiryu detour test', ja: '桐生', conditional: true, blocks: [['sawara', 1], ['mito', 1], ['kiryu', 2]], photo: 'ashio-mine',
             verdict: 'Textile sawtooth sheds and the Ashio copper mine. Only coherent if the Watarase trains suit your dates.',
             gains: ['Kiryu sawtooth-roof weaving sheds', 'Ashio Copper Mine tour by mine cart', 'Watarase Keikoku line through the valley'],
             loses: ['A gentle start, since this is three hotels in four nights', 'The Soga washer', 'One night in a later stage'],
             bestIf: 'industrial heritage matters more to you than an easy first week.',
-            cost: 'One extra hotel move. Rail similar.', time: 'Mito to Kiryu is half a day', moves: 3, balance: [['niigata', -1]],
+            cost: 'One extra hotel move. Rail similar.', time: 'Mito to Kiryu is half a day', moves: 3, balance: [['niigata', -1], ['hirosaki', -1]],
             weak: 'The Watarase Keikoku Torokko runs mostly on weekends. Your Kiryu days fall on weekdays in this draft. Regular trains run, check 2027 times.',
-            later: 'Adds a night. The planner suggests taking it from Niigata.' }
+            later: 'Adds two nights. The planner suggests taking them from Niigata and Hirosaki.' }
         ]
       },
       {
@@ -192,7 +200,7 @@
             bestIf: 'you want the best mix of food, architecture and washers.',
             cost: 'Baseline', time: 'Baseline', moves: 3,
             weak: 'Akita to Odate the next morning arrives after the 10:00 Kosaka bus, so the railbike needs a full Odate day.',
-            later: 'Odate check-in is Tue 1 Jun. With the draft Stage 6 (three Odate nights) the railbike day is Thu 3 Jun, when Kosaka Rail Park is open.' },
+            later: 'With the Choshi start, Odate check-in is Mon 31 May and the railbike day is Tue 1 Jun, when Kosaka Rail Park is open.' },
           { id: 'ricetowns', label: 'More Niigata, skip Akita', ja: '新潟・酒田', blocks: [['niigata', 3], ['sakata', 2]], photo: 'niigata-ninjo-yokocho',
             verdict: 'Three Niigata nights for rice towns and Niitsu rail heritage. Akita City is skipped.',
             gains: ['Niitsu Railway Museum and the Sekiyu no Sekai-kan oil field museum', 'More Niigata rice and market meals'], loses: ['Akita museum and market', 'The Akita in-room washer'],
@@ -206,14 +214,14 @@
             bestIf: 'Tsuruoka\'s buildings are the reason you come north.',
             cost: 'Similar', time: 'Similar', moves: 3,
             weak: 'No Tsuruoka hotel researched yet.',
-            later: 'Same Odate dates as the draft (check-in Tue 1 Jun).' },
+            later: 'Same Odate dates as the draft (check-in Mon 31 May).' },
           { id: 'akitabase', label: 'Akita base', ja: '秋田', blocks: [['niigata', 2], ['sakata', 1], ['akita', 2]], photo: 'akita-market',
             verdict: 'One Sakata night, two in Akita. A full Akita day for Kakunodate or the port. Odate dates do not change.',
             gains: ['Kakunodate samurai street as a day out', 'Akita port and Tsuchizaki without hurry'], loses: ['The Tsuruoka day from Sakata'],
             bestIf: 'Akita and Kakunodate matter more than Tsuruoka.',
             cost: 'About ¥1,000 more for the Akita room', time: 'Same', moves: 3,
             weak: 'Sakata becomes a one-night stop.',
-            later: 'Same Odate dates as the draft (check-in Tue 1 Jun).' }
+            later: 'Same Odate dates as the draft (check-in Mon 31 May).' }
         ]
       },
       {
@@ -245,33 +253,27 @@
         id: 's6', n: 6, title: 'Northern arc', ja: '津軽・八戸', romaji: 'Tsugaru, Hachinohe', region: 'north',
         intro: 'Mining towns, Maekawa buildings, Sunday markets and the gorge boat.',
         options: [
-          { id: 'rec', label: 'Odate 3, Hirosaki 1, Hachinohe 3, Ichinoseki 2', ja: '大館・弘前・八戸・一ノ関', rec: true, blocks: [['odate', 3], ['hirosaki', 1], ['hachinohe', 3], ['ichinoseki', 2]], photo: 'kosaka-mine-office',
-            verdict: 'Three Odate nights so the railbike gets an open Thursday. One Hirosaki night, three in Hachinohe so the Tatehana market still falls on your Sunday.',
-            gains: ['Railbike and the Kosaka mine buildings on Thu 3 Jun', 'Akita dogs in Odate and a spare Jukai Dome day', 'Maekawa buildings walk in Hirosaki', 'Tatehana Sunday market and Kabushima', 'A rain-proof Hachinohe town day', 'Morioka wanko soba on the way to Ichinoseki', 'Geibikei boat'],
-            loses: ['Takayama Inari and the Tachineputa museum', 'A small-rail day in Tsugaru', 'Hiraizumi or Yamadera'],
-            bestIf: 'you want the railbike and Tatehana both safe.',
+          { id: 'rec', label: 'Odate 3, Hirosaki 2, Hachinohe 3, Ichinoseki 2', ja: '大館・弘前・八戸・一ノ関', rec: true, blocks: [['odate', 3], ['hirosaki', 2], ['hachinohe', 3], ['ichinoseki', 2]], photo: 'kosaka-mine-office',
+            verdict: 'Three Odate nights for the railbike on an open day, two in Hirosaki for Takayama Inari, three in Hachinohe so the Tatehana market falls on your Sunday.',
+            gains: ['Railbike and the Kosaka mine buildings on Tue 1 Jun', 'Akita dogs and the Jukai Dome on Wed 2 Jun', 'Maekawa buildings walk in Hirosaki', 'Takayama Inari and the Tachineputa museum on Fri 4 Jun', 'Tatehana Sunday market and Kabushima', 'A rain-proof Hachinohe town day', 'Morioka wanko soba on the way to Ichinoseki', 'Geibikei boat'],
+            loses: ['A small-rail day in Tsugaru', 'Hiraizumi or Yamadera'],
+            bestIf: 'you want every strong preference in one pass.',
             cost: 'Baseline', time: 'Baseline', moves: 4,
-            weak: 'Hirosaki is one night, so the Takayama Inari day does not fit.',
-            later: 'Hachinohe check-in Sat 5 Jun keeps Tatehana on Sun 6 Jun. Morioka falls on Tue 8 Jun, when Azumaya Ekimae is closed, so the plan uses Azumaya Honten.' },
-          { id: 'hiro2', label: 'Two Hirosaki nights', ja: '弘前2泊', blocks: [['odate', 3], ['hirosaki', 2], ['hachinohe', 2], ['ichinoseki', 2]], photo: 'takayama-inari',
-            verdict: 'Keeps the Takayama Inari day in Hirosaki. Hachinohe check-in moves to Sunday, so you miss the Tatehana market.',
-            gains: ['Takayama Inari and the Tachineputa museum', 'Railbike and the Kosaka mine buildings', 'Kabushima and a Hachinohe town day'],
-            loses: ['Tatehana Sunday market'],
-            bestIf: 'the red torii tunnel beats the Sunday market.', cost: 'Similar', time: 'Similar', moves: 4,
-            weak: 'Tatehana ends at about 8:30, before you can arrive from Hirosaki.', later: 'Same dates from Ichinoseki on.' },
-          { id: 'ichi3', label: 'Three Ichinoseki nights', ja: '一ノ関3泊', blocks: [['odate', 3], ['hirosaki', 1], ['hachinohe', 2], ['ichinoseki', 3]], photo: 'hiraizumi-chusonji',
+            weak: 'The Takayama Inari bus pattern (09:45 out, 16:07 back) with a 3.3 km walk each way.',
+            later: 'Needs the Choshi start in Stage 1 for the spare night. Hachinohe check-in Sat 5 Jun keeps Tatehana on Sun 6 Jun. Morioka falls on Tue 8 Jun, when Azumaya Ekimae is closed, so the plan uses Azumaya Honten.' },
+          { id: 'ichi3', label: 'Three Ichinoseki nights', ja: '一ノ関3泊', blocks: [['odate', 3], ['hirosaki', 2], ['hachinohe', 2], ['ichinoseki', 3]], photo: 'hiraizumi-chusonji',
             verdict: 'Adds Hiraizumi or Yamadera from Ichinoseki. Hachinohe keeps its Sunday but loses the town day.',
-            gains: ['Hiraizumi Chusonji or a Yamadera day', 'Tatehana Sunday market still on Sun 6 Jun', 'Morioka on a Monday, so Azumaya Ekimae is open'], loses: ['The Hachinohe town day', 'Takayama Inari and the Tachineputa museum'],
+            gains: ['Hiraizumi Chusonji or a Yamadera day', 'Tatehana Sunday market still on Sun 6 Jun', 'Morioka on a Monday, so Azumaya Ekimae is open'], loses: ['The Hachinohe town day'],
             bestIf: 'temples and a slow day matter more than a second coast day.', cost: 'Similar', time: 'Similar', moves: 4,
-            weak: 'None beyond the one Hirosaki night.', later: 'Same dates from Yaizu on.' },
-          { id: 'tsugaru', label: 'More Tsugaru', ja: '津軽', blocks: [['odate', 1], ['hirosaki', 3], ['hachinohe', 3], ['ichinoseki', 2]], photo: 'kuroishi-komise',
-            verdict: 'One Odate night, three in Hirosaki for Takayama Inari, Kuroishi and the Owani Line. Hachinohe keeps its Sunday.',
-            gains: ['Takayama Inari and the Tachineputa museum', 'Kuroishi Komise and the Owani Line before it closes in 2028', 'Tsugaru Railway and Kizukuri station', 'Tatehana Sunday market'], loses: ['A full Kosaka day. The railbike has to fit the arrival day.'],
-            bestIf: 'small railways and old shop streets beat the mining town.', cost: 'Similar', time: 'Similar', moves: 4,
-            weak: 'The railbike on arrival day does not work from Akita by the morning train.', later: 'Same dates after Hachinohe.' },
-          { id: 'skipodate', label: 'Skip Odate', ja: '弘前', blocks: [['hirosaki', 3], ['hachinohe', 3], ['ichinoseki', 3]], photo: 'akita-inu-no-sato',
+            weak: 'None beyond the draft.', later: 'Same dates from Yaizu on.' },
+          { id: 'tsugaru', label: 'More Tsugaru', ja: '津軽', blocks: [['odate', 2], ['hirosaki', 3], ['hachinohe', 3], ['ichinoseki', 2]], photo: 'kuroishi-komise',
+            verdict: 'Two Odate nights, three in Hirosaki for Kuroishi and the Owani Line as well as Takayama Inari.',
+            gains: ['Kuroishi Komise and the Owani Line before it closes in 2028', 'Takayama Inari and the Tachineputa museum', 'Tatehana Sunday market'], loses: ['The Akita dogs, since the only full Odate day is the railbike day', 'The Jukai Dome spare day'],
+            bestIf: 'small railways and old shop streets beat a slow Odate day.', cost: 'Similar', time: 'Similar', moves: 4,
+            weak: 'Odate check-in falls on a Monday, when the dog room is closed.', later: 'Same dates from Hachinohe on.' },
+          { id: 'skipodate', label: 'Skip Odate', ja: '弘前', blocks: [['hirosaki', 4], ['hachinohe', 3], ['ichinoseki', 3]], photo: 'akita-inu-no-sato',
             verdict: 'Fewer moves. Loses Kosaka, the railbike and the Akita dogs.',
-            gains: ['One less hotel', 'Three nights each in Hirosaki, Hachinohe and Ichinoseki'], loses: ['Kosaka mine town and Rail Park', 'Railbike', 'Akita dogs, a strong preference'],
+            gains: ['One less hotel', 'Four Hirosaki nights for every Tsugaru day trip', 'Three nights each in Hachinohe and Ichinoseki'], loses: ['Kosaka mine town and Rail Park', 'Railbike', 'Akita dogs, a strong preference'],
             bestIf: 'you are tired of moving by now.', cost: 'Slightly cheaper', time: 'Shorter', moves: 3,
             weak: 'None.', later: 'Akita or Sakata to Hirosaki is a long ride.' }
         ]
@@ -283,7 +285,7 @@
           { id: 'rec', label: 'Yaizu 2, Hatoya Saturday, Tokyo 4', ja: '焼津・伊東・東京', rec: true, blocks: [['yaizu', 2], ['ito', 1], ['tokyo', 4]],
             verdict: 'A full Yaizu port day, Hatoya on Saturday, three full Tokyo days.',
             gains: ['Ogawa port morning and the tataki lunch', 'Rairaitei Fujieda dinner (closed Tuesdays)', 'Hatoya on Saturday', 'Three full Tokyo days, 14 to 16 June'],
-            loses: ['A fourth Tokyo day (it pays for the third Odate night)', 'Chagu Chagu Umakko on Sat 12 June'],
+            loses: ['A fourth full Tokyo day', 'Chagu Chagu Umakko on Sat 12 June'],
             bestIf: 'you want every food priority and a Tokyo finish of three full days.',
             cost: 'Baseline. Hatoya showed the same solo price on Friday and Saturday (Jan 2027 calendar).', time: 'Baseline', moves: 3,
             weak: 'Ichinoseki to Yaizu is a long day through Tokyo.',
@@ -320,7 +322,13 @@
       },
       choshi: {
         arrive: { title: 'Sawara to Choshi, Choshi Dentetsu', places: ['choshi-dentetsu', 'choshi-tokawa'], walk: 'about 5 km', pace: 'medium', note: 'Short train from Sawara. Ride to Tokawa in the afternoon light.' },
-        days: [{ id: 'choshi-coast', title: 'Inubosaki, cliffs and Yamasa', places: ['choshi-inubosaki', 'choshi-byobugaura', 'choshi-yamasa', 'tone-barrage'], walk: 'about 9 km', pace: 'full', leg: 'day-choshi', avoid: [0], note: 'Yamasa tours are closed Sundays.' }]
+        arriveFrom: {
+          narita: { title: 'Sawara canal walk, then Choshi', places: ['narita-t1', 'sawara-station', 'sawara-koboriya', 'sawara-ono-canal', 'sawara-ino-museum', 'sawara-ino-house', 'sawara-mitsubishikan'], walk: 'about 4 km', pace: 'medium',
+            note: 'Land 08:55. Allow 1 h for immigration and bags. Narita to Sawara about 75 min. Lunch of kelp soba at Koboriya (closed Wednesdays). Walk the canal until about 15:30, then Sawara to Choshi about 55 min. Hotel Sunrise Choshi is 5 min on foot from Choshi Station. If you still have energy, ride Choshi Dentetsu to Tokawa for the evening light.',
+            luggage: 'Case in a large multi eCube locker at JR Sawara Station, outside the gate by the ticket machines. IC card (Suica), QR or credit card only. Backup: the tourist information center counter until 16:30, cash. Both from a third-party page (Aug 2026).' }
+        },
+        days: [{ id: 'choshi-coast', title: 'Yamasa, Choshi Dentetsu, Inubosaki and Tokawa', places: ['choshi-yamasa', 'choshi-dentetsu', 'choshi-inubosaki', 'choshi-byobugaura', 'choshi-tokawa'], walk: 'about 9 km', pace: 'full', leg: 'day-choshi', avoid: [0], note: 'Yamasa tours start from 9:00 and are closed Sundays. Then ride Choshi Dentetsu out to Inubo and Tokawa. Optional sunrise at Inubosaki: about 4:29 (computed estimate). The cape is about 5 km from the hotel and the first train is likely too late (not checked), so book a taxi the night before. Wash 1 tonight at the hotel coin laundry.' }],
+        leave: [{ title: 'Forward the main case', note: 'Yamato from the hotel to the first hotel after Sado. Ask both hotels first.' }]
       },
       mito: {
         arrive: { title: 'Sawara to Mito, Art Tower', places: ['mito-art-tower'], walk: 'about 3 km', pace: 'medium', note: 'Art Tower Mito is closed Mondays.' },
@@ -383,7 +391,7 @@
         days: [
           { id: 'odate-kosaka', title: 'Railbike, then Kosaka mine town', places: ['odate-railbike', 'kosaka-rail-park', 'kosaka-mine-office', 'kosaka-korakukan'], walk: 'about 5 km', pace: 'full', leg: 'odate-railbike-kosaka-day',
             avoid: [3], note: 'Bus 7:40, ride 9:00, bus 10:22 to Kosaka, last bus back 17:44 (2026). Kosaka Rail Park is closed Wednesdays. Avoid the last Wednesday of a month for the railbike.' },
-          { id: 'odate-dome', title: 'Jukai Dome and a slow Odate day', places: ['odate-jukai-dome'], walk: 'about 4 km', pace: 'gentle', note: 'Spare day. If rain is forecast for the railbike day, swap the two plans. Dome hours not checked.' }
+          { id: 'odate-dome', title: 'Akita dogs, Jukai Dome and a slow Odate day', places: ['akita-inu-no-sato', 'odate-jukai-dome'], walk: 'about 4 km', pace: 'gentle', note: 'Spare day. The dog room is closed Mondays, so see the dogs today if you arrived on a Monday. If rain is forecast for the railbike day, swap the two plans. Dome hours not checked.' }
         ]
       },
       hirosaki: {
@@ -439,6 +447,7 @@
     transfers: {
       'narita>sawara': { leg: 'narita-sawara', mode: 'rail', min: 75, yen: 900, jr: true },
       'sawara>soga': { leg: 'sawara-soga', mode: 'rail', min: 110, yen: 1500, jr: true },
+      'narita>choshi': { mode: 'rail', min: 130, yen: 1580, jr: true, note: 'Narita to Sawara (about 75 min, ¥900) then Sawara to Choshi (about 55 min, ¥680), with the Sawara walk between. Sum of two planning figures.' },
       'sawara>choshi': { leg: 'sawara-choshi', mode: 'rail', min: 55, yen: 680, jr: true },
       'sawara>mito': { leg: 'sawara-mito', mode: 'rail', min: 130, yen: 2200, jr: false },
       'mito>kiryu': { leg: 'mito-kiryu', mode: 'rail', min: 240, yen: 3500, jr: true },
@@ -504,6 +513,7 @@
 
     /* Places named in each option's gain and give-up bullets, in bullet order. Used for photos and links. */
     refs: {
+      's1.choshi2': { g: [['sawara-ono-canal', 'sawara-ino-museum', 'sawara-station'], ['choshi-dentetsu', 'choshi-tokawa'], ['choshi-inubosaki', 'choshi-byobugaura'], ['choshi-yamasa'], ['takayama-inari', 'goshogawara-tachineputa'], ['choshi-sunrise']], l: [['chiba-central-library', 'chiba-bunka-kaikan'], ['chiba-monorail'], ['soga-dormy'], ['sawara-routeinn']] },
       's1.west': { g: [['chiba-central-library', 'chiba-bunka-kaikan'], ['chiba-monorail'], ['sakura-city-hall', 'sakura-museum'], ['kemigawa-wireless'], ['soga-dormy']], l: [['choshi-tokawa', 'choshi-dentetsu'], ['oarai-isosaki']] },
       's1.east': { g: [['choshi-dentetsu', 'choshi-tokawa'], ['choshi-inubosaki', 'choshi-byobugaura'], ['choshi-yamasa']], l: [['chiba-central-library', 'chiba-bunka-kaikan'], ['soga-dormy'], ['chiba-monorail']] },
       's1.north': { g: [['mito-art-tower'], ['nakaminato-market'], ['oarai-isosaki']], l: [['chiba-central-library', 'chiba-monorail'], ['soga-dormy'], []] },
@@ -525,11 +535,10 @@
       's5.tsurunoyu': { g: [['tsurunoyu'], []], l: [[], []] },
       's5.owani': { g: [['owani-onsen'], ['hirosaki-owani-line']], l: [[]] },
       's5.osawa': { g: [['osawa-onsen']], l: [[]] },
-      's6.rec': { g: [['odate-railbike', 'kosaka-mine-office', 'kosaka-korakukan', 'kosaka-rail-park'], ['akita-inu-no-sato', 'odate-jukai-dome'], ['hirosaki-city-hall', 'hirosaki-civic-hall'], ['hachinohe-tatehana', 'hachinohe-kabushima'], ['hachinohe-hacchi', 'hachinohe-art-museum'], ['morioka-azumaya-honten'], ['geibikei']], l: [['takayama-inari', 'goshogawara-tachineputa'], ['tsugaru-railway', 'kizukuri-station'], ['hiraizumi-chusonji', 'yamadera']] },
-      's6.hiro2': { g: [['takayama-inari', 'goshogawara-tachineputa'], ['odate-railbike', 'kosaka-mine-office'], ['hachinohe-kabushima', 'hachinohe-hacchi']], l: [['hachinohe-tatehana']] },
-      's6.ichi3': { g: [['hiraizumi-chusonji', 'yamadera'], ['hachinohe-tatehana'], ['morioka-azumaya-ekimae']], l: [['hachinohe-hacchi', 'hachinohe-art-museum'], ['takayama-inari', 'goshogawara-tachineputa']] },
-      's6.tsugaru': { g: [['takayama-inari', 'goshogawara-tachineputa'], ['kuroishi-komise', 'hirosaki-owani-line'], ['tsugaru-railway', 'kizukuri-station'], ['hachinohe-tatehana']], l: [['kosaka-mine-office', 'odate-railbike']] },
-      's6.skipodate': { g: [[], []], l: [['kosaka-mine-office', 'kosaka-rail-park', 'kosaka-korakukan'], ['odate-railbike'], ['akita-inu-no-sato']] },
+      's6.rec': { g: [['odate-railbike', 'kosaka-mine-office', 'kosaka-korakukan', 'kosaka-rail-park'], ['akita-inu-no-sato', 'odate-jukai-dome'], ['hirosaki-city-hall', 'hirosaki-civic-hall'], ['takayama-inari', 'goshogawara-tachineputa'], ['hachinohe-tatehana', 'hachinohe-kabushima'], ['hachinohe-hacchi', 'hachinohe-art-museum'], ['morioka-azumaya-honten'], ['geibikei']], l: [['tsugaru-railway', 'kizukuri-station'], ['hiraizumi-chusonji', 'yamadera']] },
+      's6.ichi3': { g: [['hiraizumi-chusonji', 'yamadera'], ['hachinohe-tatehana'], ['morioka-azumaya-ekimae']], l: [['hachinohe-hacchi', 'hachinohe-art-museum']] },
+      's6.tsugaru': { g: [['kuroishi-komise', 'hirosaki-owani-line'], ['takayama-inari', 'goshogawara-tachineputa'], ['hachinohe-tatehana']], l: [['akita-inu-no-sato'], ['odate-jukai-dome']] },
+      's6.skipodate': { g: [[], ['kuroishi-komise', 'tsugaru-railway'], []], l: [['kosaka-mine-office', 'kosaka-rail-park', 'kosaka-korakukan'], ['odate-railbike'], ['akita-inu-no-sato']] },
       's7.rec': { g: [['ogawa-port', 'yaizu-nagisa'], ['fujieda-rairaitei'], ['ito-hatoya'], []], l: [[], ['morioka-chagu-chagu']] },
       's7.tokyo5': { g: [[], ['hachinohe-tatehana']], l: [['hachinohe-hacchi', 'hachinohe-art-museum']] },
       's7.shortyaizu': { g: [[]], l: [['ogawa-port', 'yaizu-port'], ['yaizu-nagisa']] }
@@ -546,7 +555,7 @@
       { id: 'jp-none', panelOnly: true, level: 'ok', when: '18 May to 17 Jun', title: 'No Japanese public holidays on your trip', body: 'Japan has no national holiday between 6 May and 18 July 2027. Golden Week (29 Apr, then 3 to 5 May) ends 13 days before you land. The next one is Marine Day, Mon 19 Jul.', status: 'pub2027', sources: ['src-cao-holidays-2027', 'src-ntv-holidays-2027'] },
       { id: 'jp-school', panelOnly: true, level: 'info', when: 'Whole trip', title: 'Japanese schools are in term', body: 'Japanese summer holidays start in late July, so there are no school holiday crowds. May and June is school trip season, so expect student groups at famous sights and museums on weekdays.', status: J },
       { id: 'sg-haji', from: '2027-05-18', to: '2027-05-18', level: 'info', when: 'Mon 17 May (night you fly)', title: 'Singapore long weekend ends as you fly', body: 'Hari Raya Haji is Mon 17 May, so Sat 15 to Mon 17 May is a Singapore long weekend. Your 00:45 flight leaves the night it ends. Changi may be busy with people coming home (judgement). Flights are paid, so this only affects queues.', status: 'pub2027', sources: ['src-mom-ph-2027'] },
-      { id: 'sg-vesak', from: '2027-05-20', to: '2027-05-20', level: 'info', when: 'Thu 20 May', title: 'Vesak Day in Singapore', body: 'Singapore public holiday. With Hari Raya Haji on Mon 17 May, taking 3 days off gives a 9-day break from 15 to 23 May, so a few more Singapore travellers in Japan this week (judgement). Little effect on Chiba and Sado.', short: 'Vesak Day in Singapore.', status: 'pub2027', sources: ['src-mom-ph-2027'] },
+      { id: 'sg-vesak', from: '2027-05-20', to: '2027-05-20', level: 'info', when: 'Thu 20 May', title: 'Vesak Day in Singapore', body: 'Singapore public holiday. With Hari Raya Haji on Mon 17 May, taking 3 days off gives a 9-day break from 15 to 23 May, so a few more Singapore travellers in Japan this week (judgement). Little effect on your route.', short: 'Vesak Day in Singapore.', status: 'pub2027', sources: ['src-mom-ph-2027'] },
       { id: 'sg-school', from: '2027-05-29', to: '2027-06-27', level: 'warn', when: 'Sat 29 May to Sun 27 Jun', title: 'Singapore school holidays start', body: 'MOE primary and secondary schools break from Sat 29 May to Sun 27 Jun, covering the rest of your trip. Expect more Singapore families in Tokyo and at well-known sights (judgement). Book the Tokyo nights early. Your return flight is already paid.', short: 'Singapore school holidays (29 May to 27 Jun).', fullAt: 'tokyo', status: 'pub2027', sources: ['src-moe-terms-2027'] },
       { id: 'duanwu', from: '2027-06-09', to: '2027-06-09', level: 'info', when: 'Wed 9 Jun', title: 'Dragon Boat Festival in China and Taiwan', body: 'A one-day holiday in mainland China (State Council notice) and in Taiwan (third-party summary, unverified). One midweek day only, so expect at most a small rise in visitors (judgement).', status: 'pub2027', sources: ['src-cn-holidays-2027', 'src-tw-holidays-2027'] },
       { id: 'sat', weekday: 6, level: 'info', when: 'Every Saturday', title: 'Saturday night', body: 'Japanese domestic travel peaks on Saturday night. Room rates are often higher and onsen inns and popular sights are busier on Saturday and Sunday (judgement).', short: 'Saturday: busiest night for Japanese travellers.', fullOn: ['2027-05-22'], status: J }

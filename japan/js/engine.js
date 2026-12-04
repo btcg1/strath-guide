@@ -175,7 +175,7 @@
         day.type = i === 0 ? 'arrival' : 'transfer';
         day.title = i === 0 ? 'Arrival day' : 'Transfer day';
         day.transfer = transferFor(i === 0 ? 'narita' : x.prev.block, st.block);
-        day.plan = pl.arrive || { title: 'Arrive in ' + name(st.block), places: [] };
+        day.plan = (pl.arriveFrom && pl.arriveFrom[i === 0 ? 'narita' : x.prev.block]) || pl.arrive || { title: 'Arrive in ' + name(st.block), places: [] };
         var gwo = chosen(state, 's2').opt, so = gwo.stopover && st.block === 'takada' && M.stopovers ? M.stopovers[gwo.stopover] : null;
         if (so) { day.stopover = so; day.plan = Object.assign({}, day.plan, { title: so.title + ', then Takada gangi and Sekaikan', places: so.places.concat(day.plan.places || []), pace: 'full', walk: 'about 8 km' }); }
         if (x.prev && M.plans[x.prev.block] && M.plans[x.prev.block].leave) day.leave = M.plans[x.prev.block].leave.map(function (l) { return Object.assign({ from: x.prev.block }, l); });

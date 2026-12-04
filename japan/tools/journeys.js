@@ -30,7 +30,7 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   await go(p, '#/route/s2'); await go(p, '#/route/s3');
   await go(p, '#/options');
   const opt = await p.textContent('#main');
-  ok(/East to Choshi[\s\S]{0,80}Shortlisted/.test(opt), 'J1 Choshi still reachable and shortlisted from Options');
+  ok(/Sawara night, then Choshi[\s\S]{0,80}Shortlisted/.test(opt), 'J1 Choshi still reachable and shortlisted from Options');
   await go(p, '#/route/s1');
   await p.click('.opt [data-act="ostatus"][data-o="north"]').catch(() => {});
   await p.click('#sheet [data-act="close"]').catch(() => {});
@@ -93,11 +93,11 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   await p.click('[data-act="night"][data-b="niigata"][data-d="-1"]'); await p.waitForTimeout(200);
   const r3b = await R(p), b3b = await p.evaluate(() => NB.budget(NBAPP.route(), NBAPP.state()).allIn);
   const st3 = await stays(p);
-  ok(r3b.total === 30 && /aikawa:2027-05-24:4/.test(st3) && /niigata:2027-05-28:1/.test(st3), 'J3 chronology moves: ' + st3);
+  ok(r3b.total === 30 && /aikawa:2027-05-23:4/.test(st3) && /niigata:2027-05-27:1/.test(st3), 'J3 chronology moves: ' + st3);
   ok(b3a !== b3b, 'J3 budget responds: ' + Math.round(b3a) + ' to ' + Math.round(b3b));
   console.log('   laundry longest', r3a.longest, '->', r3b.longest, 'washes', r3a.washes, '->', r3b.washes);
   const fer3 = await p.evaluate(() => NBAPP.route().days.filter(d => d.transfer && /aikawa>/.test(d.transfer.key)).map(d => d.date).join(','));
-  ok(fer3 === '2027-05-28', 'J3 ferry off Sado moves to 28 May: ' + fer3);
+  ok(fer3 === '2027-05-27', 'J3 ferry off Sado moves to 27 May: ' + fer3);
   const tenjin = await p.evaluate(() => NBAPP.route().days.filter(d => d.events.length).map(d => d.date + ':' + d.events.map(e => e.ev.id + (e.here ? '+here' : '+away')).join('/')).join(' '));
   console.log('   events', tenjin);
   // Four Tokyo days: s7 tokyo5 takes a night from Hachinohe
@@ -178,7 +178,7 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
     return { rb: rb ? rb.date + ':' + rb.wd : '', th: th ? th.date + ':' + th.wd : '', kz: kz ? kz.date : '', hol: r.days.filter(d => d.cal.length).length }; });
   ok(d6.rb && !/:3$/.test(d6.rb), 'J6 railbike day is not a Wednesday: ' + d6.rb);
   ok(/:0$/.test(d6.th), 'J6 Tatehana is on a Sunday with a Hachinohe night before it: ' + d6.th);
-  ok(d6.kz === '2027-05-21', 'J6 Karuizawa stop on the Takada travel day: ' + d6.kz);
+  ok(d6.kz === '2027-05-20', 'J6 Karuizawa stop on the Takada travel day: ' + d6.kz);
   ok(d6.hol >= 20, 'J6 holiday notes on ' + d6.hol + ' days');
   const pl = await p.evaluate(() => NBAPP.route().days.map(d => d.places.join(' ')).join(' '));
   for (const id of ['yaizu-nagisa', 'ito-hatoya', 'fujieda-rairaitei', 'morioka-azumaya-honten', 'tokyo-biryani-osawa']) ok(pl.includes(id), 'J6 ' + id + ' scheduled');
@@ -187,7 +187,7 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   await go(p, '#/itinerary/days');
   ok((await p.textContent('#d-2027-06-17')).includes('14:00'), 'J6 airport buffer on the last day');
   ok((await p.textContent('#d-2027-05-29')).includes('Singapore school holidays') && await p.isVisible('#d-hol'), 'J6 holiday watch on 29 May and the holiday panel');
-  ok((await p.textContent('#d-2027-05-21')).includes('Karuizawa stop'), 'J6 Karuizawa stop shows on 21 May');
+  ok((await p.textContent('#d-2027-05-20')).includes('Karuizawa stop'), 'J6 Karuizawa stop shows on 20 May');
   await go(p, '#/route/s2');
   await p.click('.opt .hit[data-o="kzstop"]'); await p.waitForTimeout(250);
   const refs = await p.$$eval('#sheet .ref', a => a.length), offs = await p.$$eval('#sheet .ref a[aria-label^="Official page"]', a => a.length);
@@ -225,7 +225,7 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(400);
   await go(p, '#/itinerary/days');
   await p.click('[data-act="ed-open"][data-d="2027-05-18"]'); await p.waitForTimeout(300);
-  ok(await p.isVisible('#sheet[open] .edl'), 'J8 Sawara arrival day opens in the editor with seeded slots');
+  ok(await p.isVisible('#sheet[open] .edl'), 'J8 arrival day opens in the editor with seeded slots');
   ok(await p.evaluate(() => !NBAPP.state().dayEdit['2027-05-18']), 'J8 opening the editor changes nothing');
   await p.selectOption('#ed-slot-add', 'evening');
   const addId = await p.$eval('#sheet [data-act="ed-add"]', b => b.dataset.id);
@@ -260,13 +260,14 @@ const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); a
   await p.click('#sheet [data-act="ed-add"]'); await p.waitForTimeout(300);
   await p.click('#sheet [data-act="close"]');
   const picked = await p.evaluate(() => Object.keys(NBAPP.state().places).filter(k => NBAPP.state().places[k].date === '2027-05-19'));
-  await p.evaluate(() => { const s = NBAPP.state(); s.choice.s1 = 'east'; NBAPP.render(); });
+  await p.evaluate(() => { const s = NBAPP.state(); s.nights.choshi = -1; NBAPP.render(); });
   await p.waitForTimeout(300);
   ok((await p.textContent('#d-2027-05-19')).includes('made for another route'), 'J8 edit for an old route is flagged, not applied');
   const pk = await p.evaluate(ids => ids.map(id => { const ps = NB.placeState(id, NBAPP.route(), NBAPP.state()); return id + ':' + ps.st + ':' + ps.dateOk + ':' + (ps.scheduled.indexOf('2027-05-19') >= 0); }), picked);
   ok(pk.length && pk.every(x => /:pick:/.test(x) && (/:true:true$/.test(x) || /:false:false$/.test(x))), 'J8 picks from that edit are kept, and scheduled only if they still fit: ' + pk.join(' '));
   await p.click('[data-act="ed-discard"][data-d="2027-05-19"]'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => !NBAPP.state().dayEdit['2027-05-19']), 'J8 old edit discarded');
+  await p.evaluate(() => { delete NBAPP.state().nights.choshi; NBAPP.render(); }); await p.waitForTimeout(200);
   await go(p, '#/itinerary/export');
   const md8 = await p.inputValue('#mdout');
   ok(/Day edited by me/.test(md8) && /Lunch 09:15/.test(md8), 'J8 export lists slots and times');
