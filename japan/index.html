@@ -17,15 +17,15 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="#/route/s1"><span class="brand-mark" aria-hidden="true">北</span><span><b>Northbound 2027</b><small>Route planner, Claude build</small></span></a>
+  <a class="brand" href="#/route/s1"><span class="brand-mark" aria-hidden="true">北</span><span class="bt"><b>Northbound 2027</b><small><span id="ctx">Choose your route</span><span class="wide-only">, Claude build</span></small></span></a>
   <div id="summary" class="summary" aria-live="polite"></div>
 </header>
 <nav class="tabs" aria-label="Main sections">
-  <a href="#/route" data-tab="route"><span class="ti" aria-hidden="true">◇</span>Route</a>
-  <a href="#/options" data-tab="options"><span class="ti" aria-hidden="true">☆</span>Options</a>
-  <a href="#/itinerary" data-tab="itinerary"><span class="ti" aria-hidden="true">▤</span>Itinerary</a>
-  <a href="#/discover" data-tab="discover"><span class="ti" aria-hidden="true">⌕</span>Discover</a>
-  <a href="#/research" data-tab="research"><span class="ti" aria-hidden="true">§</span>Research</a>
+  <a href="#/route" data-tab="route"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v2.5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4V17"/></svg>Route</a>
+  <a href="#/options" data-tab="options"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="12.5" height="12.5" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg>Options</a>
+  <a href="#/itinerary" data-tab="itinerary"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Itinerary</a>
+  <a href="#/discover" data-tab="discover"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Discover</a>
+  <a href="#/research" data-tab="research"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/></svg>Research</a>
 </nav>
 <main id="main" tabindex="-1"><p class="loading">Loading the planner.</p></main>
 <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
