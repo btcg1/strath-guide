@@ -24,7 +24,7 @@
   var SLOTS = [['morning', 'Morning'], ['lunch', 'Lunch'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['any', 'Any time']];
   function defaultState() {
     return { v: 1, choice: {}, status: {}, nights: {}, places: {}, custom: [], notes: {}, dayPlan: {}, karuizawa: null,
-      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: {}, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {} };
+      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: {}, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, hotel: {} };
   }
 
   function option(stage, id) { for (var i = 0; i < stage.options.length; i++) if (stage.options[i].id === id) return stage.options[i]; return null; }
@@ -237,12 +237,32 @@
     return days;
   }
 
+  /* C7 part 2 (5 Dec 2026): Benny's hotel pick per base (state.hotel[block] = place id) replaces the draft stay
+     everywhere the stay is read: laundry rule, budget, bookings, export and day cards. */
+  var WASH = { 'in-room washer-dryer': 'inroom', 'in-room washer': 'inroom', 'coin laundry': 'coin', 'free shared washer': 'coin', 'none': 'none' };
+  function hotelsFor(block) {
+    return Object.keys(P).map(function (id) { return P[id]; })
+      .filter(function (p) { return p.hotel && (p.block === block || (p.alsoBlocks || []).indexOf(block) >= 0); })
+      .sort(function (a, b) { return (WASH[a.hotel.washer] === 'inroom' ? 0 : 1) - (WASH[b.hotel.washer] === 'inroom' ? 0 : 1) || (a.name < b.name ? -1 : 1); });
+  }
+  function stayOf(block, state) {
+    var base = M.blocks[block].stay, id = state && state.hotel && state.hotel[block], p = id && P[id];
+    if (!p || !p.hotel) return base;
+    var h = p.hotel, own = h.rateYen != null;
+    return { place: p.id, name: p.name, room: h.room || '', toilet: h.toilet, washer: WASH[h.washer] || 'unknown',
+      washNote: (h.washer === 'in-room washer' ? 'Washer in the room, no dryer in the room. ' : h.washer === 'free shared washer' ? 'Free shared washer. ' : '') + (h.drying ? 'Drying: ' + h.drying : ''),
+      rateYen: own ? h.rateYen : base.rateYen, rateStatus: own ? (p.status || 'dated') : (base.rateYen != null ? 'judgement' : null),
+      rateNote: own ? (h.rateNote || '') : 'Planning figure from the draft stay, not this hotel. ' + (h.rateNote || 'No checked rate for this hotel yet.'),
+      chosen: true, booking: h.booking || null };
+  }
+  function washShort(w) { return { 'in-room washer-dryer': 'washer-dryer in room', 'in-room washer': 'washer in room, no dryer', 'coin laundry': 'coin laundry', 'free shared washer': 'shared washer', 'none': 'no laundry' }[w] || 'laundry not checked'; }
+
   function laundry(r, state) {
     var nights = [];
     for (var i = 0; i < M.trip.nights; i++) {
       var dt = add(M.trip.start, i), st = null;
       r.stays.forEach(function (s) { if (s.checkIn <= dt && dt < s.checkOut) st = s; });
-      var stay = st && M.blocks[st.block].stay;
+      var stay = st && stayOf(st.block, state);
       nights.push({ i: i, date: dt, block: st && st.block, f: stay ? stay.washer : 'none', note: stay ? stay.washNote || '' : '' });
     }
     /* Benny's rule (4 Dec 2026): a room with its own washer-dryer at most 5 days apart.
@@ -310,7 +330,7 @@
       else lines.push({ id: id, label: label, yen: yenV, status: yenV == null ? 'unknown' : status, note: note, group: group });
     }
     r.stays.forEach(function (st) {
-      var s = M.blocks[st.block].stay, rate = s.rateYen;
+      var s = stayOf(st.block, state), rate = s.rateYen;
       line('room:' + st.block, 'Room: ' + s.name + ', ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), rate == null ? null : rate * st.nights, s.rateStatus === 'official-latest' ? 'quoted' : 'estimate', s.rateNote || '', 'Rooms');
     });
     var rail = 0, railQ = true, kz = 0;
@@ -322,7 +342,7 @@
     line('outings', 'Day outing fares with a known fare', outing, 'estimate', 'Only outings whose research leg has a fare. Others are in local transport.', 'Travel');
     line('local', 'Local buses, metro and monorail', B.localPerDay * 31, 'estimate', yen(B.localPerDay) + ' a day.', 'Travel');
     line('taxi', 'Taxis and contingency rides', B.taxiYen, 'estimate', 'No plan relies on a taxi. This is a reserve.', 'Travel');
-    var hb = r.stays.filter(function (s) { return M.blocks[s.block].stay.halfBoard; }).reduce(function (a, s) { return a + s.nights; }, 0);
+    var hb = r.stays.filter(function (s) { return stayOf(s.block, state).halfBoard; }).reduce(function (a, s) { return a + s.nights; }, 0);
     line('meals', 'Meals, cafés and snacks', B.mealsPerDay * 31 - B.dinnerYen * hb, 'estimate', yen(B.mealsPerDay) + ' a day' + (hb ? ', minus ' + yen(B.dinnerYen) + ' dinner on ' + hb + ' half-board night' + (hb > 1 ? 's' : '') + ' so it is not counted twice' : '') + '.', 'Daily');
     var fees = 0, seenP = {};
     r.days.forEach(function (x) { x.places.forEach(function (id) { if (!seenP[id] && P[id].feeYen) { fees += P[id].feeYen; seenP[id] = 1; } }); });
@@ -339,7 +359,7 @@
     var cuts = [
       { label: 'Lean meal days (¥4,500 instead of ¥5,000)', yen: (B.mealsPerDay - B.mealsLean) * 31 },
       { label: 'Eki-net ticketless and Tokudane discounts on Inaho and Tsugaru (compendium figure)', yen: 7000 },
-      { label: 'Toyoko Inn member rate where you stay at a Toyoko (about 5 percent, check terms)', yen: Math.round(r.stays.filter(function (s) { return /Toyoko/.test(M.blocks[s.block].stay.name); }).reduce(function (a, s) { return a + (M.blocks[s.block].stay.rateYen || 0) * s.nights * 0.05; }, 0)) }
+      { label: 'Toyoko Inn member rate where you stay at a Toyoko (about 5 percent, check terms)', yen: Math.round(r.stays.filter(function (s) { return /Toyoko/.test(stayOf(s.block, state).name); }).reduce(function (a, s) { return a + (stayOf(s.block, state).rateYen || 0) * s.nights * 0.05; }, 0)) }
     ];
     var tk = r.stays.filter(function (s) { return s.block === 'tokyo'; })[0];
     if (tk) cuts.push({ label: 'Tokyo hotel without a washer (about ¥15,000), using coin laundry', yen: 3000 * tk.nights });
@@ -360,7 +380,7 @@
 
   function bookings(r, state) {
     var out = [];
-    r.stays.forEach(function (st) { var s = M.blocks[st.block].stay; out.push({ id: 'stay:' + st.block, kind: 'Room', title: s.name, when: fmt(st.checkIn) + ' for ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), note: (s.room ? s.room + '. ' : '') + (s.rateNote || ''), status: s.rateStatus }); });
+    r.stays.forEach(function (st) { var s = stayOf(st.block, state); out.push({ id: 'stay:' + st.block, kind: 'Room', title: s.name, when: fmt(st.checkIn) + ' for ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), note: (s.room ? s.room + '. ' : '') + (s.rateNote || ''), status: s.rateStatus }); });
     var ferry = r.days.filter(function (x) { return x.transfer && x.transfer.key === 'takada>ogi'; })[0];
     if (ferry) { var open = addMonths(ferry.date, -2); out.push({ id: 'ferry:ogi', kind: 'Ferry', title: 'Kogane Maru Naoetsu 14:00 to Ogi', when: 'Opens 00:00 JST ' + fmt(open, true) + ' (two months ahead)', date: open, note: 'Online, closes 30 min before sailing. Apr to Jun 2027 fare not yet published.', status: 'pub2027' }); }
     var bir = r.days.filter(function (x) { return x.plan && x.plan.id === 'tokyo-biryani'; })[0];
@@ -462,7 +482,7 @@
     line('## Nights');
     line('| Check-in | Nights | Base | Stay | Room | Laundry | Rate |');
     line('|---|---:|---|---|---|---|---|');
-    r.stays.forEach(function (st) { var s = M.blocks[st.block].stay; line('| ' + fmt(st.checkIn) + ' | ' + st.nights + ' | ' + name(st.block) + ' | ' + s.name + ' | ' + (s.room || '') + (s.toilet === 'shared' ? ' (shared toilet)' : '') + ' | ' + facLabel(s.washer) + ' | ' + (s.rateYen == null ? 'unknown' : yen(s.rateYen) + ' (' + (STATUS_LABEL[s.rateStatus] || 'estimate') + ')') + ' |'); });
+    r.stays.forEach(function (st) { var s = stayOf(st.block, state); line('| ' + fmt(st.checkIn) + ' | ' + st.nights + ' | ' + name(st.block) + ' | ' + s.name + ' | ' + (s.room || '') + (s.toilet === 'shared' ? ' (shared toilet)' : '') + ' | ' + facLabel(s.washer) + ' | ' + (s.rateYen == null ? 'unknown' : yen(s.rateYen) + ' (' + (STATUS_LABEL[s.rateStatus] || 'estimate') + ')') + ' |'); });
     line('');
     line('## Day plan');
     r.days.forEach(function (x) {
@@ -535,5 +555,5 @@
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
     add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
     buildRoute: buildRoute, budget: budget, bookings: bookings, mapsUrl: mapsUrl, km: km, placeState: placeState, preview: preview,
-    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor };
+    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayOf: stayOf, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor };
 })();

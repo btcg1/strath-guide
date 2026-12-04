@@ -664,3 +664,8 @@ label.f { display: block; font-weight: 600; font-size: .9rem; margin: 8px 0 3px;
   .qbtns { grid-template-columns: auto auto; justify-content: start; }
   .qbtns .btn { width: auto; }
 }
+
+/* C7 part 2: hotel choice per base */
+.cmp .ht-sel { display: block; width: 100%; min-width: 12rem; margin-top: 4px; font-size: .875rem; }
+.cmp label.f.small { margin-top: 8px; }
+.hotel-pick .small { display: block; margin-top: 6px; }

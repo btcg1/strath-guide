@@ -329,10 +329,26 @@
       '<p class="where">' + placeWhere(id) + '</p></div><div class="acts">' + placeActions(id) + '</div></article>';
   }
   var sheetPrev = null;
+  /* C7 part 2: choose the hotel for a base (from the sheet of a hotel place, or the Nights table) */
+  function hotelPickBtn(p) {
+    if (!p.hotel || !M.blocks[p.block]) return '';
+    var pick = state.hotel && state.hotel[p.block], on = pick === p.id, draft = !pick && M.blocks[p.block].stay.place === p.id, where = esc(N.name(p.block));
+    return '<p class="hotel-pick"><button class="btn' + (on || draft ? '' : ' primary') + '" data-act="hotel-pick" data-b="' + esc(p.block) + '" data-id="' + esc(p.id) + '" aria-pressed="' + (on || draft) + '">' +
+      (on ? 'Your hotel in ' + where : draft ? 'Draft stay in ' + where : 'Use as my hotel in ' + where) + '</button>' +
+      (on ? ' <button class="btn quiet small" data-act="hotel-pick" data-b="' + esc(p.block) + '" data-id="">Back to the draft stay</button>' : '') +
+      '<span class="small muted"> Laundry here: ' + esc(N.washShort(p.hotel.washer)) + '. The laundry rule and budget use the hotel you choose.</span></p>';
+  }
+  function hotelSelect(block) {
+    var base = M.blocks[block].stay, hs = N.hotelsFor(block).filter(function (p) { return p.id !== base.place; }), cur = state.hotel && state.hotel[block] || '';
+    if (!hs.length) return '';
+    return '<label class="f small" for="ht-' + block + '">Choose the hotel</label><select class="ht-sel" id="ht-' + block + '" data-bind="hotel" data-b="' + block + '">' +
+      '<option value=""' + (cur ? '' : ' selected') + '>Draft stay: ' + esc(base.name) + '</option>' +
+      hs.map(function (p) { return '<option value="' + esc(p.id) + '"' + (cur === p.id ? ' selected' : '') + '>' + esc(p.name) + ' (' + esc(N.washShort(p.hotel.washer)) + ')</option>'; }).join('') + '</select>';
+  }
   function openPlace(id) {
     sheetPrev = sheet.open && sheetFn ? sheetFn : null;
     var back = sheetPrev;
-    openSheet(function () { var p = P[id]; return sheetHead(p.name, '<span lang="ja">' + esc(p.ja) + '</span>') + '<div class="sheet-body">' + (back ? '<p><button class="btn small" data-act="sheet-back">Back</button></p>' : '') + placeCard(id, { full: true }) + '</div>'; });
+    openSheet(function () { var p = P[id]; return sheetHead(p.name, '<span lang="ja">' + esc(p.ja) + '</span>') + '<div class="sheet-body">' + (back ? '<p><button class="btn small" data-act="sheet-back">Back</button></p>' : '') + placeCard(id, { full: true }) + hotelPickBtn(p) + '</div>'; });
   }
   /* Photos and links for the places named in an option bullet */
   function officialSrc(p) { var best = null; (p.sources || []).forEach(function (sid) { var x = N.SRC[sid]; if (x && !best && (x.status === 'pub2027' || x.status === 'official-latest')) best = x; }); return best; }
@@ -662,7 +678,7 @@
     var anchors = [], best = {}, nb = x.night ? x.night.block : null;
     (x.places || []).forEach(function (id) { var p = P[id]; if (p && !p.chain && p.lat) anchors.push(p); });
     if (nb) {
-      var sp = M.blocks[nb].stay && P[M.blocks[nb].stay.place];
+      var so = N.stayOf(nb, state), sp = so && P[so.place];
       if (sp) anchors.push(sp);
       R.centres.forEach(function (c) { if (c.block === nb && !/Narita/.test(c.name)) anchors.push(c); });
     }
@@ -793,7 +809,7 @@
     return has[k] ? k : 'see';
   }
   function dayCard(x, bk) {
-    var D = x.date, blk = x.night ? x.night.block : 'tokyo', stay = x.night ? M.blocks[x.night.block].stay : null, cur = D === curDay;
+    var D = x.date, blk = x.night ? x.night.block : 'tokyo', stay = x.night ? N.stayOf(x.night.block, state) : null, cur = D === curDay;
     var w = route.laundry.nights[x.i], t = x.transfer, kip = t && !t.missing && (x.type === 'transfer' || x.type === 'arrival');
     var places = x.places || [], see = places.filter(function (id) { return !isFood(id); }), food = places.filter(isFood);
     var myFood = x.custom.filter(function (c) { return c.type === 'food' || c.type === 'cafe'; }).map(function (c) { return c.id; }), mySee = x.custom.filter(function (c) { return myFood.indexOf(c.id) < 0; }).map(function (c) { return c.id; });
@@ -908,7 +924,7 @@
   }
   IT.nights = function () {
     return '<section class="panel">' + nightEditor() + '</section><section class="panel"><h3>Where you sleep</h3><div class="cmp-wrap" tabindex="0" role="region" aria-label="Stays"><table class="cmp"><thead><tr><th scope="col">Check-in</th><th scope="col">Base and stay</th><th scope="col">Room</th><th scope="col">Toilet and bath</th><th scope="col">Laundry</th><th scope="col">Rate</th></tr></thead><tbody>' +
-      route.stays.map(function (s) { var b = M.blocks[s.block].stay, p = b.place && P[b.place], ht = p && p.hotel || {}; return '<tr><th scope="row">' + N.fmt(s.checkIn) + '<br>' + nights(s.nights) + '</th><td><b>' + esc(N.name(s.block)) + '</b><br>' + (p ? '<button class="btn quiet small" data-act="place" data-id="' + p.id + '">' + esc(b.name) + '</button>' : esc(b.name)) + '</td><td>' + esc(b.room || ht.room || 'not chosen') + '</td><td>' + esc(b.toilet === 'shared' || ht.toilet === 'shared' ? 'Shared toilet' : (ht.toilet ? ht.toilet + ' toilet' : 'Private toilet expected, check')) + (ht.bath ? ', ' + esc(ht.bath) : '') + '</td><td>' + esc(N.facLabel(b.washer)) + (b.washNote ? '<br><span class="small muted">' + esc(b.washNote) + '</span>' : '') + '</td><td>' + (b.rateYen == null ? 'unknown' : N.yen(b.rateYen)) + ' ' + st(b.rateStatus || 'unknown') + '<br><span class="small muted">' + esc(b.rateNote || '') + '</span></td></tr>'; }).join('') + '</tbody></table></div></section>';
+      route.stays.map(function (s) { var b = N.stayOf(s.block, state), p = b.place && P[b.place], ht = p && p.hotel || {}; return '<tr><th scope="row">' + N.fmt(s.checkIn) + '<br>' + nights(s.nights) + '</th><td><b>' + esc(N.name(s.block)) + '</b><br>' + (p ? '<button class="btn quiet small" data-act="place" data-id="' + p.id + '">' + esc(b.name) + '</button>' : esc(b.name)) + hotelSelect(s.block) + '</td><td>' + esc(b.room || ht.room || 'not chosen') + '</td><td>' + esc(b.toilet === 'shared' || ht.toilet === 'shared' ? 'Shared toilet' : (ht.toilet ? ht.toilet + ' toilet' : 'Private toilet expected, check')) + (ht.bath ? ', ' + esc(ht.bath) : '') + '</td><td>' + esc(N.facLabel(b.washer)) + (b.washNote ? '<br><span class="small muted">' + esc(b.washNote) + '</span>' : '') + '</td><td>' + (b.rateYen == null ? 'unknown' : N.yen(b.rateYen)) + ' ' + st(b.rateStatus || 'unknown') + '<br><span class="small muted">' + esc(b.rateNote || '') + '</span></td></tr>'; }).join('') + '</tbody></table></div></section>';
   };
   IT.budget = function () {
     var B = N.budget(route, state), ceil = M.budget.ceilingSgd, pct = B.allIn == null ? 0 : Math.min(100, B.allIn / 8000 * 100);
@@ -1062,6 +1078,7 @@
     switch (a) {
       case 'opt': openSheet(function () { return optionSheet(d.s, d.o); }); break;
       case 'place': openPlace(d.id); break;
+      case 'hotel-pick': commit(function (s) { s.hotel = s.hotel || {}; if (d.id) s.hotel[d.b] = d.id; else delete s.hotel[d.b]; }, d.id ? 'Hotel chosen for ' + N.name(d.b) + '. The laundry rule now uses it.' : 'Back to the draft stay for ' + N.name(d.b) + '.'); break;
       case 'sheet-back': if (sheetPrev) { var bf = sheetPrev; sheetPrev = null; openSheet(bf); } break;
       case 'close': closeSheet(); break;
       case 'close-nav': closeSheet(); break;
@@ -1188,6 +1205,7 @@
       case 'fx': if (+t.value > 0) commit(function (s) { s.budget.fx = +t.value; }); break;
       case 'flight': commit(function (s) { s.budget.flightSgd = t.value === '' ? null : +t.value; }); break;
       case 'actual': commit(function (s) { if (t.value === '') delete s.budget.actual[t.dataset.id]; else s.budget.actual[t.dataset.id] = +t.value; }); break;
+      case 'hotel': commit(function (s) { s.hotel = s.hotel || {}; if (t.value) s.hotel[t.dataset.b] = t.value; else delete s.hotel[t.dataset.b]; }, t.value ? 'Hotel chosen for ' + N.name(t.dataset.b) + '. The laundry rule now uses it.' : 'Back to the draft stay for ' + N.name(t.dataset.b) + '.'); break;
       case 'wash': commit(function (s) { if (t.value === 'auto') delete s.wash[t.dataset.d]; else s.wash[t.dataset.d] = t.value === 'wash'; }); break;
       case 'bk-price': commit(function (s) { var x = s.bookings[t.dataset.id] || {}; x.price = t.value === '' ? null : +t.value; s.bookings[t.dataset.id] = x; }); break;
       case 'private': state.privateExport = t.checked; save(); render(); break;
