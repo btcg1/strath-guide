@@ -341,7 +341,7 @@
     if (!ids.length) return '';
     return '<ul class="refs">' + ids.map(function (id) {
       var p = P[id], ph = R.photos[id], off = officialSrc(p);
-      return '<li class="ref">' + (ph ? '<img src="' + esc(ph.src.replace('/960px-', '/330px-')) + '" alt="' + esc(ph.caption) + '" width="88" height="66" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '<span class="rt" aria-hidden="true">No photo yet</span>' +
+      return '<li class="ref">' + (ph ? '<img src="' + esc(ph.local ? ph.local.card : ph.src.replace('/960px-', '/330px-')) + '" alt="' + esc(ph.caption) + '" width="88" height="66" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '<span class="rt" aria-hidden="true">No photo yet</span>' +
         '<div class="rb"><button class="btn quiet small" data-act="place" data-id="' + esc(id) + '">' + esc(p.name) + '</button>' +
         '<span class="rl"><a class="btn small" href="' + esc(N.mapsUrl(p)) + '" target="_blank" rel="noopener" aria-label="Google Maps: ' + esc(p.name) + '">Map</a>' + (off ? '<a class="btn small" href="' + esc(off.url) + '" target="_blank" rel="noopener" aria-label="Official page: ' + esc(p.name) + '">Official page</a>' : '') + '</span>' +
         (ph ? '<span class="cr">Photo: ' + esc(ph.author) + ', ' + esc(ph.license) + ', <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">Commons</a></span>' : '') + '</div></li>';
@@ -743,7 +743,7 @@
       var url = c.url || (c.addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.addr) : '');
       return '<div class="pdet"><div class="pd-ph mine"><span aria-hidden="true">' + esc(c.name.slice(0, 1)) + '</span></div>' + (inSheet ? '' : '<p class="eyebrow">My place</p><h4>' + esc(c.name) + '</h4>') +
         (url ? '<p class="row"><a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">Open in Google Maps</a></p>' : '') +
-        noteBox(id, true, key, c.name) + '<p class="row"><button class="btn quiet" data-act="custom-del" data-id="' + esc(id) + '">Remove from this day</button></p></div>';
+        noteBox(id, true, key, c.name) + '<p class="row"><button class="btn" data-act="custom-unday" data-id="' + esc(id) + '">Take off this day</button><button class="btn quiet danger" data-act="custom-del" data-id="' + esc(id) + '">Delete it</button></p><p class="small muted">Taken off a day, it stays in My places in Discover.</p></div>';
     }
     var p = P[id], ph = R.photos[id], cl = N.closedOn(p, D);
     return '<div class="pdet">' + (ph ? '<div class="pd-ph">' + pimg(ph, { big: true, sizes: '(min-width: 900px) 360px, 100vw' }) + '</div><p class="credit">Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></p>' : '<div class="pd-ph"><span lang="ja" aria-hidden="true">' + esc((p.ja || p.name).slice(0, 2)) + '</span></div>') +
@@ -899,6 +899,7 @@
     card.toggleAttribute('data-open', !!on);
     card.querySelectorAll('.dpanel').forEach(function (x) { x.classList.toggle('open', x.id === 'p-' + D + '-' + on); });
     if (!on) return;
+    var hd = card.querySelector('#p-' + D + '-' + on + ' .shd'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); }
     requestAnimationFrame(function () {
       var big = wide(), tgt = big ? card : row; if (!tgt) return;
       var top = tgt.getBoundingClientRect().top + window.scrollY - (big ? 76 : 64);
@@ -1108,6 +1109,7 @@
       case 'reset-go': closeSheet(); commit(function (s) { var f = N.defaultState(); Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, f); s.seen = { intro: 1 }; }, 'Reset to the clean draft.'); break;
       case 'custom-edit': state.editCustom = d.id; save(); render(); var fm = document.getElementById('customform'); if (fm) fm.scrollIntoView(); break;
       case 'custom-cancel': state.editCustom = null; save(); render(); break;
+      case 'custom-unday': { if (sheet.open) closeSheet(); var cu = mineRec(d.id); commit(function (s) { s.custom.forEach(function (c) { if (c.id === d.id) c.date = null; }); }, 'Took ' + (cu ? cu.name : 'it') + ' off this day. It is still in My places.'); break; }
       case 'custom-del': if (sheet.open) closeSheet(); commit(function (s) { s.custom = s.custom.filter(function (c) { return c.id !== d.id; }); }, 'Removed.'); break;
       case 'srcf': state.srcFilter = d.v; save(); render(); break;
       case 'hero-pause': heroPaused = !heroPaused; b.setAttribute('aria-pressed', String(heroPaused)); b.textContent = heroPaused ? 'Play' : 'Pause'; startHero(); break;
@@ -1168,7 +1170,7 @@
     var live = e.type === 'input';
     switch (bd) {
       case 'note': if (live) { state.notes[t.dataset.s] = t.value; save(); } break;
-      case 'pnote': if (live) { var pid = t.dataset.id, pv = t.value; if (t.dataset.mine) { var cc = mineRec(pid); if (cc) cc.note = pv; } else state.places[pid] = Object.assign({}, state.places[pid], { note: pv }); save(); document.querySelectorAll('[data-note-for]').forEach(function (m) { if (m.getAttribute('data-note-for') !== pid) return; m.hidden = !pv; var sp = m.querySelector('span'); if (sp) sp.textContent = pv; }); } break;
+      case 'pnote': if (live) { var pid = t.dataset.id, pv = t.value; if (t.dataset.mine === '1') { var cc = mineRec(pid); if (cc) cc.note = pv; } else state.places[pid] = Object.assign({}, state.places[pid], { note: pv }); save(); document.querySelectorAll('[data-note-for]').forEach(function (m) { if (m.getAttribute('data-note-for') !== pid) return; m.hidden = !pv; var sp = m.querySelector('span'); if (sp) sp.textContent = pv; }); } break;
       case 'daynote': if (live) { state.dayNote = state.dayNote || {}; state.dayNote[t.dataset.d] = t.value; save(); } break;
       case 'disc-q': if (live) { state.disc = Object.assign({}, state.disc, { q: t.value }); clearTimeout(typing); typing = setTimeout(function () { save(); render(); var x = document.getElementById('dq'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 350); } break;
       case 'srcq': if (live) { state.srcQ = t.value; clearTimeout(typing); typing = setTimeout(function () { save(); render(); var x = document.getElementById('sq'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 350); } break;
