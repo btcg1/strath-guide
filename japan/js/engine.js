@@ -369,14 +369,18 @@
      spread over its nights. Trip-wide items (taxi reserve, luggage, data, contingency, insurance, flights) stay apart,
      and category figures you typed for other lines are not split by day, so the gap is shown, never hidden. */
   function budgetByDay(r, state) {
-    var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, seenP = {}, rows = [], run = 0, sum = 0;
+    var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, seenP = {}, rows = [], run = 0, sum = 0, cov = {};
     var coin = {}; r.laundry.washes.forEach(function (w) { if (w.f === 'coin') coin[w.date] = 1; });
     function a(id, v) { return act[id] != null && act[id] !== '' ? +act[id] : v; }
     r.days.forEach(function (x) {
       var nt = x.night, s = nt && stayOf(nt.block, state), p = { room: 0, travel: 0, food: 0, fees: 0 }, unknown = [], mine = false;
       if (nt) {
         var ra = act['room:' + nt.block];
-        if (ra != null && ra !== '') { p.room = Math.round(+ra / nt.nights); mine = true; }
+        if (ra != null && ra !== '') {
+          var all = Math.round(+ra), each = Math.floor(all / nt.nights), k = 0;
+          while (add(nt.checkIn, k) < x.date) k++;
+          p.room = each + (k < all - each * nt.nights ? 1 : 0); mine = true;
+        }
         else if (s.rateYen == null) unknown.push('room rate');
         else p.room = s.rateYen;
       }
@@ -388,14 +392,19 @@
       p.food = B.mealsPerDay - (nt && s.halfBoard ? B.dinnerYen : 0);
       x.places.forEach(function (id) { if (!seenP[id] && P[id] && P[id].feeYen) { p.fees += P[id].feeYen; seenP[id] = 1; } });
       if (coin[x.date]) p.fees += B.washYen;
+      if (nt) cov['room:' + nt.block] = (cov['room:' + nt.block] || 0) + p.room;
       var tot = p.room + p.travel + p.food + p.fees;
       sum += tot; run += tot;
-      rows.push({ date: x.date, block: nt ? nt.block : (x.stay ? x.stay.block : null), title: x.title, stay: s ? s.name : null, parts: p, yen: tot, runSgd: run / fx, unknown: unknown, mine: mine, coin: !!coin[x.date] });
+      rows.push({ date: x.date, block: nt ? nt.block : (x.stay ? x.stay.block : null), title: x.title, stay: s ? s.name : null, parts: p, yen: tot,
+        roomQuoted: !!(s && !s.rateDraft && (s.rateStatus === 'official-latest' || s.rateStatus === 'pub2027')), runSgd: run / fx, unknown: unknown, mine: mine, coin: !!coin[x.date] });
     });
     var wide = a('taxi', B.taxiYen) + a('luggage', B.luggageYen) + a('data', B.dataYen) + a('contingency', B.contingencyYen);
-    var full = budget(r, state), other = full.groundYen - sum - wide;
+    var full = budget(r, state), roomGap = 0, WIDE = ['taxi', 'luggage', 'data', 'contingency'];
+    full.lines.forEach(function (l) { if (/^room:/.test(l.id) && l.yen != null) roomGap += l.yen - (cov[l.id] || 0); });
+    var other = full.groundYen - sum - wide - roomGap;
+    var typed = full.lines.some(function (l) { return l.status === 'actual' && !/^room:/.test(l.id) && WIDE.indexOf(l.id) < 0; });
     var top = rows.slice().sort(function (x, y) { return y.yen - x.yen; }).slice(0, 3).map(function (x) { return x.date; });
-    return { rows: rows, daysYen: sum, wideYen: wide, otherYen: other, groundYen: full.groundYen, fx: fx, top: top,
+    return { rows: rows, daysYen: sum, wideYen: wide, roomGapYen: roomGap, otherYen: other, otherTyped: typed, groundYen: full.groundYen, fx: fx, top: top,
       maxYen: Math.max.apply(null, rows.map(function (x) { return x.yen; }).concat([1])) };
   }
 
