@@ -41,6 +41,9 @@
       sakata: { name: 'Sakata', ja: '酒田', region: 'niigata', flexible: true, stay: { place: 'sakata-tabino', name: 'Tabino Hotel lit Sakata', room: 'Double with kitchen and washer (opens 25 Feb 2027)', washer: 'inroom', washNote: 'Washer room category. New hotel, contingent until it opens.', rateYen: 10500, rateStatus: 'dated', rateNote: 'Compendium reference rate.' } },
       tsuruoka: { name: 'Tsuruoka', ja: '鶴岡', region: 'niigata', stay: { name: 'No Tsuruoka hotel researched yet', washer: 'unknown', rateYen: 9000, rateStatus: J, rateNote: 'Estimate.' } },
       akita: { name: 'Akita', ja: '秋田', region: 'north', stay: { place: 'akita-tabino', name: 'Tabino Hotel lit Akita Ekimae', room: 'Double with washer (ダブルルーム 洗濯機付)', washer: 'inroom', washNote: 'Opens March 2027. Contingent.', rateYen: 11500, rateStatus: 'dated', rateNote: 'Compendium reference rate.' } },
+      oga: { name: 'Oga', ja: '男鹿', region: 'north', stay: { place: 'oga-hotel-kinoshita', name: 'Hotel Kinoshita Akita Oga Ekimae', room: 'Double with washer-dryer (乾燥機付洗濯機／電子レンジ付 ダブルルーム)', toilet: 'private', washer: 'inroom', washNote: 'Washer-dryer in this room type (official rooms page).', rateYen: null, rateStatus: 'unknown', rateNote: 'Rate not checked yet.' } },
+      yurihonjo: { name: 'Yurihonjo', ja: '由利本荘', region: 'north', stay: { place: 'yurihonjo-hotel-iris', name: 'Hotel Iris', room: 'Standard room, semi-double bed', toilet: 'private', washer: 'coin', washNote: 'Coin laundry and paid cleaning (official rooms page).', rateYen: 9000, rateStatus: 'official-latest', rateNote: 'Official page lists a regular rate from ¥9,000, not dated (checked 5 Dec 2026).' } },
+      shinjo: { name: 'Shinjo', ja: '新庄', region: 'niigata', stay: { place: 'shinjo-route-inn', name: 'Hotel Route-Inn Shinjo Ekimae', room: 'Single, 13 m2', toilet: 'private', washer: 'coin', washNote: 'Coin washers and dryers, paid cleaning (official page).', rateYen: null, rateStatus: 'unknown', rateNote: 'Rate not checked yet.' } },
       tsurunoyu: { name: 'Tsurunoyu', ja: '鶴の湯', region: 'north', ryokan: true, stay: { place: 'tsurunoyu', name: 'Tsurunoyu Onsen', room: 'Confirmed solo room, shared toilet', washer: 'none', halfBoard: true, toilet: 'shared', rateYen: 13570, rateStatus: 'official-latest', rateNote: 'Research quote. Shared toilet flagged.' } },
       odate: { name: 'Odate', ja: '大館', region: 'north', stay: { place: 'odate-hotel-micro-katsura', name: 'Micro Hotel KATSURA', room: 'Private ground floor of a house (1階貸切), near Higashi-Odate Station', toilet: 'private', washer: 'inroom', washNote: 'Washer-dryer on the private floor', rateYen: 10333, rateStatus: 'pub2027', rateNote: 'Airbnb shows ¥31,000 for 31 May to 3 Jun 2027, 1 adult, free cancellation before 26 May (checked 5 Dec 2026). It is near Higashi-Odate Station, not Odate Station, so check the train or bus between the two. Benny chose it on 5 Dec 2026.' } },
       hirosaki: { name: 'Hirosaki', ja: '弘前', region: 'north', flexible: true, stay: { place: 'hirosaki-dormy', name: 'Dormy Inn Hirosaki', room: 'Single', washer: 'coin', washNote: 'Shared laundry, free washers per compendium', rateYen: 10500, rateStatus: 'dated', rateNote: 'Research and compendium agree.' } },
@@ -221,7 +224,31 @@
             bestIf: 'Akita and Kakunodate matter more than Tsuruoka.',
             cost: 'About ¥1,000 more for the Akita room', time: 'Same', moves: 3,
             weak: 'Sakata becomes a one-night stop.',
-            later: 'Same Odate dates as the draft (check-in Mon 31 May).' }
+            later: 'Same Odate dates as the draft (check-in Mon 31 May).' },
+          { id: 'oga', label: 'Oga instead of Akita', ja: '男鹿', blocks: [['niigata', 2], ['sakata', 2], ['oga', 1]],
+            verdict: 'Swap the Akita night for Oga at the end of the Oga line. Namahage museums by shared taxi, and the station hotel has a washer-dryer room. Odate arrival does not change.',
+            gains: ['The Oga line to Funakawa port', 'Namahage Museum and the Shinzan folklore museum', 'A washer-dryer room, a spare if the Sakata washer hotel falls through', 'Nyudozaki lighthouse if you leave Sakata early'],
+            loses: ['Akita Museum of Art by Tadao Ando', 'Akita market and Tsuchizaki'],
+            bestIf: 'a port town and folk customs appeal more than a city evening.',
+            cost: 'Fares and room rate not checked yet. Museum shuttle ¥2,200 return.', time: 'Sakata to Oga 2 h 45 min. Oga to Odate 3 h 2 min, same 10:04 arrival.', moves: 3,
+            weak: 'The museum shuttle must be booked by 21:00 the day before.',
+            later: 'Same Odate dates as the draft (check-in Mon 31 May).' },
+          { id: 'yurihonjo', label: 'Yurihonjo instead of Akita', ja: '由利本荘', blocks: [['niigata', 2], ['sakata', 2], ['yurihonjo', 1]],
+            verdict: 'Stop short of Akita at Ugo-Honjo and ride the Yuri Kogen Railway to Yashima. Odate arrival does not change.',
+            gains: ['Yuri Kogen Railway to Yashima and back', 'Yashima town museum at the end of the line', 'Hotel Iris from ¥9,000'],
+            loses: ['Akita Museum of Art by Tadao Ando', 'The spare in-room washer (Hotel Iris has coin laundry and paid cleaning)'],
+            bestIf: 'a small local railway appeals more than a city.',
+            cost: 'Room from ¥9,000. Fares not checked yet.', time: 'Sakata to Ugo-Honjo 50 min. Ugo-Honjo to Odate 2 h 23 min, same 10:04 arrival.', moves: 3,
+            weak: '13 min change at Akita on the Monday morning.',
+            later: 'The wash plan does not change (Sakata and Odate). Same Odate dates as the draft.' },
+          { id: 'shinjo', label: 'Shinjo instead of Akita', ja: '新庄', blocks: [['niigata', 2], ['sakata', 2], ['shinjo', 1]],
+            verdict: 'Take the reopened Rikuu West line inland to Shinjo, then a long day of local trains north to Odate. You reach Odate about 3.5 h later than in the draft.',
+            gains: ['Rikuu West line along the Mogami river (reopened Jan 2026)', 'Yumeria railway gallery, only if you take the 7:42 from Sakata', 'A day of Ou line local trains through Yokobori'],
+            loses: ['Akita Museum of Art by Tadao Ando', 'The spare in-room washer (Route Inn has coin washers and paid cleaning)', 'Monday morning in Odate'],
+            bestIf: 'a long local train day is the point.',
+            cost: 'Fares and room rate not checked yet.', time: 'Sakata to Shinjo 1 h 9 min. Shinjo to Odate 5 h 45 min, arriving 13:33.', moves: 3,
+            weak: 'Only four Sakata to Shinjo trains on Sundays, and a 5 min change at Yokobori.',
+            later: 'Odate starts at 13:33 on Mon 31 May. The dog viewing room is closed on Mondays anyway.' }
         ]
       },
       {
@@ -381,8 +408,20 @@
         arrive: { title: 'To Tsuruoka, TACT', places: ['tsuruoka-tact'], pace: 'medium' },
         days: [{ id: 'tsuruoka-haguro', title: 'Mount Haguro steps', places: ['tsuruoka-suiden'], note: 'Mount Haguro has no researched pin or bus times yet.', walk: 'about 6 km', pace: 'full' }]
       },
+      oga: {
+        arrive: { title: 'Oga line to the port, then the Namahage museums', places: ['oga-namahage-kan'], pace: 'gentle', leg: 'oga-namahage-shuttle', note: 'Book the 13:40 Namahage shuttle by 21:00 the day before. Back from Shinzan at 16:05 or 17:15.' },
+        days: []
+      },
+      yurihonjo: {
+        arrive: { title: 'Yuri Kogen Railway to Yashima', places: ['yurihonjo-yuri-kogen-railway', 'yurihonjo-yashima-museum'], pace: 'gentle', leg: 'yurihonjo-yashima-day', note: 'The 11:50 from Ugo-Honjo, back at 14:45 or 15:35. Luggage storage at Ugo-Honjo not checked.' },
+        days: []
+      },
+      shinjo: {
+        arrive: { title: 'Rikuu West line to Shinjo', places: [], pace: 'gentle', note: 'The 16:44 from Sakata arrives 17:53, after Yumeria closes. Take the 7:42 instead if you want the gallery.' },
+        days: []
+      },
       akita: {
-        arrive: { title: 'Akita museum, market and Tsuchizaki', places: ['akita-art-museum', 'akita-market', 'tsuchizaki-selion'], walk: 'about 5 km', pace: 'medium', note: 'Wash 3 in the room.' },
+        arrive: { title: 'Akita museum, market and Tsuchizaki', places: ['akita-art-museum', 'akita-market', 'tsuchizaki-selion'], walk: 'about 5 km', pace: 'medium' },
         days: [{ id: 'akita-day', title: 'Tsuchizaki port and Kakunodate', places: ['tsuchizaki-selion', 'kakunodate'], walk: 'about 6 km', pace: 'medium', leg: 'akita-day-tsuchizaki-kakunodate' }]
       },
       tsurunoyu: { arrive: { title: 'Bus and shuttle to Tsurunoyu', places: ['tsurunoyu'], pace: 'gentle', note: 'Arrange the pickup from Arupa Komakusa in advance if that is the service.' }, days: [] },
@@ -478,6 +517,12 @@
       'tsuruoka>akita': { leg: 'tsuruoka-akita', mode: 'limited-express', min: 104, yen: 4200, jr: true },
       'sakata>odate': { leg: 'sakata-odate', mode: 'limited-express', min: 216, yen: 6500, jr: true },
       'akita>odate': { leg: 'akita-odate-tsugaru', mode: 'limited-express', min: 86, yen: 3000, jr: true },
+      'sakata>oga': { leg: 'sakata-oga', mode: 'limited-express', min: 165, yen: null, jr: true, note: 'Times from the JR East timetable. Fare not checked.' },
+      'oga>odate': { leg: 'oga-odate', mode: 'limited-express', min: 182, yen: null, jr: true, note: 'Times from the JR East timetable. Fare not checked.' },
+      'sakata>yurihonjo': { leg: 'sakata-yurihonjo', mode: 'limited-express', min: 50, yen: null, jr: true, note: 'Times from the JR East timetable. Fare not checked.' },
+      'yurihonjo>odate': { leg: 'yurihonjo-odate', mode: 'limited-express', min: 143, yen: null, jr: true, note: 'Times from the JR East timetable. Fare not checked.' },
+      'sakata>shinjo': { leg: 'sakata-shinjo', mode: 'rail', min: 69, yen: null, jr: true, note: 'Times from the JR East timetable. Fare not checked.' },
+      'shinjo>odate': { leg: 'shinjo-odate', mode: 'rail', min: 345, yen: null, jr: true, note: 'Times from the JR East timetable. Fare not checked.' },
       'akita>tsurunoyu': { leg: 'akita-tsurunoyu', mode: 'bus', min: 180, yen: 4500, jr: true },
       'sakata>tsurunoyu': { mode: 'bus', min: 330, yen: 8000, jr: true },
       'tsurunoyu>odate': { leg: 'tsurunoyu-odate', mode: 'limited-express', min: 360, yen: 7500, jr: true },
@@ -536,6 +581,9 @@
       's4.ricetowns': { g: [['niigata-niitsu-railway', 'niigata-sekiyu'], ['niigata-honcho']], l: [['akita-art-museum', 'akita-market'], ['akita-tabino']] },
       's4.tsuruoka': { g: [['tsuruoka-tact', 'tsuruoka-suiden'], ['tsuruoka-haguro'], ['kakunodate']], l: [['niigata-juraku-stay'], ['sakata-sankyo']] },
       's4.akitabase': { g: [['kakunodate'], ['akita-market', 'tsuchizaki-selion']], l: [['tsuruoka-tact', 'tsuruoka-suiden']] },
+      's4.oga': { g: [[], ['oga-namahage-kan'], ['oga-hotel-kinoshita'], ['oga-nyudozaki-lighthouse']], l: [['akita-art-museum'], ['akita-market', 'tsuchizaki-selion']] },
+      's4.yurihonjo': { g: [['yurihonjo-yuri-kogen-railway'], ['yurihonjo-yashima-museum'], ['yurihonjo-hotel-iris']], l: [['akita-art-museum'], ['akita-tabino']] },
+      's4.shinjo': { g: [[], ['shinjo-yumeria'], []], l: [['akita-art-museum'], ['akita-tabino'], []] },
       's5.tsurunoyu': { g: [['tsurunoyu'], []], l: [[], []] },
       's5.owani': { g: [['owani-onsen'], ['hirosaki-owani-line']], l: [[]] },
       's5.osawa': { g: [['osawa-onsen']], l: [[]] },
