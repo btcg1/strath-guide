@@ -240,7 +240,7 @@
   var WASH = { 'in-room washer-dryer': 'inroom', 'in-room washer': 'inroom', 'coin laundry': 'coin', 'free shared washer': 'coin', 'none': 'none' };
   function hotelsFor(block) {
     return Object.keys(P).map(function (id) { return P[id]; })
-      .filter(function (p) { return p.hotel && (p.block === block || (p.alsoBlocks || []).indexOf(block) >= 0); })
+      .filter(function (p) { return p.hotel && !p.hotel.notForTrip && (p.block === block || (p.alsoBlocks || []).indexOf(block) >= 0); })
       .sort(function (a, b) { return rank(a) - rank(b) || (a.name < b.name ? -1 : 1); });
     function rank(p) { return WASH[p.hotel.washer] === 'inroom' ? 0 : p.hotel.laundryService === 'yes' ? 1 : 2; }
   }

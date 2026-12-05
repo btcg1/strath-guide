@@ -332,6 +332,7 @@
   /* C7 part 2: choose the hotel for a base (from the sheet of a hotel place, or the Nights table) */
   function hotelPickBtn(p) {
     if (!p.hotel || !M.blocks[p.block]) return '';
+    if (p.hotel.notForTrip && !(state.hotel && state.hotel[p.block] === p.id)) return '<p class="small muted hotel-pick">Not offered as your hotel: ' + esc(p.hotel.notForTrip) + '</p>';
     var pick = state.hotel && state.hotel[p.block], on = pick === p.id, draft = !pick && M.blocks[p.block].stay.place === p.id, where = esc(N.name(p.block));
     return '<p class="hotel-pick"><button class="btn' + (on || draft ? '' : ' primary') + '" data-act="hotel-pick" data-b="' + esc(p.block) + '" data-id="' + esc(p.id) + '" aria-pressed="' + (on || draft) + '">' +
       (on ? 'Your hotel in ' + where : draft ? 'Draft stay in ' + where : 'Use as my hotel in ' + where) + '</button>' +
