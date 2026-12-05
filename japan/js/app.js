@@ -14,7 +14,8 @@
     try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return merge(s); } catch (e) { /* fresh */ }
     return N.defaultState();
   }
-  function merge(s) { var d = N.defaultState(); Object.keys(d).forEach(function (k) { if (s[k] != null) d[k] = s[k]; }); d.budget = Object.assign(N.defaultState().budget, s.budget || {}); return d; }
+  function merge(s) { var d = N.defaultState(); Object.keys(d).forEach(function (k) { if (s[k] != null) d[k] = s[k]; }); d.budget = Object.assign(N.defaultState().budget, s.budget || {}); d.hotel = cleanHotel(s.hotel); return d; }
+  function cleanHotel(h) { var o = {}; if (h && typeof h === 'object') Object.keys(h).forEach(function (b) { if (N.hotelOk(b, h[b])) o[b] = h[b]; }); return o; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { toast('Could not save in this browser.'); } }
   function commit(fn, msg) { undo.push(JSON.stringify(state)); if (undo.length > 40) undo.shift(); fn(state); save(); render(); if (msg) toast(msg, true); }
   function doUndo() { if (!undo.length) { toast('Nothing to undo.'); return; } state = JSON.parse(undo.pop()); save(); render(); toast('Last change undone.'); }
@@ -331,18 +332,25 @@
   var sheetPrev = null;
   /* C7 part 2: choose the hotel for a base (from the sheet of a hotel place, or the Nights table) */
   function hotelPickBtn(p) {
-    if (!p.hotel || !M.blocks[p.block]) return '';
-    if (p.hotel.notForTrip && !(state.hotel && state.hotel[p.block] === p.id)) return '<p class="small muted hotel-pick">Not offered as your hotel: ' + esc(p.hotel.notForTrip) + '</p>';
-    var pick = state.hotel && state.hotel[p.block], on = pick === p.id, draft = !pick && M.blocks[p.block].stay.place === p.id, where = esc(N.name(p.block));
-    return '<p class="hotel-pick"><button class="btn' + (on || draft ? '' : ' primary') + '" data-act="hotel-pick" data-b="' + esc(p.block) + '" data-id="' + esc(p.id) + '" aria-pressed="' + (on || draft) + '">' +
-      (on ? 'Your hotel in ' + where : draft ? 'Draft stay in ' + where : 'Use as my hotel in ' + where) + '</button>' +
-      (on ? ' <button class="btn quiet small" data-act="hotel-pick" data-b="' + esc(p.block) + '" data-id="">Back to the draft stay</button>' : '') +
+    if (!p.hotel) return '';
+    var bs = [p.block].concat(p.alsoBlocks || []).filter(function (b, i, a) { return M.blocks[b] && a.indexOf(b) === i; });
+    var live = bs.filter(function (b) { return !route || route.stays.some(function (s) { return s.block === b; }); });
+    function back(b) { return ' <button class="btn quiet small" data-act="hotel-pick" data-b="' + esc(b) + '" data-id="">Back to the draft stay in ' + esc(N.name(b)) + '</button>'; }
+    if (p.hotel.notForTrip) return '<p class="small muted hotel-pick">Not offered as your hotel: ' + esc(p.hotel.notForTrip) +
+      bs.filter(function (b) { return state.hotel && state.hotel[b] === p.id; }).map(back).join('') + '</p>';
+    if (!bs.length) return '';
+    if (!live.length) return '<p class="small muted hotel-pick">This hotel is for ' + esc(bs.map(function (b) { return N.name(b); }).join(' or ')) + ', which is not on your route now.</p>';
+    return '<p class="hotel-pick">' + live.map(function (b) {
+      var pick = N.hotelOk(b, state.hotel && state.hotel[b]) ? state.hotel[b] : '', on = pick === p.id, draft = !pick && M.blocks[b].stay.place === p.id, where = esc(N.name(b));
+      return '<button class="btn' + (on || draft ? '' : ' primary') + '" data-act="hotel-pick" data-b="' + esc(b) + '" data-id="' + esc(p.id) + '" aria-pressed="' + (on || draft) + '">' +
+        (on ? 'Your hotel in ' + where : draft ? 'Draft stay in ' + where : 'Use as my hotel in ' + where) + '</button>' + (on ? back(b) : '');
+    }).join(' ') +
       '<span class="small muted"> Laundry here: ' + esc(N.washShort(p.hotel.washer, p.hotel.laundryService)) + '. The laundry rule and budget use the hotel you choose.</span></p>';
   }
   function hotelSelect(block) {
-    var base = M.blocks[block].stay, hs = N.hotelsFor(block).filter(function (p) { return p.id !== base.place; }), cur = state.hotel && state.hotel[block] || '';
+    var base = M.blocks[block].stay, hs = N.hotelsFor(block).filter(function (p) { return p.id !== base.place; }), cur = N.hotelOk(block, state.hotel && state.hotel[block]) ? state.hotel[block] : '';
     if (!hs.length) return '';
-    return '<label class="f small" for="ht-' + block + '">Choose the hotel</label><select class="ht-sel" id="ht-' + block + '" data-bind="hotel" data-b="' + block + '">' +
+    return '<label class="f small" for="ht-' + block + '">Choose the hotel<span class="vh"> in ' + esc(N.name(block)) + '</span></label><select class="ht-sel" id="ht-' + block + '" data-bind="hotel" data-b="' + block + '">' +
       '<option value=""' + (cur ? '' : ' selected') + '>Draft stay: ' + esc(base.name) + '</option>' +
       hs.map(function (p) { return '<option value="' + esc(p.id) + '"' + (cur === p.id ? ' selected' : '') + '>' + esc(p.name) + ' (' + esc(N.washShort(p.hotel.washer, p.hotel.laundryService)) + ')</option>'; }).join('') + '</select>';
   }
@@ -1066,6 +1074,7 @@
     if (o.v !== 1) errs.push('Unknown backup version.');
     ['choice', 'status', 'nights', 'places', 'notes'].forEach(function (k) { if (o[k] && typeof o[k] !== 'object') errs.push(k + ' should be an object.'); });
     if (o.custom && !Array.isArray(o.custom)) errs.push('custom should be a list.');
+    if (o.hotel != null && (typeof o.hotel !== 'object' || Array.isArray(o.hotel))) errs.push('hotel should be an object.');
     Object.keys(o.choice || {}).forEach(function (sid) { if (!N.STAGE[sid] || !N.option(N.STAGE[sid], o.choice[sid])) errs.push('Unknown choice ' + sid + ':' + o.choice[sid] + '.'); });
     Object.keys(o.nights || {}).forEach(function (b) { if (!M.blocks[b] || typeof o.nights[b] !== 'number') errs.push('Bad night change for ' + b + '.'); });
     return errs;
@@ -1221,7 +1230,8 @@
           var o; try { o = JSON.parse(txt); } catch (er) { toast('That file is not valid JSON.'); return; }
           var errs = validImport(o);
           if (errs.length) { openSheet(function () { return sheetHead('Backup not imported') + '<div class="sheet-body"><ul class="ticks">' + errs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><button class="btn" data-act="close">Close</button></div>'; }); return; }
-          commit(function (s) { var m = merge(o); Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, m); }, 'Backup imported.');
+          var gone = Object.keys(o.hotel || {}).length - Object.keys(cleanHotel(o.hotel)).length;
+          commit(function (s) { var m = merge(o); Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, m); }, 'Backup imported.' + (gone ? ' ' + gone + ' hotel choice' + (gone === 1 ? ' was' : 's were') + ' left out because that hotel is no longer offered for that base.' : ''));
         });
         break;
       }

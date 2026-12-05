@@ -238,14 +238,18 @@
   /* C7 part 2 (5 Dec 2026): Benny's hotel pick per base (state.hotel[block] = place id) replaces the draft stay
      everywhere the stay is read: laundry rule, budget, bookings, export and day cards. */
   var WASH = { 'in-room washer-dryer': 'inroom', 'in-room washer': 'inroom', 'coin laundry': 'coin', 'free shared washer': 'coin', 'none': 'none' };
+  function hotelOk(block, id) {
+    var p = typeof id === 'string' && P[id];
+    return !!(p && p.hotel && !p.hotel.notForTrip && M.blocks[block] && (p.block === block || (p.alsoBlocks || []).indexOf(block) >= 0));
+  }
   function hotelsFor(block) {
     return Object.keys(P).map(function (id) { return P[id]; })
-      .filter(function (p) { return p.hotel && !p.hotel.notForTrip && (p.block === block || (p.alsoBlocks || []).indexOf(block) >= 0); })
+      .filter(function (p) { return hotelOk(block, p.id); })
       .sort(function (a, b) { return rank(a) - rank(b) || (a.name < b.name ? -1 : 1); });
     function rank(p) { return WASH[p.hotel.washer] === 'inroom' ? 0 : p.hotel.laundryService === 'yes' ? 1 : 2; }
   }
   function stayOf(block, state) {
-    var base = M.blocks[block].stay, id = state && state.hotel && state.hotel[block], p = id && P[id];
+    var base = M.blocks[block].stay, id = state && state.hotel && state.hotel[block], p = hotelOk(block, id) ? P[id] : null;
     if (!p || !p.hotel) {
       var bp = base.place && P[base.place];
       return bp && bp.hotel && bp.hotel.laundryService === 'yes' && !base.service ? Object.assign({}, base, { service: true, serviceNote: bp.hotel.laundryServiceNote || '' }) : base;
@@ -255,7 +259,7 @@
       washNote: (h.washer === 'in-room washer' ? 'Washer in the room, no dryer in the room. ' : h.washer === 'free shared washer' ? 'Free shared washer. ' : '') + (h.drying ? 'Drying: ' + h.drying : ''),
       rateYen: own ? h.rateYen : base.rateYen, rateStatus: own ? (p.status || 'dated') : (base.rateYen != null ? 'judgement' : null),
       rateNote: own ? (h.rateNote || '') : 'Planning figure from the draft stay, not this hotel. ' + (h.rateNote || 'No checked rate for this hotel yet.'),
-      service: h.laundryService === 'yes', serviceNote: h.laundryServiceNote || '', chosen: true, booking: h.booking || null };
+      rateDraft: !own && base.rateYen != null, service: h.laundryService === 'yes', serviceNote: h.laundryServiceNote || '', chosen: true, booking: h.booking || null };
   }
   function washShort(w, svc) { return (svc === 'yes' ? (w === 'in-room washer-dryer' || w === 'in-room washer' ? '' : 'laundry service, ') : '') + ({ 'in-room washer-dryer': 'washer-dryer in room', 'in-room washer': 'washer in room, no dryer', 'coin laundry': 'coin laundry', 'free shared washer': 'shared washer', 'none': 'no laundry' }[w] || 'laundry not checked'); }
 
@@ -472,7 +476,7 @@
     line('## Nights');
     line('| Check-in | Nights | Base | Stay | Room | Laundry | Rate |');
     line('|---|---:|---|---|---|---|---|');
-    r.stays.forEach(function (st) { var s = stayOf(st.block, state); line('| ' + fmt(st.checkIn) + ' | ' + st.nights + ' | ' + name(st.block) + ' | ' + s.name + ' | ' + (s.room || '') + (s.toilet === 'shared' ? ' (shared toilet)' : '') + ' | ' + facLabel(s.washer) + ' | ' + (s.rateYen == null ? 'unknown' : yen(s.rateYen) + ' (' + (STATUS_LABEL[s.rateStatus] || 'estimate') + ')') + ' |'); });
+    r.stays.forEach(function (st) { var s = stayOf(st.block, state); line('| ' + fmt(st.checkIn) + ' | ' + st.nights + ' | ' + name(st.block) + ' | ' + s.name + ' | ' + (s.room || '') + (s.toilet === 'shared' ? ' (shared toilet)' : '') + ' | ' + facLabel(s.washer) + ' | ' + (s.rateYen == null ? 'unknown' : yen(s.rateYen) + (s.rateDraft ? ' (draft stay figure, not this hotel\'s price)' : ' (' + (STATUS_LABEL[s.rateStatus] || 'estimate') + ')')) + ' |'); });
     line('');
     line('## Day plan');
     r.days.forEach(function (x) {
@@ -544,5 +548,5 @@
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
     add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
     buildRoute: buildRoute, budget: budget, bookings: bookings, mapsUrl: mapsUrl, km: km, placeState: placeState, preview: preview,
-    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayOf: stayOf, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor };
+    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor };
 })();
