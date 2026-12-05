@@ -137,8 +137,8 @@
   function renderSummary() {
     var B = N.budget(route, state), probs = route.conflicts.filter(function (c) { return c.level === 'problem'; }).length;
     var nEst = B.lines.filter(function (l) { return l.status === 'estimate' || l.status === 'unknown'; }).length;
-    var html = '<span class="chip wide-only ' + (route.balance === 0 ? 'ok' : 'problem') + '">' + route.total + ' of 30 nights</span>' +
-      '<span class="chip wide-only ' + (route.tokyoFull >= 4 ? '' : 'warn') + '">' + route.tokyoFull + ' Tokyo days</span>' +
+    var html = (route.balance === 0 ? '' : '<span class="chip wide-only problem">' + route.total + ' of 30 nights</span>') +
+      (route.tokyoFull >= 3 ? '' : '<span class="chip wide-only warn">' + route.tokyoFull + ' Tokyo days</span>') +
       '<details class="est"><summary class="chip">' + (B.allIn == null ? 'Est. not complete' : 'Est. ' + N.sgd(B.allIn)) + '</summary><div class="est-pop">' +
       '<p class="eyebrow">How this estimate is built</p><dl class="facts">' +
       '<dt>Flights</dt><dd>' + (state.budget.flightSgd == null ? 'Unknown, left out' : N.sgd(state.budget.flightSgd) + ', what you paid') + '</dd>' +
@@ -234,7 +234,7 @@
       return '<a href="#/route/' + s.id + '" ' + (s.id === cur ? 'aria-current="step"' : '') + ' class="' + (c.draft ? '' : 'chosen') + '">' +
         '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="29"/><circle class="ring2" cx="32" cy="32" r="25.5"/>' +
         '<text class="no" x="32" y="17">' + String(s.n).padStart(2, '0') + '</text><text class="kj" x="32" y="38" lang="ja">' + esc(s.ja.split('・')[0]) + '</text><text class="dt" x="32" y="51">' + esc(d) + '</text></svg>' +
-        '<span class="nm">' + esc(s.romaji.split(',')[0]) + '</span><span class="sub">' + (c.draft ? 'draft' : 'chosen') + '</span><span class="vh">Stage ' + s.n + ', ' + esc(s.title) + ', ' + (c.draft ? 'working draft' : 'chosen') + '</span></a>';
+        '<span class="nm">' + esc(s.romaji.split(',')[0]) + '</span><span class="vh">Stage ' + s.n + ', ' + esc(s.title) + ', ' + (c.draft ? 'working draft' : 'chosen') + '</span></a>';
     }).join('') + '</nav>';
   }
   /* Whole trip as a route line. Each base is a station, nights are ticks, a tap opens that day in the itinerary. */
@@ -314,17 +314,19 @@
     var h = p.hotel;
     return '<article class="place" id="pl-' + esc(id) + '">' + (opts.nophoto ? '' : photo(id)) + '<div class="bd">' +
       '<h4>' + esc(p.name) + '<span class="ja" lang="ja">' + esc(p.ja) + '</span></h4>' +
-      '<p class="meta"><span>' + esc(p.town) + '</span> <span class="tag">' + esc(FIT[p.fit] || p.fit) + '</span> ' + st(p.status) + (p.isNew ? ' <span class="tag rec">New lead</span>' : '') + ' ' + p.types.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(' ') + '</p>' +
+      '<p class="meta"><span>' + esc(p.town) + '</span>' + (opts.full ? ' <span class="tag">' + esc(FIT[p.fit] || p.fit) + '</span> ' + st(p.status) + (p.isNew ? ' <span class="tag rec">New lead</span>' : '') + ' ' + p.types.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(' ') : ' <span class="tag">' + esc(p.types[0] || '') + '</span>' + (/unverified|unknown/.test(p.status) ? st(p.status) : '')) + '</p>' +
       '<p>' + esc(p.special) + '</p>' +
       '<dl class="facts">' +
-      (p.time ? '<dt>Time</dt><dd>' + esc(p.time) + '</dd>' : '') + (p.fee ? '<dt>Fee</dt><dd>' + esc(p.fee) + '</dd>' : '') + (p.hours ? '<dt>Hours</dt><dd>' + esc(p.hours) + '</dd>' : '') +
-      (p.closed ? '<dt>Closed</dt><dd>' + esc(p.closed.note || '') + '</dd>' : '') + (p.effort ? '<dt>Return</dt><dd>' + esc(p.effort) + '</dd>' : '') +
-      (opts.full && p.access ? '<dt>Access</dt><dd>' + esc(p.access) + '</dd>' : '') + (p.order ? '<dt>Order</dt><dd>' + esc(p.order) + '</dd>' : '') +
+      (opts.full && p.time ? '<dt>Time</dt><dd>' + esc(p.time) + '</dd>' : '') + (opts.full && p.fee ? '<dt>Fee</dt><dd>' + esc(p.fee) + '</dd>' : '') + (p.hours ? '<dt>Hours</dt><dd>' + esc(p.hours) + '</dd>' : '') +
+      (p.closed ? '<dt>Closed</dt><dd>' + esc(p.closed.note || '') + '</dd>' : '') + (opts.full && p.effort ? '<dt>Return</dt><dd>' + esc(p.effort) + '</dd>' : '') +
+      (opts.full && p.access ? '<dt>Access</dt><dd>' + esc(p.access) + '</dd>' : '') + (opts.full && p.order ? '<dt>Order</dt><dd>' + esc(p.order) + '</dd>' : '') +
       (opts.full && p.backup ? '<dt>Backup</dt><dd>' + esc(p.backup) + '</dd>' : '') + (opts.full && p.photoTip ? '<dt>Photo</dt><dd>' + esc(p.photoTip) + '</dd>' : '') +
-      (h ? '<dt>Room</dt><dd>' + esc(h.room || 'not stated') + '</dd><dt>Toilet</dt><dd>' + esc(h.toilet || '?') + (h.toilet === 'shared' ? ' <span class="tag no">Shared toilet</span>' : '') + '</dd><dt>Bath</dt><dd>' + esc(h.bath || '?') + '</dd><dt>Laundry</dt><dd>' + esc(h.washer || '?') + (h.drying ? ', ' + esc(h.drying) : '') + '</dd>' + (h.rateYen ? '<dt>Rate</dt><dd>' + N.yen(h.rateYen) + ' ' + esc(h.rateNote || '') + '</dd>' : '') + (h.checkin ? '<dt>Check-in</dt><dd>' + esc(h.checkin) + '</dd>' : '') + (h.booking ? '<dt>Book</dt><dd><a href="' + esc(h.booking) + '" target="_blank" rel="noopener">Direct booking page</a></dd>' : '') : '') +
-      '<dt>Address</dt><dd lang="ja">' + esc(p.address) + '</dd></dl>' +
-      '<p class="row"><a class="btn small" href="' + esc(N.mapsUrl(p)) + '" target="_blank" rel="noopener">Open in Google Maps' + (p.mapsKind === 'area' ? ' (area overview)' : p.mapsKind === 'coords' ? ' (exact point)' : '') + '</a>' + (opts.full ? '' : '<button class="btn quiet small" data-act="place" data-id="' + esc(id) + '">More detail and sources</button>') + '</p>' +
-      (/approx/i.test(p.coordSource) ? '<p class="small"><span class="st st-unverified">Pin approximate</span> ' + esc(p.coordSource) + '</p>' : (opts.full ? '<p class="small muted">Pin: ' + esc(p.coordSource) + '</p>' : '')) +
+      (h && !opts.full && h.toilet ? '<dt>Toilet</dt><dd>' + esc(h.toilet) + (h.toilet === 'shared' ? ' <span class="tag no">Shared toilet</span>' : '') + '</dd>' : '') +
+      (h && !opts.full && h.washer ? '<dt>Laundry</dt><dd>' + esc(h.washer) + '</dd>' : '') + (h && !opts.full && h.rateYen ? '<dt>Rate</dt><dd>' + N.yen(h.rateYen) + '</dd>' : '') +
+      (h && opts.full ? '<dt>Room</dt><dd>' + esc(h.room || 'not stated') + '</dd><dt>Toilet</dt><dd>' + esc(h.toilet || '?') + (h.toilet === 'shared' ? ' <span class="tag no">Shared toilet</span>' : '') + '</dd><dt>Bath</dt><dd>' + esc(h.bath || '?') + '</dd><dt>Laundry</dt><dd>' + esc(h.washer || '?') + (h.drying ? ', ' + esc(h.drying) : '') + '</dd>' + (h.rateYen ? '<dt>Rate</dt><dd>' + N.yen(h.rateYen) + ' ' + esc(h.rateNote || '') + '</dd>' : '') + (h.checkin ? '<dt>Check-in</dt><dd>' + esc(h.checkin) + '</dd>' : '') + (h.booking ? '<dt>Book</dt><dd><a href="' + esc(h.booking) + '" target="_blank" rel="noopener">Direct booking page</a></dd>' : '') : '') +
+      (opts.full ? '<dt>Address</dt><dd lang="ja">' + esc(p.address) + '</dd>' : '') + '</dl>' +
+      '<p class="row">' + (opts.full ? '<a class="btn small" href="' + esc(N.mapsUrl(p)) + '" target="_blank" rel="noopener">Open in Google Maps' + (p.mapsKind === 'area' ? ' (area overview)' : p.mapsKind === 'coords' ? ' (exact point)' : '') + '</a>' : '<button class="btn quiet small" data-act="place" data-id="' + esc(id) + '">Details, map and sources</button>') + '</p>' +
+      (opts.full ? (/approx/i.test(p.coordSource) ? '<p class="small"><span class="st st-unverified">Pin approximate</span> ' + esc(p.coordSource) + '</p>' : '<p class="small muted">Pin: ' + esc(p.coordSource) + '</p>') : '') +
       (opts.full && p.notes ? '<p class="small">' + esc(p.notes) + '</p>' : '') +
       (opts.full ? '<h4>Sources</h4><ul class="small ticks">' + srcLinks(p.sources) + '</ul>' : '') +
       '<p class="where">' + placeWhere(id) + '</p></div><div class="acts">' + placeActions(id) + '</div></article>';
@@ -483,18 +485,17 @@
     var sid = N.STAGE[h.arg] ? h.arg : (h.arg === 'issues' ? (state.stage || 's1') : (state.stage || 's1'));
     if (N.STAGE[h.arg]) state.stage = h.arg;
     var stage = N.STAGE[sid], c = N.chosen(state, sid), html = '';
-    if (!state.seen.intro) html += '<section class="panel intro-card"><h2>Start from a complete draft</h2><p>This opens with a full 30-night working draft from Narita to Narita. Go stage by stage, tap any option to inspect it without changing your route, then keep or change it. Everything saves in this browser only.</p><p><b>Hardest tradeoff in the draft:</b> Day 1 skips the Sawara hotel. You walk Sawara with the case in a station locker and sleep two nights in Choshi. That gives up West Chiba and the Soga in-room washer, and the Choshi to Takada day with the Karuizawa stop is about 8 hours. In return Odate gets three nights for the railbike, Hirosaki two for Takayama Inari, and the Tatehana market still falls on your Sunday. Tokyo has three full days.</p><div class="row"><button class="btn primary" data-act="intro-ok">Start at stage 1</button><a class="btn" href="#/itinerary/days" data-act="intro-ok">See the dated itinerary</a></div></section>';
+    if (!state.seen.intro) html += '<section class="panel intro-card"><h2>Start from a complete draft</h2><p>A full 30-night route from Narita to Narita is already in place. Go stage by stage and tap any option to see it. Everything saves in this browser only.</p><p><b>Biggest tradeoff:</b> two Choshi nights instead of West Chiba, so Odate gets three nights and Hirosaki two.</p><div class="row"><button class="btn primary" data-act="intro-ok">Start at stage 1</button><a class="btn" href="#/itinerary/days" data-act="intro-ok">See the dated itinerary</a></div></section>';
     html += rail(sid);
     if (h.arg === 'issues' || route.conflicts.some(function (x) { return x.level === 'problem'; })) html += issuesPanel();
     html += stageHero(stage);
     html += '<details class="panel line"' + (wide() ? ' open' : '') + '><summary>Whole trip line: ' + route.stays.length + ' bases, ' + route.total + ' nights</summary><div class="in" style="padding-left:0">' + lineMap(sid) + '</div></details>';
     html += '<details class="panel" ' + (route.balance ? 'open' : '') + '><summary>Night editor: ' + route.total + ' of 30 nights</summary><div class="in" style="padding-left:0">' + nightEditor() + '</div></details>';
     html += '<p class="lede">' + esc(stage.intro) + '</p>';
-    html += '<p>In your route: <b>' + esc(c.opt.label) + '</b> ' + (c.draft ? '<span class="tag draft">Working draft, not chosen yet</span>' : '<span class="tag inroute">Your choice</span>') + '</p>';
     var vis = stage.options.filter(function (o) { return optStatus(sid, o.id) !== 'no' || c.opt.id === o.id; }), hid = stage.options.filter(function (o) { return optStatus(sid, o.id) === 'no' && c.opt.id !== o.id; });
     html += '<div class="cards ' + (vis.length > 3 ? 'four' : '') + '">' + vis.map(function (o) { return optCard(sid, o); }).join('') + '</div>';
     if (hid.length) html += '<p class="small">Hidden as not interested: ' + hid.map(function (o) { return esc(o.label) + ' <button class="btn small" data-act="ostatus" data-v="" data-s="' + sid + '" data-o="' + o.id + '">Restore</button>'; }).join(' ') + '</p>';
-    html += '<details class="panel" open style="border-top:1px solid var(--rule)"><summary>Compare side by side</summary><div class="in" style="padding-left:0">' + compare(stage) + '</div></details>';
+    html += '<details class="panel" style="border-top:1px solid var(--rule)"><summary>Compare all options side by side</summary><div class="in" style="padding-left:0">' + compare(stage) + '</div></details>';
     if (stage.deep) html += sadoDeep();
     var bl = blocksOf(c.opt);
     if (bl.length) html += '<div class="panel">' + mapBox('st-' + sid, bl, 'Stage map: ' + c.opt.label) + '</div>';
@@ -508,10 +509,9 @@
     return '<article class="opt ' + (inr ? 'inroute' : '') + '"><button class="hit" data-act="opt" data-s="' + sid + '" data-o="' + o.id + '" data-k="opt-' + sid + o.id + '" aria-label="Open details for ' + esc(o.label) + '">' +
       '<div class="ph">' + pimg(R.photos[o.photo], { sizes: '(min-width: 1100px) 330px, (min-width: 640px) 46vw, 100vw', extra: ' onerror="this.remove()"' }) + '<span class="nophoto" lang="ja" aria-hidden="true">' + esc(o.ja) + '</span></div>' +
       '<div class="bd"><h3>' + esc(o.label) + '<span class="ja" lang="ja">' + esc(o.ja) + '</span></h3><div class="tags">' + optTags(sid, o) + '</div>' +
-      '<p class="bases">' + esc(basesText(o)) + '</p><p>' + esc(o.verdict) + '</p>' +
-      '<dl class="nums"><dt>Nights</dt><dd>' + nn + (o.balance ? ' (route rebalances)' : '') + '</dd><dt>Hotel moves</dt><dd>' + o.moves + '</dd><dt>Cost</dt><dd>' + esc(o.cost) + '</dd><dt>Time</dt><dd>' + esc(o.time) + '</dd></dl></div></button>' +
+      '<p class="bases">' + esc(basesText(o)) + (o.balance ? ' <span class="muted">(route rebalances)</span>' : '') + '</p><p>' + esc(o.verdict) + '</p></div></button>' +
       (R.photos[o.photo] ? '<p class="credit">Photo: <a href="' + esc(R.photos[o.photo].page) + '" target="_blank" rel="noopener">' + esc(R.photos[o.photo].author) + ', ' + esc(R.photos[o.photo].license) + '</a></p>' : '') +
-      '<div class="foot"><button class="btn small" data-act="opt" data-s="' + sid + '" data-o="' + o.id + '">Open details</button>' + (optStatus(sid, o.id) !== 'short' ? '<button class="btn small" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + o.id + '" data-k="cs-' + sid + o.id + '">Shortlist</button>' : '<button class="btn small" aria-pressed="true" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + o.id + '" data-k="cs-' + sid + o.id + '">Shortlisted</button>') + '</div></article>';
+      '<div class="foot">' + (optStatus(sid, o.id) !== 'short' ? '<button class="btn small" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + o.id + '" data-k="cs-' + sid + o.id + '">Shortlist</button>' : '<button class="btn small" aria-pressed="true" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + o.id + '" data-k="cs-' + sid + o.id + '">Shortlisted</button>') + '</div></article>';
   }
   function compare(stage) {
     var c = N.chosen(state, stage.id), os = stage.options.filter(function (o) { return optStatus(stage.id, o.id) !== 'no' || c.opt.id === o.id; });
@@ -520,7 +520,7 @@
       ['Best for you if', function (o) { return esc(o.bestIf); }], ['Nights', function (o) { return esc(basesText(o)); }],
       ['Cost', function (o) { return esc(o.cost); }], ['Extra time', function (o) { return esc(o.time); }], ['Hotel moves', function (o) { return String(o.moves); }],
       ['Weakest link', function (o) { return esc(o.weak); }], ['Later stages', function (o) { return esc(o.later); }]];
-    return '<p class="small muted">Same rows for every option. The column in your route is shaded. Cells that differ from it are highlighted. Swipe the table sideways on a phone.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison of ' + esc(stage.title) + ' options"><table class="cmp"><thead><tr><th scope="col">Stage ' + stage.n + '</th>' + os.map(function (o) { return '<th scope="col" class="' + (o.id === c.opt.id ? 'cur' : '') + '">' + esc(o.label) + (o.id === c.opt.id ? '<br><span class="tag inroute">In route</span>' : '') + (o.rec ? ' <span class="tag rec">Recommended</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    return '<p class="small muted">Your route is shaded. Differences are highlighted.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison of ' + esc(stage.title) + ' options"><table class="cmp"><thead><tr><th scope="col">Stage ' + stage.n + '</th>' + os.map(function (o) { return '<th scope="col" class="' + (o.id === c.opt.id ? 'cur' : '') + '">' + esc(o.label) + (o.id === c.opt.id ? '<br><span class="tag inroute">In route</span>' : '') + (o.rec ? ' <span class="tag rec">Recommended</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function (r) { var base = r[1](c.opt); return '<tr><th scope="row">' + r[0] + '</th>' + os.map(function (o) { var v = r[1](o); return '<td class="' + (o.id === c.opt.id ? 'cur' : (v !== base ? 'diff' : '')) + '">' + v + '</td>'; }).join('') + '</tr>'; }).join('') +
       '<tr><th scope="row">Status</th>' + os.map(function (o) { return '<td class="' + (o.id === c.opt.id ? 'cur' : '') + '"><button class="btn small" data-act="opt" data-s="' + stage.id + '" data-o="' + o.id + '">Open</button></td>'; }).join('') + '</tr></tbody></table></div>';
   }
@@ -540,12 +540,12 @@
   }
 
   VIEWS.options = function () {
-    var h = '<h2>Open options</h2><p class="small muted">Everything you have not ruled out, across all stages. Not interested items are in the last section, where you can restore them.</p>';
+    var h = '<h2>Open options</h2>';
     M.stages.forEach(function (s) {
       var c = N.chosen(state, s.id);
       var open = s.options.filter(function (o) { return optStatus(s.id, o.id) !== 'no' && o.id !== c.opt.id; });
-      h += '<section class="panel"><h3>' + s.n + '. ' + esc(s.title) + '</h3><p>In route: <b>' + esc(c.opt.label) + '</b> ' + (c.draft ? '<span class="tag draft">Working draft</span>' : '<span class="tag inroute">Your choice</span>') + '</p>' +
-        (open.length ? '<ul class="plain">' + open.map(function (o) { return '<li class="row" style="justify-content:space-between;border-top:1px solid var(--rule);padding:6px 0"><span><b>' + esc(o.label) + '</b> ' + optTags(s.id, o) + '<br><span class="small">' + esc(o.verdict) + '</span></span><span class="row"><button class="btn small" data-act="opt" data-s="' + s.id + '" data-o="' + o.id + '">Open</button><a class="btn small" href="#/route/' + s.id + '">Stage</a></span></li>'; }).join('') + '</ul>' : '<p class="small muted">No other open options here.</p>') + '</section>';
+      h += '<section class="panel"><h3><a class="plain-link" href="#/route/' + s.id + '">' + s.n + '. ' + esc(s.title) + '</a></h3><p>In route: <b>' + esc(c.opt.label) + '</b> ' + (c.draft ? '<span class="tag draft">Working draft</span>' : '<span class="tag inroute">Your choice</span>') + '</p>' +
+        (open.length ? '<ul class="plain">' + open.map(function (o) { return '<li class="row" style="justify-content:space-between;border-top:1px solid var(--rule);padding:6px 0"><span><b>' + esc(o.label) + '</b> ' + optTags(s.id, o) + '<br><span class="small">' + esc(o.verdict) + '</span></span><span class="row"><button class="btn quiet small" data-act="opt" data-s="' + s.id + '" data-o="' + o.id + '">Open</button></span></li>'; }).join('') + '</ul>' : '<p class="small muted">No other open options here.</p>') + '</section>';
     });
     var mine = Object.keys(state.places).filter(function (id) { return P[id] && state.places[id].st && state.places[id].st !== 'no'; });
     h += '<section class="panel"><h3>My picks and shortlist (' + (mine.length + state.custom.length) + ')</h3>' + (mine.length ? '<div class="places">' + mine.map(function (id) { return placeCard(id, { nophoto: true }); }).join('') + '</div>' : '<p class="small muted">Pick or shortlist places in Discover or from any day card.</p>') +
@@ -963,7 +963,7 @@
       '<div class="two"><div><label class="f" for="fx">Yen per S$1</label><input id="fx" type="number" step="0.1" min="50" max="200" data-bind="fx" value="' + esc(state.budget.fx) + '"><p class="small muted">' + esc(M.budget.fxNote) + '</p></div>' +
       '<div><label class="f" for="fl">Flights, S$ (both legs)</label><input id="fl" type="number" step="0.01" min="0" data-bind="flight" value="' + (state.budget.flightSgd == null ? '' : esc(state.budget.flightSgd)) + '" placeholder="unknown"><p class="small muted">' + (state.budget.flightSgd == null ? 'Unknown.' : 'Actual. ' + esc(M.budget.flightNote)) + '</p><button class="btn small" data-act="flight-unknown">Mark flight cost unknown</button></div></div></section>';
     var groups = {}; B.lines.forEach(function (l) { (groups[l.group] = groups[l.group] || []).push(l); });
-    h += '<section class="panel"><h3>Ground costs in yen</h3><p class="small muted">Type what you actually paid to replace a planning figure. Clear the box to go back to the estimate.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Budget lines"><table class="tbl"><thead><tr><th>Item</th><th class="num">Yen</th><th>Status</th><th>Actual paid</th></tr></thead><tbody>' +
+    h += '<section class="panel"><h3>Ground costs in yen</h3><p class="small muted">Type what you paid to replace an estimate.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Budget lines"><table class="tbl"><thead><tr><th>Item</th><th class="num">Yen</th><th>Status</th><th>Actual paid</th></tr></thead><tbody>' +
       Object.keys(groups).map(function (g) { return '<tr><th colspan="4">' + esc(g) + '</th></tr>' + groups[g].map(function (l) { return '<tr><td>' + esc(l.label) + (l.note ? '<br><span class="small muted">' + esc(l.note) + '</span>' : '') + '</td><td class="num">' + N.yen(l.yen) + '</td><td>' + st(l.status) + '</td><td><label class="vh" for="a-' + esc(l.id) + '">Actual for ' + esc(l.label) + '</label><input id="a-' + esc(l.id) + '" type="number" min="0" step="1" data-bind="actual" data-id="' + esc(l.id) + '" value="' + esc(state.budget.actual[l.id] == null ? '' : state.budget.actual[l.id]) + '"></td></tr>'; }).join(''); }).join('') +
       '<tr><th>Ground total</th><td class="num"><b>' + N.yen(B.groundYen) + '</b></td><td colspan="2">' + N.sgd(B.groundSgd) + ' with insurance S$' + B.insurance + ' <label class="vh" for="ins">Insurance actual S$</label><input id="ins" type="number" min="0" step="1" data-bind="actual" data-id="insurance" placeholder="Insurance S$" value="' + esc(state.budget.actual.insurance == null ? '' : state.budget.actual.insurance) + '"></td></tr></tbody></table></div></section>';
     h += budgetDays();
@@ -1002,6 +1002,7 @@
       '<section class="panel"><h3>Undo and reset</h3><div class="row"><button class="btn" data-act="undo">Undo last change</button><button class="btn danger" data-act="reset">Reset to the clean draft</button></div></section>';
   };
 
+  var discKey = '', discN = 40;
   VIEWS.discover = function (h) {
     var f = state.disc || {}, blk = h.arg || f.block || '';
     var routeBlocks = route.stays.map(function (s) { return s.block; });
@@ -1026,16 +1027,17 @@
       return true;
     }).sort(function (a, b) { var ia = routeBlocks.indexOf(a.block), ib = routeBlocks.indexOf(b.block); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || 'hgdo'.indexOf(a.fit[0]) - 'hgdo'.indexOf(b.fit[0]); });
     var allBlocks = Object.keys(M.blocks).filter(function (b) { return R.places.some(function (p) { return p.block === b; }); });
-    var html = '<h2>Discover</h2><p class="small muted">Every researched place, ' + R.places.length + ' in all, with your own places. Filter by base, type or your status. Places used by more than one route appear once.</p>' +
+    var html = '<h2>Discover</h2><p class="small muted">' + R.places.length + ' researched places, plus your own.</p>' +
       '<div class="filters"><div class="wide"><label class="f" for="dq">Search</label><input id="dq" type="search" data-bind="disc-q" value="' + esc(f.q || '') + '" placeholder="Name, Japanese name or town"></div>' +
-      '<div><label class="f" for="db">Base</label><select id="db" data-bind="disc-block"><option value="">All bases</option><optgroup label="In my route">' + routeBlocks.filter(function (b, i) { return routeBlocks.indexOf(b) === i; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup><optgroup label="Other bases">' + allBlocks.filter(function (b) { return routeBlocks.indexOf(b) < 0; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup></select></div>' +
+      '<div><label class="f" for="db">Base and map</label><select id="db" data-bind="disc-block"><option value="">All bases</option><optgroup label="In my route">' + routeBlocks.filter(function (b, i) { return routeBlocks.indexOf(b) === i; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup><optgroup label="Other bases">' + allBlocks.filter(function (b) { return routeBlocks.indexOf(b) < 0; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup></select></div>' +
       '<div><label class="f" for="dt">Type</label><select id="dt" data-bind="disc-type"><option value="">All types</option>' + TYPES.map(function (t) { return '<option' + (type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>' +
-      '<div><label class="f" for="ds">Show</label><select id="ds" data-bind="disc-show">' + [['all', 'All except not interested'], ['route', 'In my route'], ['pick', 'Picked'], ['short', 'Shortlisted'], ['sched', 'On a day plan'], ['unassigned', 'Picked but unassigned'], ['closed', 'Closed on its day'], ['out', 'Out of the active route'], ['no', 'Not interested'], ['new', 'New leads'], ['lookout', 'Chain lookout (udon, burgers, mentaiko)']].map(function (o) { return '<option value="' + o[0] + '"' + (show === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>';
+      '<div><label class="f" for="ds">Show</label><select id="ds" data-bind="disc-show">' + [['all', 'All places'], ['route', 'In my route'], ['pick', 'Picked'], ['short', 'Shortlisted'], ['sched', 'On a day plan'], ['unassigned', 'Picked but unassigned'], ['closed', 'Closed on its day'], ['out', 'Out of the active route'], ['no', 'Not interested'], ['new', 'New leads'], ['lookout', 'Chain lookout (udon, burgers, mentaiko)']].map(function (o) { return '<option value="' + o[0] + '"' + (show === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>';
     if (blk) html += '<div class="panel">' + mapBox('disc-' + blk, [blk], 'Map: ' + N.name(blk)) + '</div>';
-    else html += '<p class="small muted">Choose a base to see its 5 km map.</p>';
     html += '<details class="panel" style="border-top:1px solid var(--rule)" ' + (state.editCustom ? 'open' : '') + '><summary>Add my own place or note</summary><div class="in" style="padding-left:0">' + customForm() + '</div></details>';
     if (state.custom.length) html += '<section class="panel"><h3>My own places (' + state.custom.length + ')</h3>' + customList() + '</section>';
-    html += '<p><b>' + list.length + '</b> place' + (list.length === 1 ? '' : 's') + '</p><div class="places">' + list.map(function (p) { return placeCard(p.id); }).join('') + '</div>';
+    var dk = JSON.stringify([blk, q, type, show]); if (dk !== discKey) { discKey = dk; discN = 40; }
+    html += '<p><b>' + list.length + '</b> place' + (list.length === 1 ? '' : 's') + '</p><div class="places">' + list.slice(0, discN).map(function (p) { return placeCard(p.id); }).join('') + '</div>' +
+      (list.length > discN ? '<p class="more-row"><button class="btn" data-act="disc-more" data-k="disc-more">Show ' + Math.min(40, list.length - discN) + ' more (' + (list.length - discN) + ' left)</button></p>' : '');
     return html;
   };
   function customForm() {
@@ -1108,6 +1110,7 @@
     switch (a) {
       case 'opt': openSheet(function () { return optionSheet(d.s, d.o); }); break;
       case 'place': openPlace(d.id); break;
+      case 'disc-more': discN += 40; render(); break;
       case 'hotel-pick': commit(function (s) { s.hotel = s.hotel || {}; if (d.id) s.hotel[d.b] = d.id; else delete s.hotel[d.b]; }, d.id ? 'Hotel chosen for ' + N.name(d.b) + '. The laundry rule now uses it.' : 'Back to the draft stay for ' + N.name(d.b) + '.'); break;
       case 'sheet-back': if (sheetPrev) { var bf = sheetPrev; sheetPrev = null; openSheet(bf); } break;
       case 'close': closeSheet(); break;
