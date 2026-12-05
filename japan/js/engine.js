@@ -318,7 +318,7 @@
     var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, lines = [];
     function line(id, label, yenV, status, note, group) {
       var a = act[id];
-      if (a != null && a !== '') lines.push({ id: id, label: label, yen: +a, status: 'actual', note: 'You entered this. Planning figure was ' + yen(yenV) + '.', group: group });
+      if (a != null && a !== '') lines.push({ id: id, label: label, yen: Math.round(+a), status: 'actual', note: 'You entered this. Planning figure was ' + yen(yenV) + '.', group: group });
       else lines.push({ id: id, label: label, yen: yenV, status: yenV == null ? 'unknown' : status, note: note, group: group });
     }
     r.stays.forEach(function (st) {
