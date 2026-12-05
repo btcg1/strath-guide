@@ -157,8 +157,7 @@ ul.ticks li { margin: 2px 0; }
 .stamps a.chosen[aria-current="step"] .ring { stroke: var(--shu); stroke-width: 2.4; }
 .stamps a.chosen[aria-current="step"] .kj, .stamps a.chosen[aria-current="step"] .no { fill: var(--shu); }
 .stamps .nm { font: 500 .72rem/1.15 var(--body); text-align: center; overflow-wrap: anywhere; }
-.stamps a.chosen .sub { color: var(--shu); font-weight: 600; }
-@media (min-width: 900px) { .stamps { padding: 14px 10px 10px; } .stamps .nm { font-size: .82rem; } .stamps .sub { font-size: .74rem; } }
+@media (min-width: 900px) { .stamps { padding: 14px 10px 10px; } .stamps .nm { font-size: .82rem; } }
 
 /* Stage hero: full-bleed photo, bases in vertical kanji, station-name board as the caption bar */
 .hero { position: relative; margin: 0 -12px 16px; background: var(--ai) var(--seigaiha); color: var(--ai-ink); }
