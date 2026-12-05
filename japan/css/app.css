@@ -254,6 +254,7 @@ table.cmp { border-collapse: separate; border-spacing: 0; min-width: 640px; widt
 table.cmp th, table.cmp td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--rule); text-align: left; min-width: 170px; }
 table.cmp thead th { position: sticky; top: 0; background: #fff; font: 600 1rem var(--head); }
 table.cmp th[scope="row"] { position: sticky; left: 0; background: #F4F6F4; min-width: 112px; max-width: 120px; font-weight: 600; z-index: 1; }
+table.cmp:has(tbody th[scope="row"]) thead th:first-child { left: 0; z-index: 2; }
 table.cmp td.cur, table.cmp th.cur { background: #F1F7F1; }
 table.cmp .diff { background: #FFF8E3; }
 table.cmp ul { margin: 0; padding-left: 1em; }

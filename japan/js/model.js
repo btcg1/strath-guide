@@ -44,6 +44,9 @@
       oga: { name: 'Oga', ja: '男鹿', region: 'north', stay: { place: 'oga-hotel-kinoshita', name: 'Hotel Kinoshita Akita Oga Ekimae', room: 'Double with washer-dryer (乾燥機付洗濯機／電子レンジ付 ダブルルーム)', toilet: 'private', washer: 'inroom', washNote: 'Washer-dryer in this room type (official rooms page).', rateYen: null, rateStatus: 'unknown', rateNote: 'Rate not checked yet.' } },
       yurihonjo: { name: 'Yurihonjo', ja: '由利本荘', region: 'north', stay: { place: 'yurihonjo-hotel-iris', name: 'Hotel Iris', room: 'Standard room, semi-double bed', toilet: 'private', washer: 'coin', washNote: 'Coin laundry and paid cleaning (official rooms page).', rateYen: 9000, rateStatus: 'official-latest', rateNote: 'Official page lists a regular rate from ¥9,000, not dated (checked 5 Dec 2026).' } },
       shinjo: { name: 'Shinjo', ja: '新庄', region: 'niigata', stay: { place: 'shinjo-route-inn', name: 'Hotel Route-Inn Shinjo Ekimae', room: 'Single, 13 m2', toilet: 'private', washer: 'coin', washNote: 'Coin washers and dryers, paid cleaning (official page).', rateYen: null, rateStatus: 'unknown', rateNote: 'Rate not checked yet.' } },
+      tsugaru: { name: 'Goshogawara', ja: '五所川原', region: 'north', flexible: true, stay: { place: 'tsugaru-hotel-sunroute', name: 'Hotel Sunroute Goshogawara', room: 'Not checked', washer: 'coin', washNote: 'Two coin washers on the 3rd floor, 24 hours (hotel answer on Rakuten Travel, Mar 2024).', rateYen: null, rateStatus: 'unknown', rateNote: 'Rate not checked yet.' } },
+      towada: { name: 'Towada', ja: '十和田', region: 'north', stay: { place: 'towada-super-hotel', name: 'Super Hotel Towada Oirase no Yu', room: 'Not checked', toilet: 'private', washer: 'coin', washNote: 'Coin laundry (official page).', rateYen: null, rateStatus: 'unknown', rateNote: 'Rate not checked yet.' } },
+      hitachi: { name: 'Hitachi', ja: '日立', region: 'chiba', stay: { place: 'hitachi-toyoko', name: 'Toyoko Inn Hitachi Ekimae', room: 'Not checked', washer: 'coin', washNote: 'Coin laundry (official page data).', rateYen: null, rateStatus: 'unknown', rateNote: 'Rate not checked yet. It is a Toyoko Inn, so the member rate may help.' } },
       tsurunoyu: { name: 'Tsurunoyu', ja: '鶴の湯', region: 'north', ryokan: true, stay: { place: 'tsurunoyu', name: 'Tsurunoyu Onsen', room: 'Confirmed solo room, shared toilet', washer: 'none', halfBoard: true, toilet: 'shared', rateYen: 13570, rateStatus: 'official-latest', rateNote: 'Research quote. Shared toilet flagged.' } },
       odate: { name: 'Odate', ja: '大館', region: 'north', stay: { place: 'odate-hotel-micro-katsura', name: 'Micro Hotel KATSURA', room: 'Private ground floor of a house (1階貸切), near Higashi-Odate Station', toilet: 'private', washer: 'inroom', washNote: 'Washer-dryer on the private floor', rateYen: 10333, rateStatus: 'pub2027', rateNote: 'Airbnb shows ¥31,000 for 31 May to 3 Jun 2027, 1 adult, free cancellation before 26 May (checked 5 Dec 2026). It is near Higashi-Odate Station, not Odate Station, so check the train or bus between the two. Benny chose it on 5 Dec 2026.' } },
       hirosaki: { name: 'Hirosaki', ja: '弘前', region: 'north', flexible: true, stay: { place: 'hirosaki-dormy', name: 'Dormy Inn Hirosaki', room: 'Single', washer: 'coin', washNote: 'Shared laundry, free washers per compendium', rateYen: 10500, rateStatus: 'dated', rateNote: 'Research and compendium agree.' } },
@@ -102,7 +105,15 @@
             bestIf: 'industrial heritage matters more to you than an easy first week.',
             cost: 'One extra hotel move. Rail similar.', time: 'Mito to Kiryu is half a day', moves: 3, balance: [['niigata', -1], ['hirosaki', -1]],
             weak: 'The Watarase Keikoku Torokko runs mostly on weekends. Your Kiryu days fall on weekdays in this draft. Regular trains run, check 2027 times.',
-            later: 'Adds two nights. The planner suggests taking them from Niigata and Hirosaki.' }
+            later: 'Adds two nights. The planner suggests taking them from Niigata and Hirosaki.' },
+          { id: 'hitachi', label: 'Sawara walk, then Hitachi 2 nights', ja: '佐原・日立', blocks: [['hitachi', 2]],
+            verdict: 'See Sawara as in the draft, then two nights in Hitachi by the Sejima glass station. The free mine museum fills the Wednesday.',
+            gains: ['JR Hitachi Station by Kazuyo Sejima, with the ocean view hall', 'Nikko Memorial Hall, the free Hitachi mine museum (closed Mondays)', 'Toyoko Inn next to the station, with coin laundry'],
+            loses: ['Choshi Dentetsu and Tokawa', 'Inubosaki lighthouse and Byobugaura', 'The Yamasa soy sauce tour'],
+            bestIf: 'architecture and mining appeal more than a fishing port.',
+            cost: 'Fares and room rate not checked yet.', time: 'Sawara to Hitachi 3 h 14 min. Hitachi to Joetsumyoko 4 h 12 min.', moves: 1,
+            weak: 'Three trains from Sawara with a 5 min change at Mito. Museum bus times not checked. Hitachi to Aizu or Niigata port is not timed yet.',
+            later: 'Same dates as the draft. With the Karuizawa stop, leave Hitachi at 7:45 on Hitachi 4. Hakutaka 559 from Ueno to Karuizawa is marked check running days.' }
         ]
       },
       {
@@ -302,7 +313,23 @@
             verdict: 'Fewer moves. Loses Kosaka, the railbike and the Akita dogs.',
             gains: ['One less hotel', 'Four Hirosaki nights for every Tsugaru day trip', 'Three nights each in Hachinohe and Ichinoseki'], loses: ['Kosaka mine town and Rail Park', 'Railbike', 'Akita dogs, a strong preference'],
             bestIf: 'you are tired of moving by now.', cost: 'Slightly cheaper', time: 'Shorter', moves: 3,
-            weak: 'None.', later: 'Akita or Sakata to Hirosaki is a long ride.' }
+            weak: 'None.', later: 'Akita or Sakata to Hirosaki is a long ride.' },
+          { id: 'gosho', label: 'Goshogawara instead of Hirosaki', ja: '五所川原', blocks: [['odate', 3], ['tsugaru', 2], ['hachinohe', 3], ['ichinoseki', 2]],
+            verdict: 'Sleep in Goshogawara, where the Takayama Inari bus starts. See Hirosaki on the way in.',
+            gains: ['Takayama Inari without an early train on Fri 4 Jun', 'Or the Tsugaru Railway to Kanagi and the Dazai museum Shayokan that day', 'Tachineputa museum, 5 min from the station and open to 19:00', 'Hot spring bath and coin laundry at the hotel'],
+            loses: ['Hirosaki evenings. The Maekawa walk becomes a stop on the way', 'Dormy Inn Hirosaki'],
+            bestIf: 'Takayama Inari and small railways matter more than Hirosaki evenings.',
+            cost: 'Fares and room rate not checked yet.', time: 'Odate to Goshogawara 7 h 12 min with the Maekawa walk in Hirosaki (1 h 40 min without it). Goshogawara to Hachinohe arrives 16:01 after the Aomori stop.', moves: 4,
+            weak: 'Gono line trains are sparse. 3 min change at Kawabe on Sat 5 Jun (an earlier train gives a safer change).',
+            later: 'Same Hachinohe dates, so Tatehana stays on Sun 6 Jun. The Owani ryokan in stage 5 needs Hirosaki, so it does not fit.' },
+          { id: 'towada', label: 'Towada for the third Hachinohe night', ja: '十和田', blocks: [['odate', 3], ['hirosaki', 2], ['hachinohe', 2], ['towada', 1], ['ichinoseki', 2]],
+            verdict: 'Two Hachinohe nights keep Tatehana. Then a Monday on foot at the Oirase stream and Towada Art Center on the Tuesday morning.',
+            gains: ['Towada Art Center (open Tuesday, closed Mondays)', 'An afternoon at the lower Oirase stream by local bus'],
+            loses: ['The Hachinohe town day (Hacchi, art museum, Marient)', 'One more hotel move'],
+            bestIf: 'art and a forest stream beat a slow Hachinohe day.',
+            cost: 'Fares and room rate not checked yet. Bus to Shichinohe-Towada ¥880.', time: 'Hachinohe to Towada 1 h 3 min by bus. Towada to Ichinoseki 5 h 6 min with the Morioka lunch.', moves: 5,
+            weak: 'Weekday buses only for the stream, back at 18:05. The JR Oirase-go summer 2027 times are not out.',
+            later: 'Ichinoseki check-in stays Tue 8 Jun, arriving 16:48. The Osawa ryokan in stage 5 does not fit with this option.' }
         ]
       },
       {
@@ -420,6 +447,31 @@
         arrive: { title: 'Rikuu West line to Shinjo', places: [], pace: 'gentle', note: 'The 16:44 from Sakata arrives 17:53, after Yumeria closes. Take the 7:42 instead if you want the gallery.' },
         days: []
       },
+      tsugaru: {
+        arrive: { title: 'Hirosaki Maekawa walk, then the Gono line to Goshogawara', places: ['hirosaki-city-hall', 'hirosaki-civic-hall', 'hirosaki-59bank', 'hirosaki-brick-museum', 'goshogawara-tachineputa'], walk: 'about 6 km', pace: 'medium', leg: 'odate-tsugaru',
+          note: 'Tsugaru 41 from Odate 10:05, Hirosaki 10:41. Walk the Maekawa buildings, then the 16:29 Gono line to Goshogawara 17:17. The Tachineputa museum is 5 min from the station and open to 19:00 from April to September (last entry 18:30).', luggage: 'Hirosaki Station lockers not checked.' },
+        days: [
+          { id: 'tsugaru-takayama', title: 'Takayama Inari from Goshogawara', places: ['takayama-inari'], walk: 'about 7 km', pace: 'full', leg: 'day-takayama-inari', avoid: [0, 6], note: 'Bus 09:45 from Goshogawara Ekimae, 3.3 km walk each way, bus back 16:07. Some runs skip weekends.' },
+          { id: 'tsugaru-kanagi', title: 'Tsugaru Railway to Kanagi and the Shayokan', places: ['tsugaru-railway', 'tsugaru-shayokan'], walk: 'about 2 km', pace: 'gentle', leg: 'tsugaru-kanagi-day', note: 'Tsugaru-Goshogawara 10:33, Kanagi 11:00. Shayokan 9:00 to 17:00. Back at 15:10 or 16:51.' }
+        ],
+        alts: { 'tsugaru-takayama': ['tsugaru-kanagi'] }
+      },
+      towada: {
+        arrive: { title: 'Bus to Towada, then the Oirase stream', places: ['towada-oirase-keiryukan'], walk: 'out and back, your pace', pace: 'full', leg: 'towada-oirase-day',
+          note: 'Bus 9:30 from Hachinohe Station to 十和田市中央 10:33 (weekdays). Leave the case at the hotel (the walk from the stop is not checked), then the 11:33 bus to Oirase Keiryukan 12:29. Walk up the stream and back. Last weekday bus back 18:05, in town 18:55.', luggage: 'Ask the hotel to hold the case before check-in.' },
+        days: [],
+        leave: [{ title: 'Towada Art Center before the bus', places: ['towada-art-center'], note: 'Opens 9:00. Hotel check-out is 10:00, so ask the hotel to hold the case and collect it before the bus. The hotel is about 400 m from the museum in a straight line. Bus 11:42 from the stop at the museum to Shichinohe-Towada 12:20.' }]
+      },
+      hitachi: {
+        arrive: { title: 'Sawara to Hitachi via Mito', places: ['hitachi-station'], pace: 'medium', leg: 'sawara-hitachi', note: 'Sawara 15:57, Kashimajingu 16:19, Kashima Rinkai 17:09 to Mito 18:35, then the 18:40 local to Hitachi 19:11.' },
+        arriveFrom: {
+          narita: { title: 'Narita unagi, Sawara canal walk, then Hitachi', places: ['narita-t1', 'narita-kawatoyo', 'sawara-station', 'sawara-koboriya', 'sawara-ono-canal', 'sawara-ino-museum', 'sawara-ino-house', 'sawara-mitsubishikan', 'hitachi-station'], walk: 'about 4 km', pace: 'full', leg: 'sawara-hitachi',
+            note: 'Same Narita lunch and Sawara walk as the draft. Leave Sawara on the 15:57 to Kashimajingu, the 17:09 Kashima Rinkai train to Mito (18:35), then the 18:40 local to Hitachi 19:11. The hotel is 1 min from the station.',
+            luggage: 'Case in the Sawara Station locker during the walk, as in the draft.' }
+        },
+        days: [{ id: 'hitachi-mine', title: 'Hitachi mine museum and the Sejima station', places: ['hitachi-nikko-kinenkan', 'hitachi-station'], walk: 'about 3 km', pace: 'medium', avoid: [1], note: 'Nikko Memorial Hall is free, 9:00 to 16:00 (last entry 15:30), closed Mondays and holidays. Bus bound for 東河内 from the central exit, about 30 min (times not checked). Sea Birds Cafe at the station opens 7:00.' }],
+        leave: [{ title: 'Forward the main case', note: 'Yamato from the hotel to the first hotel after Sado. Ask both hotels first.' }]
+      },
       akita: {
         arrive: { title: 'Akita museum, market and Tsuchizaki', places: ['akita-art-museum', 'akita-market', 'tsuchizaki-selion'], walk: 'about 5 km', pace: 'medium' },
         days: [{ id: 'akita-day', title: 'Tsuchizaki port and Kakunodate', places: ['tsuchizaki-selion', 'kakunodate'], walk: 'about 6 km', pace: 'medium', leg: 'akita-day-tsuchizaki-kakunodate' }]
@@ -445,6 +497,7 @@
       owani: { arrive: { title: 'Owani Line to Owani Onsen', places: ['owani-onsen'], pace: 'gentle' }, days: [] },
       hachinohe: {
         arrive: { title: 'Aomori stop, Wa Rasse and Hakkoda Maru', places: ['aomori-warasse', 'aomori-hakkodamaru', 'hachinohe-miroku'], walk: 'about 4 km', pace: 'medium', leg: 'hirosaki-aomori-hachinohe', note: 'Lockers at Aomori Station (not checked).' },
+        arriveFrom: { tsugaru: { title: 'Kawabe, Aomori stop, then Hachinohe', places: ['aomori-warasse', 'aomori-hakkodamaru', 'hachinohe-miroku'], walk: 'about 4 km', pace: 'medium', leg: 'tsugaru-aomori-hachinohe', note: 'Goshogawara 9:28, 3 min change at Kawabe, Aomori 10:37. Rapid 14:39 from Aomori to Hachinohe 16:01 (Aoimori Railway).', luggage: 'Lockers at Aomori Station (not checked).' } },
         days: [{ id: 'hachinohe-sunday', title: 'Tatehana Sunday market, Kabushima, Tanesashi', places: ['hachinohe-tatehana', 'hachinohe-kabushima', 'tanesashi-coast'], walk: 'about 10 km', pace: 'full', leg: 'day-tatehana-tanesashi', needs: [0], note: 'Tatehana runs Sundays from sunrise to about 8:30. 2027 dates not out.' },
           { id: 'hachinohe-town', title: 'Hacchi, art museum and Marient', places: ['hachinohe-hacchi', 'hachinohe-art-museum', 'hachinohe-marient'], walk: 'about 5 km', pace: 'gentle', note: 'Rain-proof day. Art museum closed Tuesdays.' }],
         leave: [{ title: 'Mutsuminato morning market', places: ['hachinohe-mutsuminato'], note: 'Mon to Sat from 3:00. Closed Sundays.' }]
@@ -452,6 +505,7 @@
       osawa: { arrive: { title: 'Morioka wanko soba, then Osawa', places: ['morioka-azumaya-ekimae|morioka-azumaya-honten', 'osawa-onsen'], pace: 'medium', leg: 'hachinohe-osawa' }, days: [] },
       ichinoseki: {
         arrive: { title: 'Morioka wanko soba stop', places: ['morioka-azumaya-ekimae|morioka-azumaya-honten'], walk: 'about 2 km', pace: 'medium', leg: 'hachinohe-morioka-ichinoseki', note: 'Azumaya Ekimae by the station is closed Tuesdays, so on a Tuesday the plan uses Azumaya Honten in town instead. Use the station lockers.', luggage: 'Morioka Station lockers (not checked).' },
+        arriveFrom: { towada: { title: 'Bus to Shichinohe-Towada, wanko soba in Morioka', places: ['morioka-azumaya-ekimae|morioka-azumaya-honten'], walk: 'about 2 km', pace: 'medium', leg: 'towada-shichinohe-ichinoseki', note: 'Bus 11:42 to Shichinohe-Towada 12:20, then Hayabusa 20 at 12:54 to Morioka 13:44 (book a seat on Eki-net). Tuesday, so Azumaya Honten in town (Ekimae is closed Tuesdays). Its lunch hours end at 15:00 (Jan 2026 listing), so go straight there. Yamabiko 64 at 16:08 reaches Ichinoseki 16:48, or Yamabiko 62 at 15:08 (15:48) if lunch is quick.', luggage: 'Morioka Station lockers (not checked).' } },
         days: [
           { id: 'ichinoseki-geibikei', title: 'Geibikei boat and the Crushed Stone Factory', places: ['geibikei', 'tohoku-saiseki'], walk: 'about 4 km', pace: 'medium', leg: 'day-geibikei-saiseki', avoid: [1], note: 'Crushed Stone Factory closed Mondays. Wash 5 tonight.' },
           { id: 'ichinoseki-hiraizumi', title: 'Hiraizumi half day', places: ['hiraizumi-chusonji'], walk: 'about 5 km', pace: 'gentle', leg: 'day-hiraizumi' },
@@ -523,6 +577,12 @@
       'yurihonjo>odate': { leg: 'yurihonjo-odate', mode: 'limited-express', min: 143, yen: null, jr: true, note: 'Times from the JR East timetable. Fare not checked.' },
       'sakata>shinjo': { leg: 'sakata-shinjo', mode: 'rail', min: 69, yen: null, jr: true, note: 'Times from the JR East timetable. Fare not checked.' },
       'shinjo>odate': { leg: 'shinjo-odate', mode: 'rail', min: 345, yen: null, jr: true, note: 'Times from the JR East timetable. Fare not checked.' },
+      'odate>tsugaru': { leg: 'odate-tsugaru', mode: 'rail', min: 432, yen: null, jr: true, note: 'Includes the Hirosaki Maekawa walk. Times from the JR East timetable. Fare not checked.' },
+      'tsugaru>hachinohe': { leg: 'tsugaru-aomori-hachinohe', mode: 'rail', min: 393, yen: null, jr: false, note: 'Includes the Aomori stop. Aomori to Hachinohe is Aoimori Railway, not JR. Fare not checked.' },
+      'hachinohe>towada': { leg: 'hachinohe-towada', mode: 'bus', min: 63, yen: null, jr: false, note: 'Towada Kanko bus timetable (1 Oct 2026). Fare not checked.' },
+      'towada>ichinoseki': { leg: 'towada-shichinohe-ichinoseki', mode: 'shinkansen', min: 306, yen: null, jr: true, note: 'Includes the Morioka lunch stop. Bus ¥880, Shinkansen fare not checked.' },
+      'narita>hitachi': { mode: 'rail', min: 269, yen: null, jr: false, note: 'Narita to Sawara (about 75 min) then Sawara to Hitachi (3 h 14 min on the Kashima line, Kashima Rinkai Railway and Joban line), with the Kawatoyo lunch and the Sawara walk between. Fares not checked.' },
+      'hitachi>takada': { leg: 'hitachi-takada', mode: 'shinkansen', min: 252, yen: null, jr: true, note: 'Time to Joetsumyoko from the JR East timetable. Fare not checked.' },
       'akita>tsurunoyu': { leg: 'akita-tsurunoyu', mode: 'bus', min: 180, yen: 4500, jr: true },
       'sakata>tsurunoyu': { mode: 'bus', min: 330, yen: 8000, jr: true },
       'tsurunoyu>odate': { leg: 'tsurunoyu-odate', mode: 'limited-express', min: 360, yen: 7500, jr: true },
@@ -567,6 +627,7 @@
       's1.east': { g: [['choshi-dentetsu', 'choshi-tokawa'], ['choshi-inubosaki', 'choshi-byobugaura'], ['choshi-yamasa']], l: [['chiba-central-library', 'chiba-bunka-kaikan'], ['soga-dormy'], ['chiba-monorail']] },
       's1.north': { g: [['mito-art-tower'], ['nakaminato-market'], ['oarai-isosaki']], l: [['chiba-central-library', 'chiba-monorail'], ['soga-dormy'], []] },
       's1.kiryu': { g: [['kiryu-sawtooth'], ['ashio-mine'], ['kiryu-watarase-railway']], l: [[], ['soga-dormy'], []] },
+      's1.hitachi': { g: [['hitachi-station'], ['hitachi-nikko-kinenkan'], ['hitachi-toyoko']], l: [['choshi-dentetsu', 'choshi-tokawa'], ['choshi-inubosaki', 'choshi-byobugaura'], ['choshi-yamasa']] },
       's2.kzstop': { g: [['karuizawa-st-paul'], ['karuizawa-shaw-chapel', 'karuizawa-kumoba'], ['karuizawa-station'], ['takada-gangi', 'takada-sekaikan'], ['naoetsu-d51']], l: [[], ['aizu-nanokamachi', 'tadami-bridge1']] },
       's2.direct': { g: [['takada-gangi', 'takada-imai-dye', 'takada-sekaikan'], ['naoetsu-d51'], ['sado-ogi-port']], l: [['karuizawa-st-paul', 'karuizawa-shaw-chapel', 'karuizawa-kumoba'], ['aizu-nanokamachi', 'tadami-bridge1']] },
       's2.aizu': { g: [['aizu-nanokamachi', 'aizu-sazaedo'], ['tadami-bridge1'], ['sado-ogi-port']], l: [[], ['takada-gangi']] },
@@ -591,6 +652,8 @@
       's6.ichi3': { g: [['hiraizumi-chusonji', 'yamadera'], ['hachinohe-tatehana'], ['morioka-azumaya-ekimae']], l: [['hachinohe-hacchi', 'hachinohe-art-museum']] },
       's6.tsugaru': { g: [['kuroishi-komise', 'hirosaki-owani-line'], ['takayama-inari', 'goshogawara-tachineputa'], ['hachinohe-tatehana']], l: [['akita-inu-no-sato'], ['odate-jukai-dome']] },
       's6.skipodate': { g: [[], ['kuroishi-komise', 'tsugaru-railway'], []], l: [['kosaka-mine-office', 'kosaka-rail-park', 'kosaka-korakukan'], ['odate-railbike'], ['akita-inu-no-sato']] },
+      's6.gosho': { g: [['takayama-inari'], ['tsugaru-railway', 'tsugaru-shayokan'], ['goshogawara-tachineputa'], ['tsugaru-hotel-sunroute']], l: [[], ['hirosaki-dormy']] },
+      's6.towada': { g: [['towada-art-center'], ['towada-oirase-keiryukan']], l: [['hachinohe-hacchi', 'hachinohe-art-museum', 'hachinohe-marient'], []] },
       's7.rec': { g: [['ogawa-port', 'yaizu-nagisa'], ['fujieda-rairaitei'], ['ito-hatoya'], []], l: [[], ['morioka-chagu-chagu']] },
       's7.tokyo5': { g: [[], ['hachinohe-tatehana']], l: [['hachinohe-hacchi', 'hachinohe-art-museum']] },
       's7.shortyaizu': { g: [[]], l: [['ogawa-port', 'yaizu-port'], ['yaizu-nagisa']] }
