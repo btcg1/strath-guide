@@ -102,7 +102,7 @@
     if (!leg) R.legs.forEach(function (l) { if (!leg && l.pair === key) leg = l; });
     if (!t && !leg) return { key: key, label: name(from) + ' to ' + name(to), missing: true };
     t = t || {};
-    var min = leg && leg.totalMin ? leg.totalMin : t.min, yenV = t.firm && leg && leg.fareYen ? leg.fareYen : (t.yen != null ? t.yen : leg && leg.fareYen);
+    var min = leg && leg.totalMin ? leg.totalMin : t.min, yenV = t.firm && leg && leg.fareYen ? leg.fareYen + (t.legPlusYen || 0) : (t.yen != null ? t.yen : leg && leg.fareYen);
     return { key: key, label: name(from) + ' to ' + name(to), mode: t.mode || (leg && leg.steps[0].mode), min: min, yen: yenV, jr: !!t.jr, leg: leg,
       status: t.firm ? (t.status || (leg ? leg.status : 'judgement')) : 'judgement', estNote: t.note || '', firm: !!t.firm };
   }
