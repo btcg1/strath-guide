@@ -285,7 +285,7 @@
         (leg.lastReturn ? '<p class="small"><b>Last return:</b> ' + esc(leg.lastReturn) + '</p>' : '') +
         '<p class="small"><b>Backup:</b> ' + esc(leg.backup) + '</p>' + (leg.luggage ? '<p class="small"><b>Luggage:</b> ' + esc(leg.luggage) + '</p>' : '') +
         '<ul class="small ticks">' + srcLinks(leg.sources) + '</ul></div></details>';
-    } else h += '<p class="small muted" style="margin:0">No researched leg yet. ' + esc(M.transferNote) + '</p>';
+    } else if (!t.firm) h += '<p class="small muted" style="margin:0">No researched leg yet. ' + esc(M.transferNote) + '</p>';
     return h + '</div>';
   }
   function legHtml(leg) { return transferHtml({ label: leg.title, mode: leg.steps[0] && leg.steps[0].mode, min: leg.totalMin, yen: leg.fareYen, firm: true, status: leg.status, leg: leg }, true); }
@@ -939,8 +939,8 @@
   function budgetDays() {
     var D = N.budgetByDay(route, state), unk = D.rows.filter(function (x) { return x.unknown.length; }).length;
     function tot(label, yenV, sgdV, note) { return '<tr><th scope="row">' + label + '</th><td class="num">' + (yenV == null ? '' : '<b>' + (note === '+' && yenV > 0 ? '+' : '') + N.yen(yenV) + '</b>') + '</td><td class="num">' + (sgdV == null ? '' : N.sgd(sgdV)) + '</td><td colspan="4" class="small muted">' + (note && note !== '+' ? note : '') + '</td></tr>'; }
-    return '<section class="panel bday"><h3>By day</h3><p class="small muted">The same planning figures, split by the day you spend them. Fees and coin laundry share a column. The three dearest days are marked. Travel, food and fees are planning estimates. A room figure is marked when it is an estimate.</p>' +
-      '<div class="cmp-wrap" tabindex="0" role="region" aria-label="Budget by day"><table class="tbl"><thead><tr><th scope="col">Date</th><th scope="col" class="num">Day total</th><th scope="col" class="num">Running S$</th><th scope="col" class="num">Room</th><th scope="col" class="num">Travel<br><span class="small muted">mostly estimates</span></th><th scope="col" class="num">Food<br><span class="small muted">estimate</span></th><th scope="col" class="num">Fees<br><span class="small muted">estimate</span></th></tr></thead><tbody>' +
+    return '<section class="panel bday"><h3>By day</h3><p class="small muted">The same planning figures, split by the day you spend them. Fees and coin laundry share a column. The three dearest days are marked. Food and fees are planning estimates, and so are some travel figures. A room figure is marked when it is an estimate.</p>' +
+      '<div class="cmp-wrap" tabindex="0" role="region" aria-label="Budget by day"><table class="tbl"><thead><tr><th scope="col">Date</th><th scope="col" class="num">Day total</th><th scope="col" class="num">Running S$</th><th scope="col" class="num">Room</th><th scope="col" class="num">Travel<br><span class="small muted">partly estimates</span></th><th scope="col" class="num">Food<br><span class="small muted">estimate</span></th><th scope="col" class="num">Fees<br><span class="small muted">estimate</span></th></tr></thead><tbody>' +
       D.rows.map(function (x) {
         var hot = D.top.indexOf(x.date) >= 0, w = Math.round(x.yen / D.maxYen * 100);
         return '<tr' + (hot ? ' class="hot"' : '') + '><th scope="row"><a href="#/itinerary/days/' + x.date + '">' + N.fmt(x.date) + '</a><br><span class="small muted">' + esc(x.block ? N.name(x.block) : '') + (hot ? ', one of the dearest' : '') + '</span>' +

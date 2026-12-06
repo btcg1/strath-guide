@@ -104,7 +104,7 @@
     t = t || {};
     var min = leg && leg.totalMin ? leg.totalMin : t.min, yenV = t.firm && leg && leg.fareYen ? leg.fareYen : (t.yen != null ? t.yen : leg && leg.fareYen);
     return { key: key, label: name(from) + ' to ' + name(to), mode: t.mode || (leg && leg.steps[0].mode), min: min, yen: yenV, jr: !!t.jr, leg: leg,
-      status: leg && t.firm ? leg.status : 'judgement', estNote: t.note || '', firm: !!t.firm };
+      status: t.firm ? (t.status || (leg ? leg.status : 'judgement')) : 'judgement', estNote: t.note || '', firm: !!t.firm };
   }
   function name(b) { return b === 'narita' ? 'Narita Airport' : (M.blocks[b] ? M.blocks[b].name : b); }
 
@@ -326,11 +326,12 @@
       line('room:' + st.block, 'Room: ' + s.name + ', ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), rate == null ? null : rate * st.nights, (s.rateStatus === 'official-latest' || s.rateStatus === 'pub2027') ? 'quoted' : 'estimate', s.rateNote || '', 'Rooms');
     });
     var rail = 0, railQ = true, kz = 0;
-    r.days.forEach(function (x) { if (x.transfer && !x.transfer.missing) { rail += x.transfer.yen || 0; if (!x.transfer.firm) railQ = false; } });
-    line('transfers', 'Trains, ferries and coaches between bases', rail, railQ ? 'quoted' : 'estimate', 'Sado ferries from the 2027 timetable and fare table. Most rail fares are planning estimates.', 'Travel');
+    var nT = 0, nE = 0;
+    r.days.forEach(function (x) { if (x.transfer) { nT++; if (!x.transfer.missing) rail += x.transfer.yen || 0; if (x.transfer.missing || !x.transfer.firm) { railQ = false; nE++; } } });
+    line('transfers', 'Trains, ferries and coaches between bases', rail, railQ ? 'quoted' : 'estimate', 'Sado ferries from the 2027 timetable and fare table. Most other fares from Yahoo! Transit (December 2026 fares). ' + (nE === 1 ? '1 of ' + nT + ' trips is still a planning estimate.' : nE ? nE + ' of ' + nT + ' trips are still planning estimates.' : 'No trip is a planning estimate.'), 'Travel');
     var outing = 0; r.days.forEach(function (x) { x.legs.forEach(function (l) { if (l.fareYen) outing += l.fareYen; }); if (x.type === 'karuizawa') kz = 1; });
-    var stopY = 0; r.days.forEach(function (x) { if (x.stopover) stopY += x.stopover.extraYen + x.stopover.lockerYen; });
-    if (stopY) line('stopover', 'Karuizawa stop: split express ticket and locker', stopY, 'estimate', 'Planning estimate. Price the split ticket on Eki-net.', 'Travel');
+    var stopY = 0, stopN = ''; r.days.forEach(function (x) { if (x.stopover) { stopY += x.stopover.extraYen + x.stopover.lockerYen; stopN = x.stopover.costNote || stopN; } });
+    if (stopY) line('stopover', 'Karuizawa stop: split express ticket and locker', stopY, 'estimate', stopN || 'Planning estimate. Price the split ticket on Eki-net.', 'Travel');
     line('outings', 'Day outing fares with a known fare', outing, 'estimate', 'Only outings whose research leg has a fare. Others are in local transport.', 'Travel');
     line('local', 'Local buses, metro and monorail', B.localPerDay * 31, 'estimate', yen(B.localPerDay) + ' a day.', 'Travel');
     line('taxi', 'Taxis and contingency rides', B.taxiYen, 'estimate', 'No plan relies on a taxi. This is a reserve.', 'Travel');
