@@ -473,7 +473,7 @@
         leave: [{ title: 'Forward the main case', note: 'Yamato from the hotel to the first hotel after Sado. Ask both hotels first.' }]
       },
       akita: {
-        arrive: { title: 'Akita museum, market and Tsuchizaki', places: ['akita-art-museum', 'akita-market', 'tsuchizaki-selion'], walk: 'about 5 km', pace: 'medium' },
+        arrive: { title: 'Akita museum, market and Tsuchizaki', places: ['akita-art-museum', 'akita-market|akita-sato-yosuke', 'tsuchizaki-selion'], walk: 'about 5 km', pace: 'medium', note: 'The market is closed Sundays. Then the plan uses Sato Yosuke udon instead.' },
         days: [{ id: 'akita-day', title: 'Tsuchizaki port and Kakunodate', places: ['tsuchizaki-selion', 'kakunodate'], walk: 'about 6 km', pace: 'medium', leg: 'akita-day-tsuchizaki-kakunodate' }]
       },
       tsurunoyu: { arrive: { title: 'Bus and shuttle to Tsurunoyu', places: ['tsurunoyu'], pace: 'gentle', note: 'Arrange the pickup from Arupa Komakusa in advance if that is the service.' }, days: [] },
@@ -526,7 +526,7 @@
       tokyo: {
         arrive: { title: 'Ito to Tokyo, check in', places: ['tokyo-monzen-nakacho'], walk: 'about 3 km', pace: 'light', leg: 'ito-tokyo', note: 'Wash 6 in the room.' },
         days: [
-          { id: 'tokyo-yanaka', title: 'Yanaka, Nezu, Sendagi and Ueno modernism', places: ['tokyo-yanaka', 'tokyo-hakusan-hydrangea', 'tokyo-nmwa', 'tokyo-bunka-kaikan', 'tokyo-unatetsu'], walk: 'about 9 km', pace: 'medium', note: 'National Museum of Western Art is closed Mondays. Hakusan hydrangea dates for 2027 not out. Dinner: Asakusa Unatetsu, about 2 km from Ueno (map pins). Eel grilled over binchotan, with bone crackers (hone senbei, ¥630). Hours not checked. It takes online bookings.' },
+          { id: 'tokyo-yanaka', title: 'Yanaka, Nezu, Sendagi and Ueno modernism', places: ['tokyo-yanaka', 'tokyo-hakusan-hydrangea', 'tokyo-nmwa', 'tokyo-unatetsu'], walk: 'about 9 km', pace: 'medium', note: 'National Museum of Western Art is closed Mondays. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028. Hakusan hydrangea dates for 2027 not out. Dinner: Asakusa Unatetsu, about 2 km from Ueno (map pins). Eel grilled over binchotan, with bone crackers (hone senbei, ¥630). Hours not checked. It takes online bookings.' },
           { id: 'tokyo-east', title: 'Fukagawa, Kiyosumi and Tateishi', places: ['tokyo-monzen-nakacho', 'tokyo-kiyosumi', 'tokyo-tateishi'], walk: 'about 8 km', pace: 'medium', note: 'Kachidoki Bridge museum fits only a Tue, Thu, Fri or Sat.' },
           { id: 'tokyo-biryani', title: 'Jinbocho kissaten, waterworks museum, Biryani Osawa dinner', places: ['tokyo-jinbocho', 'tokyo-waterworks-museum', 'tokyo-shimbashi-ekimae', 'tokyo-biryani-osawa'], walk: 'about 6 km', pace: 'medium', needs: [2, 3, 4, 5], note: 'Dine-in dinner Tue to Fri. Booking opens 7 days ahead at 00:00 JST.' },
           { id: 'tokyo-west', title: 'Koenji streets and St Mary\'s Cathedral', places: ['tokyo-koenji', 'tokyo-st-marys'], walk: 'about 8 km', pace: 'medium', note: 'Wash 7 tonight.' },
