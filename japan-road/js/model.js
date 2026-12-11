@@ -1683,7 +1683,7 @@
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Kamo Aquarium opens at 9:00 (¥1,500, last entry 16:00), about 5 min from Yunohama, and is best known for its jellyfish. Give it about 1 h 30 min. Then north to Sakata for the Sankyo rice warehouses and wonton ramen at Mangetsu (11:00 to 16:30, closed Tuesdays), then the Sixteen Arhats rocks at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, about 3 h of driving in all. Mount Haguro makes it about 3 h 50 min of driving plus the stone steps, so only with a 7:00 start and without Kamo. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
+    "note": "Kamo Aquarium opens at 9:00 (¥1,500, last entry 16:00), about 5 min from Yunohama, and is best known for its jellyfish. Give it about 1 h 30 min. Route 50 south of the aquarium is shut by a landslide, which does not matter coming from Yunohama. Then north to Sakata for the Sankyo rice warehouses and wonton ramen at Mangetsu (11:00 to 16:30, closed Tuesdays), then the Sixteen Arhats rocks at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, about 3 h of driving in all. Mount Haguro makes it about 3 h 50 min of driving plus the stone steps, so only with a 7:00 start and without Kamo. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
    },
    "days": []
   },
