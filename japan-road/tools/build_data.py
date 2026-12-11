@@ -61,7 +61,9 @@ def main(rdir, centres_path):
         for s in rp["sources"]:
             sources[s["id"]] = s
         for pid, v in rp["places"].items():
-            places[pid]["parking"] = v["parking"]
+            for k in ("parking", "notes"):
+                if k in v:
+                    places[pid][k] = v[k]
             places[pid]["sources"] = list(places[pid]["sources"]) + [x for x in v["sources"] if x not in places[pid]["sources"]]
     photos = {p["id"]: p for p in json.load(open(os.path.join(rdir, "out", "photos.json"), encoding="utf-8"))["photos"]}
     centres = json.load(open(centres_path, encoding="utf-8"))
