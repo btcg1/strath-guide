@@ -214,14 +214,14 @@ ul.ticks li { margin: 2px 0; }
 .line-map .term .dot { border-radius: 2px; background: var(--ink); }
 .line-map .term .k { font-size: .95rem; }
 @media (min-width: 900px) {
-  .line-map { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 10px 0 6px; }
+  .line-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); row-gap: 8px; margin: 10px 0 6px; }
   .line-map a, .line-map .term { grid-template-columns: 1fr; grid-template-rows: 22px auto auto; justify-items: center; text-align: center; row-gap: 3px; padding: 0 2px 6px; min-height: 96px; align-content: start; }
   .line-map a::before, .line-map .term::before { left: 0; right: 0; top: 9px; bottom: auto; width: auto; height: 4px; }
   .line-map li:first-child .term::before { top: 9px; left: 50%; }
   .line-map li:last-child .term::before { bottom: auto; right: 50%; }
   .line-map .dot { margin: 0; align-self: start; }
   .line-map .k { font-size: 1rem; }
-  .line-map .en { font-size: .74rem; line-height: 1.2; }
+  .line-map .en { font-size: .74rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
   .line-map .d { font-size: .68rem; }
   .line-map .tk { margin: 2px 0 0; }
   .line-map a:hover .k { color: var(--shu); }

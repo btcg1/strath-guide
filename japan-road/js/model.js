@@ -415,7 +415,7 @@
    "id": "r1",
    "n": 1,
    "title": "Land, drive north, then Sado",
-   "ja": "蔵王・米沢・会津・佐渡",
+   "ja": "蔵王・佐渡",
    "romaji": "Zao, Yonezawa, Aizu, Sado",
    "region": "south",
    "intro": "One Shinkansen from Narita, pick up the car, an easy first evening. Then Yonezawa, Aizu and the Niigata hills to the car ferry, a whole house on Sado, and back from Ryotsu at 05:30 for the Tsuruoka festival.",
@@ -640,7 +640,6 @@
     },
     {
      "id": "shimokita",
-     "photo": "towada-oirase-keiryukan",
      "label": "End on Shimokita (A3)",
      "ja": "下北",
      "blocks": [
@@ -1551,6 +1550,21 @@
     "walk": "about 5 km",
     "pace": "full",
     "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Kyororo and the beech forest at Matsunoyama, then Hoshitoge for the sunset water mirror."
+   },
+   "arriveOpt": {
+    "yonezawa": {
+     "title": "Ouchijuku at dawn, Kiyotsu Gorge, Kyororo, Hoshitoge at sunset",
+     "places": [
+      "yunokami-to-no-hetsuri",
+      "matsunoyama-kiyotsu-gorge",
+      "matsunoyama-kyororo",
+      "matsunoyama-bijinbayashi",
+      "matsunoyama-hoshitoge"
+     ],
+     "walk": "about 5 km",
+     "pace": "full",
+     "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Kyororo and the beech forest, then Hoshitoge for the sunset water mirror. The Taka-no-Yu public bath is closed on Thursdays, so use the inn bath tonight."
+    }
    },
    "days": []
   },
