@@ -207,8 +207,7 @@ ul.ticks li { margin: 2px 0; }
 .line-map .k { font: 700 1.08rem/1.1 var(--mincho); letter-spacing: .06em; }
 .line-map .en { font-size: .86rem; }
 .line-map .d { display: block; font-size: .76rem; color: var(--muted); }
-.line-map .tk { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: 1px; }
-.line-map .tk i { width: 3px; height: 10px; background: var(--ink); opacity: .55; border-radius: 1px; }
+.line-map .nn { display: block; font-weight: 600; color: var(--ink); }
 .line-map li.cur .dot { background: var(--shu); border-color: var(--shu); }
 .line-map li.cur .k { color: var(--shu); }
 .line-map .term .dot { border-radius: 2px; background: var(--ink); }
@@ -223,7 +222,6 @@ ul.ticks li { margin: 2px 0; }
   .line-map .k { font-size: 1rem; }
   .line-map .en { font-size: .74rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
   .line-map .d { font-size: .68rem; }
-  .line-map .tk { margin: 2px 0 0; }
   .line-map a:hover .k { color: var(--shu); }
 }
 
@@ -767,3 +765,23 @@ ol.glance a::after { content: '\203A'; position: absolute; right: 6px; top: 50%;
   .steps3 { display: none; }
   .stack .two input { width: 100%; max-width: none; box-sizing: border-box; }
 }
+
+/* Day plan text, one item per line */
+.plan-lines { list-style: none; margin: 0 0 12px; padding: 0; }
+.plan-lines li { position: relative; margin: 0 0 7px; padding-left: 18px; }
+.plan-lines li::before { content: ''; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); opacity: .6; }
+
+/* Place cards in option sheets and the Sado view: photo on top, name, town and why */
+.pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 12px 0 18px; padding: 0; list-style: none; }
+.pcards > li { display: flex; }
+.pcard { display: flex; flex-direction: column; width: 100%; padding: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: box-shadow 160ms var(--ease), transform 120ms var(--ease); }
+.pcard:active { transform: scale(.98); }
+.pcimg { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--ai) var(--seigaiha); color: var(--ai-ink); font: 700 2.2rem var(--mincho); }
+.pcimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pcb { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
+.pcb b { font-weight: 600; line-height: 1.3; }
+.pcb small { color: var(--muted); font-size: .8rem; }
+.pcs { margin-top: 2px; font-size: .86rem; line-height: 1.45; opacity: .85; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pmore { margin: 0 0 18px; }
+@media (hover: hover) and (pointer: fine) { .pcard:hover { box-shadow: 0 10px 24px rgba(30, 28, 25, .1); } }
+@media (max-width: 520px) { .pcards { grid-template-columns: 1fr 1fr; gap: 10px; } .pcb { padding: 10px 10px 12px; } .pcs { -webkit-line-clamp: 2; } .pcimg { font-size: 1.8rem; } }

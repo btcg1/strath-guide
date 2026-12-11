@@ -177,6 +177,8 @@
   function colour(block) { var b = M.blocks[block]; return b ? M.regions[b.region].colour : '#CBD3D1'; }
   function ink(block) { var b = M.blocks[block]; return b ? M.regions[b.region].ink : '#17232B'; }
   function nights(n) { return n + ' night' + (n === 1 ? '' : 's'); }
+  /* Day notes read one item per line: a new line after each full stop that starts a new sentence. */
+  function noteList(t) { var l = String(t).replace(/([.!?])\s+(?=[A-Z0-9¥(])/g, '$1\n').split('\n').filter(function (x) { return x.trim(); }); return l.length < 2 ? '<p>' + esc(t) + '</p>' : '<ul class="plan-lines">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   function hm(min) { if (!min) return 'time unknown'; var h = Math.floor(min / 60), m = min % 60; return (h ? h + ' h' : '') + (m ? ' ' + m + ' min' : ''); }
   function md(text) {
     var out = [], list = null;
@@ -401,8 +403,7 @@
   function lineMap(sid) {
     var term = function (t) { return '<li><span class="term" style="--c:#A79E8F"><span class="dot"></span><span class="k" lang="ja">成田</span><span class="en">Narita, ' + t + '</span></span></li>'; };
     return '<ol class="line-map">' + term('arrive') + route.stays.map(function (s) {
-      var tk = ''; for (var k = 0; k < s.nights; k++) tk += '<i></i>';
-      return '<li class="' + (s.stage === sid ? 'cur' : '') + '" style="--c:' + colour(s.block) + '"><a href="#/itinerary/days" data-act="goday" data-d="' + s.checkIn + '"><span class="dot"></span><span class="k" lang="ja">' + esc(jaName(s.block)) + '</span><span class="en">' + esc(N.name(s.block).split(',')[0]) + '<span class="d">' + N.fmt(s.checkIn).replace(/^\w+ /, '') + '<span class="tk" aria-hidden="true">' + tk + '</span><span class="vh">, ' + nights(s.nights) + '</span></span></span></a></li>';
+      return '<li class="' + (s.stage === sid ? 'cur' : '') + '" style="--c:' + colour(s.block) + '"><a href="#/itinerary/days" data-act="goday" data-d="' + s.checkIn + '"><span class="dot"></span><span class="k" lang="ja">' + esc(jaName(s.block)) + '</span><span class="en">' + esc(N.name(s.block).split(',')[0]) + '<span class="d">' + N.fmt(s.checkIn).replace(/^\w+ /, '') + (s.nights > 1 ? '<span class="nn">' + nights(s.nights) + '</span>' : '<span class="vh">, ' + nights(s.nights) + '</span>') + '</span></span></a></li>';
     }).join('') + term('fly home') + '</ol>';
   }
   function basesText(o) {
@@ -467,6 +468,17 @@
     return '<div class="row" role="group" aria-label="My status for ' + esc(p.name) + '">' +
       ['pick', 'short', 'no'].map(function (v) { return '<button class="btn small ' + (v === 'no' ? 'st-no' : v === 'pick' ? 'st-use' : '') + '" data-act="pstatus" data-id="' + esc(id) + '" data-v="' + v + '" data-k="p' + v + '-' + esc(id) + '" aria-pressed="' + (s.st === v) + '">' + { pick: 'Pick', short: 'Shortlist', no: 'Not interested' }[v] + '</button>'; }).join('') +
       '<label class="vh" for="d-' + esc(id) + '">Day for ' + esc(p.name) + '</label><select id="d-' + esc(id) + '" data-bind="pdate" data-id="' + esc(id) + '" data-k="pd-' + esc(id) + '"><option value="">Unassigned</option>' + dates.map(function (d) { return '<option value="' + d + '"' + (s.date === d ? ' selected' : '') + '>' + N.fmt(d) + (dates.indexOf(d) >= 0 && !route.days.some(function (x) { return x.date === d; }) ? '' : '') + '</option>'; }).join('') + '</select></div>';
+  }
+  /* Places as photo cards with room to breathe: photo, name, town and why it is worth it. The first few show, the rest open on a tap. */
+  function pcard(id) {
+    var p = P[id], ph = R.photos[id];
+    return '<li><button class="pcard" data-act="place" data-id="' + esc(id) + '"><span class="pcimg">' + (ph ? pimg(ph, { sizes: '(min-width: 760px) 240px, 50vw', alt: '' }) : '<span aria-hidden="true" lang="ja">' + esc((p.ja || p.name).slice(0, 1)) + '</span>') + '</span>' +
+      '<span class="pcb"><b>' + esc(p.name) + '</b><small>' + esc(p.town || '') + (p.types && p.types[0] ? ' · ' + esc(p.types[0]) : '') + '</small>' + (p.special ? '<span class="pcs">' + esc(p.special) + '</span>' : '') + '</span></button></li>';
+  }
+  function cardGrid(ids, show) {
+    ids = ids.filter(function (id) { return P[id]; }); show = show || ids.length;
+    var a = ids.slice(0, show), b = ids.slice(show);
+    return '<ul class="pcards">' + a.map(pcard).join('') + '</ul>' + (b.length ? '<details class="pmore"><summary>Show ' + b.length + ' more</summary><ul class="pcards">' + b.map(pcard).join('') + '</ul></details>' : '');
   }
   function placeCard(id, opts) {
     var p = P[id]; if (!p) return '';
@@ -557,8 +569,8 @@
       var ps = R.places.filter(function (p) { return p.block === b || (p.alsoBlocks || []).indexOf(b) >= 0; }).sort(function (a, c) { return 'hgdo'.indexOf(a.fit[0]) - 'hgdo'.indexOf(c.fit[0]); });
       var plan = M.plans[b];
       html += '<details' + (bl.length === 1 ? ' open' : '') + '><summary>' + esc(N.name(b)) + ': ' + ps.length + ' researched places</summary><div class="in">' +
-        (plan ? '<p class="small"><b>Day plans here:</b> ' + [plan.arrive].concat(plan.days || []).filter(Boolean).map(function (t) { return esc(t.title); }).join(', ') + '.</p>' : '') +
-        '<ul class="pl">' + ps.map(function (p) { return '<li><button data-act="place" data-id="' + esc(p.id) + '">' + esc(p.name) + '</button></li>'; }).join('') + '</ul>' +
+        (plan ? '<h4>Day plans here</h4><ul class="plan-lines">' + [plan.arrive].concat(plan.days || []).filter(Boolean).map(function (t) { return '<li>' + esc(t.title) + '</li>'; }).join('') + '</ul>' : '') +
+        '<h4>Places</h4>' + cardGrid(ps.map(function (p) { return p.id; }), 6) +
         '<p><a class="btn small" href="#/discover/' + b + '" data-act="close-nav">See ' + esc(N.name(b)) + ' in Discover</a></p></div></details>';
     });
     if (notes.length) html += '<h3>Research notes</h3>' + notes.map(function (n) { return '<details><summary>' + esc(n.title) + '</summary><div class="in">' + md(n.body) + '<ul class="small ticks">' + srcLinks(n.sources) + '</ul></div></details>'; }).join('');
@@ -689,7 +701,7 @@
     var legs = ['naoetsu-ogi-ferry', 'ogi-naoetsu-ferry', 'niigata-ryotsu-ferry', 'ryotsu-niigata-ferry', 'ryotsu-aikawa-bus', 'ogi-aikawa-bus'].map(function (id) { return N.LEG[id]; }).filter(Boolean);
     var core = ['sado-kitazawa', 'sado-kirarium', 'sado-gold-mine', 'sado-kyomachi', 'sado-bugyosho', 'sado-shukunegi'], boats = ['sado-tarai-rikiya', 'sado-tarai-yajima', 'sado-tarai-shukunegi'], opt = ['sado-senkaku', 'sado-sawata-beach', 'sado-toki-park', 'sado-tatakokan'];
     var notes = R.notes.filter(function (n) { return ['ogi', 'aikawa', 'ryotsu'].indexOf(n.block) >= 0; });
-    function chips(ids) { return '<ul class="pl">' + ids.filter(function (id) { return P[id]; }).map(function (id) { return '<li><button data-act="place" data-id="' + id + '">' + esc(P[id].name) + '</button></li>'; }).join('') + '</ul>'; }
+    function chips(ids) { return cardGrid(ids); }
     return '<section class="panel" aria-labelledby="sado-h"><h3 id="sado-h">Sado planning view</h3>' +
       '<p class="small">Two port pairs. <b>Naoetsu to Ogi</b> (Kogane Maru car ferry, one sailing pattern, 25 Mar to 23 Nov 2027) and <b>Niigata to Ryotsu</b> (car ferry and jetfoil, all year, more sailings). Kirarium is the visitor centre in Aikawa town. The gold mine is a separate site up the hill.</p>' +
       '<h4>Core sights</h4>' + chips(core) + '<h4>Tub boats compared</h4><div class="cmp-wrap" tabindex="0" role="region" aria-label="Tub boat operators"><table class="cmp"><thead><tr><th scope="col">Operator</th><th scope="col">Where you board</th><th scope="col">Fee</th><th scope="col">Hours and season</th><th scope="col">Notes</th></tr></thead><tbody>' +
@@ -1066,7 +1078,7 @@
 
     /* Walk */
     var wr = walkRoutes(places), wb = '';
-    if (x.plan.note) wb += '<p>' + esc(x.plan.note) + '</p>';
+    if (x.plan.note) wb += noteList(x.plan.note);
     wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ' (judgement)</span>' : '') + '</p>';
     if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Straight-line groups within 2.5 km (judgement).</p>';
     add('walk', x.plan.walk ? x.plan.walk.replace(/^about /, '') : (PACE[x.plan.pace] || 'Plan'), wb);
