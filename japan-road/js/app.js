@@ -763,7 +763,7 @@
   function vOf(w) { var v = (state.votes || {})[w] || {}; return { p: v.p || {}, o: v.o || {}, at: v.at || '' }; }
   function groupP(id) { var n = 0, s = 0, no = 0, hi = 0, by = {}; PEOPLE.forEach(function (x) { var l = vOf(x[0]).p[id]; if (l) { n++; s += PSC[l]; if (l === 'no') no++; if (l === 'high' || l === 'med') hi++; by[x[0]] = l; } }); return { n: n, avg: n ? s / n : null, no: no, hi: hi, by: by }; }
   function groupO(sid, oid) { var n = 0, s = 0, no = 0, by = {}; PEOPLE.forEach(function (x) { var l = (vOf(x[0]).o[sid] || {})[oid]; if (l) { n++; s += OSC[l]; if (l === 'no') no++; by[x[0]] = l; } }); return { n: n, score: s, no: no, by: by }; }
-  function chips(by) { var h = PEOPLE.map(function (x) { var l = by[x[0]]; return l ? '<span class="vchip v-' + l + '">' + x[1] + ' ' + (PSHORT[l] || (l === 'love' ? 'love' : l)) + '</span>' : ''; }).join(''); return h ? '<span class="vchips">' + h + '</span>' : ''; }
+  function chips(by) { var h = PEOPLE.map(function (x) { var l = by[x[0]]; return l ? '<span class="vchip v-' + esc(l) + '">' + x[1] + ' ' + esc(PSHORT[l] || l) + '</span>' : ''; }).join(''); return h ? '<span class="vchips">' + h + '</span>' : ''; }
   function pVoteBtns(id) {
     var w = voter(), cur = w ? vOf(w).p[id] || '' : '';
     if (!w) return '<p class="small"><a href="#/vote">Choose who is voting</a> to rate this place.</p>';
@@ -809,8 +809,12 @@
   }
   function readVotes(code) {
     unpackVotes(code).then(function (o) {
-      if (!o || !PNAME[o.w] || typeof o.p !== 'object') throw new Error('bad');
-      pendingVotes = { w: o.w, at: o.at || '', p: o.p || {}, o: o.o || {} };
+      if (!o || typeof o !== 'object' || !Object.prototype.hasOwnProperty.call(PNAME, o.w) || !o.p || typeof o.p !== 'object') throw new Error('bad');
+      /* The link comes from someone else: keep only known places, stages, options and rating words. */
+      var has = function (m, k) { return Object.prototype.hasOwnProperty.call(m, k); }, cp = {}, co = {};
+      Object.keys(o.p).forEach(function (id) { if (has(P, id) && has(PSC, o.p[id])) cp[id] = o.p[id]; });
+      Object.keys(o.o && typeof o.o === 'object' ? o.o : {}).forEach(function (sid) { var so = o.o[sid], stg = has(N.STAGE, sid) ? N.STAGE[sid] : null; if (!stg || !so || typeof so !== 'object') return; var keep = {}; Object.keys(so).forEach(function (oid) { if (has(OSC, so[oid]) && N.option(stg, oid)) keep[oid] = so[oid]; }); if (Object.keys(keep).length) co[sid] = keep; });
+      pendingVotes = { w: o.w, at: /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(o.at || '') ? o.at : '', p: cp, o: co };
       if (hashParts().view !== 'vote') location.hash = '#/vote/group'; else render();
     }).catch(function () { toast('That votes link did not open. Ask for a new one.'); });
   }
