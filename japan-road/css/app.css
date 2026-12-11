@@ -967,3 +967,5 @@ a.pcard { text-decoration: none; color: inherit; }
 
 .vlink { margin: 10px 0 0; }
 .vlink textarea { width: 100%; box-sizing: border-box; font-size: .84rem; }
+
+.maphint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 500; padding: 4px 10px; border-radius: 99px; background: rgba(30, 28, 25, .75); color: #fff; font: 500 .78rem var(--body); pointer-events: none; }

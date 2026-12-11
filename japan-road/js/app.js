@@ -413,7 +413,7 @@
     var tr = {}, used = {}; (route.days || []).forEach(function (x) { if (x.transfer && !x.transfer.missing) tr[x.date] = x.transfer; });
     var ol = '<ol class="line-map">' + term('arrive') + route.stays.map(function (s) {
       var t = tr[s.checkIn], k = t ? tmKind(t.mode) : null; if (k) used[k] = 1;
-      return '<li class="' + (s.stage === sid ? 'cur' : '') + '" style="--c:' + colour(s.block) + '"><a href="#/itinerary/days" data-act="goday" data-d="' + s.checkIn + '"><span class="dot"></span><span class="k" lang="ja">' + esc(jaName(s.block)) + '</span><span class="en"><span class="lmn">' + esc(N.name(s.block).split(',')[0]) + '</span>' + (k ? '<span class="lmt" style="--tc:' + TM[k].c + '">' + tmIcon(k) + '<span><span class="vh">Get there by ' + TM[k].w + ', </span>' + (t.min ? hm(t.min).trim() : TM[k].w) + '</span></span>' : '') + '<span class="d">' + N.fmt(s.checkIn).replace(/^\w+ /, '') + (s.nights > 1 ? '<span class="nn">' + nights(s.nights) + '</span>' : '<span class="vh">, ' + nights(s.nights) + '</span>') + '</span></span></a></li>';
+      return '<li class="' + (sid && s.stage === sid ? 'cur' : '') + '" style="--c:' + colour(s.block) + '"><a href="#/itinerary/days/' + esc(s.checkIn) + '" data-act="goday" data-d="' + esc(s.checkIn) + '"><span class="dot"></span><span class="k" lang="ja">' + esc(jaName(s.block)) + '</span><span class="en"><span class="lmn">' + esc(N.name(s.block).split(',')[0]) + '</span>' + (k ? '<span class="lmt" style="--tc:' + TM[k].c + '">' + tmIcon(k) + '<span><span class="vh">Get there by ' + TM[k].w + ', </span>' + (t.min ? hm(t.min).trim() : TM[k].w) + '</span></span>' : '') + '<span class="d">' + N.fmt(s.checkIn).replace(/^\w+ /, '') + (s.nights > 1 ? '<span class="nn">' + nights(s.nights) + '</span>' : '<span class="vh">, ' + nights(s.nights) + '</span>') + '</span></span></a></li>';
     }).join('') + term('fly home') + '</ol>';
     return ol + '<p class="lm-key"><span>Tap a stop to open that day.</span>' + Object.keys(used).map(function (k) { return '<span class="lmt" style="--tc:' + TM[k].c + '">' + tmIcon(k) + '<span>' + TM[k].w + '</span></span>'; }).join('') + '<span class="muted">The symbol and time under each stop show how you reach that base. Line colours mark the regions. The red dot is the stage you are looking at, squares are Narita.</span></p>';
   }
@@ -488,11 +488,11 @@
         (x.dep && !x.frequent && !/^\d{1,2}:\d\d$/.test(x.dep) ? '<p class="small"><b>Runs:</b> ' + esc(x.dep) + '</p>' : '') + (x.frequent ? '<p class="small">Trains run ' + esc(x.frequent) + ', so take any one' + (x.arr ? ' and reach ' + esc(x.to) + ' by ' + esc(x.arr) : '') + '.</p>' : '') + (x.startsHere ? '<p class="small muted">The train starts at this station.</p>' : '') + (x.operator ? '<p class="small muted">' + esc(x.operator) + '</p>' : '') +
         (x.fareYen ? '<p class="small"><b>Fare:</b> ' + N.yen(x.fareYen) + (x['class'] ? ', ' + esc(x['class']) : '') + '</p>' : '') +
         (x.reserve ? '<p class="small"><b>Book:</b> ' + esc(x.reserve) + '</p>' : '') + (x.pay ? '<p class="small"><b>Pay:</b> ' + esc(x.pay) + '</p>' : '') +
-        (x.walkMin ? '<p class="small"><b>Walk:</b> ' + x.walkMin + ' min</p>' : '') + (x.note ? noteList(x.note, 'small') : '') +
+        (x.walkMin ? '<p class="small"><b>Walk:</b> ' + esc(x.walkMin) + ' min</p>' : '') + (x.note ? noteList(x.note, 'small') : '') +
         (x.book && N.SRC[x.book] ? '<p class="small"><a class="jbook" href="' + esc(N.SRC[x.book].url) + '" target="_blank" rel="noopener">' + esc(x.bookLabel || 'Book a seat: ' + N.SRC[x.book].title) + '</a></p>' : '') + '</div></li>';
     }).join('') + '</ol>' +
       ((leg.changes || []).length ? '<h4 class="jh">Changes and stops</h4><ul class="jchg">' + leg.changes.map(function (c) {
-        return '<li><b>' + esc(c.at) + '</b><span>' + (c.stop ? 'Stop of ' + hm(c.min).trim() + '. ' : 'Change, ' + hm(c.min).trim() + ' to make it. ') + 'Arrive ' + esc(c.arrive) + (c.arrPlatform ? ' at platform ' + esc(c.arrPlatform) : '') + (c.walkMin ? ', walk about ' + c.walkMin + ' min to the other station' : '') +
+        return '<li><b>' + esc(c.at) + '</b><span>' + (c.stop ? 'Stop of ' + hm(c.min).trim() + '. ' : 'Change, ' + hm(c.min).trim() + ' to make it. ') + 'Arrive ' + esc(c.arrive) + (c.arrPlatform ? ' at platform ' + esc(c.arrPlatform) : '') + (c.walkMin ? ', walk about ' + esc(c.walkMin) + ' min to the other station' : '') +
           ', then ' + esc(c.next) + ' leaves ' + esc(c.leave) + (c.depPlatform ? ' from platform ' + esc(c.depPlatform) : '') + '.</span></li>';
       }).join('') + '</ul>' : '') +
       ((leg.backups || []).length ? '<h4 class="jh">If you miss it</h4>' + leg.backups.map(function (b) {
@@ -712,7 +712,9 @@
   function placeHref(id) { return '#/place/' + encodeURIComponent(id); }
   function fullLink(id, cls) { return '<a class="btn ' + (cls || 'small') + ' fullpage" href="' + placeHref(id) + '" target="_blank" rel="noopener">Open full page</a>'; }
   /* Where the trip sleeps on a date: the stay that covers that night. */
-  function stayOn(d) { return route.stays.filter(function (s) { return s.checkIn <= d && d < s.checkOut; })[0] || route.stays.filter(function (s) { return s.checkOut === d; })[0]; }
+  function carBlocks() { var cs = (M.budget.car && M.budget.car.stages) || [], out = []; M.stages.forEach(function (s) { if (cs.indexOf(s.id) >= 0) s.options.forEach(function (o) { blocksOf(o).forEach(function (b) { if (out.indexOf(b) < 0) out.push(b); }); }); }); return out; }
+  function lastStay(d) { return route.stays.filter(function (s) { return s.checkOut === d; })[0] || null; }
+  function stayOn(d) { return route.stays.filter(function (s) { return s.checkIn <= d && d < s.checkOut; })[0] || null; }
   function optionsWith(p) {
     var bl = [p.block].concat(p.alsoBlocks || []), out = [];
     var inPlan = function (b) { var pl = M.plans[b]; if (!pl) return false; var t = [pl.arrive].concat(pl.days || []); Object.keys(pl.arriveFrom || {}).forEach(function (k) { t.push(pl.arriveFrom[k]); }); return t.some(function (x) { return x && (x.places || []).indexOf(p.id) >= 0; }); };
@@ -721,11 +723,12 @@
   }
   /* A place as its own page: big photo, why go, the facts, where it sits in the trip, a map with nearby places, directions and sources. */
   VIEWS.place = function (h) {
-    var id = h.arg ? decodeURIComponent(h.arg) : '', p = P[id];
+    var id = ''; try { id = h.arg ? decodeURIComponent(h.arg) : ''; } catch (e) { id = ''; }
+    var p = Object.prototype.hasOwnProperty.call(P, id) ? P[id] : null;
     if (!p) { document.title = baseTitle; return '<section class="stack"><p class="flag warn">No place with this link. It may have been renamed.</p><p><a class="btn" href="#/discover">Explore places</a></p></section>'; }
-    var ps = N.placeState(id, route, state), days = (ps.scheduled || []).slice().sort(), ph = R.photos[id];
-    var first = days[0], sy = first ? stayOn(first) : null, base = sy ? basePt(sy.block) : basePt(p.block);
-    var carDay = first && first <= '2027-05-31', mode = carDay ? 'driving' : 'transit';
+    var ps = N.placeState(id, route, state), days = (ps.scheduled || []).slice().sort(), ph = Object.prototype.hasOwnProperty.call(R.photos, id) ? R.photos[id] : null;
+    var first = days[0], sy = first ? (stayOn(first) || lastStay(first)) : null, base = sy ? basePt(sy.block) : basePt(p.block);
+    var carDay = first ? first <= SPLIT : carBlocks().indexOf(p.block) >= 0, mode = carDay ? 'driving' : 'transit';
     var near = R.places.filter(function (q) { return q.id !== id && !q.hotel && q.lat != null && p.lat != null; }).map(function (q) { return { id: q.id, km: N.km(p.lat, p.lng, q.lat, q.lng) }; })
       .filter(function (x) { return x.km <= 15; }).sort(function (a, b) { return a.km - b.km; }).slice(0, 14)
       .sort(function (a, b) { return (R.photos[a.id] ? 0 : 1) - (R.photos[b.id] ? 0 : 1) || a.km - b.km; }).slice(0, 8);
@@ -744,7 +747,7 @@
         fact('Best time and photos', p.photoTip) + fact('Access', p.access) + fact('Parking', p.parking) + fact('In the day', p.order) + fact('If it does not work', p.backup) + '</dl>' +
         (p.address ? '<p class="small">Address: <span lang="ja">' + esc(p.address) + '</span></p>' : '') + (p.notes ? '<p class="small muted">' + esc(p.notes) + '</p>' : '') + '</section>' +
       '<section class="pp-sec"><h2>On your trip</h2>' +
-        (days.length ? '<ul class="pp-days">' + days.map(function (d) { var s2 = stayOn(d); return '<li><a href="#/itinerary/days/' + d + '">' + N.fmt(d) + '</a>' + (s2 ? ' <span class="muted">night in ' + esc(N.name(s2.block)) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : '<p>Not on a day of your current route yet. Pick it below, or choose a route option that passes here.</p>') +
+        (days.length ? '<ul class="pp-days">' + days.map(function (d) { var s2 = stayOn(d); return '<li><a href="#/itinerary/days/' + d + '">' + N.fmt(d) + '</a>' + (s2 ? ' <span class="muted">night in ' + esc(N.name(s2.block)) + '</span>' : ' <span class="muted">last day of the trip</span>') + '</li>'; }).join('') + '</ul>' : '<p>Not on a day of your current route yet. Pick it below, or choose a route option that passes here.</p>') +
         (opts.length ? '<h3>Route options that pass here</h3><ul class="pp-opts">' + opts.map(function (x) { var c = N.chosen(state, x.sid); return '<li><a href="#/route/' + x.sid + '">Stage ' + x.stage.n + ': ' + esc(x.o.label) + '</a>' + (c.opt.id === x.o.id ? ' <span class="tag inroute">In your route</span>' : '') + '</li>'; }).join('') + '</ul>' : '') +
         '<p class="where">' + placeWhere(id) + '</p>' + placeActions(id) + placeVotes(id) + '</section>' +
       (p.lat != null ? '<section class="pp-sec"><h2>Map</h2><div class="map pmap" data-pmap="' + idx + '" role="region" aria-label="Map of ' + esc(p.name) + ' and places nearby"></div>' +
@@ -946,7 +949,8 @@
       var star = L.marker([p.lat, p.lng], { title: p.name, zIndexOffset: 1000, icon: L.divIcon({ className: 'rpin', html: '<span>★</span>', iconSize: [30, 30], iconAnchor: [15, 15] }) }); star._n = '★'; mk.unshift(star); star.bindPopup('<b>' + esc(p.name) + '</b><br><a href="' + esc(N.mapsUrl(p)) + '" target="_blank" rel="noopener">Open in Google Maps</a>').addTo(m);
       var fit = function () { if (pts.length > 1) m.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 15 }); else m.setView(pts[0], 14); };
       m.on('zoomend', function () { spreadPins(m, mk); });
-      fit(); spreadPins(m, mk); requestAnimationFrame(function () { m.invalidateSize(); fit(); spreadPins(m, mk); });
+      fit(); spreadPins(m, mk); requestAnimationFrame(function () { if (!el.isConnected || maps.indexOf(m) < 0) return; try { m.invalidateSize(); fit(); spreadPins(m, mk); } catch (e) { /* map gone */ } });
+      phoneDrag(m, el);
     } catch (e) { el.innerHTML = '<p class="maperr">The map could not start. Use Open in Google Maps above.</p>'; }
   }
   VIEWS.route = function (h) {
@@ -1311,20 +1315,33 @@
         C.addTo(m);
       }
       fit(focus); spreadPins(m, mk);
-      requestAnimationFrame(function () { m.invalidateSize(); fit(focus); spreadPins(m, mk); });
+      requestAnimationFrame(function () { if (!el.isConnected || maps.indexOf(m) < 0) return; try { m.invalidateSize(); fit(focus); spreadPins(m, mk); } catch (e) { /* map gone */ } });
+      phoneDrag(m, el);
     } catch (e) { el.innerHTML = '<p class="maperr">The map could not start. The list above has the order and directions.</p>'; }
   }
   /* Pins closer than a pin's width are fanned out in a small ring so every number shows. The true spot stays the anchor. */
   function spreadPins(m, mk) {
-    var pts = mk.map(function (x) { return m.latLngToLayerPoint(x.getLatLng()); }), groups = [];
-    pts.forEach(function (p, i) { var g = null; groups.some(function (gr) { if (gr.some(function (j) { return pts[j].distanceTo(p) < 34; })) { g = gr; return true; } return false; }); if (g) g.push(i); else groups.push([i]); });
-    groups.forEach(function (gr) {
+    var pts = mk.map(function (x) { return m.latLngToLayerPoint(x.getLatLng()); }), grp = pts.map(function (_, i) { return i; });
+    var root = function (i) { while (grp[i] !== i) i = grp[i] = grp[grp[i]]; return i; };
+    for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) if (pts[i].distanceTo(pts[j]) < 34) grp[root(i)] = root(j);
+    var groups = {}; pts.forEach(function (_, i) { (groups[root(i)] = groups[root(i)] || []).push(i); });
+    Object.keys(groups).forEach(function (k) {
+      var gr = groups[k], many = gr.length > 1, cx = 0, cy = 0;
+      gr.forEach(function (i) { cx += pts[i].x; cy += pts[i].y; }); cx /= gr.length; cy /= gr.length;
+      var rr = many ? Math.max(22, 9 * gr.length) : 0;
       gr.forEach(function (i, n) {
-        var many = gr.length > 1, a = 2 * Math.PI * n / gr.length - Math.PI / 2, rr = many ? 14 + 5 * gr.length : 0, dx = Math.round(rr * Math.cos(a)), dy = Math.round(rr * Math.sin(a));
+        var a = 2 * Math.PI * n / gr.length - Math.PI / 2, dx = many ? Math.round(cx + rr * Math.cos(a) - pts[i].x) : 0, dy = many ? Math.round(cy + rr * Math.sin(a) - pts[i].y) : 0;
         var sz = mk[i]._cls === 'npin' ? 26 : 30, hf = sz / 2;
-        mk[i].setIcon(L.divIcon({ className: (mk[i]._cls || 'rpin') + (many ? ' fan' : ''), html: '<span>' + mk[i]._n + '</span>', iconSize: [sz, sz], iconAnchor: [hf - dx, hf - dy] }));
+        mk[i].setIcon(L.divIcon({ className: (mk[i]._cls || 'rpin') + (many ? ' fan' : ''), html: '<span>' + mk[i]._n + '</span>', iconSize: [sz, sz], iconAnchor: [hf - dx, hf - dy], popupAnchor: [dx, dy - hf] }));
       });
     });
+  }
+  /* On phones a map in the page should not catch the scroll: one tap on the map unlocks dragging. */
+  function phoneDrag(m, el) {
+    if (!(L.Browser.mobile || L.Browser.touch && !window.matchMedia('(pointer: fine)').matches)) return;
+    m.dragging.disable();
+    var hint = L.DomUtil.create('div', 'maphint', el); hint.textContent = 'Tap the map to move it';
+    m.once('click', function () { m.dragging.enable(); if (hint.parentNode) hint.parentNode.removeChild(hint); });
   }
   function walkRoutes(ids) {
     var pts = ids.map(function (id) { return P[id]; }).filter(function (p) { return p && p.lat != null && p.lng != null; }), groups = [], g = [];
