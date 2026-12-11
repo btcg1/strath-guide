@@ -756,3 +756,14 @@ ol.glance a { min-height: 44px; position: relative; padding-right: 26px; }
 ol.glance a::after { content: '\203A'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; opacity: .45; }
 .stack > .panel > .row:first-child { flex-wrap: nowrap; align-items: flex-start; }
 .stack > .panel > .row:first-child > div { flex: 1 1 auto; min-width: 0; }
+/* agy visual check 2 (11 Dec 2026) */
+.step .row { justify-content: flex-start; }
+.meter-top b, p.tot { font-family: var(--body); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stack > .panel > .row:first-child > .btn { flex: none; white-space: nowrap; }
+.shd:focus:not(:focus-visible) { outline: none; }
+@media (max-width: 639px) {
+  main nav.seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  main nav.seg a { flex: none; white-space: nowrap; }
+  .steps3 { display: none; }
+  .stack .two input { width: 100%; max-width: none; box-sizing: border-box; }
+}
