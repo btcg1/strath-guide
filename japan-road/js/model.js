@@ -1493,13 +1493,14 @@
     "places": [
      "narita-t1",
      "zao-fox-village",
+     "zao-yajiro-kokeshi",
      "zao-togatta-onsen",
      "zao-katta-mine-satomiya",
      "zao-hasegawaya-tofu"
     ],
     "walk": "about 2 km",
     "pace": "gentle",
-    "note": "Land 08:55. Skyliner 11:09 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable). Car from the station office, then 20 min to the fox village (last entry 16:00, closed Wednesdays, so today is the day). Bath at Kami-no-Yu and an early night. The Katta-mine village shrine, where the Zao mountain god spends the winter, is a 2 min walk from the bath.",
+    "note": "Land 08:55. Skyliner 11:09 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable). Car from the station office, then 20 min to the fox village (last entry 16:00, closed Wednesdays, so today is the day). If you still have energy, Yajiro Kokeshi Village is close by: watch the makers and paint your own doll (¥1,000, open to 17:00, closed Wednesdays), about 15 min more driving. Bath at Kami-no-Yu and an early night. The Katta-mine village shrine, where the Zao mountain god spends the winter, is a 2 min walk from the bath.",
     "luggage": "Everything rides in the car until Shin-Aomori."
    },
    "days": []
@@ -1511,6 +1512,7 @@
      "zao-dairy-center",
      "zao-takimidai",
      "zao-okama",
+     "yonezawa-uriwari-sekitei",
      "yonezawa-beef-bekoya",
      "yonezawa-higher-tech-school",
      "yonezawa-uesugi-shrine",
@@ -1519,7 +1521,7 @@
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Cheese and soft serve at the Zao Dairy Center when it opens at 9:00, then up the Echo Line before the midday clouds. Okama from the Highline car park. Down through Zao Onsen to Yonezawa for a beef lunch. The 1910 engineering school is free to see outside, the inside needs booking ahead. The Uesugi lords lie in wooden mausoleums in a cedar grove 2 km from Uesugi Shrine (¥500, 9:00 to 17:00). A soak at Onogawa to end the day."
+    "note": "Cheese and soft serve at the Zao Dairy Center when it opens at 9:00, then up the Echo Line before the midday clouds. Okama from the Highline car park. Down through Zao Onsen to Yonezawa for a beef lunch. On the way, the cut stone walls of the old Uriwari quarry at Takahata are free and add about 25 min of driving. The 1910 engineering school is free to see outside, the inside needs booking ahead. The Uesugi lords lie in wooden mausoleums in a cedar grove 2 km from Uesugi Shrine (¥500, 9:00 to 17:00). A soak at Onogawa to end the day."
    },
    "arriveFrom": {
     "narita": {
@@ -1693,11 +1695,12 @@
      "yuza-omonoimi-fukura",
      "sakata-maruike-sama",
      "hijiori-mototaki",
+     "hijiori-kisakata-kujukushima",
      "mogami-shiraito-falls"
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Kamo Aquarium opens at 9:00 (¥1,500, last entry 16:00), about 5 min from Yunohama, and is best known for its jellyfish. Give it about 1 h 30 min. Route 50 south of the aquarium is shut by a landslide, which does not matter coming from Yunohama. Then north to Sakata for the Sankyo rice warehouses and wonton ramen at Mangetsu (11:00 to 16:30, closed Tuesdays), then the Sixteen Arhats rocks and the Omonoimi shrine at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, with a stop at the Route 47 drive-in to see the Shiraito Falls across the Mogami River. About 3 h 20 min of driving in all. Mount Haguro makes it about 4 h of driving plus the stone steps, so only with a 7:00 start and without Kamo. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
+    "note": "Kamo Aquarium opens at 9:00 (¥1,500, last entry 16:00), about 5 min from Yunohama, and is best known for its jellyfish. Give it about 1 h 30 min. Route 50 south of the aquarium is shut by a landslide, which does not matter coming from Yunohama. Then north to Sakata for the Sankyo rice warehouses and wonton ramen at Mangetsu (11:00 to 16:30, closed Tuesdays), then the Sixteen Arhats rocks and the Omonoimi shrine at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). Kisakata is 15 min further north: more than 100 old islets in the rice fields, which look like islands again when the fields are flooded for rice planting. It adds about 15 min of driving. About 1 h 45 min inland to Hijiori, with a stop at the Route 47 drive-in to see the Shiraito Falls across the Mogami River. About 3 h 35 min of driving in all. Mount Haguro makes it about 4 h of driving plus the stone steps, so only with a 7:00 start and without Kamo. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
    },
    "days": []
   },
@@ -1741,6 +1744,7 @@
     "title": "Matsuo mine ruins, Oyu stone circles, Lake Towada, Oirase",
     "places": [
      "hachimantai-matsuo-mine",
+     "oirase-kiritaya-kazuno",
      "oirase-oyu-stone-circles",
      "oirase-hakka-pass",
      "oirase-towada-shrine",
@@ -1750,7 +1754,7 @@
     ],
     "walk": "about 7 km",
     "pace": "full",
-    "note": "The empty concrete flats of the Matsuo sulphur mine first, then the Jomon stone circles at Oyu. Over the Hakka pass for the view down on Lake Towada, a walk to Towada Shrine, the Kankodai lookout, lake trout at Towadaya Shokudo on the east shore (11:00 to 16:00), and the Oirase stream in the late afternoon when the tour buses have gone. Dinner and breakfast are in the Keigetsu plan."
+    "note": "The empty concrete flats of the Matsuo sulphur mine first, then lunch in Hanawa on the way to the Jomon stone circles at Oyu: kiritanpo nabe at Kiritaya (11:00 to 14:00, closed Mondays), as Kazuno is where kiritanpo comes from. Over the Hakka pass for the view down on Lake Towada, a walk to Towada Shrine, the Kankodai lookout, lake trout at Towadaya Shokudo on the east shore if you are hungry again (11:00 to 16:00), and the Oirase stream in the late afternoon when the tour buses have gone. Dinner and breakfast are in the Keigetsu plan."
    },
    "arriveOpt": {
     "railbike": {
@@ -1794,15 +1798,17 @@
     "title": "Iwaki Shrine, squid on the coast, Juniko, a sunset bath",
     "places": [
      "juniko-iwakiyama-shrine",
+     "juniko-iwaki-skyline",
      "juniko-ajigasawa-kikuya",
      "juniko-kitakanegasawa-ginkgo",
+     "juniko-takumiya",
      "juniko-senjojiki-coast",
      "juniko-aoike",
      "juniko-furofushi-onsen"
     ],
     "walk": "about 5 km",
     "pace": "medium",
-    "note": "West past Hirosaki to Iwakiyama Shrine, then the coast road: grilled squid at Ajigasawa, the giant ginkgo at Kitakanegasawa, the flat rock shelf at Senjojiki, and the blue Aoike pond at Juniko. Back up the coast for the seaside bath at Furofushi at sunset, then the buffet dinner in the plan. The road over Hakkoda (Tsuta, Sukayu, the ropeway) is the other way west, with a longer drive."
+    "note": "West past Hirosaki to Iwakiyama Shrine. If the top of Mount Iwaki is clear, drive the 69 bends of the Tsugaru Iwaki Skyline to the 8th station (¥2,000 a car return, last entry 16:00) and allow about 1 h 30 min more, so leave Oirase by 8:30. Then the coast road: grilled squid at Ajigasawa, the giant ginkgo at Kitakanegasawa, lunch at Takumiya for the Fukaura tuna steak bowl (¥1,800, 11:00 to 14:00, closed Wednesdays), the flat rock shelf at Senjojiki, and the blue Aoike pond at Juniko. Back up the coast for the seaside bath at Furofushi at sunset, then the buffet dinner in the plan. The road over Hakkoda (Tsuta, Sukayu, the ropeway) is the other way west, with a longer drive."
    },
    "days": []
   },
@@ -1986,7 +1992,7 @@
    "yen": 580,
    "firm": true,
    "status": "dated",
-   "note": "About 2 h 20 min of driving with the cheese factory, Okama, Zao Onsen, Yonezawa, the Uesugi mausoleum and Onogawa (OSRM plus 25 percent). Your third of the Yamagata-Kaminoyama to Yonezawa-kita toll (¥1,140, NEXCO ETC) and of the Zao Highline (¥600 a car, cash only, from 1 April 2025)."
+   "note": "About 2 h 20 min of driving with the cheese factory, Okama, Zao Onsen, Yonezawa, the Uesugi mausoleum and Onogawa (OSRM plus 25 percent). The Uriwari quarry at Takahata adds about 25 min. Your third of the Yamagata-Kaminoyama to Yonezawa-kita toll (¥1,140, NEXCO ETC) and of the Zao Highline (¥600 a car, cash only, from 1 April 2025)."
   },
   "yonezawa>yunokami": {
    "mode": "car",
@@ -2022,11 +2028,11 @@
   },
   "yunohama>hijiori": {
    "mode": "car",
-   "min": 200,
+   "min": 215,
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 3 h 20 min with Kamo Aquarium, Sakata, the Fukura shrine, Maruike-sama, Mototaki and the Shiraito Falls stop (OSRM plus 25 percent), about 4 h with Mount Haguro in place of Kamo, or about 1 h 20 min straight to Hijiori."
+   "note": "About 3 h 35 min with Kamo Aquarium, Sakata, the Fukura shrine, Maruike-sama, Mototaki, Kisakata and the Shiraito Falls stop (OSRM plus 25 percent), about 4 h with Mount Haguro in place of Kamo, or about 1 h 20 min straight to Hijiori."
   },
   "hijiori>nyuto": {
    "mode": "car",
@@ -2058,7 +2064,7 @@
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 4 h of driving via Hirosaki, Iwakiyama Shrine, Ajigasawa, Senjojiki and Juniko, then back up the coast to Furofushi (OSRM plus 25 percent). Iwakiyama Shrine adds about 20 min."
+   "note": "About 4 h of driving via Hirosaki, Iwakiyama Shrine, Ajigasawa, Senjojiki and Juniko, then back up the coast to Furofushi (OSRM plus 25 percent). Iwakiyama Shrine adds about 20 min, the Iwaki Skyline about 1 h 30 min with the stop at the top."
   },
   "juniko>odate": {
    "mode": "car",
