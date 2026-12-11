@@ -552,7 +552,7 @@
      "cost": "Rooms about ¥33,200 each for the 3 nights (your third, Hijiori and Nyuto with 2 meals).",
      "time": "3 to 4 h a day",
      "moves": 3,
-     "weak": "Tsurunoyu has no published price for 3. Ask.",
+     "weak": "Tsurunoyu publishes per-person prices for 2 only (¥11,700 in the No. 2 building up to ¥24,350), so ask the inn for 3.",
      "later": ""
     }
    ]
@@ -1948,10 +1948,10 @@
   "zao>yonezawa": {
    "mode": "car",
    "min": 125,
-   "yen": 380,
+   "yen": 580,
    "firm": true,
    "status": "dated",
-   "note": "About 2 h of driving with Okama, Zao Onsen, Yonezawa and Onogawa (OSRM plus 25 percent). Your third of the Yamagata-Kaminoyama to Yonezawa-kita toll (¥1,140, NEXCO ETC)."
+   "note": "About 2 h of driving with Okama, Zao Onsen, Yonezawa and Onogawa (OSRM plus 25 percent). Your third of the Yamagata-Kaminoyama to Yonezawa-kita toll (¥1,140, NEXCO ETC) and of the Zao Highline (¥600 a car, cash only, from 1 April 2025)."
   },
   "yonezawa>yunokami": {
    "mode": "car",
@@ -1972,18 +1972,18 @@
   "matsunoyama>sado": {
    "mode": "ferry",
    "min": 265,
-   "yen": 9313,
+   "yen": 9943,
    "firm": true,
    "status": "dated",
-   "note": "About 1 h 45 min to Naoetsu port, then the 07:10 car ferry to Ogi, 09:50 (2026 timetable). Your third of ¥27,940: car under 5 m with driver ¥20,880 plus 2 adults at ¥3,530 (Sado Kisen, April to June 2026 fares)."
+   "note": "About 1 h 45 min to Naoetsu port, then the 07:10 car ferry to Ogi, 09:50 (Sado Kisen 2027 timetable, season 25 Mar to 23 Nov 2027). Your third of ¥29,830: car under 5 m with driver ¥22,090 plus 2 adults at ¥3,870 (fare table from 1 Oct 2026, fuel adjustment included and reviewed every 3 months). Online booking opens 2 months ahead at 00:00, so 22 Mar 2027."
   },
   "sado>yunohama": {
    "mode": "ferry",
    "min": 330,
-   "yen": 9096,
+   "yen": 9727,
    "firm": true,
    "status": "dated",
-   "note": "Car ferry Ryotsu 05:30 to Niigata 08:00 (May 2026 timetable), then about 3 h to Tsuruoka. Your third of ¥25,840 (car under 5 m with driver ¥19,260 plus 2 adults at ¥3,290, late May 2026 fares) and of the Niigata-Chuo to Atsumi Onsen toll (¥1,450)."
+   "note": "Car ferry Ryotsu 05:30 to Niigata 08:00 (Sado Kisen 2027 timetable), then about 3 h to Tsuruoka. Your third of ¥27,730 (car under 5 m with driver ¥20,470 plus 2 adults at ¥3,630, fare table from 1 Oct 2026, fuel adjustment included) and of the Niigata-Chuo to Asahi-Mahoroba toll (¥1,450 on weekdays)."
   },
   "yunohama>hijiori": {
    "mode": "car",
@@ -2146,7 +2146,7 @@
    "label": "Toyota W1 (Sienta class), 13 days",
    "totalYen": 187000,
    "status": "estimate",
-   "note": "Toyota list price ¥132,000 for 13 days (¥13,200 first 24 h, ¥9,900 each later day), Anshin W cover ¥1,650 a day (¥21,450), ETC card ¥550, one-way fee about ¥30,000 to ¥36,000 (¥33,000 used) (Toyota and ORIX pages (checked 11 Dec 2026)). No company showed a dated bookable price for May 2027 yet. Toyota web booking opens 6 months ahead. Ask for written permission to take the car on the Sado ferry.",
+   "note": "Toyota list price ¥132,000 for 13 days (¥13,200 first 24 h, ¥9,900 each later day), Anshin W cover ¥1,650 a day (¥21,450), ETC card ¥550, one-way fee about ¥30,000 to ¥36,000 (¥33,000 used) (Toyota and ORIX pages (checked 11 Dec 2026)). No company showed a dated bookable price for May 2027 yet. Toyota booking opens 6 months ahead, so May 2027 is bookable now. Compact cars cost less: C1 ¥8,580 then ¥7,260 a day (¥95,700 for 13 days), C2 ¥10,120 then ¥8,250 (¥109,120), but check the boot takes 3 cases. Nippon charges one-way fees by distance (¥880 per 10 km for cars, ¥1,100 for wagons), so a W1 one-way fee may come out above ¥33,000. Check it in the Toyota simulator before booking. The Tohoku Expressway Pass (¥29,700 for 14 days) costs more than the tolls on this route. No rental company publishes a rule on car ferries, so ask the Shiroishi-Zao office in writing that the car may go on the Sado Kisen ferry.",
    "variants": {
     "zao": {
      "label": "Toyota W1 (Sienta class) from Shiroishi-Zao, 13 days",
