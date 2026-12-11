@@ -217,6 +217,9 @@
   function optStatus(sid, oid) { return state.status[sid + ':' + oid] || null; }
 
   /* ---------- render loop ---------- */
+  /* The header grows when it wraps on phones, so sticky offsets follow its real height. */
+  function setHH() { var t = document.querySelector('.top'); if (t) document.documentElement.style.setProperty('--hh', t.offsetHeight + 'px'); return t ? t.offsetHeight : 64; }
+  window.addEventListener('resize', setHH);
   function render() {
     route = N.buildRoute(state); if (isF()) route = friendRoute(route);
     document.body.classList.toggle('for-friends', isF());
@@ -225,7 +228,7 @@
     var h = hashParts();
     var tab = TABOF[h.view] || h.view; if (h.view === 'itinerary' && h.arg && h.arg !== 'days' && IT[h.arg]) tab = 'book';
     document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    renderSummary();
+    renderSummary(); setHH();
     var fk = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-k');
     maps.forEach(function (m) { try { m.remove(); } catch (e) { /* gone */ } }); maps = []; mapCfgs = [];
     var v = VIEWS[h.view] || VIEWS.start;
@@ -1138,7 +1141,7 @@
     var hd = card.querySelector('#p-' + D + '-' + on + ' .shd'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); }
     requestAnimationFrame(function () {
       var big = wide(), tgt = big ? card : row; if (!tgt) return;
-      var top = tgt.getBoundingClientRect().top + window.scrollY - (big ? 76 : 64);
+      var top = tgt.getBoundingClientRect().top + window.scrollY - setHH() - (big ? 12 : 0);
       if (scroll || (big ? top < window.scrollY : true)) window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
     });
   }

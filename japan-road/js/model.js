@@ -873,7 +873,8 @@
       "odate-railbike",
       "kosaka-rail-park",
       "kosaka-mine-office",
-      "kosaka-korakukan"
+      "kosaka-korakukan",
+      "kosaka-naraokaya"
      ],
      "walk": "about 5 km",
      "pace": "full",
@@ -881,7 +882,7 @@
      "avoid": [
       3
      ],
-     "note": "Bus 7:40, ride 9:00, bus 10:22 to Kosaka, last bus back 17:44 (2026). Kosaka Rail Park is closed Wednesdays. Avoid the last Wednesday of a month for the railbike.",
+     "note": "Bus 7:40, ride 9:00, bus 10:22 to Kosaka, last bus back 17:44 (2026). Kosaka Rail Park is closed Wednesdays. Avoid the last Wednesday of a month for the railbike. Lunch in Kosaka: katsu ramen at Naraokaya, where it is said to have started (11:00 to 22:00, closed Sundays).",
      "skipIf": {
       "stage": "r4",
       "opts": [
@@ -965,22 +966,29 @@
      "id": "hirosaki-kuroishi",
      "title": "Kuroishi Komise and the Owani Line",
      "places": [
-      "kuroishi-komise"
+      "kuroishi-komise",
+      "kuroishi-kurayoshi",
+      "kuroishi-narumi-jozo"
      ],
      "walk": "about 5 km",
      "pace": "gentle",
-     "leg": "day-kuroishi-owani"
+     "leg": "day-kuroishi-owani",
+     "note": "Lunch: Kuroishi tsuyu yakisoba at Kurayoshi (last order 14:30, closed Wednesdays). The Kikunoi sake brewery shop is in the same streets (weekdays 8:00 to 17:00)."
     },
     {
      "id": "hirosaki-tsugaru",
      "title": "Tsugaru Railway and Kizukuri",
      "places": [
       "tsugaru-railway",
-      "kizukuri-station"
+      "kanagi-shamisen-hall",
+      "kanagi-melos-shokudo",
+      "kizukuri-station",
+      "kizukuri-karuko"
      ],
      "walk": "about 4 km",
      "pace": "medium",
-     "leg": "day-goshogawara-tsugaru"
+     "leg": "day-goshogawara-tsugaru",
+     "note": "At Kanagi: live Tsugaru shamisen at the Shamisen Hall, 5 sets a day of 20 min (¥600, 9:00 to 16:00), and lunch next door at Melos Shokudo (meals 11:00 to 15:00). At Kizukuri: the small Karuko Jomon museum (9:00 to 16:00, closed Mondays)."
     }
    ],
    "alts": {
@@ -998,11 +1006,12 @@
       "hirosaki-city-hall",
       "hirosaki-civic-hall",
       "hirosaki-59bank",
-      "hirosaki-brick-museum"
+      "hirosaki-brick-museum",
+      "hirosaki-fujita-garden"
      ],
      "walk": "about 6 km",
      "pace": "medium",
-     "note": "The dog room is closed Mondays, so Wed 2 Jun works. Odate to Hirosaki is about an hour by train. Hirosaki Castle grounds sit across from the Maekawa city hall (Honmaru ¥320, tickets until 16:30, the keep is closed inside until 2033). Check the dog room hours on its card."
+     "note": "The dog room is closed Mondays, so Wed 2 Jun works. Odate to Hirosaki is about an hour by train. Hirosaki Castle grounds sit across from the Maekawa city hall (Honmaru ¥320, tickets until 16:30, the keep is closed inside until 2033). Check the dog room hours on its card. Fujita Memorial Garden is across the road from the castle (¥320, tickets until 16:30), with a tea room in its Western house (9:30 to 16:30)."
     },
     "juniko": {
      "title": "Takayama Inari, Tsuru no Maihashi, car back, train to Hirosaki",
@@ -1030,6 +1039,7 @@
    "arrive": {
     "title": "Aomori stop, Wa Rasse and Hakkoda Maru",
     "places": [
+     "aomori-nokkedon",
      "aomori-warasse",
      "aomori-hakkodamaru",
      "hachinohe-miroku"
@@ -1037,7 +1047,7 @@
     "walk": "about 4 km",
     "pace": "medium",
     "leg": "hirosaki-aomori-hachinohe",
-    "note": "Lockers at Aomori Station (not checked)."
+    "note": "Lockers at Aomori Station (not checked). Breakfast or an early lunch: nokke-don at the Aomori Gyosai Center, about 300 m from the station (7:00 to 16:00, closed Tuesdays, 12 tickets ¥2,200)."
    },
    "arriveFrom": {
     "tsugaru": {
@@ -1070,6 +1080,7 @@
      "places": [
       "hachinohe-tatehana",
       "hachinohe-kabushima",
+      "hachinohe-hako-shokudo",
       "tanesashi-coast"
      ],
      "walk": "about 10 km",
@@ -1078,7 +1089,7 @@
      "needs": [
       0
      ],
-     "note": "Tatehana runs Sundays from sunrise to about 8:30. 2027 dates not out."
+     "note": "Tatehana runs Sundays from sunrise to about 8:30. 2027 dates not out. Lunch by Kabushima at Hako Shokudo (11:00 to 16:00, sea urchin bowls). If the weather turns, the Korekawa Jomon Museum has the praying dogu, a National Treasure (¥250, last entry 16:30, closed Mondays)."
     },
     {
      "id": "hachinohe-town",
@@ -1136,7 +1147,7 @@
      "walk": "about 5 km",
      "pace": "full",
      "leg": "hachinohe-morioka-ichinoseki",
-     "note": "Wanko soba by Morioka station (Azumaya Ekimae is closed Tuesdays, then the plan uses Azumaya Honten in town). Then the Shinkansen to Ichinoseki, the earlier the better, and the short local train to Hiraizumi for Chuson-ji and the Konjikido golden hall (8:30 to 17:00, tickets stop 10 min before, ¥1,000). It needs 2 to 3 h, so with Yamabiko 60 (Ichinoseki 14:48) you only see the main halls. Back to Ichinoseki for the free pickup to the house (ask ahead).",
+     "note": "Wanko soba by Morioka station (Azumaya Ekimae is closed Tuesdays, then the plan uses Azumaya Honten in town). Then the Shinkansen to Ichinoseki, the earlier the better, and the short local train to Hiraizumi for Chuson-ji and the Konjikido golden hall (8:30 to 17:00, tickets stop 10 min before, ¥1,000). It needs 2 to 3 h, so with Yamabiko 60 (Ichinoseki 14:48) you only see the main halls. Back to Ichinoseki for the free pickup to the house (ask ahead). If there is time before the train: the 1911 Bank of Iwate Red Brick Building, about 1.6 km from the station (10:00 to 17:00, closed Tuesdays, ¥300). For cold noodles instead of wanko soba, Shokudoen calls itself the birthplace of Morioka reimen (lunch from 11:30, closed the 1st and 3rd Tuesdays).",
      "luggage": "Ichinoseki Station lockers (not checked)."
     }
    },
@@ -1146,7 +1157,8 @@
      "title": "Geibikei boat and the Crushed Stone Factory",
      "places": [
       "geibikei",
-      "tohoku-saiseki"
+      "tohoku-saiseki",
+      "geibikei-resthouse"
      ],
      "walk": "about 4 km",
      "pace": "medium",
@@ -1154,7 +1166,7 @@
      "avoid": [
       1
      ],
-     "note": "Crushed Stone Factory closed Mondays."
+     "note": "Crushed Stone Factory closed Mondays. Lunch by the gorge: the salt-grilled ayu set at Geibi Rest House (11:30 to 14:00, irregular closing days)."
     },
     {
      "id": "ichinoseki-hiraizumi",
@@ -1204,12 +1216,13 @@
       "yaizu-uogashi-shokudo",
       "yaizu-port",
       "yaizu-nagisa",
-      "yaizu-sakana-center"
+      "yaizu-sakana-center",
+      "yaizu-marumata"
      ],
      "walk": "about 7 km",
      "pace": "medium",
      "leg": "day-yaizu-port",
-     "note": "Nagisa: order the まぐろ・かつお刺身定食 (¥1,950), which includes katsuo no tataki. Weekday last order 14:30."
+     "note": "Nagisa: order the まぐろ・かつお刺身定食 (¥1,950), which includes katsuo no tataki. Weekday last order 14:30. Kuro hanpen, the grey fish cake of Shizuoka oden, from the Marumata shop (10:00 to 16:00, closed Wednesdays and Sundays). Afternoon option: Hanazawa no Sato, a hamlet of old wooden houses about 5 km north of Yaizu Station, so a taxi."
     },
     {
      "id": "yaizu-cars",
@@ -1234,6 +1247,8 @@
    "arrive": {
     "title": "Atami stop, then the original Hatoya",
     "places": [
+     "atami-kinomiya",
+     "atami-kamatsuru",
      "atami-kiunkaku",
      "ito-station",
      "ito-hatoya"
@@ -1241,7 +1256,7 @@
     "walk": "about 3 km",
     "pace": "gentle",
     "leg": "yaizu-ito",
-    "note": "Hatoya shuttle from Ito Station every 30 min, 12:30 to 17:00. Arrive early for the bath and the building. Optional: Mentai Park Izu is about 1.5 km from Izu-Nitta Station on the Sunzu Line from Mishima, which you pass on the way. Open 9:30 to 17:30 on weekdays and 9:00 to 18:00 on weekends, free entry. It adds about 2 h (judgement), so it costs the early Hatoya bath. The Mentai Park Ito shop (10:00 to 16:30) is a taxi ride from Hatoya, today or before you leave tomorrow. Unagi option at Mishima instead: Sakuraya (founded 1856, its site has a page on its charcoal), about 0.9 km from JR Mishima, 11:00 to 20:00, closed Wednesdays. No bone crackers there. Car fans: the Showa Motorcycle Museum (昭和自動二輪博物館) is near Shuzenji, at the end of the same Sunzu Line. Open 10:00 to 16:00 (last entry 15:30), closed Tuesdays, weekend price ¥2,500, weekday price not checked. It takes the afternoon, so it costs Atami or the early Hatoya bath."
+    "note": "Hatoya shuttle from Ito Station every 30 min, 12:30 to 17:00. Arrive early for the bath and the building. Optional: Mentai Park Izu is about 1.5 km from Izu-Nitta Station on the Sunzu Line from Mishima, which you pass on the way. Open 9:30 to 17:30 on weekdays and 9:00 to 18:00 on weekends, free entry. It adds about 2 h (judgement), so it costs the early Hatoya bath. The Mentai Park Ito shop (10:00 to 16:30) is a taxi ride from Hatoya, today or before you leave tomorrow. Unagi option at Mishima instead: Sakuraya (founded 1856, its site has a page on its charcoal), about 0.9 km from JR Mishima, 11:00 to 20:00, closed Wednesdays. No bone crackers there. Car fans: the Showa Motorcycle Museum (昭和自動二輪博物館) is near Shuzenji, at the end of the same Sunzu Line. Open 10:00 to 16:00 (last entry 15:30), closed Tuesdays, weekend price ¥2,500, weekday price not checked. It takes the afternoon, so it costs Atami or the early Hatoya bath. In Atami: the giant camphor at Kinomiya Shrine, one stop up the Ito Line, and a dried fish lunch at Kamatsuru (last order 14:00, closed Wednesdays and the 1st and 3rd Thursdays)."
    },
    "days": [],
    "leave": [
@@ -1271,12 +1286,14 @@
    "arrive": {
     "title": "Ito to Tokyo, check in",
     "places": [
-     "tokyo-monzen-nakacho"
+     "tokyo-monzen-nakacho",
+     "tokyo-fukagawa-edo-museum",
+     "tokyo-fukagawa-fudodo"
     ],
     "walk": "about 3 km",
     "pace": "light",
     "leg": "ito-tokyo",
-    "note": ""
+    "note": "Near the hotel after check-in: the Fukagawa Edo Museum (last entry 16:30, closed the 2nd and 4th Mondays, so today rather than Monday) and the 17:00 goma fire ritual at Fukagawa Fudodo."
    },
    "days": [
     {
@@ -1286,11 +1303,12 @@
       "tokyo-yanaka",
       "tokyo-hakusan-hydrangea",
       "tokyo-nmwa",
-      "tokyo-unatetsu"
+      "tokyo-unatetsu",
+      "tokyo-ilcl"
      ],
      "walk": "about 9 km",
      "pace": "medium",
-     "note": "National Museum of Western Art is closed Mondays. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028. Hakusan hydrangea dates for 2027 not out. Dinner: Asakusa Unatetsu, about 2 km from Ueno (map pins). Eel grilled over binchotan, with bone crackers (hone senbei, ¥630). Hours not checked. It takes online bookings."
+     "note": "National Museum of Western Art is closed Mondays. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028. Hakusan hydrangea dates for 2027 not out. Dinner: Asakusa Unatetsu, about 2 km from Ueno (map pins). Eel grilled over binchotan, with bone crackers (hone senbei, ¥630). Hours not checked. It takes online bookings. The International Library of Children's Literature in Ueno Park is a free stop (9:30 to 17:00)."
     },
     {
      "id": "tokyo-east",
@@ -1298,11 +1316,12 @@
      "places": [
       "tokyo-monzen-nakacho",
       "tokyo-kiyosumi",
-      "tokyo-tateishi"
+      "tokyo-tateishi",
+      "tokyo-yamamoto-tei"
      ],
      "walk": "about 8 km",
      "pace": "medium",
-     "note": "Kachidoki Bridge museum fits only a Tue, Thu, Fri or Sat."
+     "note": "Kachidoki Bridge museum fits only a Tue, Thu, Fri or Sat. From Tateishi, Shibamata is a short Keisei ride: Yamamoto-tei (¥100, matcha over the garden, closed the 3rd Tuesday) and Taishakuten temple."
     },
     {
      "id": "tokyo-biryani",
@@ -1311,7 +1330,9 @@
       "tokyo-jinbocho",
       "tokyo-waterworks-museum",
       "tokyo-shimbashi-ekimae",
-      "tokyo-biryani-osawa"
+      "tokyo-biryani-osawa",
+      "tokyo-origami-kaikan",
+      "tokyo-kanda-yabu"
      ],
      "walk": "about 6 km",
      "pace": "medium",
@@ -1321,18 +1342,20 @@
       4,
       5
      ],
-     "note": "Dine-in dinner Tue to Fri. Booking opens 7 days ahead at 00:00 JST."
+     "note": "Dine-in dinner Tue to Fri. Booking opens 7 days ahead at 00:00 JST. Near Jinbocho: the Origami Kaikan paper shop and gallery in Yushima (closed Sundays and holidays) and lunch at Kanda Yabu Soba (closed Wednesdays)."
     },
     {
      "id": "tokyo-west",
      "title": "Koenji streets and St Mary's Cathedral",
      "places": [
       "tokyo-koenji",
-      "tokyo-st-marys"
+      "tokyo-st-marys",
+      "tokyo-higo-hosokawa",
+      "tokyo-kosugiyu"
      ],
      "walk": "about 8 km",
      "pace": "medium",
-     "note": ""
+     "note": "Higo-Hosokawa Garden is just below St Mary's. End the day in Koenji at Kosugi-yu, a 1933 public bath (weekdays from 14:00, closed Thursdays, ¥600)."
     },
     {
      "id": "tokyo-bay",
@@ -1443,7 +1466,7 @@
      ],
      "walk": "about 5 km",
      "pace": "medium",
-     "note": "Hayabusa 106 from Ichinoseki 08:48, Sawara 13:20 (December 2026 timetable, ¥14,820). The large lockers at Sawara Station take IC cards only. Then about 50 min on to Choshi."
+     "note": "Hayabusa 106 from Ichinoseki 08:48, Sawara 13:20 (December 2026 timetable, ¥14,820). The large lockers at Sawara Station take IC cards only. The Ono River sightseeing boat runs 10:00 to 16:30 in June, adults ¥1,300, and stops in high or low water. Then about 50 min on to Choshi."
     }
    },
    "days": [
