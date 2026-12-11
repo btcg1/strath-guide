@@ -1525,7 +1525,7 @@
     ],
     "walk": "about 2 km",
     "pace": "gentle",
-    "note": "Land 08:55. Skyliner 11:09 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable). Car from the station office, then 20 min to the fox village (last entry 16:00, closed Wednesdays, so today is the day). If you still have energy, Yajiro Kokeshi Village is close by: watch the makers and paint your own doll (¥1,000, open to 17:00, closed Wednesdays), about 15 min more driving. Bath at Kami-no-Yu and an early night. The Katta-mine village shrine, where the Zao mountain god spends the winter, is a 2 min walk from the bath.",
+    "note": "Land 08:55. Skyliner 118 at 11:15 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable, platforms in Move). Car from the station office, then 20 min to the fox village (last entry 16:00, closed Wednesdays, so today is the day). If you still have energy, Yajiro Kokeshi Village is close by: watch the makers and paint your own doll (¥1,000, open to 17:00, closed Wednesdays), about 15 min more driving. Bath at Kami-no-Yu and an early night. The Katta-mine village shrine, where the Zao mountain god spends the winter, is a 2 min walk from the bath.",
     "luggage": "Everything rides in the car until Shin-Aomori."
    },
    "days": []
@@ -1559,7 +1559,7 @@
      ],
      "walk": "about 2 km",
      "pace": "gentle",
-     "note": "Land 08:55. Skyliner 11:30 and Tsubasa 139 from Ueno, Yonezawa 15:09 (December 2026 timetable). Car from the station office, a short look at Uesugi Shrine and the Uesugi mausoleum nearby (¥500, open to 17:00), then a bath at Onogawa.",
+     "note": "Land 08:55. Skyliner 20 at 11:39 and Tsubasa 139 from Ueno, Yonezawa 15:09 (December 2026 timetable, platforms in Move). Car from the station office, a short look at Uesugi Shrine and the Uesugi mausoleum nearby (¥500, open to 17:00), then a bath at Onogawa.",
      "luggage": "Everything rides in the car until Shin-Aomori."
     }
    },
@@ -1705,7 +1705,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Ryotsu 05:30, Niigata 08:00 (May 2026 timetable). In Murakami, the hanging salted salmon at Kikkawa (opens 9:00). The Sasagawa-nagare coast north of Murakami comes next: a short boat if the sea is calm, then Kotohira-so ramen for lunch (11:00 to 14:00, only from 1 Oct to 31 May, closed Thursdays). It is popular, so go straight there after the boat. Tsuruoka for the Bakemono parade from 14:00 (2026 programme). The old domain school Chidokan is free and closes at 16:30. Stay in town for dinner at Shonai Zakko (from 17:00, call to check its closed day), 16 min from the inn. Night bath by the sea at Yunohama. Also in Murakami: the free Nagomigura hall of the Taiyo sake brewery (weekdays 9:00 to 12:00 and 13:00 to 16:00). In season: mosojiru, the Tsuruoka bamboo shoot soup, peaks in mid May."
+    "note": "Ryotsu 05:30, Niigata 08:00 (May 2026 timetable). In Murakami, the hanging salted salmon at Kikkawa (opens 9:00). The Sasagawa-nagare coast north of Murakami comes next: a short boat if the sea is calm, then Kotohira-so ramen for lunch (11:00 to 14:00, only from 1 Oct to 31 May, closed Thursdays). It is popular, so go straight there after the boat. Tsuruoka for the Bakemono parade from 14:00 (2026 programme). The old domain school Chidokan is free and closes at 16:30. Stay in town for dinner at Shonai Zakko (from 17:00, call to check its closed day), 16 min from the inn. Night bath by the sea at Yunohama. Tenjin Matsuri parking: the centre around Tsuruoka Park is closed to cars, so park at the Marica car park at JR Tsuruoka Station (2 hours free, then ¥100 per 30 min, ¥1,000 a day at most) and walk about 30 min or take a city bus. Also in Murakami: the free Nagomigura hall of the Taiyo sake brewery (weekdays 9:00 to 12:00 and 13:00 to 16:00). In season: mosojiru, the Tsuruoka bamboo shoot soup, peaks in mid May."
    },
    "days": []
   },
@@ -1760,7 +1760,7 @@
     ],
     "walk": "about 5 km",
     "pace": "medium",
-    "note": "North from Nyuto to Tamagawa for the boardwalk over the steaming ground and a strongly acidic bath. Up the Aspite Line, with the boardwalk round Onuma pond on the way, to the summit car park and the short walk to the Dragon Eye pond, which usually shows its ring in late May or early June, depending on the snow. Lunch and a mud bath at Fujishichi, 3 min from the Dragon Eye car park (canteen 11:30 to 14:00, last order 13:30). Wind damaged its roof in autumn 2026. A temporary fix is done and the full repair is due in spring 2027, so check it is open. On the way down, the Kuroyachi wetland is a 15 min walk from the road. Snow can still lie on the Onuma and Kuroyachi paths in late May. Dinner at LAMP, 5 min from the annex (from about 17:30, call ahead). Check the road and bath seasons on each card."
+    "note": "North from Nyuto to Tamagawa for the boardwalk over the steaming ground and a strongly acidic bath. Up the Aspite Line, with the boardwalk round Onuma pond on the way, to the summit car park and the short walk to the Dragon Eye pond, which usually shows its ring in late May or early June, depending on the snow. Lunch and a mud bath at Fujishichi, 3 min from the Dragon Eye car park (canteen 11:30 to 14:00, last order 13:30). Wind damaged its roof in autumn 2026. A temporary fix is done and the full repair is due in spring 2027, so check it is open. On the way down, the Kuroyachi wetland is a 15 min walk from the road. Snow can still lie on the Onuma and Kuroyachi paths in late May. Dinner at LAMP, 5 min from the annex (from about 17:30, call ahead). Check the road and bath seasons on each card. Dragon Eye parking: the summit car park is ¥500 and busy at peak on any weekday, with queues that can last hours. Get there early or after lunch."
    },
    "days": []
   },

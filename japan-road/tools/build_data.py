@@ -5,7 +5,7 @@ Writes data/research.js. Research files themselves stay out of the repo.
 """
 import glob, json, os, re, sys
 
-KEEP_PLACE = ("id name ja block alsoBlocks town types fit isNew lat lng coordSource address mapsQuery mapsKind hours closed "
+KEEP_PLACE = ("id name ja block alsoBlocks town types fit isNew lat lng coordSource address mapsQuery mapsKind hours closed parking "
               "fee feeYen time access effort special photoTip order backup hotel status sources notes chain").split()
 PRIVATE = re.compile(r"passport|booking ref|reservation number|passenger name", re.I)
 
@@ -54,6 +54,15 @@ def main(rdir, centres_path):
         for l in rt["legs"]:
             legs[l["id"]] = l
         print(len(rt["legs"]), "road train legs from road/trains.json")
+    # Parking on festival and peak days, checked on the cited pages. Road site only.
+    road_parking = os.path.join(rdir, "road", "parking.json")
+    if os.path.exists(road_parking):
+        rp = json.load(open(road_parking, encoding="utf-8"))
+        for s in rp["sources"]:
+            sources[s["id"]] = s
+        for pid, v in rp["places"].items():
+            places[pid]["parking"] = v["parking"]
+            places[pid]["sources"] = list(places[pid]["sources"]) + [x for x in v["sources"] if x not in places[pid]["sources"]]
     photos = {p["id"]: p for p in json.load(open(os.path.join(rdir, "out", "photos.json"), encoding="utf-8"))["photos"]}
     centres = json.load(open(centres_path, encoding="utf-8"))
     out = {"built": "2026-12-04", "places": list(places.values()), "legs": list(legs.values()),
