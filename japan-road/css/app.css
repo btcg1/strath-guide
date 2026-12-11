@@ -839,3 +839,26 @@ ol.glance a::after { content: '\203A'; position: absolute; right: 6px; top: 50%;
 /* Stop number on the See and Eat rows */
 .pord { position: absolute; left: 4px; top: 4px; z-index: 1; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 99px; background: #1E1C19; color: #fff; font: 600 .76rem var(--body); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
 @media (max-width: 520px) { .jcard { padding: 14px 14px 16px; } .jsteps > li { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; } .jsteps > li::before { left: 62px; } .rmap { height: 260px; } }
+
+/* QA round 12 Dec: links that look like links, the main choice stands out, calmer focus on headings, trip line key */
+.jbtn, .dpc .walks .btn.jbtn { color: var(--sea); border-color: #9FB0CC; background: #F3F5FA; font-weight: 600; }
+.jbtn > span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.jbtn::after { content: '\2197'; margin-left: auto; padding-left: 6px; font-weight: 400; }
+.btn.st-use:not([aria-pressed="true"]) { background: var(--ai); color: var(--ai-ink); border-color: var(--ai); }
+h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, h2[tabindex="-1"]:focus-visible { outline: none; }
+.rlegend .sw.long { border-top-style: dashed; border-top-width: 3px; }
+.rmapbtn { font: 600 .84rem var(--body); min-height: 40px; padding: 6px 12px; background: #fff; color: var(--sea); border: 2px solid rgba(0, 0, 0, .25); border-radius: 4px; cursor: pointer; }
+.rpin.fan span { box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(0, 0, 0, .45); }
+.line-map .lmn { display: block; text-decoration: underline; text-decoration-color: #B9AF9F; text-underline-offset: 3px; }
+.line-map a:hover .lmn { text-decoration-color: currentColor; }
+.lmt { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; color: var(--muted); }
+.lmt .tmi { width: 15px; height: 15px; color: var(--tc); flex: none; }
+.line-map .lmt { margin-top: 2px; }
+.lm-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 8px 0 0; font-size: .84rem; }
+.lm-key .lmt { font-size: .84rem; color: var(--ink); }
+.lm-key .muted { flex-basis: 100%; font-size: .78rem; }
+@media (max-width: 759px) {
+  .line-map a, .line-map .term { grid-template-columns: 26px 1fr; grid-template-rows: auto auto; row-gap: 2px; padding: 8px 0; }
+  .line-map .dot { grid-row: 1 / span 2; }
+  .line-map .k, .line-map .en { grid-column: 2; }
+}

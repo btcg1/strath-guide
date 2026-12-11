@@ -402,9 +402,12 @@
   /* Whole trip as a route line. Each base is a station, nights are ticks, a tap opens that day in the itinerary. */
   function lineMap(sid) {
     var term = function (t) { return '<li><span class="term" style="--c:#A79E8F"><span class="dot"></span><span class="k" lang="ja">成田</span><span class="en">Narita, ' + t + '</span></span></li>'; };
-    return '<ol class="line-map">' + term('arrive') + route.stays.map(function (s) {
-      return '<li class="' + (s.stage === sid ? 'cur' : '') + '" style="--c:' + colour(s.block) + '"><a href="#/itinerary/days" data-act="goday" data-d="' + s.checkIn + '"><span class="dot"></span><span class="k" lang="ja">' + esc(jaName(s.block)) + '</span><span class="en">' + esc(N.name(s.block).split(',')[0]) + '<span class="d">' + N.fmt(s.checkIn).replace(/^\w+ /, '') + (s.nights > 1 ? '<span class="nn">' + nights(s.nights) + '</span>' : '<span class="vh">, ' + nights(s.nights) + '</span>') + '</span></span></a></li>';
+    var tr = {}, used = {}; (route.days || []).forEach(function (x) { if (x.transfer && !x.transfer.missing) tr[x.date] = x.transfer; });
+    var ol = '<ol class="line-map">' + term('arrive') + route.stays.map(function (s) {
+      var t = tr[s.checkIn], k = t ? tmKind(t.mode) : null; if (k) used[k] = 1;
+      return '<li class="' + (s.stage === sid ? 'cur' : '') + '" style="--c:' + colour(s.block) + '"><a href="#/itinerary/days" data-act="goday" data-d="' + s.checkIn + '"><span class="dot"></span><span class="k" lang="ja">' + esc(jaName(s.block)) + '</span><span class="en"><span class="lmn">' + esc(N.name(s.block).split(',')[0]) + '</span>' + (k ? '<span class="lmt" style="--tc:' + TM[k].c + '">' + tmIcon(k) + '<span><span class="vh">Get there by </span>' + TM[k].w + (t.min ? ', ' + hm(t.min) : '') + '</span></span>' : '') + '<span class="d">' + N.fmt(s.checkIn).replace(/^\w+ /, '') + (s.nights > 1 ? '<span class="nn">' + nights(s.nights) + '</span>' : '<span class="vh">, ' + nights(s.nights) + '</span>') + '</span></span></a></li>';
     }).join('') + term('fly home') + '</ol>';
+    return ol + '<p class="lm-key"><span>Tap a stop to open that day.</span>' + Object.keys(used).map(function (k) { return '<span class="lmt" style="--tc:' + TM[k].c + '">' + tmIcon(k) + '<span>' + TM[k].w + '</span></span>'; }).join('') + '<span class="muted">Symbol and time show how you reach each base. Line colours are the regions.</span></p>';
   }
   function basesText(o) {
     if (!o.blocks.length) return o.id === 'niigatadirect' ? 'No mainland night' : 'No extra night';
@@ -1011,14 +1014,14 @@
   }
   function routeHtml(x) {
     var r = dayRoute(x); if (!r.stops.length) return '';
-    var used = {}; r.hops.forEach(function (hp) { used[hp.k] = 1; });
+    var used = {}; r.hops.forEach(function (hp) { used[hp.k + (hp.tr ? ':tr' : '')] = 1; });
     var idx = mapCfgs.push({ route: r }) - 1, h = '<h4 class="jh">Order of the day</h4><ol class="rtl">';
     r.stops.forEach(function (s, i) {
       if (i) { var hp = r.hops[i - 1]; h += '<li class="rhop" style="--tc:' + TM[hp.k].c + '">' + tmIcon(hp.k) + '<span class="rl">' + esc(hp.lab) + '</span><span class="ra">' + (hp.tr ? '<button class="rlink" data-act="step" data-d="' + x.date + '" data-t="move">Train and ferry steps in Move</button>' : '') + '<a class="rlink" href="' + esc(hp.url) + '" target="_blank" rel="noopener">Directions in Google Maps</a></span></li>'; }
       h += '<li class="rstop"><span class="rn">' + s.n + '</span><span class="rs"><button class="rlink rname" data-act="place" data-id="' + esc(s.id) + '">' + esc(s.p.name) + '</button><small>' + esc(s.p.town || '') + (isFood(s.id) ? ' · food' : '') + '</small></span></li>';
     });
     h += '</ol>';
-    if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (k) { return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : '') + '"></i>' + TM[k].w + '</span>'; }).join('') + '</p><p class="small muted">Numbers follow the order above. Lines on the map are straight, not the real road or track. Tap Directions for the real route and times.</p>';
+    if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (u) { var k = u.split(':')[0], lg = /:tr$/.test(u); return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : lg ? ' long' : '') + '"></i>' + TM[k].w + (lg ? ', long journey' : '') + '</span>'; }).join('') + '</p><p class="small muted">Numbers follow the order above. Lines on the map are straight, not the real road or track. Tap Directions for the real route and times.</p>';
     return h;
   }
   function mountRoute(el) {
@@ -1030,10 +1033,31 @@
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
       var pts = r.stops.map(function (s) { return [s.p.lat, s.p.lng]; });
       r.hops.forEach(function (hp, i) { L.polyline([pts[i], pts[i + 1]], { color: TM[hp.k].c, weight: hp.tr ? 3 : 5, opacity: 0.9, dashArray: hp.k === 'walk' ? '2 9' : hp.tr ? '10 8' : null }).addTo(m); });
-      r.stops.forEach(function (s, i) { L.marker(pts[i], { title: s.p.name, icon: L.divIcon({ className: 'rpin', html: '<span>' + s.n + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] }) }).bindPopup('<b>' + s.n + '. ' + esc(s.p.name) + '</b>' + (s.p.ja ? '<br><span lang="ja">' + esc(s.p.ja) + '</span>' : '') + '<br><a href="' + esc(N.mapsUrl(s.p)) + '" target="_blank" rel="noopener">Open in Google Maps</a>').addTo(m); });
-      m.fitBounds(L.latLngBounds(pts).pad(0.12), { maxZoom: 15 });
-      requestAnimationFrame(function () { m.invalidateSize(); m.fitBounds(L.latLngBounds(pts).pad(0.12), { maxZoom: 15 }); });
+      var mk = [];
+      r.stops.forEach(function (s, i) { mk[i] = L.marker(pts[i], { title: s.p.name, icon: L.divIcon({ className: 'rpin', html: '<span>' + s.n + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] }) }); mk[i]._n = s.n; mk[i].bindPopup('<b>' + s.n + '. ' + esc(s.p.name) + '</b>' + (s.p.ja ? '<br><span lang="ja">' + esc(s.p.ja) + '</span>' : '') + '<br><a href="' + esc(N.mapsUrl(s.p)) + '" target="_blank" rel="noopener">Open in Google Maps</a>').addTo(m); });
+      var ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; });
+      var focus = pts; if (ti >= 0) { var pb = pts.slice(0, ti + 1), pa = pts.slice(ti + 1); focus = pa.length >= pb.length ? pa : pb; if (focus.length < 2) focus = pts; }
+      var fit = function (q) { m.fitBounds(L.latLngBounds(q).pad(0.15), { maxZoom: 15 }); };
+      m.on('zoomend', function () { spreadPins(m, mk); });
+      if (focus !== pts) {
+        var whole = false, C = L.control({ position: 'topright' });
+        C.onAdd = function () { var bt = L.DomUtil.create('button', 'rmapbtn'); bt.type = 'button'; bt.textContent = 'Show the whole day'; L.DomEvent.disableClickPropagation(bt); bt.onclick = function () { whole = !whole; bt.textContent = whole ? 'Zoom to the stops' : 'Show the whole day'; fit(whole ? pts : focus); }; return bt; };
+        C.addTo(m);
+      }
+      fit(focus); spreadPins(m, mk);
+      requestAnimationFrame(function () { m.invalidateSize(); fit(focus); spreadPins(m, mk); });
     } catch (e) { el.innerHTML = '<p class="maperr">The map could not start. The list above has the order and directions.</p>'; }
+  }
+  /* Pins closer than a pin's width are fanned out in a small ring so every number shows. The true spot stays the anchor. */
+  function spreadPins(m, mk) {
+    var pts = mk.map(function (x) { return m.latLngToLayerPoint(x.getLatLng()); }), groups = [];
+    pts.forEach(function (p, i) { var g = null; groups.some(function (gr) { if (gr.some(function (j) { return pts[j].distanceTo(p) < 28; })) { g = gr; return true; } return false; }); if (g) g.push(i); else groups.push([i]); });
+    groups.forEach(function (gr) {
+      gr.forEach(function (i, n) {
+        var many = gr.length > 1, a = 2 * Math.PI * n / gr.length - Math.PI / 2, rr = many ? 12 + 4 * gr.length : 0, dx = Math.round(rr * Math.cos(a)), dy = Math.round(rr * Math.sin(a));
+        mk[i].setIcon(L.divIcon({ className: 'rpin' + (many ? ' fan' : ''), html: '<span>' + mk[i]._n + '</span>', iconSize: [30, 30], iconAnchor: [15 - dx, 15 - dy] }));
+      });
+    });
   }
   function walkRoutes(ids) {
     var pts = ids.map(function (id) { return P[id]; }).filter(function (p) { return p && p.lat != null && p.lng != null; }), groups = [], g = [];
@@ -1158,7 +1182,7 @@
     var wr = walkRoutes(places), wb = routeHtml(x);
     if (x.plan.note) wb += noteList(x.plan.note);
     wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ' (judgement)</span>' : '') + '</p>';
-    if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Straight-line groups within 2.5 km (judgement).</p>';
+    if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn jbtn ext" href="' + esc(r.url) + '" target="_blank" rel="noopener" style="--tc:' + TM.walk.c + '">' + tmIcon('walk') + '<span>Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</span></a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Straight-line groups within 2.5 km (judgement).</p>';
     add('walk', x.plan.walk ? x.plan.walk.replace(/^about /, '') : (PACE[x.plan.pace] || 'Plan'), wb);
 
     /* Move */
