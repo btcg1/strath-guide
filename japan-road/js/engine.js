@@ -6,11 +6,21 @@
   var STATUS_LABEL = { pub2027: 'Published 2027', 'official-latest': 'Latest official (other period)', dated: 'Dated estimate', unverified: 'Unverified', judgement: 'Judgement', actual: 'Actual', quoted: 'Quoted', estimate: 'Estimate', unknown: 'Unknown' };
 
   var P = {}, LEG = {}, SRC = {};
-  R.places.forEach(function (p) { P[p.id] = p; });
+  R.places.forEach(function (p) {
+    if (p.id === 'matsunoyama-onsen') Object.keys(p).forEach(function (k) { if (typeof p[k] === 'string') p[k] = p[k].replace(/Nastewiew/g, 'Nasteview'); });
+    P[p.id] = p;
+  });
   /* road site: hotel prices re-read for the new dates override the shared research file */
   if (M.hotelRates) Object.keys(M.hotelRates).forEach(function (id) { if (P[id] && P[id].hotel) P[id].hotel = Object.assign({}, P[id].hotel, M.hotelRates[id]); });
-  R.legs.forEach(function (l) { LEG[l.id] = l; });
-  R.sources.forEach(function (s) { SRC[s.id] = s; });
+  R.legs.forEach(function (l) {
+    if (l.id === 'yaizu-ito') l.validFor += ' These are Saturday times, so check the times for your travel day.';
+    if (l.id === 'ichinoseki-yaizu') l.luggage = 'Carry the suitcase. Storage at a stopover is not checked.';
+    if (l.id === 'day-yaizu-port') l.lastReturn = 'Return train time not checked.';
+    LEG[l.id] = l;
+  });
+  var unusedSources = ['src-compendium', 'src-osawa-official', 'src-osawa-faq', 'src-osawa-rooms', 'src-osawa-access', 'src-osawa-map', 'src-uetsu-down', 'src-uetsu-up'];
+  R.sources = R.sources.filter(function (s) { return unusedSources.indexOf(s.id) < 0; });
+  R.sources.forEach(function (s) { if (s.id === 'src-yunoyama-tokamachi') s.title = s.title.replace(/Nastewiew/g, 'Nasteview'); SRC[s.id] = s; });
   var STAGE = {}; M.stages.forEach(function (s) { STAGE[s.id] = s; });
 
   function d(iso) { var a = iso.split('-'); return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); }
@@ -227,8 +237,7 @@
         var hit = c.weekday != null ? day.wd === c.weekday : (dt >= c.from && dt <= c.to);
         if (!hit) return;
         var first = c.weekday == null && dt === (c.from > M.trip.start ? c.from : M.trip.start);
-        var at = c.fullAt && day.night && day.night.block === c.fullAt && day.night.checkIn === dt;
-        day.cal.push({ c: c, full: first || at || !c.short || (c.fullOn || []).indexOf(dt) >= 0 });
+        day.cal.push({ c: c, full: first || !c.short || (c.fullOn || []).indexOf(dt) >= 0 });
       });
       day.legs = [];
       if (day.plan.leg && LEG[day.plan.leg]) day.legs.push(LEG[day.plan.leg]);
@@ -299,9 +308,8 @@
     }
     var gaps = gapsOf(washes.map(function (w) { return w.i; }));
     var longest = Math.max.apply(null, gaps.map(function (g) { return g.days; }));
-    /* in-room gaps count nights in rooms with a washer, planned wash or not */
-    var inroomGaps = gapsOf(nights.filter(function (n) { return n.f === 'inroom' || n.f === 'service'; }).map(function (n) { return n.i; }));
-    var longestInroom = Math.max.apply(null, inroomGaps.map(function (g) { return g.days; }));
+    var accessGaps = gapsOf(nights.filter(facility).map(function (n) { return n.i; }));
+    var longestAccess = Math.max.apply(null, accessGaps.map(function (g) { return g.days; }));
     gaps.forEach(function (g) {
       if (g.days <= 5) return;
       /* only nights with laundry that are not set to skip */
@@ -311,7 +319,7 @@
       g.fix = pick ? (need > 1 ? 'Plan at least ' + need + ' washes in this stretch. ' : '') + 'Wash on ' + fmt(pick.date) + ' (' + name(pick.block) + ', ' + facLabel(pick.f) + ').' :
         'No usable laundry in this stretch (or every laundry night is set to skip). Choose a hotel with laundry or find a town coin laundry near the hotel.';
     });
-    return { nights: nights, washes: washes, gaps: gaps, longest: longest, inroomGaps: inroomGaps, longestInroom: longestInroom,
+    return { nights: nights, washes: washes, gaps: gaps, longest: longest, accessGaps: accessGaps, longestAccess: longestAccess,
       coinCount: washes.filter(function (w) { return w.f === 'coin'; }).length };
   }
   function facLabel(f) { return { inroom: 'in-room washer', service: 'hotel laundry service', coin: 'shared coin laundry', none: 'no laundry', unknown: 'laundry not checked' }[f] || f; }
@@ -362,11 +370,13 @@
     function total(rate) { return groundYen / rate + ins; }
     var cuts = [
       { label: 'Lean meal days (¥4,500 instead of ¥5,000)', yen: (B.mealsPerDay - B.mealsLean) * 31 },
-      { label: 'Eki-net ticketless and Tokudane discounts on Inaho and Tsugaru (compendium figure)', yen: 7000 },
       { label: 'Toyoko Inn member rate where you stay at a Toyoko (about 5 percent, check terms)', yen: Math.round(r.stays.filter(function (s) { return /Toyoko/.test(stayOf(s.block, state).name); }).reduce(function (a, s) { return a + (stayOf(s.block, state).rateYen || 0) * s.nights * 0.05; }, 0)) }
     ];
     var tk = r.stays.filter(function (s) { return s.block === 'tokyo'; })[0];
-    if (tk) cuts.push({ label: 'Tokyo hotel without a washer (about ¥15,000), using coin laundry', yen: 3000 * tk.nights });
+    if (tk) {
+      var tokyoStay = stayOf('tokyo', state), standard = /standard double without a washer is ¥([\d,]+)/.exec(tokyoStay.rateNote || '');
+      if (standard && tokyoStay.rateYen != null) cuts.push({ label: 'Tokyo standard double without a washer, with coin laundry', yen: Math.max(0, tokyoStay.rateYen * tk.nights - Number(standard[1].replace(/,/g, ''))) });
+    }
     if (kz) cuts.push({ label: 'Skip Karuizawa', yen: 11860 });
     cuts = cuts.filter(function (c) { return c.yen > 0; });
     var cutYen = cuts.reduce(function (a, c) { return a + c.yen; }, 0);
@@ -419,15 +429,22 @@
   }
 
   function passCheck(r) {
-    var per = r.days.map(function (x) { return x.transfer && x.transfer.jr && x.transfer.yen ? x.transfer.yen : 0; });
+    var per = r.days.map(function (x) {
+      if (x.date < '2027-05-31' || !x.transfer) return 0;
+      var t = x.transfer;
+      if (t.key === 'juniko>odate' || t.key === 'ito>tokyo') return t.yen || 0;
+      if (!t.jr || !t.yen) return 0;
+      if (t.leg && t.leg.steps.some(function (s) { return s.operator && s.operator !== 'JR East' && s.mode !== 'walk'; })) return 0;
+      return t.yen;
+    });
     function best(n) { var m = 0, at = 0; for (var i = 0; i + n <= per.length; i++) { var s = 0; for (var k = i; k < i + n; k++) s += per[k]; if (s > m) { m = s; at = i; } } return { yen: m, from: add(M.trip.start, at), to: add(M.trip.start, at + n - 1) }; }
     var b5 = best(5), b10 = best(10);
-    return { five: b5, ten: b10, verdict: b5.yen < M.budget.pass5 && b10.yen < M.budget.pass10 ? 'Point-to-point tickets look cheaper than either JR East pass on this route.' : 'A JR East pass may pay for itself. Check the window shown.' };
+    return { five: b5, ten: b10, verdict: 'This check includes priced solo JR East transfers. JR portions of mixed-operator fares and day trips are not separately priced in the model, so compare the full eligible fares before buying.' };
   }
 
   function bookings(r, state) {
     var out = [];
-    r.stays.forEach(function (st) { var s = stayOf(st.block, state); out.push({ id: 'stay:' + st.block, kind: 'Room', title: s.name, when: fmt(st.checkIn) + ' for ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), note: (s.room ? s.room + '. ' : '') + (s.rateNote || ''), status: s.rateStatus }); });
+    r.stays.forEach(function (st) { var s = stayOf(st.block, state); out.push({ id: 'stay:' + st.block, kind: 'Room', title: s.name, when: fmt(st.checkIn) + ' for ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), note: (s.room ? s.room + '. ' : '') + (s.rateNote || '') + (st.block === 'ito' ? ' Check the June 2027 calendar on the official site.' : ''), status: s.rateStatus }); });
     var ferry = r.days.filter(function (x) { return x.transfer && x.transfer.key === 'takada>ogi'; })[0];
     if (ferry) { var open = addMonths(ferry.date, -2); out.push({ id: 'ferry:ogi', kind: 'Ferry', title: 'Kogane Maru Naoetsu 14:00 to Ogi', when: 'Opens 00:00 JST ' + fmt(open, true) + ' (two months ahead)', date: open, note: 'Online, closes 30 min before sailing. Apr to Jun 2027 fare not yet published.', status: 'pub2027' }); }
     var bir = r.days.filter(function (x) { return x.plan && x.plan.id === 'tokyo-biryani'; })[0];
@@ -437,9 +454,8 @@
       var nxt = r.days.filter(function (x) { return x.type === 'tokyo' && x.date > bir.date && [2, 3, 4, 5].indexOf(x.wd) >= 0; })[0];
       if (nxt) out.push({ id: 'biryani2', kind: 'Restaurant', title: 'Biryani Osawa backup, ' + fmt(nxt.date), when: 'Opens ' + fmt(add(nxt.date, -7)) + ' 00:00 JST (' + fmt(add(nxt.date, -8)) + ' 23:00 SGT)', date: add(nxt.date, -8), note: 'Only if the first try fails.', status: 'official-latest' });
     }
-    var kos = r.days.filter(function (x) { return x.plan && x.plan.id === 'odate-kosaka'; })[0];
-    if (kos) { var m1 = kos.date.slice(0, 8) + '01'; out.push({ id: 'railbike', kind: 'Activity', title: 'Odate-Kosaka railbike, ' + fmt(kos.date), when: 'Web booking opened 00:00 on the 1st of the month before in 2026, so about ' + fmt(addMonths(m1, -1), true), date: addMonths(m1, -1), note: 'Solo riders accepted. Ask for e-assist car 10.', status: 'official-latest' }); }
-    if (r.stays.some(function (s) { return s.block === 'ito'; })) out.push({ id: 'hatoya', kind: 'Room', title: 'Hatoya Hotel solo half-board plan', when: 'When the June 2027 calendar opens on the official site', note: 'Solo dates showed only Fri, Sat and Sun in early 2027. Not Sun Hatoya.', status: 'official-latest', url: 'https://www.hatoyahotel.com/access/' });
+    var kos = r.days.filter(function (x) { return x.plan && ((x.plan.places || []).indexOf('odate-railbike') >= 0 || x.plan.id === 'odate-kosaka'); })[0];
+    if (kos) { var m1 = kos.date.slice(0, 8) + '01'; out.push({ id: 'railbike', kind: 'Activity', title: 'Odate-Kosaka railbike, ' + fmt(kos.date), when: 'Web booking opened 00:00 on the 1st of the month before in 2026, so about ' + fmt(addMonths(m1, -1), true), date: addMonths(m1, -1), note: kos.date < '2027-05-31' ? 'Book ahead. The 2027 calendar is not checked.' : 'Solo riders accepted. Ask for e-assist car 10.', status: 'official-latest' }); }
     if (r.stays.some(function (s) { return s.block === 'tsurunoyu'; })) out.push({ id: 'tsurunoyu', kind: 'Room', title: 'Tsurunoyu solo room and pickup', when: 'Book early. Arrange the Arupa Komakusa pickup if needed.', note: 'Shared toilet in the confirmed solo room.', status: 'official-latest', url: 'https://www.tsurunoyu.com/english.html' });
     var sadoIn = r.stays.filter(function (s) { return s.stage === 's3'; })[0];
     if (sadoIn) { var before = r.stays[r.stays.indexOf(sadoIn) - 1], after = r.stays.filter(function (s) { return s.stage === 's4'; })[0]; if (before && after) out.push({ id: 'yamato', kind: 'Luggage', title: 'Forward the main case to ' + name(after.block) + ' (arrives ' + fmt(after.checkIn) + ')', when: 'Send from ' + name(before.block) + ' on ' + fmt(before.checkIn) + ', or earlier from Soga after wash 1', note: 'Port-to-hotel service ended in 2026. Ask the receiving hotel and Yamato about lead time.', status: 'unverified' }); }
@@ -516,8 +532,8 @@
       line('### ' + s.n + '. ' + s.title + ': ' + o.label + (c.draft ? ' (working draft, not yet chosen)' : ' (my choice)'));
       line('- Verdict: ' + o.verdict);
       line('- Gains: ' + o.gains.join(', ') + '.');
-      line('- Gives up: ' + o.loses.join(', ') + '.');
-      line('- Weakest link: ' + o.weak);
+      if (o.loses.length) line('- Gives up: ' + o.loses.join(', ') + '.');
+      if (o.weak) line('- Weakest link: ' + o.weak);
       var others = s.options.filter(function (x) { return x.id !== o.id; });
       var sh = others.filter(function (x) { return state.status[s.id + ':' + x.id] === 'short'; }), no = others.filter(function (x) { return state.status[s.id + ':' + x.id] === 'no'; }), open = others.filter(function (x) { return !state.status[s.id + ':' + x.id]; });
       if (sh.length) line('- Shortlisted: ' + sh.map(function (x) { return x.label + ' (' + x.verdict + ')'; }).join(' / '));
@@ -566,7 +582,7 @@
     line('');
     line('## Laundry');
     line('Rule: a washer in the room or a hotel laundry service at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days.');
-    line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.ownPlan ? ', your own plan, no laundry known here' : '') + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days. Longest gap between in-room washers ' + r.laundry.longestInroom + ' days.');
+    line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.ownPlan ? ', your own plan, no laundry known here' : '') + ')'; }).join(', ') + '. Longest gap between planned washes ' + r.laundry.longest + ' nights. Longest gap between nights with a washer or laundry service ' + r.laundry.longestAccess + ' nights. Coin laundry counts.');
     r.laundry.gaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- Gap ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). Fix: ' + g.fix); });
     line('');
     line('## Bookings and release times');
@@ -580,6 +596,7 @@
     line('- Ground total: ' + yen(B.groundYen) + ' = ' + sgd(B.groundSgd) + ' including insurance S$' + B.insurance + ' (estimate).' + (B.unknown.length ? ' Unknown and not included: ' + B.unknown.join(', ') + '.' : ''));
     line('- Flights: ' + (B.flight == null ? 'unknown (not zero)' : 'S$' + B.flight.toFixed(2) + ' (actual)') + '.');
     line('- All in: ' + (B.allIn == null ? 'not complete until the flight cost is entered' : sgd(B.allIn) + ' at ¥' + B.fx + ', range ' + sgd(B.high) + ' to ' + sgd(B.low) + ' for ¥' + M.budget.fxHigh + ' to ¥' + M.budget.fxLow + '.') + ' Ceiling S$7,000.');
+    if (B.allIn != null && B.allIn > M.budget.ceilingSgd) line('- Warning: ' + sgd(B.allIn - M.budget.ceilingSgd) + ' over the S$7,000 ceiling.');
     line('- Lower-cost version: ' + sgd(B.lowerSgd) + ' all in, by ' + B.cuts.map(function (c) { return c.label + ' (' + yen(c.yen) + ')'; }).join(', ') + '.');
     line('- JR East Pass check: busiest 5 days ' + yen(B.pass.five.yen) + ' (' + fmt(B.pass.five.from) + ' on), busiest 10 days ' + yen(B.pass.ten.yen) + '. ' + B.pass.verdict + ' ' + M.budget.passNote);
     line('');

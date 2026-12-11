@@ -362,7 +362,7 @@
     "washer": "unknown",
     "rateYen": 5500,
     "rateStatus": "pub2027",
-    "rateNote": "Rakuten Travel: ¥16,500 for 3 adults on 29 May 2027 room only, ¥29,700 with 2 meals (checked 11 Dec 2026)."
+    "rateNote": "Rakuten Travel: ¥16,500 for 3 adults on 29 May 2027 room only, ¥29,700 with 2 meals (checked 11 Dec 2026). The 28 May price is not checked."
    }
   },
   "juniko": {
@@ -586,11 +586,10 @@
        1
       ]
      ],
-     "verdict": "Tamagawa and the Dragon Eye, Kosaka and Oirase, then Juniko and the sea onsen at Furofushi. Takayama Inari and Tsuru no Maihashi on the last morning.",
+     "verdict": "Tamagawa and the Dragon Eye, then Oirase, Juniko and the sea onsen at Furofushi. Takayama Inari and Tsuru no Maihashi on the last morning.",
      "gains": [
       "Tamagawa Onsen and the Dragon Eye",
-      "Matsuo mine ruins and Matsukawa",
-      "Kosaka mine town, Hakka Pass, Towada Shrine and Oirase",
+      "Hakka Pass, Towada Shrine and Oirase",
       "Juniko Aoike and Furofushi Onsen",
       "Takayama Inari and Tsuru no Maihashi"
      ],
@@ -709,9 +708,9 @@
      ],
      "verdict": "Your 5 Dec plan with one Odate night fewer.",
      "gains": [
-      "Odate railbike and Kosaka mine town",
+      "Odate railbike",
       "Akita dogs and torimeshi",
-      "Hirosaki Maekawa buildings and Tachineputa",
+      "Hirosaki Maekawa buildings",
       "Tatehana Sunday market in Hachinohe",
       "Geibikei and Hiraizumi"
      ],
@@ -904,6 +903,7 @@
     "juniko": {
      "title": "Takayama Inari, Tsuru no Maihashi, car back, train to Odate",
      "places": [
+      "tsugaru-kamegaoka",
       "takayama-inari",
       "tsugaru-wakayama-shijimi",
       "tsugaru-tsuru-no-maihashi",
@@ -911,7 +911,7 @@
      ],
      "walk": "about 4 km",
      "pace": "medium",
-     "note": "Last morning with your friends. Takayama Inari, then shijimi clam ramen at Lake Jusan if you want an early lunch (it opens at 10:00 and is a short way north), then the long wooden bridge at Tsuruta. Leave Furofushi by 8:00, about 3 h 25 min of driving. Car back at Shin-Aomori by about 13:30. With two hours before your train, the Sannai-Maruyama Jomon site is a short taxi ride from Shin-Aomori. Friends: Hayabusa 14:17 to Tokyo 17:32, or 13:16 to Narita Airport 17:54 if the car is back by about 12:45 (skip the ramen). You: Limited Express Tsugaru 44 at 16:03, Odate 17:09 (December 2026 timetable). Torimeshi near the station for dinner."
+     "note": "Last morning with your friends. The Kamegaoka Jomon site, where the goggle-eyed dogu was found (outdoors only on Mondays), and Takayama Inari, then shijimi clam ramen at Lake Jusan if you want an early lunch (it opens at 10:00 and is a short way north), then the long wooden bridge at Tsuruta. Leave Furofushi by 8:00, about 3 h 30 min of driving. Car back at Shin-Aomori by about 13:30. With two hours before your train, the Sannai-Maruyama Jomon site is a short taxi ride from Shin-Aomori. Friends: Hayabusa 14:17 to Tokyo 17:32, or 13:16 to Narita Airport 17:54 if the car is back by about 12:45 (skip the ramen). You: Limited Express Tsugaru 44 at 16:03, Odate 17:09 (December 2026 timetable). Torimeshi near the station for dinner."
     },
     "mutsu": {
      "title": "Mutsu to Shin-Aomori, car back, train to Odate",
@@ -932,7 +932,7 @@
     ],
     "walk": "about 6 km",
     "pace": "medium",
-    "note": "Wash 4 at the hotel laundry."
+    "note": ""
    },
    "days": [
     {
@@ -1005,6 +1005,7 @@
     "juniko": {
      "title": "Takayama Inari, Tsuru no Maihashi, car back, train to Hirosaki",
      "places": [
+      "tsugaru-kamegaoka",
       "takayama-inari",
       "tsugaru-wakayama-shijimi",
       "tsugaru-tsuru-no-maihashi",
@@ -1013,7 +1014,7 @@
      ],
      "walk": "about 3 km",
      "pace": "medium",
-     "note": "Takayama Inari, shijimi ramen at Lake Jusan if you want it, the Tsuruta bridge. Leave Furofushi by 8:00, about 3 h 25 min of driving. Car back at Shin-Aomori by about 13:30, then the local train 14:53 to Hirosaki 15:41 (December 2026 timetable). An evening walk past the Maekawa buildings (city hall and civic hall) after check-in."
+     "note": "Kamegaoka and Takayama Inari, shijimi ramen at Lake Jusan if you want it, the Tsuruta bridge. Leave Furofushi by 8:00, about 3 h 30 min of driving. Car back at Shin-Aomori by about 13:30, then the local train 14:53 to Hirosaki 15:41 (December 2026 timetable). An evening walk past the Maekawa buildings (city hall and civic hall) after check-in."
     },
     "mutsu": {
      "title": "Mutsu to Shin-Aomori, car back, train to Hirosaki",
@@ -1151,7 +1152,7 @@
      "avoid": [
       1
      ],
-     "note": "Crushed Stone Factory closed Mondays. Wash 5 tonight."
+     "note": "Crushed Stone Factory closed Mondays."
     },
     {
      "id": "ichinoseki-hiraizumi",
@@ -1238,7 +1239,7 @@
     "walk": "about 3 km",
     "pace": "gentle",
     "leg": "yaizu-ito",
-    "note": "Hatoya shuttle from Ito Station every 30 min, 12:30 to 17:00. Arrive early for the bath and the building. Optional: Mentai Park Izu is about 1.5 km from Izu-Nitta Station on the Sunzu Line from Mishima, which you pass on the way. Open 9:30 to 17:30 on weekdays and 9:00 to 18:00 on weekends, free entry. It adds about 2 h (judgement), so it costs the early Hatoya bath. The Mentai Park Ito shop (10:00 to 16:30) is a taxi ride from Hatoya, today or before you leave tomorrow. Unagi option at Mishima instead: Sakuraya (founded 1856, its site has a page on its charcoal), about 0.9 km from JR Mishima, 11:00 to 20:00, closed Wednesdays (Sat is fine). No bone crackers there. Car fans: the Showa Motorcycle Museum (昭和自動二輪博物館) is near Shuzenji, at the end of the same Sunzu Line. Open 10:00 to 16:00 (last entry 15:30), closed Tuesdays, ¥2,500 at weekends. It takes the afternoon, so it costs Atami or the early Hatoya bath."
+    "note": "Hatoya shuttle from Ito Station every 30 min, 12:30 to 17:00. Arrive early for the bath and the building. Optional: Mentai Park Izu is about 1.5 km from Izu-Nitta Station on the Sunzu Line from Mishima, which you pass on the way. Open 9:30 to 17:30 on weekdays and 9:00 to 18:00 on weekends, free entry. It adds about 2 h (judgement), so it costs the early Hatoya bath. The Mentai Park Ito shop (10:00 to 16:30) is a taxi ride from Hatoya, today or before you leave tomorrow. Unagi option at Mishima instead: Sakuraya (founded 1856, its site has a page on its charcoal), about 0.9 km from JR Mishima, 11:00 to 20:00, closed Wednesdays. No bone crackers there. Car fans: the Showa Motorcycle Museum (昭和自動二輪博物館) is near Shuzenji, at the end of the same Sunzu Line. Open 10:00 to 16:00 (last entry 15:30), closed Tuesdays, weekend price ¥2,500, weekday price not checked. It takes the afternoon, so it costs Atami or the early Hatoya bath."
    },
    "days": [],
    "leave": [
@@ -1273,7 +1274,7 @@
     "walk": "about 3 km",
     "pace": "light",
     "leg": "ito-tokyo",
-    "note": "Wash 6 in the room."
+    "note": ""
    },
    "days": [
     {
@@ -1329,7 +1330,7 @@
      ],
      "walk": "about 8 km",
      "pace": "medium",
-     "note": "Wash 7 tonight."
+     "note": ""
     },
     {
      "id": "tokyo-bay",
@@ -1460,15 +1461,10 @@
      "avoid": [
       0
      ],
-     "note": "Yamasa tours start from 9:00 and are closed Sundays. Then ride Choshi Dentetsu out to Inubo and Tokawa. Optional sunrise at Inubosaki: about 4:29 (computed estimate). The cape is about 5 km from the hotel and the first train is likely too late (not checked), so book a taxi the night before. Wash 1 tonight at the hotel coin laundry."
+     "note": "Yamasa tours start from 9:00 and are closed Sundays. Then ride Choshi Dentetsu out to Inubo and Tokawa. Optional sunrise at Inubosaki: about 4:29 (computed estimate). The cape is about 5 km from the hotel and the first train is likely too late (not checked), so book a taxi the night before."
     }
    ],
-   "leave": [
-    {
-     "title": "Forward the main case",
-     "note": "Yamato from the hotel to the first hotel after Sado. Ask both hotels first."
-    }
-   ]
+   "leave": []
   },
   "sawara": {
    "arrive": {
@@ -1496,11 +1492,12 @@
      "narita-t1",
      "zao-fox-village",
      "zao-togatta-onsen",
+     "zao-katta-mine-satomiya",
      "zao-hasegawaya-tofu"
     ],
     "walk": "about 2 km",
     "pace": "gentle",
-    "note": "Land 08:55. Skyliner 11:09 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable). Car from the station office, then 20 min to the fox village (last entry 16:00, closed Wednesdays, so today is the day). Bath at Kami-no-Yu and an early night.",
+    "note": "Land 08:55. Skyliner 11:09 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable). Car from the station office, then 20 min to the fox village (last entry 16:00, closed Wednesdays, so today is the day). Bath at Kami-no-Yu and an early night. The Katta-mine village shrine, where the Zao mountain god spends the winter, is a 2 min walk from the bath.",
     "luggage": "Everything rides in the car until Shin-Aomori."
    },
    "days": []
@@ -1509,16 +1506,18 @@
    "arrive": {
     "title": "Okama crater, Yonezawa beef, an Onogawa bath",
     "places": [
+     "zao-dairy-center",
      "zao-takimidai",
      "zao-okama",
      "yonezawa-beef-bekoya",
      "yonezawa-higher-tech-school",
      "yonezawa-uesugi-shrine",
+     "yonezawa-uesugi-mausoleum",
      "yonezawa-onogawa-onsen"
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Up the Echo Line early, before the clouds. Okama from the Highline car park. Down through Zao Onsen to Yonezawa for a beef lunch. The 1910 engineering school is free to see outside, the inside needs booking ahead. A soak at Onogawa to end the day."
+    "note": "Cheese and soft serve at the Zao Dairy Center when it opens at 9:00, then up the Echo Line before the midday clouds. Okama from the Highline car park. Down through Zao Onsen to Yonezawa for a beef lunch. The 1910 engineering school is free to see outside, the inside needs booking ahead. The Uesugi lords lie in wooden mausoleums in a cedar grove 2 km from Uesugi Shrine (¥500, 9:00 to 17:00). A soak at Onogawa to end the day."
    },
    "arriveFrom": {
     "narita": {
@@ -1526,11 +1525,12 @@
      "places": [
       "narita-t1",
       "yonezawa-uesugi-shrine",
+      "yonezawa-uesugi-mausoleum",
       "yonezawa-onogawa-onsen"
      ],
      "walk": "about 2 km",
      "pace": "gentle",
-     "note": "Land 08:55. Skyliner 11:30 and Tsubasa 139 from Ueno, Yonezawa 15:09 (December 2026 timetable). Car from the station office, a short look at Uesugi Shrine, then a bath at Onogawa.",
+     "note": "Land 08:55. Skyliner 11:30 and Tsubasa 139 from Ueno, Yonezawa 15:09 (December 2026 timetable). Car from the station office, a short look at Uesugi Shrine and the Uesugi mausoleum nearby (¥500, open to 17:00), then a bath at Onogawa.",
      "luggage": "Everything rides in the car until Shin-Aomori."
     }
    },
@@ -1540,6 +1540,7 @@
    "arrive": {
     "title": "Bandai-Azuma Skyline, Jododaira, Goshikinuma, then Ouchijuku",
     "places": [
+     "yunokami-tsubakuro-valley",
      "yunokami-jododaira",
      "yunokami-goshikinuma",
      "yunokami-jurokukyo-sluice",
@@ -1549,7 +1550,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Over to Fukushima and up the Skyline to Jododaira for the crater rim walk. Down to Urabandai for Bishamon-numa, the first Goshikinuma pond, 5 min on foot from the Goshikinuma-iriguchi stop by the visitor center (the whole 3.6 km trail is about 1 h 10 min one way). Then past Lake Inawashiro, where the 1914 Juroku-kyo sluice gate sits on the road. Ouchijuku in the afternoon, quieter as the tour buses leave. About 3 h 50 min of driving, or about 3 h 15 min without Goshikinuma. Night at Yunokami, which has a thatched station."
+    "note": "Over to Fukushima and up the Skyline, past the Tsubakuro Valley bridge, to Jododaira for the crater rim walk. Down to Urabandai for Bishamon-numa, the first Goshikinuma pond, 5 min on foot from the Goshikinuma-iriguchi stop by the visitor center (the whole 3.6 km trail is about 1 h 10 min one way). Then past Lake Inawashiro, where the 1914 Juroku-kyo sluice gate sits on the road. Ouchijuku in the afternoon, quieter as the tour buses leave. About 3 h 50 min of driving, or about 3 h 15 min without Goshikinuma. Night at Yunokami, which has a thatched station."
    },
    "days": []
   },
@@ -1562,12 +1563,13 @@
      "matsunoyama-hegi-soba-yoshiya",
      "matsunoyama-kyororo",
      "matsunoyama-bijinbayashi",
+     "matsunoyama-gamou-tanada",
      "matsunoyama-hoshitoge",
      "matsunoyama-onsen"
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest at Matsunoyama, then Hoshitoge for the sunset water mirror."
+    "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Nishikigoi no Sato, the koi centre in Ojiya, adds about 25 min of driving plus the visit (¥550). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest at Matsunoyama, then the Gamou terraces and Hoshitoge for the sunset water mirror."
    },
    "arriveOpt": {
     "yonezawa": {
@@ -1578,11 +1580,12 @@
       "matsunoyama-hegi-soba-yoshiya",
       "matsunoyama-kyororo",
       "matsunoyama-bijinbayashi",
+      "matsunoyama-gamou-tanada",
       "matsunoyama-hoshitoge"
      ],
      "walk": "about 5 km",
      "pace": "full",
-     "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest, then Hoshitoge for the sunset water mirror. The Taka-no-Yu public bath is closed on Thursdays, so use the inn bath tonight."
+     "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Nishikigoi no Sato, the koi centre in Ojiya, adds about 25 min of driving plus the visit (¥550). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest, then the Gamou terraces and Hoshitoge for the sunset water mirror. The Taka-no-Yu public bath is closed on Thursdays, so use the inn bath tonight."
     }
    },
    "days": []
@@ -1639,12 +1642,13 @@
      "title": "Toki, Lake Kamo and Ryotsu",
      "places": [
       "sado-toki-park",
+      "sado-seisuiji",
       "sado-kamo-lake",
       "ryotsu-himesaki-lighthouse"
      ],
      "walk": "about 4 km",
      "pace": "gentle",
-     "note": "Toki Forest Park, the oyster rafts on Lake Kamo, then the Himesaki lighthouse. Early night before the 05:30 ferry."
+     "note": "Toki Forest Park and the cedar stair at Seisuiji temple nearby, the oyster rafts on Lake Kamo, then the Himesaki lighthouse. Early night before the 05:30 ferry."
     }
    ],
    "leave": [
@@ -1659,14 +1663,16 @@
     "title": "Ferry to Niigata, the Sasagawa coast, the Tenjin Matsuri",
     "places": [
      "sado-ryotsu-port",
+     "murakami-kikkawa",
      "yunohama-sasagawa-boat",
      "yunohama-kotohiraso",
+     "tsuruoka-chidokan",
      "tsuruoka-tenjin",
      "yunohama-shimoku-bath"
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Ryotsu 05:30, Niigata 08:00 (May 2026 timetable). The Sasagawa-nagare coast north of Murakami is on the way: a short boat if the sea is calm, then Kotohira-so ramen for lunch (check its season on the place card). Tsuruoka for the Bakemono parade from 14:00 (2026 programme). Night bath by the sea at Yunohama."
+    "note": "Ryotsu 05:30, Niigata 08:00 (May 2026 timetable). In Murakami, the hanging salted salmon at Kikkawa (opens 9:00). The Sasagawa-nagare coast north of Murakami comes next: a short boat if the sea is calm, then Kotohira-so ramen for lunch (check its season on the place card). Tsuruoka for the Bakemono parade from 14:00 (2026 programme). The old domain school Chidokan is free and closes at 16:30. Night bath by the sea at Yunohama."
    },
    "days": []
   },
@@ -1678,12 +1684,14 @@
      "sakata-sankyo",
      "sakata-mangetsu",
      "hijiori-jurokurakan",
+     "yuza-omonoimi-fukura",
      "sakata-maruike-sama",
-     "hijiori-mototaki"
+     "hijiori-mototaki",
+     "mogami-shiraito-falls"
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Kamo Aquarium opens at 9:00 (¥1,500, last entry 16:00), about 5 min from Yunohama, and is best known for its jellyfish. Give it about 1 h 30 min. Route 50 south of the aquarium is shut by a landslide, which does not matter coming from Yunohama. Then north to Sakata for the Sankyo rice warehouses and wonton ramen at Mangetsu (11:00 to 16:30, closed Tuesdays), then the Sixteen Arhats rocks at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, about 3 h of driving in all. Mount Haguro makes it about 3 h 50 min of driving plus the stone steps, so only with a 7:00 start and without Kamo. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
+    "note": "Kamo Aquarium opens at 9:00 (¥1,500, last entry 16:00), about 5 min from Yunohama, and is best known for its jellyfish. Give it about 1 h 30 min. Route 50 south of the aquarium is shut by a landslide, which does not matter coming from Yunohama. Then north to Sakata for the Sankyo rice warehouses and wonton ramen at Mangetsu (11:00 to 16:30, closed Tuesdays), then the Sixteen Arhats rocks and the Omonoimi shrine at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, with a stop at the Route 47 drive-in to see the Shiraito Falls across the Mogami River. About 3 h 20 min of driving in all. Mount Haguro makes it about 4 h of driving plus the stone steps, so only with a 7:00 start and without Kamo. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
    },
    "days": []
   },
@@ -1695,11 +1703,12 @@
      "hijiori-caldera-dam",
      "nyuto-innai-silver-mine",
      "nyuto-oyasukyo-daifunto",
+     "nyuto-hachimitsuya",
      "tsurunoyu"
     ],
     "walk": "about 6 km",
     "pace": "full",
-    "note": "Morning market from 5:30 (usually to 7:30), the caldera dam and the curved Kibo Ohashi bridge. North on Route 13 past the Innai silver mine to the Oyasukyo steam vent, then Nyuto. Tsurunoyu day bathing ends at 15:00. About 4 h of driving. Dakigaeri Gorge near Kakunodate adds about 1 h 10 min of driving (about 5 h 10 min in all), so take it only if you skip the Tsurunoyu day bath."
+    "note": "Morning market from 5:30 (usually to 7:30), the caldera dam and the curved Kibo Ohashi bridge. North on Route 13 past the Innai silver mine to the Oyasukyo steam vent, then Nyuto, with free honey tasting at Yama no Hachimitsuya on Route 341. Tsurunoyu day bathing ends at 15:00. About 4 h of driving. Dakigaeri Gorge near Kakunodate adds about 1 h 10 min of driving (about 5 h 10 min in all), so take it only if you skip the Tsurunoyu day bath."
    },
    "days": []
   },
@@ -1708,12 +1717,14 @@
     "title": "Tamagawa steam trail, the Dragon Eye, a mud bath",
     "places": [
      "hachimantai-tamagawa-onsen",
+     "hachimantai-onuma",
      "hachimantai-dragon-eye",
+     "hachimantai-kuroyachi",
      "hachimantai-fujishichi-onsen"
     ],
     "walk": "about 5 km",
     "pace": "medium",
-    "note": "North from Nyuto to Tamagawa for the boardwalk over the steaming ground and a strongly acidic bath. Up the Aspite Line to the summit car park and the short walk to the Dragon Eye pond, which usually shows its ring in late May or early June, depending on the snow. Lunch and a mud bath at Fujishichi, 3 min from the Dragon Eye car park (canteen 11:30 to 14:00, last order 13:30). Wind damaged its roof in autumn 2026. A temporary fix is done and the full repair is due in spring 2027, so check it is open. Check the road and bath seasons on each card."
+    "note": "North from Nyuto to Tamagawa for the boardwalk over the steaming ground and a strongly acidic bath. Up the Aspite Line, with the boardwalk round Onuma pond on the way, to the summit car park and the short walk to the Dragon Eye pond, which usually shows its ring in late May or early June, depending on the snow. Lunch and a mud bath at Fujishichi, 3 min from the Dragon Eye car park (canteen 11:30 to 14:00, last order 13:30). Wind damaged its roof in autumn 2026. A temporary fix is done and the full repair is due in spring 2027, so check it is open. On the way down, the Kuroyachi wetland is a 15 min walk from the road. Snow can still lie on the Onuma and Kuroyachi paths in late May. Check the road and bath seasons on each card."
    },
    "days": []
   },
@@ -1725,12 +1736,13 @@
      "oirase-oyu-stone-circles",
      "oirase-hakka-pass",
      "oirase-towada-shrine",
+     "oirase-kankodai",
      "oirase-towadaya-shokudo",
      "oirase-gorge-walk"
     ],
     "walk": "about 7 km",
     "pace": "full",
-    "note": "The empty concrete flats of the Matsuo sulphur mine first, then the Jomon stone circles at Oyu. Over the Hakka pass for the view down on Lake Towada, a walk to Towada Shrine, lake trout at Towadaya Shokudo on the east shore (11:00 to 16:00), and the Oirase stream in the late afternoon when the tour buses have gone."
+    "note": "The empty concrete flats of the Matsuo sulphur mine first, then the Jomon stone circles at Oyu. Over the Hakka pass for the view down on Lake Towada, a walk to Towada Shrine, the Kankodai lookout, lake trout at Towadaya Shokudo on the east shore (11:00 to 16:00), and the Oirase stream in the late afternoon when the tour buses have gone."
    },
    "arriveOpt": {
     "railbike": {
@@ -1740,12 +1752,13 @@
       "kosaka-korakukan",
       "oirase-hakka-pass",
       "oirase-towada-shrine",
+      "oirase-kankodai",
       "oirase-towadaya-shokudo",
       "oirase-gorge-walk"
      ],
      "walk": "about 5 km",
      "pace": "full",
-     "note": "West to Yukisawa for a railbike run on the old Kosaka line (book ahead, bookings usually open around April). Then the 1910 Korakukan theatre in Kosaka, the Hakka pass and Lake Towada. Leave by 7:00 for the 9:00 ride (about 1 h 35 min of driving, reception closes 15 min before). About 3 h 10 min of driving in all, half an hour more than the plain loop, and Matsuo and Oyu drop out."
+     "note": "West to Yukisawa for a railbike run on the old Kosaka line (book ahead, bookings usually open around April). Then the 1910 Korakukan theatre in Kosaka, the Hakka pass, Lake Towada and the Kankodai lookout. Leave by 7:00 for the 9:00 ride (about 1 h 35 min of driving, reception closes 15 min before). About 3 h 10 min of driving in all, half an hour more than the plain loop, and Matsuo and Oyu drop out."
     }
    },
    "arriveFrom": {
@@ -1753,15 +1766,17 @@
      "title": "Tamagawa, the Dragon Eye, Lake Towada, Oirase",
      "places": [
       "hachimantai-tamagawa-onsen",
+      "hachimantai-onuma",
       "hachimantai-dragon-eye",
       "oirase-hakka-pass",
       "oirase-towada-shrine",
+      "oirase-kankodai",
       "oirase-towadaya-shokudo",
       "oirase-gorge-walk"
      ],
      "walk": "about 6 km",
      "pace": "full",
-     "note": "The long drive north, about 3 h 30 min at the wheel. Tamagawa for the steam trail, then the Aspite Line and the Dragon Eye at the summit if the snow and road allow. Lunch at the Fujishichi canteen, 3 min from the Dragon Eye car park (11:30 to 14:00, last order 13:30). Then the Hakka pass, Lake Towada and Oirase in the late afternoon. No time for Matsuo or the Oyu stone circles today."
+     "note": "The long drive north, about 3 h 30 min at the wheel. Tamagawa for the steam trail, then the Aspite Line, the Onuma pond and the Dragon Eye at the summit if the snow and road allow. Lunch at the Fujishichi canteen, 3 min from the Dragon Eye car park (11:30 to 14:00, last order 13:30). Then the Hakka pass, Lake Towada, the Kankodai lookout and Oirase in the late afternoon. No time for Matsuo or the Oyu stone circles today."
     }
    },
    "days": []
@@ -1772,13 +1787,14 @@
     "places": [
      "juniko-iwakiyama-shrine",
      "juniko-ajigasawa-kikuya",
+     "juniko-kitakanegasawa-ginkgo",
      "juniko-senjojiki-coast",
      "juniko-aoike",
      "juniko-furofushi-onsen"
     ],
     "walk": "about 5 km",
     "pace": "medium",
-    "note": "West past Hirosaki to Iwakiyama Shrine, then the coast road: grilled squid at Ajigasawa, the flat rock shelf at Senjojiki, and the blue Aoike pond at Juniko. Back up the coast for the seaside bath at Furofushi at sunset. The road over Hakkoda (Tsuta, Sukayu, the ropeway) is the other way west, with a longer drive."
+    "note": "West past Hirosaki to Iwakiyama Shrine, then the coast road: grilled squid at Ajigasawa, the giant ginkgo at Kitakanegasawa, the flat rock shelf at Senjojiki, and the blue Aoike pond at Juniko. Back up the coast for the seaside bath at Furofushi at sunset. The road over Hakkoda (Tsuta, Sukayu, the ropeway) is the other way west, with a longer drive."
    },
    "days": []
   },
@@ -1958,11 +1974,11 @@
   },
   "zao>yonezawa": {
    "mode": "car",
-   "min": 125,
+   "min": 140,
    "yen": 580,
    "firm": true,
    "status": "dated",
-   "note": "About 2 h of driving with Okama, Zao Onsen, Yonezawa and Onogawa (OSRM plus 25 percent). Your third of the Yamagata-Kaminoyama to Yonezawa-kita toll (¥1,140, NEXCO ETC) and of the Zao Highline (¥600 a car, cash only, from 1 April 2025)."
+   "note": "About 2 h 20 min of driving with the cheese factory, Okama, Zao Onsen, Yonezawa, the Uesugi mausoleum and Onogawa (OSRM plus 25 percent). Your third of the Yamagata-Kaminoyama to Yonezawa-kita toll (¥1,140, NEXCO ETC) and of the Zao Highline (¥600 a car, cash only, from 1 April 2025)."
   },
   "yonezawa>yunokami": {
    "mode": "car",
@@ -1998,11 +2014,11 @@
   },
   "yunohama>hijiori": {
    "mode": "car",
-   "min": 185,
+   "min": 200,
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 3 h with Sakata, Maruike-sama and Mototaki (OSRM plus 25 percent), about 10 min more with Kamo Aquarium, about 3 h 50 min with Mount Haguro, or about 1 h 20 min straight to Hijiori."
+   "note": "About 3 h 20 min with Kamo Aquarium, Sakata, the Fukura shrine, Maruike-sama, Mototaki and the Shiraito Falls stop (OSRM plus 25 percent), about 4 h with Mount Haguro in place of Kamo, or about 1 h 20 min straight to Hijiori."
   },
   "hijiori>nyuto": {
    "mode": "car",
@@ -2014,19 +2030,19 @@
   },
   "nyuto>hachimantai": {
    "mode": "car",
-   "min": 114,
+   "min": 121,
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 1 h 55 min: Tamagawa Onsen, the Dragon Eye, the Aspite Line down to Matsukawa."
+   "note": "About 2 h: Tamagawa Onsen, Onuma, the Dragon Eye, Kuroyachi, then the Aspite Line down to Matsukawa."
   },
   "hachimantai>oirase": {
    "mode": "car",
-   "min": 155,
+   "min": 161,
    "yen": 497,
    "firm": true,
    "status": "dated",
-   "note": "About 2 h 35 min with Kosaka, Hakka Pass and Towada Shrine. Your third of the Matsuo-Hachimantai to Kazuno-Hachimantai toll (¥1,490)."
+   "note": "About 2 h 40 min with the Matsuo mine ruins, the Oyu stone circles, Hakka Pass, Towada Shrine and Kankodai. Your third of the Matsuo-Hachimantai to Kazuno-Hachimantai toll (¥1,490)."
   },
   "oirase>juniko": {
    "mode": "car",

@@ -389,8 +389,8 @@
     var html = sheetHead(o.label, '<span lang="ja">' + esc(o.ja) + '</span>') + '<div class="sheet-body stack">' + photo(o.photo) +
       '<p>' + optTags(sid, o) + '</p><p><b>' + esc(o.verdict) + '</b></p>' + statusButtons(sid, oid) +
       '<p class="small muted">Opening this sheet does not change your route. Use in my route shows what moves before anything changes.</p>' +
-      '<div class="two"><div><h3>What you gain</h3><ul class="ticks">' + o.gains.map(function (g, i) { return '<li>' + esc(g) + refList(sid, oid, 'g', i) + '</li>'; }).join('') + '</ul></div><div><h3>What you give up</h3><ul class="ticks">' + o.loses.map(function (g, i) { return '<li>' + esc(g) + refList(sid, oid, 'l', i) + '</li>'; }).join('') + '</ul></div></div>' +
-      '<dl class="facts"><dt>Best for you if</dt><dd>' + esc(o.bestIf) + '</dd><dt>Nights</dt><dd>' + esc(basesText(o)) + '</dd><dt>Cost</dt><dd>' + esc(o.cost) + '</dd><dt>Extra time</dt><dd>' + esc(o.time) + '</dd><dt>Hotel moves</dt><dd>' + o.moves + '</dd><dt>Weakest link</dt><dd>' + esc(o.weak) + '</dd><dt>Later stages</dt><dd>' + esc(o.later) + '</dd></dl>' +
+      '<div class="two"><div><h3>What you gain</h3><ul class="ticks">' + o.gains.map(function (g, i) { return '<li>' + esc(g) + refList(sid, oid, 'g', i) + '</li>'; }).join('') + '</ul></div>' + (o.loses.length ? '<div><h3>What you give up</h3><ul class="ticks">' + o.loses.map(function (g, i) { return '<li>' + esc(g) + refList(sid, oid, 'l', i) + '</li>'; }).join('') + '</ul></div>' : '') + '</div>' +
+      '<dl class="facts"><dt>Best for you if</dt><dd>' + esc(o.bestIf) + '</dd><dt>Nights</dt><dd>' + esc(basesText(o)) + '</dd><dt>Cost</dt><dd>' + esc(o.cost) + '</dd><dt>Extra time</dt><dd>' + esc(o.time) + '</dd><dt>Hotel moves</dt><dd>' + o.moves + '</dd>' + (o.weak ? '<dt>Weakest link</dt><dd>' + esc(o.weak) + '</dd>' : '') + (o.later ? '<dt>Later stages</dt><dd>' + esc(o.later) + '</dd>' : '') + '</dl>' +
       (my.length ? '<h3>Dates if you use it</h3><ul class="ticks">' + my.map(function (s) { return '<li>' + esc(N.name(s.block)) + ': ' + N.fmt(s.checkIn) + ' to ' + N.fmt(s.checkOut) + ', ' + nights(s.nights) + '</li>'; }).join('') + '</ul>' + (pv.after.balance ? '<p class="flag warn small">With this option alone the route has ' + pv.after.total + ' nights. Use in my route offers a night change to rebalance.</p>' : '') : '') +
       (tr.length ? '<h3>Transfers</h3>' + tr.map(function (x) { return '<p class="small" style="margin:8px 0 0"><b>' + N.fmt(x.date) + '</b></p>' + transferHtml(x.transfer, true); }).join('') : '');
     bl.forEach(function (b) {
@@ -516,12 +516,12 @@
   function compare(stage) {
     var c = N.chosen(state, stage.id), os = stage.options.filter(function (o) { return optStatus(stage.id, o.id) !== 'no' || c.opt.id === o.id; });
     var rows = [['What you gain', function (o) { return '<ul>' + o.gains.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>'; }],
-      ['What you give up', function (o) { return '<ul>' + o.loses.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>'; }],
+      ['What you give up', function (o) { return o.loses.length ? '<ul>' + o.loses.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' : 'None stated'; }],
       ['Best for you if', function (o) { return esc(o.bestIf); }], ['Nights', function (o) { return esc(basesText(o)); }],
       ['Cost', function (o) { return esc(o.cost); }], ['Extra time', function (o) { return esc(o.time); }], ['Hotel moves', function (o) { return String(o.moves); }],
-      ['Weakest link', function (o) { return esc(o.weak); }], ['Later stages', function (o) { return esc(o.later); }]];
+      ['Weakest link', function (o) { return o.weak ? esc(o.weak) : 'Not specified'; }], ['Later stages', function (o) { return esc(o.later); }]];
     return '<p class="small muted">Your route is shaded. Differences are highlighted.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison of ' + esc(stage.title) + ' options"><table class="cmp"><thead><tr><th scope="col">Stage ' + stage.n + '</th>' + os.map(function (o) { return '<th scope="col" class="' + (o.id === c.opt.id ? 'cur' : '') + '">' + esc(o.label) + (o.id === c.opt.id ? '<br><span class="tag inroute">In route</span>' : '') + (o.rec ? ' <span class="tag rec">Recommended</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      rows.map(function (r) { var base = r[1](c.opt); return '<tr><th scope="row">' + r[0] + '</th>' + os.map(function (o) { var v = r[1](o); return '<td class="' + (o.id === c.opt.id ? 'cur' : (v !== base ? 'diff' : '')) + '">' + v + '</td>'; }).join('') + '</tr>'; }).join('') +
+      rows.filter(function (r) { return os.some(function (o) { return r[1](o); }); }).map(function (r) { var base = r[1](c.opt); return '<tr><th scope="row">' + r[0] + '</th>' + os.map(function (o) { var v = r[1](o); return '<td class="' + (o.id === c.opt.id ? 'cur' : (v !== base ? 'diff' : '')) + '">' + v + '</td>'; }).join('') + '</tr>'; }).join('') +
       '<tr><th scope="row">Status</th>' + os.map(function (o) { return '<td class="' + (o.id === c.opt.id ? 'cur' : '') + '"><button class="btn small" data-act="opt" data-s="' + stage.id + '" data-o="' + o.id + '">Open</button></td>'; }).join('') + '</tr></tbody></table></div>';
   }
   function sadoDeep() {
