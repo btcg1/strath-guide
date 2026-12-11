@@ -23,7 +23,7 @@
    "to": "Singapore Changi",
    "arr": "23:15 SGT"
   },
-  "airport": "Counter opens 13:55 and closes 15:55 (ZIPAIR, checked 4 Dec 2026). Target arrival 14:00 to 14:15. Leave Monzen-nakacho by about 12:45.",
+  "airport": "Counter opens 13:55 and closes 15:55 (ZIPAIR, checked 4 Dec 2026). Target arrival 14:00 to 14:15. Leave Monzen-nakacho by about 12:35 for the 12:53 Airport Kaitoku from Nihombashi, Narita T1 at 14:13 (December 2026 timetable).",
   "party": "Tue 18 to Mon 31 May: you and 2 friends with a rental car. From Mon 31 May: solo."
  },
  "regions": {
@@ -1147,7 +1147,7 @@
      "walk": "about 5 km",
      "pace": "full",
      "leg": "hachinohe-morioka-ichinoseki",
-     "note": "Wanko soba by Morioka station (Azumaya Ekimae is closed Tuesdays, then the plan uses Azumaya Honten in town). Then the Shinkansen to Ichinoseki, the earlier the better, and the short local train to Hiraizumi for Chuson-ji and the Konjikido golden hall (8:30 to 17:00, tickets stop 10 min before, ¥1,000). It needs 2 to 3 h, so with Yamabiko 60 (Ichinoseki 14:48) you only see the main halls. Back to Ichinoseki for the free pickup to the house (ask ahead). If there is time before the train: the 1911 Bank of Iwate Red Brick Building, about 1.6 km from the station (10:00 to 17:00, closed Tuesdays, ¥300). For cold noodles instead of wanko soba, Shokudoen calls itself the birthplace of Morioka reimen (lunch from 11:30, closed the 1st and 3rd Tuesdays).",
+     "note": "Wanko soba by Morioka station (Azumaya Ekimae is closed Tuesdays, then the plan uses Azumaya Honten in town). Then the Shinkansen to Ichinoseki, the earlier the better, and the short local train to Hiraizumi for Chuson-ji and the Konjikido golden hall (8:30 to 17:00, tickets stop 10 min before, ¥1,000). It needs 2 to 3 h, so with Yamabiko 60 (Ichinoseki 14:48) you only see the main halls. Back to Ichinoseki, the hotel is by the station (if you pick the Matakitai house instead, ask ahead for its free pickup). If there is time before the train: the 1911 Bank of Iwate Red Brick Building, about 1.6 km from the station (10:00 to 17:00, closed Tuesdays, ¥300). For cold noodles instead of wanko soba, Shokudoen calls itself the birthplace of Morioka reimen (lunch from 11:30, closed the 1st and 3rd Tuesdays).",
      "luggage": "Ichinoseki Station lockers (not checked)."
     }
    },
@@ -1279,7 +1279,7 @@
      ],
      "walk": "about 2 km",
      "pace": "gentle",
-     "note": "Choshi 09:21, Narita Express and Odoriko, Ito 13:44 (December 2026 timetable, ¥6,960). Hatoya shuttle from Ito Station every 30 min, 12:30 to 17:00."
+     "note": "Choshi 09:21, change at Chiba (5 min) to the Narita Express and at Yokohama to Odoriko 9, Ito 13:44 (December 2026 timetable, ¥6,660). Hatoya shuttle from Ito Station every 30 min, 12:30 to 17:00."
     }
    }
   },
@@ -1636,7 +1636,7 @@
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "An early start: about 1 h 45 min to Naoetsu for the 07:10 car ferry to Ogi, 09:50 (2026 timetable). Sado Kisen asks you to finish check-in 30 min before sailing, and cars may not get on in the last 10 min (operator FAQ), so leave Matsunoyama by about 4:50. You saw Hoshitoge at sunset last night, so only stop at first light if you are up well before that. Tub boats, then buri katsu don at Ogiya by the port (restaurant 11:00 to 14:00, closed Wednesdays, a limited number each day), the Shukunegi lanes and the folk museum, then the 13:30 taiko session at Tatakokan near Ogi (60 min, ¥3,000 each, closed Mondays, book ahead), then up the east coast past the Iwakubi rice terraces to the house, about 1 h 40 min (about 55 min direct). First wash tonight. On the drive north from Ogi: gold panning at the Nishimikawa Gold Park, and Obata Shuzo (Manotsuru) in Mano, open every day 9:00 to 16:00 with tasting for whoever is not driving."
+    "note": "An early start: about 1 h 45 min to Naoetsu for the 07:10 car ferry to Ogi, 09:50 (2026 timetable). Sado Kisen asks you to finish check-in 30 min before sailing, and cars may not get on in the last 10 min (operator FAQ), so leave Matsunoyama by about 4:50. You saw Hoshitoge at sunset last night, so only stop at first light if you are up well before that. Tub boats, then buri katsu don at Ogiya by the port (restaurant 11:00 to 14:00, closed Wednesdays, a limited number each day), the Shukunegi lanes and the folk museum, then the 13:30 taiko session at Tatakokan near Ogi (60 min, ¥3,000 each, closed Mondays, book ahead), then up the east coast past the Iwakubi rice terraces to the house, about 1 h 40 min (about 55 min direct). First wash tonight. For another Sado day, by the west road through Mano: gold panning at the Nishimikawa Gold Park, and Obata Shuzo (Manotsuru) in Mano, open every day 9:00 to 16:00 with tasting for whoever is not driving."
    },
    "days": [
     {
@@ -2041,7 +2041,7 @@
    "yen": 9943,
    "firm": true,
    "status": "dated",
-   "note": "About 1 h 45 min to Naoetsu port, then the 07:10 car ferry to Ogi, 09:50 (Sado Kisen 2027 timetable, season 25 Mar to 23 Nov 2027). Your third of ¥29,830: car under 5 m with driver ¥22,090 plus 2 adults at ¥3,870 (fare table from 1 Oct 2026, fuel adjustment included and reviewed every 3 months). Online booking opens 2 months ahead at 00:00, so 22 Mar 2027."
+   "note": "About 1 h 45 min to Naoetsu port, then the 07:10 car ferry to Ogi, 09:50 (Sado Kisen 2027 timetable, season 25 Mar to 23 Nov 2027). Your third of ¥29,830: car under 5 m with driver ¥22,090 plus 2 adults at ¥3,870 (fare table from 1 Oct 2026, fuel adjustment included and reviewed every 3 months). Online booking opens 2 months ahead at 00:00: 22 Mar 2027 for a 22 May sailing, 21 Mar for 21 May."
   },
   "sado>yunohama": {
    "mode": "ferry",

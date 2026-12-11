@@ -13,9 +13,7 @@
   /* road site: hotel prices re-read for the new dates override the shared research file */
   if (M.hotelRates) Object.keys(M.hotelRates).forEach(function (id) { if (P[id] && P[id].hotel) P[id].hotel = Object.assign({}, P[id].hotel, M.hotelRates[id]); });
   R.legs.forEach(function (l) {
-    if (l.id === 'yaizu-ito') l.validFor += ' These are Saturday times, so check the times for your travel day.';
     if (l.id === 'ichinoseki-yaizu') l.luggage = 'Carry the suitcase. Storage at a stopover is not checked.';
-    if (l.id === 'day-yaizu-port') l.lastReturn = 'Return train time not checked.';
     LEG[l.id] = l;
   });
   var unusedSources = ['src-compendium', 'src-osawa-official', 'src-osawa-faq', 'src-osawa-rooms', 'src-osawa-access', 'src-osawa-map', 'src-uetsu-down', 'src-uetsu-up'];
