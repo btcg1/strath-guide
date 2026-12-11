@@ -717,7 +717,7 @@
       "Geibikei and Hiraizumi"
      ],
      "loses": [
-      "Mount Osore and Hotokegaura"
+      "Mount Osore and Hotokegaura, unless the road trip ends on Shimokita (A3)"
      ],
      "bestIf": "you pick the coast loop without the railbike.",
      "cost": "Rooms from about ¥8,000 a night (see each stay).",
