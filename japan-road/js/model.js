@@ -653,7 +653,7 @@
        2
       ]
      ],
-     "verdict": "Tamagawa, the Dragon Eye and Matsuo in one day to Oirase, then 2 nights in Mutsu for Mount Osore and the Hotokegaura cliffs by car.",
+     "verdict": "Tamagawa and the Dragon Eye in one long day to Oirase, then 2 nights in Mutsu for Mount Osore and the Hotokegaura cliffs by car.",
      "gains": [
       "Mount Osore",
       "Hotokegaura (boat from Sai or the cliff path)",
@@ -661,13 +661,13 @@
      ],
      "loses": [
       "The Hachimantai night",
-      "Kosaka and Hakka Pass",
+      "Kosaka, Matsuo and the Oyu stone circles",
       "Juniko and Furofushi",
       "Takayama Inari and Tsuru no Maihashi (Takayama Inari still works by bus from Hirosaki)"
      ],
      "bestIf": "Shimokita matters more than the Sea of Japan coast.",
      "cost": "Rooms about ¥17,000 each for 3 nights (your third).",
-     "time": "Fri 28 May about 4 h of driving, Mon 31 May about 2 h to Shin-Aomori",
+     "time": "Fri 28 May about 3 h 30 min of driving, Mon 31 May about 2 h to Shin-Aomori",
      "moves": 2,
      "weak": "Mount Osore hours for 2027 not checked.",
      "later": "Pair with solo B1, not B2 (Shimokita twice)."
@@ -707,7 +707,7 @@
        2
       ]
      ],
-     "verdict": "Your 5 Dec plan, one Odate night shorter, because the car already did Takayama Inari and the coast.",
+     "verdict": "Your 5 Dec plan with one Odate night fewer.",
      "gains": [
       "Odate railbike and Kosaka mine town",
       "Akita dogs and torimeshi",
@@ -911,7 +911,7 @@
      ],
      "walk": "about 4 km",
      "pace": "medium",
-     "note": "Last morning with your friends. Takayama Inari, then shijimi clam ramen at Lake Jusan if you want an early lunch (it opens at 10:00 and is a short way north), then the long wooden bridge at Tsuruta. Car back at Shin-Aomori by about 14:00. With two hours before your train, the Sannai-Maruyama Jomon site is a short taxi ride from Shin-Aomori. Friends: Hayabusa 14:17 to Tokyo 17:32 or 13:16 to Narita Airport 17:54. You: Limited Express Tsugaru 44 at 16:03, Odate 17:09 (December 2026 timetable). Torimeshi near the station for dinner."
+     "note": "Last morning with your friends. Takayama Inari, then shijimi clam ramen at Lake Jusan if you want an early lunch (it opens at 10:00 and is a short way north), then the long wooden bridge at Tsuruta. Leave Furofushi by 8:00, about 3 h 25 min of driving. Car back at Shin-Aomori by about 13:30. With two hours before your train, the Sannai-Maruyama Jomon site is a short taxi ride from Shin-Aomori. Friends: Hayabusa 14:17 to Tokyo 17:32, or 13:16 to Narita Airport 17:54 if the car is back by about 12:45 (skip the ramen). You: Limited Express Tsugaru 44 at 16:03, Odate 17:09 (December 2026 timetable). Torimeshi near the station for dinner."
     },
     "mutsu": {
      "title": "Mutsu to Shin-Aomori, car back, train to Odate",
@@ -1006,11 +1006,13 @@
      "places": [
       "takayama-inari",
       "tsugaru-wakayama-shijimi",
-      "tsugaru-tsuru-no-maihashi"
+      "tsugaru-tsuru-no-maihashi",
+      "hirosaki-city-hall",
+      "hirosaki-civic-hall"
      ],
      "walk": "about 3 km",
      "pace": "medium",
-     "note": "Takayama Inari, shijimi ramen at Lake Jusan if you want it, the Tsuruta bridge. Car back at Shin-Aomori by about 14:00, then the local train 14:53 to Hirosaki 15:41 (December 2026 timetable)."
+     "note": "Takayama Inari, shijimi ramen at Lake Jusan if you want it, the Tsuruta bridge. Leave Furofushi by 8:00, about 3 h 25 min of driving. Car back at Shin-Aomori by about 13:30, then the local train 14:53 to Hirosaki 15:41 (December 2026 timetable). An evening walk past the Maekawa buildings (city hall and civic hall) after check-in."
     },
     "mutsu": {
      "title": "Mutsu to Shin-Aomori, car back, train to Hirosaki",
@@ -1120,6 +1122,18 @@
      "leg": "towada-shichinohe-ichinoseki",
      "note": "Bus 11:42 to Shichinohe-Towada 12:20, then Hayabusa 20 at 12:54 to Morioka 13:44 (book a seat on Eki-net). Tuesday, so Azumaya Honten in town (Ekimae is closed Tuesdays). Its lunch hours end at 15:00 (Jan 2026 listing), so go straight there. Yamabiko 64 at 16:08 reaches Ichinoseki 16:48, or Yamabiko 62 at 15:08 (15:48) if lunch is quick.",
      "luggage": "Morioka Station lockers (not checked)."
+    },
+    "hachinohe": {
+     "title": "Morioka wanko soba, then Chuson-ji in Hiraizumi",
+     "places": [
+      "morioka-azumaya-ekimae|morioka-azumaya-honten",
+      "hiraizumi-chusonji"
+     ],
+     "walk": "about 5 km",
+     "pace": "full",
+     "leg": "hachinohe-morioka-ichinoseki",
+     "note": "Wanko soba by Morioka station (Azumaya Ekimae is closed Tuesdays, then the plan uses Azumaya Honten in town). Then the Shinkansen to Ichinoseki, the earlier the better, and the short local train to Hiraizumi for Chuson-ji and the Konjikido golden hall (8:30 to 17:00, tickets stop 10 min before, ¥1,000). It needs 2 to 3 h, so with Yamabiko 60 (Ichinoseki 14:48) you only see the main halls. Back to Ichinoseki for the free pickup to the house (ask ahead).",
+     "luggage": "Ichinoseki Station lockers (not checked)."
     }
    },
    "days": [
@@ -1485,7 +1499,7 @@
     ],
     "walk": "about 2 km",
     "pace": "gentle",
-    "note": "Land 08:55. Skyliner 11:09 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable). Car from the station office, then 20 min to the fox village (closed Wednesdays, so today is the day). Bath at Kami-no-Yu and an early night.",
+    "note": "Land 08:55. Skyliner 11:09 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable). Car from the station office, then 20 min to the fox village (last entry 16:00, closed Wednesdays, so today is the day). Bath at Kami-no-Yu and an early night.",
     "luggage": "Everything rides in the car until Shin-Aomori."
    },
    "days": []
@@ -1571,18 +1585,18 @@
   },
   "sado": {
    "arrive": {
-    "title": "Hoshitoge at dawn, car ferry to Ogi, Shukunegi",
+    "title": "Early car ferry to Ogi, Shukunegi, the Iwakubi terraces",
     "places": [
-     "matsunoyama-hoshitoge",
      "naoetsu-port",
      "sado-ogi-port",
      "sado-tarai-rikiya",
      "sado-shukunegi",
-     "sado-ogi-folk-museum"
+     "sado-ogi-folk-museum",
+     "ryotsu-iwakubi-tanada"
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Hoshitoge at first light, then about 1 h 45 min to Naoetsu for the 07:10 car ferry to Ogi, 09:50 (2026 timetable, car check-in time not checked). Tub boats, the Shukunegi lanes and the folk museum, then about 1 h to the house. First wash tonight."
+    "note": "An early start: about 1 h 45 min to Naoetsu for the 07:10 car ferry to Ogi, 09:50 (2026 timetable). The car check-in time is not checked, so allow 30 min and leave Matsunoyama by about 4:50. You saw Hoshitoge at sunset last night, so only stop at first light if you are up well before that. Tub boats, the Shukunegi lanes and the folk museum, then up the east coast past the Iwakubi rice terraces to the house, about 1 h 40 min (about 55 min direct). First wash tonight."
    },
    "days": [
     {
@@ -1606,13 +1620,12 @@
      "places": [
       "sado-senkaku",
       "aikawa-iwayaguchi-caves",
-      "ryotsu-futatsugame",
       "ryotsu-event-onogame-kanzo",
-      "ryotsu-iwakubi-tanada"
+      "ryotsu-futatsugame"
      ],
      "walk": "about 5 km",
      "pace": "medium",
-     "note": "Up the west coast past Senkaku Bay and the Iwayaguchi caves to Futatsugame and Onogame (daylilies peak late May to early June). Back over the Osado Skyline if the road is open."
+     "note": "Over the Osado Skyline to Aikawa if the road is open, then up the west coast past Senkaku Bay and the Iwayaguchi caves to Onogame (daylilies peak late May to early June) and Futatsugame, and back down the east coast. About 4 h 20 min of driving without the Skyline."
     },
     {
      "id": "sado-east",
@@ -1652,15 +1665,16 @@
   },
   "hijiori": {
    "arrive": {
-    "title": "Chokai coast and springs, then Hijiori",
+    "title": "Sakata, the Chokai coast and springs, then Hijiori",
     "places": [
+     "sakata-sankyo",
      "hijiori-jurokurakan",
      "sakata-maruike-sama",
      "hijiori-mototaki"
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Mount Haguro is 40 min from Yunohama if you start at 7:00, then north to the Sixteen Arhats rocks at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 2 h on to Hijiori. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
+    "note": "North through Sakata for the Sankyo rice warehouses, then the Sixteen Arhats rocks at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, about 3 h of driving in all. Mount Haguro makes it about 3 h 50 min of driving plus the stone steps, so only with a 7:00 start. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
    },
    "days": []
   },
@@ -1677,7 +1691,7 @@
     ],
     "walk": "about 6 km",
     "pace": "full",
-    "note": "Morning market from 5:30 (usually to 7:30), the caldera dam and the curved Kibo Ohashi bridge. North on Route 13 past the Innai silver mine to the Oyasukyo steam vent, then Dakigaeri Gorge (about 20 min extra) and Nyuto. A Tsurunoyu bath before dark if you do not stay there. About 4 h of driving."
+    "note": "Morning market from 5:30 (usually to 7:30), the caldera dam and the curved Kibo Ohashi bridge. North on Route 13 past the Innai silver mine to the Oyasukyo steam vent, then Dakigaeri Gorge (about 20 min extra) and Nyuto. Tsurunoyu day bathing ends at 15:00, so skip Dakigaeri if you want it, or use the inn bath tonight. About 4 h of driving."
    },
    "days": []
   },
@@ -1721,22 +1735,22 @@
      ],
      "walk": "about 5 km",
      "pace": "full",
-     "note": "West to Yukisawa for a railbike run on the old Kosaka line (book ahead, bookings usually open around April). Then the 1910 Korakukan theatre in Kosaka, the Hakka pass and Lake Towada. A longer day of driving than the plain loop."
+     "note": "West to Yukisawa for a railbike run on the old Kosaka line (book ahead, bookings usually open around April). Then the 1910 Korakukan theatre in Kosaka, the Hakka pass and Lake Towada. Leave by 7:00 for the 9:00 ride (about 1 h 35 min of driving, reception closes 15 min before). About 3 h 10 min of driving in all, half an hour more than the plain loop, and Matsuo and Oyu drop out."
     }
    },
    "arriveFrom": {
     "nyuto": {
-     "title": "Tamagawa, Oyu stone circles, Lake Towada, Oirase",
+     "title": "Tamagawa, the Dragon Eye, Lake Towada, Oirase",
      "places": [
       "hachimantai-tamagawa-onsen",
-      "oirase-oyu-stone-circles",
+      "hachimantai-dragon-eye",
       "oirase-hakka-pass",
       "oirase-towada-shrine",
       "oirase-gorge-walk"
      ],
      "walk": "about 6 km",
      "pace": "full",
-     "note": "The long drive north, about 4 h at the wheel. Tamagawa is on the way for the steam trail. Then the stone circles at Oyu, the Hakka pass and Lake Towada, and Oirase in the late afternoon."
+     "note": "The long drive north, about 3 h 30 min at the wheel. Tamagawa for the steam trail, then the Aspite Line and the Dragon Eye at the summit if the snow and road allow. Then the Hakka pass, Lake Towada and Oirase in the late afternoon. No time for Matsuo or the Oyu stone circles today."
     }
    },
    "days": []
@@ -1973,11 +1987,11 @@
   },
   "yunohama>hijiori": {
    "mode": "car",
-   "min": 208,
+   "min": 185,
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 3 h 30 min with Mount Haguro, Maruike-sama and Mototaki, or about 1 h 20 min straight to Hijiori."
+   "note": "About 3 h with Sakata, Maruike-sama and Mototaki (OSRM plus 25 percent), about 3 h 50 min with Mount Haguro, or about 1 h 20 min straight to Hijiori."
   },
   "hijiori>nyuto": {
    "mode": "car",
@@ -2013,27 +2027,27 @@
   },
   "juniko>odate": {
    "mode": "car",
-   "min": 240,
+   "min": 270,
    "yen": 2690,
    "firm": true,
    "status": "dated",
-   "note": "About 2 h 55 min of driving with Takayama Inari and Tsuru no Maihashi. Car back at Shin-Aomori by about 14:00. Then Limited Express Tsugaru 44 at 16:03, Odate 17:09, ¥2,690 (Yahoo! Transit, December 2026 timetable and fares(checked 11 Dec 2026)). Friends: Hayabusa 14:17 to Tokyo 17:32 (¥17,910) or 13:16 to Narita Airport 17:54 (¥20,280)."
+   "note": "About 3 h 25 min of driving with Takayama Inari and Tsuru no Maihashi (OSRM plus 25 percent). Car back at Shin-Aomori by about 13:30. Then Limited Express Tsugaru 44 at 16:03, Odate 17:09, ¥2,690 (Yahoo! Transit, December 2026 timetable and fares(checked 11 Dec 2026)). Friends: Hayabusa 14:17 to Tokyo 17:32 (¥17,910) or 13:16 to Narita Airport 17:54 (¥20,280) if the car is back by about 12:45."
   },
   "juniko>hirosaki": {
    "mode": "car",
-   "min": 225,
+   "min": 255,
    "yen": 620,
    "firm": true,
    "status": "dated",
-   "note": "About 2 h 55 min of driving to Shin-Aomori via Takayama Inari and the Maihashi, car back by about 14:00, then the local train 14:53 to Hirosaki 15:41, ¥620 (Yahoo! Transit, December 2026 timetable and fares(checked 11 Dec 2026))."
+   "note": "About 3 h 25 min of driving to Shin-Aomori via Takayama Inari and the Maihashi (OSRM plus 25 percent), car back by about 13:30, then the local train 14:53 to Hirosaki 15:41, ¥620 (Yahoo! Transit, December 2026 timetable and fares(checked 11 Dec 2026))."
   },
   "nyuto>oirase": {
    "mode": "car",
-   "min": 240,
+   "min": 215,
    "yen": 497,
    "firm": true,
    "status": "dated",
-   "note": "About 4 h: Tamagawa, the Dragon Eye, the Aspite Line, Matsuo mine, then the expressway to Oirase. About 3 h 15 min without Matsuo. Your third of the ¥1,490 toll."
+   "note": "About 3 h 30 min: Tamagawa, the Aspite Line and the Dragon Eye, then the expressway to Oirase (OSRM plus 25 percent). Matsuo mine does not fit. Your third of the ¥1,490 toll."
   },
   "oirase>mutsu": {
    "mode": "car",
