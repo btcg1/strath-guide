@@ -178,7 +178,7 @@
   function ink(block) { var b = M.blocks[block]; return b ? M.regions[b.region].ink : '#17232B'; }
   function nights(n) { return n + ' night' + (n === 1 ? '' : 's'); }
   /* Day notes read one item per line: a new line after each full stop that starts a new sentence. */
-  function noteList(t) { var l = String(t).replace(/([.!?])\s+(?=[A-Z0-9¥(])/g, '$1\n').split('\n').filter(function (x) { return x.trim(); }); return l.length < 2 ? '<p>' + esc(t) + '</p>' : '<ul class="plan-lines">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function noteList(t, cls) { var l = String(t).replace(/([.!?])\s+(?=[A-Z0-9¥(])/g, '$1\n').split('\n').filter(function (x) { return x.trim(); }); return l.length < 2 ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</p>' : '<ul class="plan-lines' + (cls ? ' ' + cls : '') + '">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   function hm(min) { if (!min) return 'time unknown'; var h = Math.floor(min / 60), m = min % 60; return (h ? h + ' h' : '') + (m ? ' ' + m + ' min' : ''); }
   function md(text) {
     var out = [], list = null;
@@ -238,7 +238,7 @@
     var ctxEl = document.getElementById('ctx'), vi = h.view === 'itinerary' && (!IT[h.arg] || h.arg === 'days') ? route.days.filter(function (x) { return x.date === curDay; })[0] : null;
     if (ctxEl) ctxEl.textContent = vi ? N.fmt(curDay) + ', Day ' + (vi.i + 1) + ' of ' + route.days.length : (tab === 'book' ? CTX.book : (CTX[h.view] || CTX[tab] || CTX.start));
     if (sheet.open && sheetFn) { var sc = sheet.scrollTop; sheet.innerHTML = sheetFn(); sheet.scrollTop = sc; }
-    mountMaps(document);
+    mountMaps(document); document.querySelectorAll('.dpanel.open .rmap').forEach(mountRoute);
     startHero();
     if (fk) { var el = document.querySelector('[data-k="' + fk.replace(/"/g, '') + '"]'); if (el) el.focus({ preventScroll: true }); }
     if (jumpTo) { var jid = 'd-' + jumpTo; jumpTo = null; setTimeout(function () { var jd = document.getElementById(jid); if (jd) { jd.scrollIntoView(); jd.setAttribute('tabindex', '-1'); jd.focus({ preventScroll: true }); } }, 0); }
@@ -427,27 +427,60 @@
       '<button class="btn" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + oid + '" data-k="short-' + sid + oid + '" aria-pressed="' + (s === 'short') + '">Shortlist</button>' +
       '<button class="btn st-no" data-act="ostatus" data-v="no" data-s="' + sid + '" data-o="' + oid + '" data-k="no-' + sid + oid + '" aria-pressed="' + (s === 'no') + '">Not interested</button></div>';
   }
+  /* One look for every way of travelling: a colour, a symbol and a word. The day map lines use the same colours. */
+  var TM = {
+    walk: { c: '#2F6B3A', w: 'Walk', i: '<circle cx="13" cy="4" r="1.7"/><path d="M10.5 21l2.2-6.2-2.4-2.6 1.1-4.4 3.1 2.6 3 .9M10.3 8.4L7 10.2l-.9 3.6M12.7 14.8l2.6 6.2"/>' },
+    car: { c: '#B8372A', w: 'Car', i: '<path d="M3.5 16.5v-4l2.2-5.2h12.6l2.2 5.2v4zM3.5 12.5h17"/><circle cx="7.5" cy="16.8" r="1.9"/><circle cx="16.5" cy="16.8" r="1.9"/>' },
+    train: { c: '#24406E', w: 'Train', i: '<rect x="6" y="3" width="12" height="13.5" rx="3"/><path d="M6 10h12M9 21l1.6-4.5M15 21l-1.6-4.5"/><circle cx="9.2" cy="13.3" r=".8"/><circle cx="14.8" cy="13.3" r=".8"/>' },
+    bus: { c: '#7A4E9C', w: 'Bus', i: '<rect x="4.5" y="3.5" width="15" height="14" rx="2.5"/><path d="M4.5 11h15M7.5 17.5V20M16.5 17.5V20"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>' },
+    ferry: { c: '#127C86', w: 'Ferry', i: '<path d="M3 14.5l2 4h14l2-4zM6.5 14.5V10h11v4.5M9.5 10V6.5h4.5l1.5 3.5"/><path d="M3 21.5c2 0 2-1 4.5-1s2.5 1 4.5 1 2-1 4.5-1 2.5 1 4.5 1"/>' },
+    plane: { c: '#4A4A4A', w: 'Flight', i: '<path d="M2.5 13.5l19-6.5-2 3.2-7 3 1.6 6-2.6 1.1-3-6-4 1.5-1.6-1.2z"/>' }
+  };
+  function tmKind(m) { m = String(m || '').toLowerCase(); return /walk/.test(m) ? 'walk' : /car|taxi|driv/.test(m) ? 'car' : /bus|coach|shuttle/.test(m) ? 'bus' : /ferry|jetfoil|boat/.test(m) ? 'ferry' : /fl(y|ight)|plane/.test(m) ? 'plane' : 'train'; }
+  function tmIcon(k) { return '<svg class="tmi" viewBox="0 0 24 24" aria-hidden="true">' + TM[k].i + '</svg>'; }
+  function tmBadge(m, label) { var k = tmKind(m); return '<span class="tm" style="--tc:' + TM[k].c + '">' + tmIcon(k) + '<span>' + esc(label || MODE[m] || TM[k].w) + '</span></span>'; }
+  function gmMode(k) { return k === 'walk' ? 'walking' : k === 'car' || k === 'ferry' ? 'driving' : 'transit'; }
+  function dirUrl(a, b, mode) { return 'https://www.google.com/maps/dir/?api=1&origin=' + a.lat + ',' + a.lng + '&destination=' + b.lat + ',' + b.lng + '&travelmode=' + mode; }
+  /* Where a base is on the map: tonight's room if it has a pin, else the airport or the area centre. */
+  function basePt(b) {
+    var sy = M.blocks[b] && M.blocks[b].stay ? N.stayOf(b, state) : null, p = sy && P[sy.place];
+    if (p && p.lat != null) return { lat: p.lat, lng: p.lng, name: sy.name };
+    if (b === 'narita' && P['narita-t1']) return { lat: P['narita-t1'].lat, lng: P['narita-t1'].lng, name: 'Narita Airport' };
+    var c = centresFor([b])[0]; return c ? { lat: c.lat, lng: c.lng, name: c.name } : null;
+  }
+  /* A journey as a card: how you travel, from and to, the key facts spaced out, what happens one item per line, then clear links. */
   function transferHtml(t, compact, onTicket) {
     if (!t) return '';
     if (t.missing) return '<div class="flag">No transfer data for ' + esc(t.label) + '. This pairing is not part of a researched route. Check the stage choices.</div>';
-    var leg = t.leg, h = '<div class="transfer' + (onTicket ? ' on-ticket' : '') + '">' + (onTicket ? '' : '<p class="t1" style="margin:0">' + esc(MODE[t.mode] || t.mode || 'Travel') + ': ' + esc(t.label) + '</p>' +
-      '<p class="small" style="margin:2px 0">About ' + hm(t.min) + ', ' + N.yen(t.yen) + ' ' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + (t.jr ? ' <span class="small muted">JR East pass eligible (judgement)</span>' : '') + '</p>');
-    if (t.estNote) h += '<p class="small muted" style="margin:0">' + esc(t.estNote) + '</p>';
-    if (leg) {
-      h += '<details' + (compact ? '' : ' open') + '><summary>' + esc(leg.title) + ' ' + st(leg.status) + '</summary><div class="in"><ol class="steps">' + leg.steps.map(function (s) {
-        return '<li><span class="md">' + esc(MODE[s.mode] || s.mode) + '</span>' + esc(s.from || '') + (s.to ? ' to ' + esc(s.to) : '') + (s.dep ? ', <b>' + esc(s.dep) + '</b>' : '') + (s.arr ? ' to <b>' + esc(s.arr) + '</b>' : '') +
-          (s.service ? '<br><span class="small">' + esc(s.service) + (s.operator ? ', ' + esc(s.operator) : '') + '</span>' : '') +
-          (s.fareYen ? '<br><span class="small">' + N.yen(s.fareYen) + (s.class ? ', ' + esc(s.class) : '') + '</span>' : '') +
-          (s.reserve ? '<br><span class="small">Book: ' + esc(s.reserve) + '</span>' : '') + (s.pay ? '<br><span class="small">Pay: ' + esc(s.pay) + '</span>' : '') +
-          (s.walkMin ? '<br><span class="small">Walk ' + s.walkMin + ' min</span>' : '') + (s.note ? '<br><span class="small muted">' + esc(s.note) + '</span>' : '') + '</li>';
-      }).join('') + '</ol>' +
-        '<p class="small"><b>Times valid for:</b> ' + esc(leg.validFor) + '</p>' +
-        (leg.weakLink ? '<p class="flag warn small"><b>Weakest link:</b> ' + esc(leg.weakLink) + '</p>' : '') +
-        (leg.lastReturn ? '<p class="small"><b>Last return:</b> ' + esc(leg.lastReturn) + '</p>' : '') +
-        '<p class="small"><b>Backup:</b> ' + esc(leg.backup) + '</p>' + (leg.luggage ? '<p class="small"><b>Luggage:</b> ' + esc(leg.luggage) + '</p>' : '') +
-        '<ul class="small ticks">' + srcLinks(leg.sources) + '</ul></div></details>';
-    } else if (!t.firm) h += '<p class="small muted" style="margin:0">No researched leg yet. ' + esc(M.transferNote) + '</p>';
-    return h + '</div>';
+    var leg = t.leg, k = tmKind(t.mode), ends = (t.key || '').split('>'), two = ends.length === 2, a = two ? basePt(ends[0]) : null, b = two ? basePt(ends[1]) : null;
+    var h = '<article class="jcard' + (onTicket ? ' on-ticket' : '') + '" style="--tc:' + TM[k].c + '">';
+    if (!onTicket) {
+      var seen = {}, badges = (leg ? leg.steps.map(function (x) { return x.mode; }) : [t.mode]).filter(function (m) { var q = tmKind(m) + (MODE[m] || m); if (seen[q]) return false; seen[q] = 1; return true; });
+      h += '<div class="jhead"><div class="jmodes">' + badges.map(function (m) { return tmBadge(m); }).join('') + '</div>' +
+        '<p class="jroute">' + (two ? '<span>' + esc(N.name(ends[0])) + '</span><span class="jarrow" aria-hidden="true">→</span><span class="vh"> to </span><span>' + esc(N.name(ends[1])) + '</span>' : esc(t.label)) + '</p></div>';
+    }
+    h += '<dl class="jfacts"><div><dt>Door to door</dt><dd>About ' + hm(t.min) + '</dd></div><div><dt>Your cost</dt><dd>' + N.yen(t.yen) + '</dd></div><div><dt>How sure</dt><dd>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</dd></div>' + (t.jr ? '<div><dt>JR East pass</dt><dd>Covered (judgement)</dd></div>' : '') + '</dl>';
+    if (t.estNote) h += '<h4 class="jh">What happens</h4>' + noteList(t.estNote);
+    if (leg) h += legBody(leg);
+    else if (!t.firm) h += '<p class="small muted">No researched leg yet. ' + esc(M.transferNote) + '</p>';
+    if (a && b) h += '<div class="jlinks"><a class="btn jbtn" href="' + esc(dirUrl(a, b, gmMode(k))) + '" target="_blank" rel="noopener">' + tmIcon(k) + '<span>Google Maps ' + (k === 'walk' ? 'walking' : gmMode(k) === 'driving' ? 'driving' : 'train and bus') + ' route: ' + esc(a.name) + ' to ' + esc(b.name) + '</span></a></div>';
+    return h + '</article>';
+  }
+  /* A researched leg: each step with its times, platform, fare and booking, then backup and sources, all visible. */
+  function legBody(leg) {
+    return '<h4 class="jh">Step by step</h4><ol class="jsteps">' + leg.steps.map(function (x) {
+      var k = tmKind(x.mode);
+      return '<li style="--tc:' + TM[k].c + '"><div class="jt">' + (x.dep ? '<b>' + esc(x.dep) + '</b>' : '') + (x.arr ? '<small>arrive ' + esc(x.arr) + '</small>' : '') + '</div><div class="jb">' + tmBadge(x.mode, x.service || null) +
+        '<p class="jfrom">' + esc(x.from || '') + (x.to ? ' <span aria-hidden="true">→</span><span class="vh"> to</span> ' + esc(x.to) : '') + '</p>' +
+        (x.platform ? '<p class="small"><b>Platform:</b> ' + esc(x.platform) + '</p>' : '') + (x.operator ? '<p class="small muted">' + esc(x.operator) + '</p>' : '') +
+        (x.fareYen ? '<p class="small"><b>Fare:</b> ' + N.yen(x.fareYen) + (x['class'] ? ', ' + esc(x['class']) : '') + '</p>' : '') +
+        (x.reserve ? '<p class="small"><b>Book:</b> ' + esc(x.reserve) + '</p>' : '') + (x.pay ? '<p class="small"><b>Pay:</b> ' + esc(x.pay) + '</p>' : '') +
+        (x.walkMin ? '<p class="small"><b>Walk:</b> ' + x.walkMin + ' min</p>' : '') + (x.note ? noteList(x.note, 'small') : '') + '</div></li>';
+    }).join('') + '</ol>' +
+      '<dl class="jmore"><dt>Times valid for</dt><dd>' + esc(leg.validFor) + '</dd>' + (leg.backup ? '<dt>Backup</dt><dd>' + esc(leg.backup) + '</dd>' : '') +
+      (leg.weakLink ? '<dt>Weakest link</dt><dd>' + esc(leg.weakLink) + '</dd>' : '') + (leg.lastReturn ? '<dt>Last return</dt><dd>' + esc(leg.lastReturn) + '</dd>' : '') +
+      (leg.luggage ? '<dt>Luggage</dt><dd>' + esc(leg.luggage) + '</dd>' : '') + '</dl>' +
+      ((leg.sources || []).length ? '<h4 class="jh">Timetables and booking</h4><ul class="jsrc">' + srcLinks(leg.sources) + '</ul>' : '');
   }
   function legHtml(leg) { return transferHtml({ label: leg.title, mode: leg.steps[0] && leg.steps[0].mode, min: leg.totalMin, yen: leg.fareYen, firm: true, status: leg.status, leg: leg }, true); }
 
@@ -943,7 +976,7 @@
     plus: '<path d="M12 5v14M5 12h14"/>',
     dots: '<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>'
   };
-  var STEP = { stay: 'Stay', see: 'See', eat: 'Eat', walk: 'Walk', move: 'Move' };
+  var STEP = { stay: 'Stay', see: 'See', eat: 'Eat', walk: 'Route', move: 'Move' };
   var FLAGW = { choose: 'Choose route', wash: 'Wash tonight', warn: 'Check', problem: 'Closed', book: 'Book' }, RANK = { book: 1, warn: 2, problem: 3 };
   function icon(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>'; }
   function isFood(id) { var t = (P[id] && P[id].types) || []; return t.indexOf('food') >= 0 || t.indexOf('cafe') >= 0; }
@@ -957,6 +990,51 @@
     });
   }
   /* Walking routes: the day's places split into groups that sit within 2.5 km of the one before, each group as a Google Maps walking route. */
+  /* The day in order: numbered stops, and between them how you get there. Straight-line distance picks walk (1.2 km or less),
+     car on car days, or train and bus. The long hop of a train or ferry transfer takes the transfer's mode. */
+  function stageOn(D) { var y = route.stays.filter(function (z) { return z.checkIn <= D && D < z.checkOut; })[0]; return y ? y.stage : null; }
+  function dayRoute(x) {
+    var cs = (M.budget.car && M.budget.car.stages) || [], prev = route.days[x.i - 1], t = x.transfer && !x.transfer.missing ? x.transfer : null;
+    var carAM = !!prev && cs.indexOf(stageOn(prev.date)) >= 0, carPM = cs.indexOf(stageOn(x.date)) >= 0, tk = t ? tmKind(t.mode) : null;
+    var stops = (x.places || []).filter(function (id) { return P[id] && P[id].lat != null; }).map(function (id, i) { return { id: id, p: P[id], n: i + 1 }; }), hops = [], crossed = false;
+    for (var i = 1; i < stops.length; i++) {
+      var a = stops[i - 1].p, b = stops[i].p, d = N.km(a.lat, a.lng, b.lat, b.lng), k, lab, tr = false;
+      if (t && tk !== 'car' && !crossed && d > 25 && a.block !== b.block) { k = tk; tr = true; crossed = true; lab = (MODE[t.mode] || TM[k].w) + ', about ' + hm(t.min) + ' door to door'; }
+      else {
+        if (t && tk === 'car' && d > 25 && a.block !== b.block) crossed = true;
+        var car = t ? (crossed ? carPM : carAM) : carPM; k = d <= 1.2 ? 'walk' : car ? 'car' : 'train';
+        lab = (k === 'walk' ? 'Walk' : k === 'car' ? 'Drive' : 'Train or bus') + ', ' + (d < 1 ? Math.max(50, Math.round(d * 20) * 50) + ' m' : d.toFixed(1) + ' km') + ' in a straight line';
+      }
+      hops.push({ k: k, lab: lab, tr: tr, url: dirUrl(a, b, gmMode(k)) });
+    }
+    return { stops: stops, hops: hops };
+  }
+  function routeHtml(x) {
+    var r = dayRoute(x); if (!r.stops.length) return '';
+    var used = {}; r.hops.forEach(function (hp) { used[hp.k] = 1; });
+    var idx = mapCfgs.push({ route: r }) - 1, h = '<h4 class="jh">Order of the day</h4><ol class="rtl">';
+    r.stops.forEach(function (s, i) {
+      if (i) { var hp = r.hops[i - 1]; h += '<li class="rhop" style="--tc:' + TM[hp.k].c + '">' + tmIcon(hp.k) + '<span class="rl">' + esc(hp.lab) + '</span><span class="ra">' + (hp.tr ? '<button class="rlink" data-act="step" data-d="' + x.date + '" data-t="move">Train and ferry steps in Move</button>' : '') + '<a class="rlink" href="' + esc(hp.url) + '" target="_blank" rel="noopener">Directions in Google Maps</a></span></li>'; }
+      h += '<li class="rstop"><span class="rn">' + s.n + '</span><span class="rs"><button class="rlink rname" data-act="place" data-id="' + esc(s.id) + '">' + esc(s.p.name) + '</button><small>' + esc(s.p.town || '') + (isFood(s.id) ? ' · food' : '') + '</small></span></li>';
+    });
+    h += '</ol>';
+    if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (k) { return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : '') + '"></i>' + TM[k].w + '</span>'; }).join('') + '</p><p class="small muted">Numbers follow the order above. Lines on the map are straight, not the real road or track. Tap Directions for the real route and times.</p>';
+    return h;
+  }
+  function mountRoute(el) {
+    if (el._m) { el._m.invalidateSize(); return; }
+    var cfg = mapCfgs[+el.dataset.rmap]; if (!cfg || !cfg.route) return;
+    if (!window.L) { el.innerHTML = '<p class="maperr">The map library did not load. The list above has the order and directions.</p>'; return; }
+    try {
+      var r = cfg.route, m = L.map(el, { scrollWheelZoom: false, tap: true }); maps.push(m); el._m = m;
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
+      var pts = r.stops.map(function (s) { return [s.p.lat, s.p.lng]; });
+      r.hops.forEach(function (hp, i) { L.polyline([pts[i], pts[i + 1]], { color: TM[hp.k].c, weight: hp.tr ? 3 : 5, opacity: 0.9, dashArray: hp.k === 'walk' ? '2 9' : hp.tr ? '10 8' : null }).addTo(m); });
+      r.stops.forEach(function (s, i) { L.marker(pts[i], { title: s.p.name, icon: L.divIcon({ className: 'rpin', html: '<span>' + s.n + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] }) }).bindPopup('<b>' + s.n + '. ' + esc(s.p.name) + '</b>' + (s.p.ja ? '<br><span lang="ja">' + esc(s.p.ja) + '</span>' : '') + '<br><a href="' + esc(N.mapsUrl(s.p)) + '" target="_blank" rel="noopener">Open in Google Maps</a>').addTo(m); });
+      m.fitBounds(L.latLngBounds(pts).pad(0.12), { maxZoom: 15 });
+      requestAnimationFrame(function () { m.invalidateSize(); m.fitBounds(L.latLngBounds(pts).pad(0.12), { maxZoom: 15 }); });
+    } catch (e) { el.innerHTML = '<p class="maperr">The map could not start. The list above has the order and directions.</p>'; }
+  }
   function walkRoutes(ids) {
     var pts = ids.map(function (id) { return P[id]; }).filter(function (p) { return p && p.lat != null && p.lng != null; }), groups = [], g = [];
     pts.forEach(function (p) { if (g.length && N.km(g[g.length - 1].lat, g[g.length - 1].lng, p.lat, p.lng) > 2.5) { groups.push(g); g = []; } g.push(p); });
@@ -975,9 +1053,9 @@
   function prow(id, x, mine, k, n, sel) {
     var c = mine ? mineRec(id) : null; if (mine && !c) return '';
     var p = mine ? null : P[id], nm = mine ? c.name : p.name, nt = noteOf(id, mine), cl = !mine && N.closedOn(p, x.date), ph = !mine && R.photos[id];
-    var on = sel === (mine ? 'm:' : '') + id;
+    var on = sel === (mine ? 'm:' : '') + id, ord = mine ? 0 : (x.places || []).indexOf(id) + 1;
     return '<li class="prow' + (cl ? ' closed' : '') + (mine ? ' mine' : '') + '" style="--r:' + (n || 0) + '"><button class="prb' + (on ? ' sel' : '') + '" data-act="psel" data-d="' + x.date + '" data-t="' + k + '" data-id="' + esc(id) + '"' + (mine ? ' data-mine="1"' : '') + (on ? ' aria-current="true"' : '') + '>' +
-      '<span class="pth">' + (ph ? pimg(ph, { sizes: '80px', alt: '' }) : '<span aria-hidden="true"' + (mine ? '' : ' lang="ja"') + '>' + esc((mine ? nm : (p.ja || nm)).slice(0, 1)) + '</span>') + '</span>' +
+      '<span class="pth">' + (ph ? pimg(ph, { sizes: '80px', alt: '' }) : '<span aria-hidden="true"' + (mine ? '' : ' lang="ja"') + '>' + esc((mine ? nm : (p.ja || nm)).slice(0, 1)) + '</span>') + (ord ? '<span class="pord"><span class="vh">Stop </span>' + ord + '</span>' : '') + '</span>' +
       '<span class="pnm"><b>' + esc(nm) + '</b><small>' + esc(mine ? 'My place' : cl ? 'Closed that day' : (p.town || '')) + '</small>' +
       '<span class="nmark" data-note-for="' + esc(id) + '"' + (nt ? '' : ' hidden') + '>' + icon('pen') + '<span>' + esc(nt) + '</span></span></span>' + icon('chev') + '</button></li>';
   }
@@ -1077,7 +1155,7 @@
     add('eat', food.length ? P[food[0]].name.replace(/\s*\(.*$/, '') : myFood.length ? 'Your picks' : lk ? 'Chains nearby' : 'Add a stop', (x.edited ? plList(myFood, x, true, 'eat') : listWithDetail(x, 'eat', food, myFood)) + lk + qadd(x, 'eat'));
 
     /* Walk */
-    var wr = walkRoutes(places), wb = '';
+    var wr = walkRoutes(places), wb = routeHtml(x);
     if (x.plan.note) wb += noteList(x.plan.note);
     wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ' (judgement)</span>' : '') + '</p>';
     if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Straight-line groups within 2.5 km (judgement).</p>';
@@ -1092,7 +1170,7 @@
     if (x.homeF) mv += homeHtml();
     else if (x.date === SPLIT && !isF()) mv += '<details><summary>' + esc(FR) + '\'s trains home</summary><div class="in">' + homeHtml() + '</div></details>';
     if (x.stopover) mv += '<p class="flag info small"><b>' + esc(x.stopover.title) + ' (+' + Math.round(x.stopover.extraMin / 60 * 10) / 10 + ' h, about ' + N.yen(x.stopover.extraYen + x.stopover.lockerYen) + ' more)</b> ' + st(x.stopover.status) + ' ' + esc(x.stopover.note) + ' ' + esc(x.stopover.ticket) + '</p>';
-    x.legs.forEach(function (l) { mv += '<details><summary>Day outing: ' + esc(l.title) + ' ' + st(l.status) + '</summary><div class="in">' + legHtml(l) + '</div></details>'; });
+    x.legs.forEach(function (l) { mv += '<h4 class="jh">Day outing: ' + esc(l.title) + '</h4>' + legHtml(l); });
     if (mv) add('move', t && t.min ? hm(t.min) : x.type === 'flight' ? 'Flight' : x.legs.length ? 'Outing' : 'Travel', mv, t && t.missing ? 'warn' : '');
 
     /* Warnings sit at the top of the step they affect, in words */
@@ -1149,6 +1227,7 @@
     if (row) { if (idx >= 0) row.style.setProperty('--si', idx); row.toggleAttribute('data-open', !!on); }
     card.toggleAttribute('data-open', !!on);
     card.querySelectorAll('.dpanel').forEach(function (x) { x.classList.toggle('open', x.id === 'p-' + D + '-' + on); });
+    var rmp = on && card.querySelector('#p-' + D + '-' + on + ' .rmap'); if (rmp) requestAnimationFrame(function () { mountRoute(rmp); });
     if (!on) return;
     var hd = card.querySelector('#p-' + D + '-' + on + ' .shd'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); }
     requestAnimationFrame(function () {

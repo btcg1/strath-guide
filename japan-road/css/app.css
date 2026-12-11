@@ -785,3 +785,57 @@ ol.glance a::after { content: '\203A'; position: absolute; right: 6px; top: 50%;
 .pmore { margin: 0 0 18px; }
 @media (hover: hover) and (pointer: fine) { .pcard:hover { box-shadow: 0 10px 24px rgba(30, 28, 25, .1); } }
 @media (max-width: 520px) { .pcards { grid-template-columns: 1fr 1fr; gap: 10px; } .pcb { padding: 10px 10px 12px; } .pcs { -webkit-line-clamp: 2; } .pcimg { font-size: 1.8rem; } }
+
+/* Travel look: colour, symbol and word for each way of travelling */
+.tm { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 99px; background: color-mix(in srgb, var(--tc) 12%, #fff); color: var(--tc); font: 600 .82rem/1.2 var(--body); }
+.tmi { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* Journey cards in Move and the option sheets */
+.jcard { margin: 12px 0 18px; padding: 16px 18px 18px; border: 1px solid var(--rule); border-left: 5px solid var(--tc); border-radius: 10px; background: #fff; }
+.jcard.on-ticket { border: 0; border-left: 0; padding: 0; background: none; margin: 0 0 10px; }
+.jhead { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.jmodes { display: flex; flex-wrap: wrap; gap: 6px; }
+.jroute { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font: 600 1.15rem/1.3 var(--body); }
+.jarrow { color: var(--tc); font-size: 1.3rem; }
+.jfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 0 0 14px; padding: 12px 14px; border-radius: 8px; background: #F6F3EC; }
+.jfacts > div { display: flex; flex-direction: column; gap: 2px; }
+.jfacts dt { font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.jfacts dd { margin: 0; font-weight: 600; font-size: 1rem; }
+.jh { margin: 16px 0 8px; font: 600 .78rem/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.jsteps { list-style: none; margin: 0 0 12px; padding: 0; }
+.jsteps > li { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 0 0 16px; }
+.jsteps > li::before { content: ''; position: absolute; left: 76px; top: 4px; bottom: 0; width: 3px; border-radius: 2px; background: var(--tc); opacity: .35; }
+.jt { display: flex; flex-direction: column; text-align: right; }
+.jt b { font-size: 1.05rem; }
+.jt small { color: var(--muted); font-size: .76rem; }
+.jb { padding-left: 14px; }
+.jb p { margin: 6px 0 0; }
+.jfrom { font-weight: 600; }
+.jmore { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 4px 0 8px; font-size: .9rem; }
+.jmore dt { font-weight: 600; }
+.jmore dd { margin: 0; }
+.jsrc { margin: 0; padding-left: 18px; }
+.jsrc li { margin: 0 0 6px; }
+.jsrc a, .rlink { color: var(--sea); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.jlinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.jbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-align: left; }
+.jbtn .tmi { color: var(--tc); }
+/* Order of the day */
+.rtl { list-style: none; margin: 4px 0 14px; padding: 0; }
+.rstop { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+.rn { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 .95rem var(--body); }
+.rs { display: flex; flex-direction: column; }
+.rs small { color: var(--muted); font-size: .8rem; }
+.rlink { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+.rname { font-size: 1rem; }
+.rhop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-left: 15px; padding: 8px 0 8px 26px; border-left: 3px solid var(--tc); color: var(--tc); }
+.rhop .rl { font-weight: 600; font-size: .9rem; }
+.rhop .ra { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .86rem; }
+.rmap { height: 320px; margin: 6px 0 8px; border-radius: 10px; border: 1px solid var(--rule); }
+.rpin span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #1E1C19; color: #fff; font: 600 .9rem var(--body); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.rlegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 4px; font-size: .84rem; }
+.rlegend > span { display: inline-flex; align-items: center; gap: 6px; }
+.rlegend .sw { display: inline-block; width: 26px; height: 0; border-top: 4px solid var(--tc); }
+.rlegend .sw.dash { border-top-style: dotted; }
+/* Stop number on the See and Eat rows */
+.pord { position: absolute; left: 4px; top: 4px; z-index: 1; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 99px; background: #1E1C19; color: #fff; font: 600 .76rem var(--body); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+@media (max-width: 520px) { .jcard { padding: 14px 14px 16px; } .jsteps > li { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; } .jsteps > li::before { left: 62px; } .rmap { height: 260px; } }
