@@ -81,7 +81,7 @@
     return ex.slice(0, 2).concat(bk, ex.slice(2));
   }
   function voteStart() {
-    var vp = votePlaces();
+    var vp = sharedPlaces().map(function (id) { return { id: id }; });
     return '<section class="panel vstart"><h3>Vote together</h3><p class="small">Ben, JZ and YR each rate the places (not interested, low, medium, high) and the route options. The group plan shows what you all agree on, day by day.</p><p class="vprog">' +
       PEOPLE.map(function (x) { var p = vOf(x[0]).p; return '<span><b>' + x[1] + '</b> ' + vp.filter(function (q) { return p[q.id]; }).length + ' of ' + vp.length + '</span>'; }).join('') + '</p>' +
       '<div class="row"><a class="btn primary" href="#/vote">Rate places</a><a class="btn" href="#/vote/options">Vote on the route</a><a class="btn quiet" href="#/vote/group">Group plan</a></div></section>';
@@ -481,11 +481,11 @@
   function legBody(leg) {
     return '<h4 class="jh">Step by step</h4><ol class="jsteps">' + leg.steps.map(function (x) {
       var k = tmKind(x.mode);
-      return '<li style="--tc:' + TM[k].c + '"><div class="jt">' + (x.frequent ? '<b>Any</b><small>' + esc(x.frequent) + '</small>' : (x.dep ? '<b>' + esc(x.dep) + '</b>' : '') + (x.arr ? '<small>arrive ' + esc(x.arr) + '</small>' : '')) + '</div><div class="jb">' + tmBadge(x.mode, x.service || null) +
+      return '<li style="--tc:' + TM[k].c + '"><div class="jt">' + (x.frequent ? '<b>Any</b><small>' + esc(x.frequent) + '</small>' : (x.dep && /^\d{1,2}:\d\d$/.test(x.dep) ? '<b>' + esc(x.dep) + '</b>' : x.dep ? '<small>see times</small>' : '') + (x.arr ? '<small>arrive ' + esc(x.arr) + '</small>' : '')) + '</div><div class="jb">' + tmBadge(x.mode, x.service || null) +
         '<p class="jfrom">' + esc(x.from || '') + (x.to ? ' <span aria-hidden="true">→</span><span class="vh"> to</span> ' + esc(x.to) : '') + '</p>' +
         (x.platform ? '<p class="small"><b>Platform:</b> ' + esc(x.platform) + '</p>' : '') +
         (!x.frequent && (x.depPlatform || x.arrPlatform) ? '<p class="jpl">' + (x.depPlatform ? '<span><b>Leaves from platform ' + esc(x.depPlatform) + '</b></span>' : '') + (x.arrPlatform ? '<span>Arrives at platform ' + esc(x.arrPlatform) + '</span>' : '') + '</p>' : '') +
-        (x.frequent ? '<p class="small">Trains run ' + esc(x.frequent) + ', so take any one' + (x.arr ? ' and reach ' + esc(x.to) + ' by ' + esc(x.arr) : '') + '.</p>' : '') + (x.startsHere ? '<p class="small muted">The train starts at this station.</p>' : '') + (x.operator ? '<p class="small muted">' + esc(x.operator) + '</p>' : '') +
+        (x.dep && !x.frequent && !/^\d{1,2}:\d\d$/.test(x.dep) ? '<p class="small"><b>Runs:</b> ' + esc(x.dep) + '</p>' : '') + (x.frequent ? '<p class="small">Trains run ' + esc(x.frequent) + ', so take any one' + (x.arr ? ' and reach ' + esc(x.to) + ' by ' + esc(x.arr) : '') + '.</p>' : '') + (x.startsHere ? '<p class="small muted">The train starts at this station.</p>' : '') + (x.operator ? '<p class="small muted">' + esc(x.operator) + '</p>' : '') +
         (x.fareYen ? '<p class="small"><b>Fare:</b> ' + N.yen(x.fareYen) + (x['class'] ? ', ' + esc(x['class']) : '') + '</p>' : '') +
         (x.reserve ? '<p class="small"><b>Book:</b> ' + esc(x.reserve) + '</p>' : '') + (x.pay ? '<p class="small"><b>Pay:</b> ' + esc(x.pay) + '</p>' : '') +
         (x.walkMin ? '<p class="small"><b>Walk:</b> ' + x.walkMin + ' min</p>' : '') + (x.note ? noteList(x.note, 'small') : '') +
@@ -748,8 +748,8 @@
         (opts.length ? '<h3>Route options that pass here</h3><ul class="pp-opts">' + opts.map(function (x) { var c = N.chosen(state, x.sid); return '<li><a href="#/route/' + x.sid + '">Stage ' + x.stage.n + ': ' + esc(x.o.label) + '</a>' + (c.opt.id === x.o.id ? ' <span class="tag inroute">In your route</span>' : '') + '</li>'; }).join('') + '</ul>' : '') +
         '<p class="where">' + placeWhere(id) + '</p>' + placeActions(id) + placeVotes(id) + '</section>' +
       (p.lat != null ? '<section class="pp-sec"><h2>Map</h2><div class="map pmap" data-pmap="' + idx + '" role="region" aria-label="Map of ' + esc(p.name) + ' and places nearby"></div>' +
-        '<p class="small muted">' + (/approx/i.test(p.coordSource || '') ? 'The pin is approximate. ' : '') + 'The star is this place, grey pins are places nearby. Tap a pin for its page.</p></section>' : '') +
-      (near.length ? '<section class="pp-sec"><h2>Nearby</h2><ul class="pcards pp-near">' + near.map(function (x) { var q = P[x.id], qp = R.photos[x.id]; return '<li><a class="pcard" href="' + placeHref(x.id) + '"><span class="pcimg">' + (qp ? pimg(qp, { sizes: '(min-width: 760px) 240px, 50vw', alt: '' }) : '<span aria-hidden="true" lang="ja">' + esc((q.ja || q.name).slice(0, 1)) + '</span>') + '</span><span class="pcb"><b>' + esc(q.name) + '</b><small>' + x.km.toFixed(1) + ' km away' + (q.types && q.types[0] ? ' · ' + esc(q.types[0]) : '') + '</small></span></a></li>'; }).join('') + '</ul></section>' : '') +
+        '<p class="small muted">' + (/approx/i.test(p.coordSource || '') ? 'The pin is approximate. ' : '') + 'The star is this place. Numbered pins match the Nearby cards below. Tap a pin for its page.</p></section>' : '') +
+      (near.length ? '<section class="pp-sec"><h2>Nearby</h2><ul class="pcards pp-near">' + near.map(function (x, ni) { var q = P[x.id], qp = R.photos[x.id]; return '<li><a class="pcard" href="' + placeHref(x.id) + '"><span class="pcimg"><span class="pord">' + (ni + 1) + '</span>' + (qp ? pimg(qp, { sizes: '(min-width: 760px) 240px, 50vw', alt: '' }) : '<span aria-hidden="true" lang="ja">' + esc((q.ja || q.name).slice(0, 1)) + '</span>') + '</span><span class="pcb"><b>' + esc(q.name) + '</b><small>' + x.km.toFixed(1) + ' km away' + (q.types && q.types[0] ? ' · ' + esc(q.types[0]) : '') + '</small></span></a></li>'; }).join('') + '</ul></section>' : '') +
       '<section class="pp-sec"><h2>Sources</h2><ul class="small ticks">' + srcLinks(p.sources) + '</ul></section></article>';
     document.title = p.name + ' | Northbound road trip';
     return html;
@@ -783,6 +783,11 @@
     }); }); });
     return out;
   }
+  function groupStages() { var cs = (M.budget.car && M.budget.car.stages) || []; return M.stages.filter(function (s) { return cs.indexOf(s.id) >= 0 && s.options.length > 1; }); }
+  function sharedPlaces() { var cs = (M.budget.car && M.budget.car.stages) || [], seen = {}, out = [];
+    M.stages.filter(function (s) { return cs.indexOf(s.id) >= 0; }).forEach(function (s) { s.options.forEach(function (o) { blocksOf(o).forEach(function (b) { var pl = M.plans[b]; if (!pl) return; var t = [pl.arrive].concat(pl.days || []); Object.keys(pl.arriveFrom || {}).forEach(function (k) { t.push(pl.arriveFrom[k]); });
+      t.forEach(function (x) { ((x && x.places) || []).forEach(function (raw) { String(raw).split('|').forEach(function (id) { var p = P[id]; if (p && !p.hotel && !seen[id] && !(p.types || []).some(function (y) { return y === 'transport' || y === 'stay'; })) { seen[id] = 1; out.push(id); } }); }); }); }); }); });
+    return out; }
   function schedMap() { var m = {}; route.days.forEach(function (x) { x.places.forEach(function (id) { (m[id] = m[id] || []).push(x.date); }); }); return m; }
   function fmtAt(iso) { try { return new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
   function bytesB64(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -825,12 +830,12 @@
       '<div class="row"><button class="btn primary" data-act="v-accept">Add ' + PNAME[o.w] + '\'s votes</button><button class="btn quiet" data-act="v-ignore">Ignore</button></div></div>';
   }
   function whoPanel() {
-    var w = voter(), vp = votePlaces();
+    var w = voter(), vp = sharedPlaces().map(function (id) { return { id: id }; });
     return (pendingVotes ? pendingHtml() : '') + '<div class="panel vwho"><h2>Vote together</h2>' +
       '<p class="small">Each of you rates the places and the route options. The group plan then shows what everyone agrees on, stage by stage and day by day.</p>' +
       '<p><b>Who is voting on this phone or computer?</b></p><div class="row" role="group" aria-label="Who is voting">' +
       PEOPLE.map(function (x) { return '<button class="btn" data-act="v-who" data-w="' + x[0] + '" aria-pressed="' + (w === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      '<p class="vprog">' + PEOPLE.map(function (x) { var p = vOf(x[0]).p, c = vp.filter(function (q) { return p[q.id]; }).length, at = vOf(x[0]).at; return '<span><b>' + x[1] + '</b> rated ' + c + ' of ' + vp.length + (at && x[0] !== w ? ' <small>(' + esc(fmtAt(at)) + ')</small>' : '') + '</span>'; }).join('') + '</p>' +
+      '<p class="vprog">' + PEOPLE.map(function (x) { var p = vOf(x[0]).p, c = vp.filter(function (q) { return p[q.id]; }).length, at = vOf(x[0]).at; return '<span><b>' + x[1] + '</b> rated ' + c + ' of ' + vp.length + (at && x[0] !== w ? ' <small>(' + esc(fmtAt(at)) + ')</small>' : '') + '</span>'; }).join('') + '</p><p class="small muted">Counts are for the 18 to 31 May road trip places that all three of you share.</p>' +
       '<div class="row"><button class="btn primary" data-act="v-send"' + (w ? '' : ' disabled') + '>Send my votes</button><button class="btn" data-act="v-paste">Add votes from a link</button></div>' +
       '<p class="small muted">Votes are kept in this browser. Send my votes makes a link with your ratings. Post it in your group chat. Whoever opens it can add your votes, and the group plan updates. Send a new link after you change votes.</p></div>';
   }
@@ -870,14 +875,14 @@
         var p = P[q.id], ph = R.photos[q.id], g = groupP(q.id), ds = sm[q.id];
         return '<li class="vrow' + (w && vOf(w).p[q.id] === 'no' ? ' is-no' : '') + '"><a class="vth" href="' + placeHref(q.id) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + ', full page">' + (ph ? pimg(ph, { sizes: '72px', alt: '' }) : '<span lang="ja" aria-hidden="true">' + esc((p.ja || p.name).slice(0, 1)) + '</span>') + '</a>' +
           '<div class="vbd"><a class="vname" href="' + placeHref(q.id) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a><small>' + esc(p.town || '') + (p.types && p.types[0] ? ' · ' + esc(p.types[0]) : '') + (ds ? ' · on ' + ds.map(function (d) { return N.fmt(d); }).join(', ') : ' · not on your route now') + '</small>' +
-          (p.special ? '<p class="vsp">' + esc(p.special) + '</p>' : '') + pVoteBtns(q.id) + chips(g.by) + '</div></li>';
+          (p.special ? '<p class="vsp">' + esc(p.special) + '</p>' : '') + '</div><div class="vact">' + pVoteBtns(q.id) + chips(g.by) + '</div></li>';
       }).join('') + '</ul></section>';
     });
     return html;
   }
   function voteOptions() {
-    var w = voter(), st = STG().filter(function (s) { return s.options.length > 1; });
-    return '<p class="small">Rate every option of each stage. Love it counts 2, OK counts 1, No counts minus 2, so one No weighs a lot. The group plan shows the result.</p>' + st.map(function (s) {
+    var w = voter(), st = groupStages();
+    return '<p class="small">Ben\'s solo weeks are his own choice on the Route tab, so only the shared road trip stages are here.</p><p class="small">Rate every option of each stage. Love it counts 2, OK counts 1, No counts minus 2, so one No weighs a lot. The group plan shows the result.</p>' + st.map(function (s) {
       var c = N.chosen(state, s.id);
       return '<section class="panel"><h3>Stage ' + s.n + ': ' + esc(s.title) + '</h3><ul class="vopts">' + s.options.map(function (o) {
         var g = groupO(s.id, o.id), mine = w ? (vOf(w).o[s.id] || {})[o.id] || '' : '';
@@ -893,7 +898,7 @@
     return best;
   }
   function voteGroup() {
-    var st = STG().filter(function (s) { return s.options.length > 1; }), sm = schedMap(), vp = votePlaces(), html = '';
+    var st = groupStages(), sm = schedMap(), vp = votePlaces(), html = '';
     var voters = PEOPLE.filter(function (x) { return Object.keys(vOf(x[0]).p).length || Object.keys(vOf(x[0]).o).length; }).map(function (x) { return x[1]; });
     html += '<p class="small">' + (voters.length ? 'Votes from ' + voters.join(', ') + '.' : 'No votes yet. Rate places and options first, then send your votes to the others.') + ' Nothing changes in the route until you tap a button here.</p>';
     html += '<section class="panel"><h3>Route: the group pick per stage</h3><ul class="vstages">' + st.map(function (s) {
@@ -906,11 +911,11 @@
     }).join('') + '</ul></section>';
     html += '<section class="panel"><h3>Day by day</h3><p class="small">Keep, drop or add places by the group votes. Drop means two of you said not interested, or the votes average below Low. Add shows group favourites near that day\'s base that are not on any day yet.</p>';
     route.days.forEach(function (x) {
-      if (!x.places.length && x.type === 'flight') return;
+      if (x.date > SPLIT || (!x.places.length && x.type === 'flight')) return;
       var drop = [], keep = [], adds = [];
       x.places.forEach(function (id) { var g = groupP(id); if (g.n && (g.no >= 2 || g.avg < 1)) drop.push(id); else keep.push(id); });
       vp.forEach(function (q) { var p = P[q.id], g = groupP(q.id); if (sm[q.id] || !g.n || g.avg < 2 || g.no) return; var bl = [p.block].concat(p.alsoBlocks || []); if ((x.blocks || []).some(function (b) { return bl.indexOf(b) >= 0; }) && adds.indexOf(q.id) < 0) adds.push(q.id); });
-      var row = function (id, kind) { var g = groupP(id); return '<li class="vd-' + kind + '"><a href="' + placeHref(id) + '" target="_blank" rel="noopener">' + esc(P[id].name) + '</a> ' + (g.n ? chips(g.by) : '<span class="small muted">no votes</span>') +
+      var row = function (id, kind) { var g = groupP(id); return '<li class="vd-' + kind + '"><span class="vd-n"><a href="' + placeHref(id) + '" target="_blank" rel="noopener">' + esc(P[id].name) + '</a>' + (kind === 'drop' ? ' <span class="tag no">Group says drop</span>' : kind === 'add' ? ' <span class="tag inroute">Group favourite</span>' : '') + ' ' + (g.n ? chips(g.by) : '<span class="small muted">no votes</span>') + '</span>' +
         (kind === 'drop' ? ' <button class="btn small danger" data-act="v-drop" data-d="' + x.date + '" data-id="' + esc(id) + '">Remove from this day</button>' : kind === 'add' ? ' <button class="btn small" data-act="v-add" data-d="' + x.date + '" data-id="' + esc(id) + '">Add to this day</button>' : '') + '</li>'; };
       html += '<details class="vday"' + (drop.length || adds.length ? ' open' : '') + '><summary><b>' + N.fmt(x.date) + '</b> ' + esc((x.plan && x.plan.title) || x.title) + ' <span class="small muted">' + keep.length + ' keep' + (drop.length ? ', ' + drop.length + ' to drop' : '') + (adds.length ? ', ' + adds.length + ' to add' : '') + '</span></summary>' +
         '<ul class="vdl">' + keep.map(function (id) { return row(id, 'keep'); }).join('') + drop.map(function (id) { return row(id, 'drop'); }).join('') + adds.map(function (id) { return row(id, 'add'); }).join('') + '</ul>' +
@@ -1301,10 +1306,10 @@
   /* Pins closer than a pin's width are fanned out in a small ring so every number shows. The true spot stays the anchor. */
   function spreadPins(m, mk) {
     var pts = mk.map(function (x) { return m.latLngToLayerPoint(x.getLatLng()); }), groups = [];
-    pts.forEach(function (p, i) { var g = null; groups.some(function (gr) { if (gr.some(function (j) { return pts[j].distanceTo(p) < 28; })) { g = gr; return true; } return false; }); if (g) g.push(i); else groups.push([i]); });
+    pts.forEach(function (p, i) { var g = null; groups.some(function (gr) { if (gr.some(function (j) { return pts[j].distanceTo(p) < 34; })) { g = gr; return true; } return false; }); if (g) g.push(i); else groups.push([i]); });
     groups.forEach(function (gr) {
       gr.forEach(function (i, n) {
-        var many = gr.length > 1, a = 2 * Math.PI * n / gr.length - Math.PI / 2, rr = many ? 12 + 4 * gr.length : 0, dx = Math.round(rr * Math.cos(a)), dy = Math.round(rr * Math.sin(a));
+        var many = gr.length > 1, a = 2 * Math.PI * n / gr.length - Math.PI / 2, rr = many ? 14 + 5 * gr.length : 0, dx = Math.round(rr * Math.cos(a)), dy = Math.round(rr * Math.sin(a));
         var sz = mk[i]._cls === 'npin' ? 26 : 30, hf = sz / 2;
         mk[i].setIcon(L.divIcon({ className: (mk[i]._cls || 'rpin') + (many ? ' fan' : ''), html: '<span>' + mk[i]._n + '</span>', iconSize: [sz, sz], iconAnchor: [hf - dx, hf - dy] }));
       });
