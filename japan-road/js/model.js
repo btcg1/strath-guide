@@ -1712,7 +1712,7 @@
     ],
     "walk": "about 5 km",
     "pace": "medium",
-    "note": "North from Nyuto to Tamagawa for the boardwalk over the steaming ground and a strongly acidic bath. Up the Aspite Line to the summit car park and the short walk to the Dragon Eye pond, which usually shows its ring in late May or early June, depending on the snow. A mud bath at Fujishichi before the night. Check the road and bath seasons on each card."
+    "note": "North from Nyuto to Tamagawa for the boardwalk over the steaming ground and a strongly acidic bath. Up the Aspite Line to the summit car park and the short walk to the Dragon Eye pond, which usually shows its ring in late May or early June, depending on the snow. Lunch and a mud bath at Fujishichi, 3 min from the Dragon Eye car park (canteen 11:30 to 14:00, last order 13:30). Wind damaged its roof in autumn 2026. A temporary fix is done and the full repair is due in spring 2027, so check it is open. Check the road and bath seasons on each card."
    },
    "days": []
   },
@@ -1724,11 +1724,12 @@
      "oirase-oyu-stone-circles",
      "oirase-hakka-pass",
      "oirase-towada-shrine",
+     "oirase-towadaya-shokudo",
      "oirase-gorge-walk"
     ],
     "walk": "about 7 km",
     "pace": "full",
-    "note": "The empty concrete flats of the Matsuo sulphur mine first, then the Jomon stone circles at Oyu. Over the Hakka pass for the view down on Lake Towada, a walk to Towada Shrine, and the Oirase stream in the late afternoon when the tour buses have gone."
+    "note": "The empty concrete flats of the Matsuo sulphur mine first, then the Jomon stone circles at Oyu. Over the Hakka pass for the view down on Lake Towada, a walk to Towada Shrine, lake trout at Towadaya Shokudo on the east shore (11:00 to 16:00), and the Oirase stream in the late afternoon when the tour buses have gone."
    },
    "arriveOpt": {
     "railbike": {
@@ -1738,6 +1739,7 @@
       "kosaka-korakukan",
       "oirase-hakka-pass",
       "oirase-towada-shrine",
+      "oirase-towadaya-shokudo",
       "oirase-gorge-walk"
      ],
      "walk": "about 5 km",
@@ -1753,11 +1755,12 @@
       "hachimantai-dragon-eye",
       "oirase-hakka-pass",
       "oirase-towada-shrine",
+      "oirase-towadaya-shokudo",
       "oirase-gorge-walk"
      ],
      "walk": "about 6 km",
      "pace": "full",
-     "note": "The long drive north, about 3 h 30 min at the wheel. Tamagawa for the steam trail, then the Aspite Line and the Dragon Eye at the summit if the snow and road allow. Then the Hakka pass, Lake Towada and Oirase in the late afternoon. No time for Matsuo or the Oyu stone circles today."
+     "note": "The long drive north, about 3 h 30 min at the wheel. Tamagawa for the steam trail, then the Aspite Line and the Dragon Eye at the summit if the snow and road allow. Lunch at the Fujishichi canteen, 3 min from the Dragon Eye car park (11:30 to 14:00, last order 13:30). Then the Hakka pass, Lake Towada and Oirase in the late afternoon. No time for Matsuo or the Oyu stone circles today."
     }
    },
    "days": []
