@@ -623,7 +623,7 @@
        1
       ]
      ],
-     "verdict": "Same loop, but on Sat 29 May the three of you ride the Odate railbike near Yukisawa first. About 20 min more driving than going straight to Kosaka.",
+     "verdict": "Same loop, but on Sat 29 May the three of you ride the Odate railbike near Yukisawa first. About 30 min more driving than going straight to Kosaka.",
      "gains": [
       "The railbike with friends (the 2026 ride was at 9:00)",
       "Frees Odate from the solo part, so B2 (Shimokita) fits"
@@ -1549,7 +1549,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Over to Fukushima and up the Skyline to Jododaira for the crater rim walk. Down to Urabandai for Bishamon-numa, the first Goshikinuma pond, 5 min on foot from the Goshikinuma-iriguchi stop by the visitor center (the whole 3.6 km trail is about 1 h 10 min one way). Then past Lake Inawashiro, where the 1914 Juroku-kyo sluice gate sits on the road. Ouchijuku in the afternoon, quieter as the tour buses leave. About 3 h 55 min of driving, or about 3 h 25 min without Goshikinuma. Night at Yunokami, which has a thatched station."
+    "note": "Over to Fukushima and up the Skyline to Jododaira for the crater rim walk. Down to Urabandai for Bishamon-numa, the first Goshikinuma pond, 5 min on foot from the Goshikinuma-iriguchi stop by the visitor center (the whole 3.6 km trail is about 1 h 10 min one way). Then past Lake Inawashiro, where the 1914 Juroku-kyo sluice gate sits on the road. Ouchijuku in the afternoon, quieter as the tour buses leave. About 3 h 50 min of driving, or about 3 h 15 min without Goshikinuma. Night at Yunokami, which has a thatched station."
    },
    "days": []
   },
@@ -1683,18 +1683,17 @@
   },
   "nyuto": {
    "arrive": {
-    "title": "Hijiori morning market, Oyasukyo, Dakigaeri, Nyuto",
+    "title": "Hijiori morning market, Oyasukyo, then Nyuto",
     "places": [
      "hijiori-onsen-market",
      "hijiori-caldera-dam",
      "nyuto-innai-silver-mine",
      "nyuto-oyasukyo-daifunto",
-     "nyuto-dakigaeri-gorge",
      "tsurunoyu"
     ],
     "walk": "about 6 km",
     "pace": "full",
-    "note": "Morning market from 5:30 (usually to 7:30), the caldera dam and the curved Kibo Ohashi bridge. North on Route 13 past the Innai silver mine to the Oyasukyo steam vent, then Dakigaeri Gorge (about 20 min extra) and Nyuto. Tsurunoyu day bathing ends at 15:00, so skip Dakigaeri if you want it, or use the inn bath tonight. About 4 h of driving."
+    "note": "Morning market from 5:30 (usually to 7:30), the caldera dam and the curved Kibo Ohashi bridge. North on Route 13 past the Innai silver mine to the Oyasukyo steam vent, then Nyuto. Tsurunoyu day bathing ends at 15:00. About 4 h of driving. Dakigaeri Gorge near Kakunodate adds about 1 h 10 min of driving (about 5 h 10 min in all), so take it only if you skip the Tsurunoyu day bath."
    },
    "days": []
   },
@@ -1958,19 +1957,19 @@
   },
   "yonezawa>yunokami": {
    "mode": "car",
-   "min": 235,
+   "min": 227,
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 3 h 55 min of driving over the Bandai-Azuma Skyline to Jododaira, Goshikinuma, the Juroku-kyo sluice and Ouchijuku (OSRM plus 25 percent), about 3 h 25 min without Goshikinuma. No toll roads on this line."
+   "note": "About 3 h 50 min of driving over the Bandai-Azuma Skyline to Jododaira, Goshikinuma, the Juroku-kyo sluice and Ouchijuku (OSRM plus 25 percent), about 3 h 15 min without Goshikinuma. No toll roads on this line."
   },
   "yunokami>matsunoyama": {
    "mode": "car",
-   "min": 225,
+   "min": 260,
    "yen": 1407,
    "firm": true,
    "status": "dated",
-   "note": "About 3 h 45 min of driving with Kiyotsu Gorge and Hoshitoge. Your third of the Aizu-Wakamatsu to Ojiya toll (¥4,220, NEXCO ETC)."
+   "note": "About 4 h 20 min of driving with Ouchijuku at dawn, Kiyotsu Gorge and Hoshitoge (OSRM plus 25 percent). Your third of the Aizu-Wakamatsu to Ojiya toll (¥4,220, NEXCO ETC)."
   },
   "matsunoyama>sado": {
    "mode": "ferry",
@@ -1998,11 +1997,11 @@
   },
   "hijiori>nyuto": {
    "mode": "car",
-   "min": 238,
+   "min": 243,
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 4 h with the Hijiori morning market, Oyasukyo and Dakigaeri. Dakigaeri adds about 20 min."
+   "note": "About 4 h with the Hijiori morning market, the Innai silver mine and Oyasukyo (OSRM plus 25 percent). Dakigaeri Gorge adds about 1 h 10 min."
   },
   "nyuto>hachimantai": {
    "mode": "car",
@@ -2022,11 +2021,11 @@
   },
   "oirase>juniko": {
    "mode": "car",
-   "min": 194,
+   "min": 241,
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 3 h 15 min via Hirosaki to Juniko and Furofushi."
+   "note": "About 4 h of driving via Hirosaki, Iwakiyama Shrine, Ajigasawa, Senjojiki and Juniko, then back up the coast to Furofushi (OSRM plus 25 percent). Iwakiyama Shrine adds about 20 min."
   },
   "juniko>odate": {
    "mode": "car",
@@ -2054,11 +2053,11 @@
   },
   "oirase>mutsu": {
    "mode": "car",
-   "min": 105,
+   "min": 202,
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 1 h 45 min from Oirase to Mutsu after the morning walk and Towada Shrine."
+   "note": "About 3 h 20 min of driving from Oirase to Osorezan, the Ominato navy museum, Kamafuseyama and Mutsu (OSRM plus 25 percent)."
   },
   "mutsu>odate": {
    "mode": "car",
