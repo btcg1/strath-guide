@@ -1625,13 +1625,14 @@
      "title": "North coast by car: Senkaku, sea caves, Futatsugame",
      "places": [
       "sado-senkaku",
+      "aikawa-minshuku-senkakuwan",
       "aikawa-iwayaguchi-caves",
       "ryotsu-event-onogame-kanzo",
       "ryotsu-futatsugame"
      ],
      "walk": "about 5 km",
      "pace": "medium",
-     "note": "Over the Osado Skyline to Aikawa if the road is open, then up the west coast past Senkaku Bay and the Iwayaguchi caves to Onogame (daylilies peak late May to early June) and Futatsugame, and back down the east coast. About 4 h 20 min of driving without the Skyline."
+     "note": "Over the Osado Skyline to Aikawa if the road is open, then up the west coast past Senkaku Bay and the Iwayaguchi caves to Onogame (daylilies peak late May to early June) and Futatsugame, and back down the east coast. About 4 h 20 min of driving without the Skyline. Eat at Senkaku (Minshuku Senkakuwan, lunch from 11:00), because Onogame Lodge is closed for now after a heavy rain. The coast road between Iwayaguchi and Masarakawa was shut by a landslide in July 2026 and reopened on 5 Aug 2026, so check the Sado City road page the day before."
     },
     {
      "id": "sado-east",
