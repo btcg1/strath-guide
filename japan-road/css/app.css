@@ -350,6 +350,7 @@ label.f { display: block; font-weight: 600; font-size: .9rem; margin: 8px 0 3px;
 .tbl th, .tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .tbl input[type="number"] { width: 110px; }
+.tbl #ins { display: block; width: 150px; margin-top: 6px; }
 .tot { font: 600 clamp(2.6rem, 2rem + 2.6vw, 4rem)/1.05 var(--display); font-variation-settings: 'opsz' 40; letter-spacing: -.01em; margin: 4px 0 10px; }
 .bar { height: 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: 99px; overflow: hidden; position: relative; }
 .bar i { display: block; height: 100%; background: var(--sea); }

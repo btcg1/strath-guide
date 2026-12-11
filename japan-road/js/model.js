@@ -422,7 +422,7 @@
    "options": [
     {
      "id": "zao",
-     "photo": "sado-shukunegi",
+     "photo": "zao-okama",
      "label": "Zao first, 3 Sado nights (A1)",
      "ja": "蔵王から・佐渡3泊",
      "rec": true,
@@ -640,6 +640,7 @@
     },
     {
      "id": "shimokita",
+     "photo": "mutsu-hotokegaura",
      "label": "End on Shimokita (A3)",
      "ja": "下北",
      "blocks": [
