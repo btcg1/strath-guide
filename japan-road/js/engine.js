@@ -521,6 +521,19 @@
     return { before: before, after: after, added: added, removed: removed, moved: moved, lostT: lostT, newT: newT, fallout: fallout, next: next };
   }
 
+  /* A researched leg as text lines: each train with its platforms (or any train on frequent lines), changes, backups. */
+  function legLines(leg, line) {
+    leg.steps.forEach(function (st) {
+      var when = st.frequent ? ', any train, ' + st.frequent + (st.arr ? ', reach ' + st.to + ' by ' + st.arr : '') : (st.dep ? ' ' + st.dep : '') + (st.arr ? ' to ' + st.arr : '');
+      line('  - ' + st.mode + ': ' + (st.from || '') + ' to ' + (st.to || '') + when + (st.service ? ', ' + st.service : '') + (!st.frequent && st.depPlatform ? ', from platform ' + st.depPlatform : '') + (!st.frequent && st.arrPlatform ? ', arrives at platform ' + st.arrPlatform : '') + (st.fareYen ? ', ' + yen(st.fareYen) : ''));
+    });
+    (leg.changes || []).forEach(function (c) { line('  - ' + (c.stop ? 'Stop at ' : 'Change at ') + c.at + ': arrive ' + c.arrive + (c.arrPlatform ? ' (platform ' + c.arrPlatform + ')' : '') + ', ' + c.next + ' leaves ' + c.leave + (c.depPlatform ? ' (platform ' + c.depPlatform + ')' : '') + ', ' + c.min + ' min'); });
+    (leg.backups || []).forEach(function (b) { line('  - If you miss it, ' + b['for'] + ': ' + b.options.join('. Or ')); });
+    line('  - Valid for: ' + leg.validFor + '. Status: ' + STATUS_LABEL[leg.status] + '.');
+    if (leg.weakLink) line('  - Weak link: ' + leg.weakLink);
+    if (!(leg.backups || []).length && leg.backup) line('  - Backup: ' + leg.backup);
+    if (leg.luggage) line('  - Luggage: ' + leg.luggage);
+  }
   function exportMd(r, state, opts) {
     var priv = opts && opts.includePrivate, L = [], B = budget(r, state), bk = bookings(r, state);
     function line(s) { L.push(s == null ? '' : s); }
@@ -567,7 +580,7 @@
       if (x.transfer) {
         var t = x.transfer;
         line('- Travel: ' + t.label + (t.missing ? ' (no data yet)' : ', ' + (t.min ? 'about ' + Math.round(t.min / 6) / 10 + ' h' : 'time unknown') + ', ' + yen(t.yen) + ' (' + (t.firm ? STATUS_LABEL[t.status] : 'planning estimate') + ')'));
-        if (t.leg) { t.leg.steps.forEach(function (st) { line('  - ' + st.mode + ': ' + (st.from || '') + ' to ' + (st.to || '') + (st.dep ? ' ' + st.dep : '') + (st.arr ? ' to ' + st.arr : '') + (st.service ? ', ' + st.service : '') + (st.fareYen ? ', ' + yen(st.fareYen) : '')); }); line('  - Valid for: ' + t.leg.validFor + '. Status: ' + STATUS_LABEL[t.leg.status] + '.'); if (t.leg.weakLink) line('  - Weak link: ' + t.leg.weakLink); line('  - Backup: ' + t.leg.backup); if (t.leg.luggage) line('  - Luggage: ' + t.leg.luggage); }
+        if (t.leg) legLines(t.leg, line);
       }
       x.leave.forEach(function (l) { line('- Before leaving ' + name(l.from) + ': ' + l.title + (l.note ? '. ' + l.note : '')); });
       line('- Plan: ' + x.plan.title + (x.plan.note ? '. ' + x.plan.note : ''));
@@ -590,7 +603,7 @@
       if (x.stopover) line('- ' + x.stopover.title + ': ' + x.stopover.note + ' ' + x.stopover.ticket);
       x.cal.forEach(function (k) { line('- Holiday watch: ' + (k.full ? k.c.title + '. ' + k.c.body : k.c.short)); });
       x.events.forEach(function (e) { line('- Event: ' + e.ev.title + ' (' + STATUS_LABEL[e.ev.status] + '). ' + (e.here ? 'You are nearby.' : 'You are in ' + name(e.base) + '. ' + e.ev.fix)); });
-      x.legs.forEach(function (l) { if (l.lastReturn) line('- Last return: ' + l.lastReturn); });
+      x.legs.forEach(function (l) { if (x.transfer && x.transfer.leg && x.transfer.leg.id === l.id) return; line('- Day outing: ' + l.title); legLines(l, line); if (l.lastReturn) line('  - Last return: ' + l.lastReturn); });
       var w = r.laundry.nights[x.i]; if (w && w.wash) line('- Laundry tonight: ' + facLabel(w.f) + '.');
     });
     line('');
