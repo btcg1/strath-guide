@@ -992,6 +992,7 @@
      "title": "Akita dogs in the morning, then Hirosaki and the Maekawa walk",
      "places": [
       "akita-inu-no-sato",
+      "hirosaki-castle",
       "hirosaki-city-hall",
       "hirosaki-civic-hall",
       "hirosaki-59bank",
@@ -999,7 +1000,7 @@
      ],
      "walk": "about 6 km",
      "pace": "medium",
-     "note": "The dog room is closed Mondays, so Wed 2 Jun works. Odate to Hirosaki is about an hour by train. Check the dog room hours on its card."
+     "note": "The dog room is closed Mondays, so Wed 2 Jun works. Odate to Hirosaki is about an hour by train. Hirosaki Castle grounds sit across from the Maekawa city hall (Honmaru ¥320, tickets until 16:30, the keep is closed inside until 2033). Check the dog room hours on its card."
     },
     "juniko": {
      "title": "Takayama Inari, Tsuru no Maihashi, car back, train to Hirosaki",
@@ -1537,9 +1538,10 @@
   },
   "yunokami": {
    "arrive": {
-    "title": "Bandai-Azuma Skyline, Jododaira, then Ouchijuku",
+    "title": "Bandai-Azuma Skyline, Jododaira, Goshikinuma, then Ouchijuku",
     "places": [
      "yunokami-jododaira",
+     "yunokami-goshikinuma",
      "yunokami-jurokukyo-sluice",
      "yunokami-ouchijuku",
      "yunokami-misawaya-negisoba",
@@ -1547,7 +1549,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Over to Fukushima and up the Skyline to Jododaira for the crater rim walk. Down past Lake Inawashiro, where the 1914 Juroku-kyo sluice gate sits on the road. Ouchijuku late in the afternoon, as the tour buses leave. Night at Yunokami, which has a thatched station."
+    "note": "Over to Fukushima and up the Skyline to Jododaira for the crater rim walk. Down to Urabandai for Bishamon-numa, the first Goshikinuma pond, 5 min on foot from the Goshikinuma-iriguchi stop by the visitor center (the whole 3.6 km trail is about 1 h 10 min one way). Then past Lake Inawashiro, where the 1914 Juroku-kyo sluice gate sits on the road. Ouchijuku in the afternoon, quieter as the tour buses leave. About 3 h 55 min of driving, or about 3 h 25 min without Goshikinuma. Night at Yunokami, which has a thatched station."
    },
    "days": []
   },
@@ -1665,8 +1667,9 @@
   },
   "hijiori": {
    "arrive": {
-    "title": "Sakata, the Chokai coast and springs, then Hijiori",
+    "title": "Kamo jellyfish, Sakata, the Chokai coast, then Hijiori",
     "places": [
+     "tsuruoka-kamo-aquarium",
      "sakata-sankyo",
      "hijiori-jurokurakan",
      "sakata-maruike-sama",
@@ -1674,7 +1677,7 @@
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "North through Sakata for the Sankyo rice warehouses, then the Sixteen Arhats rocks at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, about 3 h of driving in all. Mount Haguro makes it about 3 h 50 min of driving plus the stone steps, so only with a 7:00 start. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
+    "note": "Kamo Aquarium opens at 9:00 (¥1,500, last entry 16:00), about 5 min from Yunohama, and is best known for its jellyfish. Give it about 1 h 30 min. Then north through Sakata for the Sankyo rice warehouses, then the Sixteen Arhats rocks at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, about 3 h of driving in all. Mount Haguro makes it about 3 h 50 min of driving plus the stone steps, so only with a 7:00 start and without Kamo. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
    },
    "days": []
   },
@@ -1955,11 +1958,11 @@
   },
   "yonezawa>yunokami": {
    "mode": "car",
-   "min": 170,
+   "min": 235,
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 2 h 50 min of driving over the Bandai-Azuma Skyline to Jododaira, then Ouchijuku. No toll roads on this line."
+   "note": "About 3 h 55 min of driving over the Bandai-Azuma Skyline to Jododaira, Goshikinuma, the Juroku-kyo sluice and Ouchijuku (OSRM plus 25 percent), about 3 h 25 min without Goshikinuma. No toll roads on this line."
   },
   "yunokami>matsunoyama": {
    "mode": "car",
@@ -1991,7 +1994,7 @@
    "yen": 0,
    "firm": true,
    "status": "dated",
-   "note": "About 3 h with Sakata, Maruike-sama and Mototaki (OSRM plus 25 percent), about 3 h 50 min with Mount Haguro, or about 1 h 20 min straight to Hijiori."
+   "note": "About 3 h with Sakata, Maruike-sama and Mototaki (OSRM plus 25 percent), about 10 min more with Kamo Aquarium, about 3 h 50 min with Mount Haguro, or about 1 h 20 min straight to Hijiori."
   },
   "hijiori>nyuto": {
    "mode": "car",
