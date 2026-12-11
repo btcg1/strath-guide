@@ -1604,11 +1604,12 @@
      "ogi-ogiya-burikatsu",
      "sado-shukunegi",
      "sado-ogi-folk-museum",
+     "sado-tatakokan",
      "ryotsu-iwakubi-tanada"
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "An early start: about 1 h 45 min to Naoetsu for the 07:10 car ferry to Ogi, 09:50 (2026 timetable). The car check-in time is not checked, so allow 30 min and leave Matsunoyama by about 4:50. You saw Hoshitoge at sunset last night, so only stop at first light if you are up well before that. Tub boats, then buri katsu don at Ogiya by the port (restaurant 11:00 to 14:00, closed Wednesdays, a limited number each day), the Shukunegi lanes and the folk museum, then up the east coast past the Iwakubi rice terraces to the house, about 1 h 40 min (about 55 min direct). First wash tonight."
+    "note": "An early start: about 1 h 45 min to Naoetsu for the 07:10 car ferry to Ogi, 09:50 (2026 timetable). Sado Kisen asks you to finish check-in 30 min before sailing, and cars may not get on in the last 10 min (operator FAQ), so leave Matsunoyama by about 4:50. You saw Hoshitoge at sunset last night, so only stop at first light if you are up well before that. Tub boats, then buri katsu don at Ogiya by the port (restaurant 11:00 to 14:00, closed Wednesdays, a limited number each day), the Shukunegi lanes and the folk museum, then the 13:30 taiko session at Tatakokan near Ogi (60 min, ¥3,000 each, closed Mondays, book ahead), then up the east coast past the Iwakubi rice terraces to the house, about 1 h 40 min (about 55 min direct). First wash tonight."
    },
    "days": [
     {
@@ -1677,7 +1678,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Ryotsu 05:30, Niigata 08:00 (May 2026 timetable). In Murakami, the hanging salted salmon at Kikkawa (opens 9:00). The Sasagawa-nagare coast north of Murakami comes next: a short boat if the sea is calm, then Kotohira-so ramen for lunch (check its season on the place card). Tsuruoka for the Bakemono parade from 14:00 (2026 programme). The old domain school Chidokan is free and closes at 16:30. Stay in town for dinner at Shonai Zakko (from 17:00, call to check its closed day), 16 min from the inn. Night bath by the sea at Yunohama."
+    "note": "Ryotsu 05:30, Niigata 08:00 (May 2026 timetable). In Murakami, the hanging salted salmon at Kikkawa (opens 9:00). The Sasagawa-nagare coast north of Murakami comes next: a short boat if the sea is calm, then Kotohira-so ramen for lunch (11:00 to 14:00, only from 1 Oct to 31 May, closed Thursdays). It is popular, so go straight there after the boat. Tsuruoka for the Bakemono parade from 14:00 (2026 programme). The old domain school Chidokan is free and closes at 16:30. Stay in town for dinner at Shonai Zakko (from 17:00, call to check its closed day), 16 min from the inn. Night bath by the sea at Yunohama."
    },
    "days": []
   },
@@ -1707,13 +1708,14 @@
      "hijiori-onsen-market",
      "hijiori-caldera-dam",
      "nyuto-innai-silver-mine",
+     "nyuto-sato-yosuke-honten",
      "nyuto-oyasukyo-daifunto",
      "nyuto-hachimitsuya",
      "tsurunoyu"
     ],
     "walk": "about 6 km",
     "pace": "full",
-    "note": "Morning market from 5:30 (usually to 7:30), the caldera dam and the curved Kibo Ohashi bridge. North on Route 13 past the Innai silver mine to the Oyasukyo steam vent, then Nyuto, with free honey tasting at Yama no Hachimitsuya on Route 341. Tsurunoyu day bathing ends at 15:00. About 4 h of driving. Dakigaeri Gorge near Kakunodate adds about 1 h 10 min of driving (about 5 h 10 min in all), so take it only if you skip the Tsurunoyu day bath."
+    "note": "Morning market from 5:30 (usually to 7:30), the caldera dam and the curved Kibo Ohashi bridge. North on Route 13 past the Innai silver mine, then lunch at Inaniwa, at the Sato Yosuke main shop, where you can watch the udon being hand-stretched for free on weekdays (meals from 11:00), then the Oyasukyo steam vent and Nyuto, with free honey tasting at Yama no Hachimitsuya on Route 341. Tsurunoyu day bathing ends at 15:00. The Yumeguri-cho bath pass (¥2,500, overnight guests only, sold at the front desk of each of the 7 Nyuto inns) covers one bath at each inn, Tsurunoyu and Kuroyu included, so ask for it at Tsurunoyu with your Kyukamura booking or buy it at check-in for the evening and morning baths. About 4 h of driving. Dakigaeri Gorge near Kakunodate adds about 1 h 10 min of driving (about 5 h 10 min in all), so take it only if you skip the Tsurunoyu day bath."
    },
    "days": []
   },
@@ -2179,7 +2181,7 @@
    "label": "Toyota C1 with the Roomy requested, 13 days",
    "totalYen": 143330,
    "status": "estimate",
-   "note": "Toyota C1 class with the Roomy requested (¥2,200 option). Without it C1 can be a small Yaris or Passo that will not take 3 large cases, and a Roomy held 3 people and their luggage on your Hokkaido trip. List price ¥95,700 for 13 days (¥8,580 first 24 h, ¥7,260 each later day), ¥86,130 with the free Toyota member discount for web bookings (10 percent off the base rate, used here, add ¥9,570 if the sign-up does not work from abroad). Anshin W cover ¥1,650 a day (¥21,450), ETC card ¥550, one-way fee about ¥30,000 to ¥36,000 (¥33,000 used) (Toyota and ORIX pages (checked 11 Dec 2026)). Nippon charges one-way fees by distance (¥880 per 10 km for cars), so check the exact fee in the Toyota simulator before booking. Toyota booking opens 6 months ahead, so May 2027 is bookable now. The 7-seat W1 (Sienta) would cost ¥118,800 with the discount instead of ¥86,130. The Tohoku Expressway Pass (¥29,700 for 14 days) costs more than the tolls on this route. No rental company publishes a rule on car ferries, so ask the Shiroishi-Zao office in writing that the car may go on the Sado Kisen ferry. Booking.com Cars gives Genius level 3 members 10 to 15% off select rental cars, so run one search there for the same one-way trip and compare it with the Toyota total, including the one-way fee and the cover.",
+   "note": "Toyota C1 class with the Roomy requested (¥2,200 option). Without it C1 can be a small Yaris or Passo that will not take 3 large cases, and a Roomy held 3 people and their luggage on your Hokkaido trip. List price ¥95,700 for 13 days (¥8,580 first 24 h, ¥7,260 each later day), ¥86,130 with the free Toyota member discount for web bookings (10 percent off the base rate, used here, add ¥9,570 if the sign-up does not work from abroad). Anshin W cover ¥1,650 a day (¥21,450), ETC card ¥550, one-way fee about ¥30,000 to ¥36,000 (¥33,000 used) (Toyota and ORIX pages (checked 11 Dec 2026)). Nippon charges one-way fees by distance (¥880 per 10 km for cars), so check the exact fee in the Toyota simulator before booking. Toyota booking opens 6 months ahead, so May 2027 is bookable now. The 7-seat W1 (Sienta) would cost ¥118,800 with the discount instead of ¥86,130. The Tohoku Expressway Pass now runs 4 to 8 days (¥8,500 to ¥17,000, NEXCO East page checked 11 Dec 2026), more than the ¥8,300 of tolls on this route, so skip it. No rental company publishes a rule on car ferries, so ask the Shiroishi-Zao office in writing that the car may go on the Sado Kisen ferry. Booking.com Cars gives Genius level 3 members 10 to 15% off select rental cars, so run one search there for the same one-way trip and compare it with the Toyota total, including the one-way fee and the cover.",
    "variants": {
     "zao": {
      "label": "Toyota C1 (Roomy) from Shiroishi-Zao, 13 days",
