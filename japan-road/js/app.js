@@ -475,12 +475,22 @@
       var k = tmKind(x.mode);
       return '<li style="--tc:' + TM[k].c + '"><div class="jt">' + (x.dep ? '<b>' + esc(x.dep) + '</b>' : '') + (x.arr ? '<small>arrive ' + esc(x.arr) + '</small>' : '') + '</div><div class="jb">' + tmBadge(x.mode, x.service || null) +
         '<p class="jfrom">' + esc(x.from || '') + (x.to ? ' <span aria-hidden="true">→</span><span class="vh"> to</span> ' + esc(x.to) : '') + '</p>' +
-        (x.platform ? '<p class="small"><b>Platform:</b> ' + esc(x.platform) + '</p>' : '') + (x.operator ? '<p class="small muted">' + esc(x.operator) + '</p>' : '') +
+        (x.platform ? '<p class="small"><b>Platform:</b> ' + esc(x.platform) + '</p>' : '') +
+        (x.depPlatform || x.arrPlatform ? '<p class="jpl">' + (x.depPlatform ? '<span><b>Leaves from platform ' + esc(x.depPlatform) + '</b></span>' : '') + (x.arrPlatform ? '<span>Arrives at platform ' + esc(x.arrPlatform) + '</span>' : '') + '</p>' : '') +
+        (x.startsHere ? '<p class="small muted">The train starts at this station.</p>' : '') + (x.operator ? '<p class="small muted">' + esc(x.operator) + '</p>' : '') +
         (x.fareYen ? '<p class="small"><b>Fare:</b> ' + N.yen(x.fareYen) + (x['class'] ? ', ' + esc(x['class']) : '') + '</p>' : '') +
         (x.reserve ? '<p class="small"><b>Book:</b> ' + esc(x.reserve) + '</p>' : '') + (x.pay ? '<p class="small"><b>Pay:</b> ' + esc(x.pay) + '</p>' : '') +
-        (x.walkMin ? '<p class="small"><b>Walk:</b> ' + x.walkMin + ' min</p>' : '') + (x.note ? noteList(x.note, 'small') : '') + '</div></li>';
+        (x.walkMin ? '<p class="small"><b>Walk:</b> ' + x.walkMin + ' min</p>' : '') + (x.note ? noteList(x.note, 'small') : '') +
+        (x.book && N.SRC[x.book] ? '<p class="small"><a class="jbook" href="' + esc(N.SRC[x.book].url) + '" target="_blank" rel="noopener">' + esc(x.bookLabel || 'Book a seat: ' + N.SRC[x.book].title) + '</a></p>' : '') + '</div></li>';
     }).join('') + '</ol>' +
-      '<dl class="jmore"><dt>Times valid for</dt><dd>' + esc(leg.validFor) + '</dd>' + (leg.backup ? '<dt>Backup</dt><dd>' + esc(leg.backup) + '</dd>' : '') +
+      ((leg.changes || []).length ? '<h4 class="jh">Changes and stops</h4><ul class="jchg">' + leg.changes.map(function (c) {
+        return '<li><b>' + esc(c.at) + '</b><span>' + (c.stop ? 'Stop of ' + hm(c.min).trim() + '. ' : 'Change, ' + hm(c.min).trim() + ' to make it. ') + 'Arrive ' + esc(c.arrive) + (c.arrPlatform ? ' at platform ' + esc(c.arrPlatform) : '') + (c.walkMin ? ', walk about ' + c.walkMin + ' min to the other station' : '') +
+          ', then ' + esc(c.next) + ' leaves ' + esc(c.leave) + (c.depPlatform ? ' from platform ' + esc(c.depPlatform) : '') + '.</span></li>';
+      }).join('') + '</ul>' : '') +
+      ((leg.backups || []).length ? '<h4 class="jh">If you miss it</h4>' + leg.backups.map(function (b) {
+        return '<div class="jbk"><p><b>' + esc(b['for']) + '</b></p><ol>' + b.options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol></div>';
+      }).join('') : '') +
+      '<dl class="jmore"><dt>Times valid for</dt><dd>' + esc(leg.validFor) + '</dd>' + (leg.backup && !(leg.backups || []).length ? '<dt>Backup</dt><dd>' + esc(leg.backup) + '</dd>' : '') +
       (leg.weakLink ? '<dt>Weakest link</dt><dd>' + esc(leg.weakLink) + '</dd>' : '') + (leg.lastReturn ? '<dt>Last return</dt><dd>' + esc(leg.lastReturn) + '</dd>' : '') +
       (leg.luggage ? '<dt>Luggage</dt><dd>' + esc(leg.luggage) + '</dd>' : '') + '</dl>' +
       ((leg.sources || []).length ? '<h4 class="jh">Timetables and booking</h4><ul class="jsrc">' + srcLinks(leg.sources) + '</ul>' : '');

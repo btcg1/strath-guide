@@ -988,7 +988,7 @@
      "walk": "about 4 km",
      "pace": "medium",
      "leg": "day-goshogawara-tsugaru",
-     "note": "At Kanagi: live Tsugaru shamisen at the Shamisen Hall, 5 sets a day of 20 min (¥600, 9:00 to 16:00), and lunch next door at Melos Shokudo (meals 11:00 to 15:00). At Kizukuri: the small Karuko Jomon museum (9:00 to 16:00, closed Mondays)."
+     "note": "Early start: the 06:47 train from Hirosaki, then the 08:10 Tsugaru Railway to Kanagi, back on the 12:30 and the 13:30 Gono Line to Kizukuri (trains are few, see Move). At Kanagi: live Tsugaru shamisen at the Shamisen Hall, 5 sets a day of 20 min (¥600, 9:00 to 16:00), and lunch next door at Melos Shokudo (meals 11:00 to 15:00). At Kizukuri: the small Karuko Jomon museum (9:00 to 16:00, closed Mondays)."
     }
    ],
    "alts": {
@@ -2169,11 +2169,11 @@
   "choshi>ito": {
    "mode": "rail",
    "min": 263,
-   "yen": 6960,
+   "yen": 6660,
    "jr": true,
    "firm": true,
    "status": "dated",
-   "note": "Choshi 09:21, Narita Express and Odoriko 9, Ito 13:44, ¥6,960. ¥6,200 on the 09:11 with local trains to Chiba (Yahoo! Transit, December 2026 timetable and fares(checked 11 Dec 2026))."
+   "note": "Choshi 09:21, Narita Express 14 from Chiba and Odoriko 9 from Yokohama, Ito 13:44, ¥6,660 (Yahoo! Transit, Fri 18 Dec 2026 timetable, checked 12 Dec 2026). ¥6,200 on the 09:11 with local trains to Chiba (Yahoo! Transit, December 2026 timetable and fares(checked 11 Dec 2026))."
   }
  },
  "budget": {

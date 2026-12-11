@@ -862,3 +862,14 @@ h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, h2[tabindex="-1"]:focus-visibl
   .line-map .dot { grid-row: 1 / span 2; }
   .line-map .k, .line-map .en { grid-column: 2; }
 }
+
+/* Train detail: platforms, changes, backups, booking */
+.jpl { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; font-size: .9rem; }
+.jpl b { color: var(--ink); }
+.jbook { color: var(--sea); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.jbook::after { content: ' \2197'; font-weight: 400; }
+.jchg { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.jchg li { display: grid; gap: 2px; padding: 10px 12px; border-left: 3px solid var(--tc); background: #F5F1E8; border-radius: 0 4px 4px 0; font-size: .92rem; }
+.jbk { margin: 0 0 10px; font-size: .92rem; }
+.jbk p { margin: 0 0 4px; }
+.jbk ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }

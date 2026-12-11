@@ -45,6 +45,15 @@ def main(rdir, centres_path):
         for l in d["legs"]:
             legs[l["id"]] = l
         notes += d["notes"]
+    # Road trip train and ferry detail (platforms, changes, backups). Kept outside research/out so the frozen solo build never reads it.
+    road_trains = os.path.join(rdir, "road", "trains.json")
+    if os.path.exists(road_trains):
+        rt = json.load(open(road_trains, encoding="utf-8"))
+        for s in rt["sources"]:
+            sources[s["id"]] = s
+        for l in rt["legs"]:
+            legs[l["id"]] = l
+        print(len(rt["legs"]), "road train legs from road/trains.json")
     photos = {p["id"]: p for p in json.load(open(os.path.join(rdir, "out", "photos.json"), encoding="utf-8"))["photos"]}
     centres = json.load(open(centres_path, encoding="utf-8"))
     out = {"built": "2026-12-04", "places": list(places.values()), "legs": list(legs.values()),
