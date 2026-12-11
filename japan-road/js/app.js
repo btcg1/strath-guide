@@ -22,6 +22,13 @@
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* Booking.com search for a stay's dates and group, so Genius prices can be compared signed in. Not for Airbnb stays. */
+  function bkLink(s, b) {
+    if (!b || !b.name || /airbnb/i.test(b.name + ' ' + (b.rateNote || '').slice(0, 8))) return '';
+    var n = s.checkIn < '2027-05-31' ? 3 : 1, q = b.name.replace(/\s*\([^)]*\)/g, '').trim();
+    var u = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(q) + '&checkin=' + s.checkIn + '&checkout=' + s.checkOut + '&group_adults=' + n + '&no_rooms=1&group_children=0';
+    return '<br><a class="small" href="' + esc(u) + '" target="_blank" rel="noopener">Compare on Booking.com (sign in for Genius), ' + n + (n > 1 ? ' adults' : ' adult') + '</a>';
+  }
   function st(code) { return code ? '<span class="st st-' + esc(code) + '">' + esc(N.STATUS_LABEL[code] || code) + '</span>' : ''; }
   function colour(block) { var b = M.blocks[block]; return b ? M.regions[b.region].colour : '#CBD3D1'; }
   function ink(block) { var b = M.blocks[block]; return b ? M.regions[b.region].ink : '#17232B'; }
@@ -932,8 +939,8 @@
     });
   }
   IT.nights = function () {
-    return '<section class="panel">' + nightEditor() + '</section><section class="panel"><h3>Where you sleep</h3><div class="cmp-wrap" tabindex="0" role="region" aria-label="Stays"><table class="cmp"><thead><tr><th scope="col">Check-in</th><th scope="col">Base and stay</th><th scope="col">Room</th><th scope="col">Toilet and bath</th><th scope="col">Laundry</th><th scope="col">Rate</th></tr></thead><tbody>' +
-      route.stays.map(function (s) { var b = N.stayOf(s.block, state), p = b.place && P[b.place], ht = p && p.hotel || {}; return '<tr><th scope="row">' + N.fmt(s.checkIn) + '<br>' + nights(s.nights) + '</th><td><b>' + esc(N.name(s.block)) + '</b><br>' + (p ? '<button class="btn quiet small" data-act="place" data-id="' + p.id + '">' + esc(b.name) + '</button>' : esc(b.name)) + hotelSelect(s.block) + '</td><td>' + esc(b.room || ht.room || 'not chosen') + '</td><td>' + esc(b.toilet === 'shared' || ht.toilet === 'shared' ? 'Shared toilet' : (ht.toilet ? ht.toilet + ' toilet' : 'Private toilet expected, check')) + (ht.bath ? ', ' + esc(ht.bath) : '') + '</td><td>' + esc(N.facLabel(b.washer)) + (b.washNote ? '<br><span class="small muted">' + esc(b.washNote) + '</span>' : '') + '</td><td>' + (b.rateYen == null ? 'unknown' : N.yen(b.rateYen)) + ' ' + st(b.rateStatus || 'unknown') + '<br><span class="small muted">' + esc(b.rateNote || '') + '</span></td></tr>'; }).join('') + '</tbody></table></div></section>';
+    return '<section class="panel">' + nightEditor() + '</section><section class="panel"><h3>Where you sleep</h3><p class="small muted">Booking.com Genius level 3 gives 10 to 20% off select stays, and free breakfast or a free upgrade at some. Each stay has a link that searches Booking.com for its dates and group. Sign in, then book there only if the price beats the rate shown for the same room, meals and cancellation terms.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Stays"><table class="cmp"><thead><tr><th scope="col">Check-in</th><th scope="col">Base and stay</th><th scope="col">Room</th><th scope="col">Toilet and bath</th><th scope="col">Laundry</th><th scope="col">Rate</th></tr></thead><tbody>' +
+      route.stays.map(function (s) { var b = N.stayOf(s.block, state), p = b.place && P[b.place], ht = p && p.hotel || {}; return '<tr><th scope="row">' + N.fmt(s.checkIn) + '<br>' + nights(s.nights) + '</th><td><b>' + esc(N.name(s.block)) + '</b><br>' + (p ? '<button class="btn quiet small" data-act="place" data-id="' + p.id + '">' + esc(b.name) + '</button>' : esc(b.name)) + hotelSelect(s.block) + '</td><td>' + esc(b.room || ht.room || 'not chosen') + '</td><td>' + esc(b.toilet === 'shared' || ht.toilet === 'shared' ? 'Shared toilet' : (ht.toilet ? ht.toilet + ' toilet' : 'Private toilet expected, check')) + (ht.bath ? ', ' + esc(ht.bath) : '') + '</td><td>' + esc(N.facLabel(b.washer)) + (b.washNote ? '<br><span class="small muted">' + esc(b.washNote) + '</span>' : '') + '</td><td>' + (b.rateYen == null ? 'unknown' : N.yen(b.rateYen)) + ' ' + st(b.rateStatus || 'unknown') + '<br><span class="small muted">' + esc(b.rateNote || '') + '</span>' + bkLink(s, b) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
   };
   /* C9: the budget by day. Day total and running S$ come first so they show on a phone without scrolling. */
   function budgetDays() {
