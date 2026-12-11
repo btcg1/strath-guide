@@ -2156,7 +2156,7 @@
   "mealsLean": 4500,
   "dinnerYen": 2500,
   "localPerDay": 650,
-  "luggageYen": 7500,
+  "luggageYen": 3500,
   "dataYen": 4000,
   "washYen": 600,
   "taxiYen": 4500,
@@ -2194,7 +2194,7 @@
     }
    }
   },
-  "luggageNote": "Everything rides in the car until Shin-Aomori. Forwarding only if you send a case ahead for the solo part."
+  "luggageNote": "Everything rides in the car until Shin-Aomori, so no forwarding. Then about 5 station lockers on solo moving days (Aomori, Morioka, Ichinoseki, Atami, Ito) at about ¥700 each. Large lockers seen on the route cost ¥500 a day, bigger ones cost more. Planning estimate."
  },
  "events": [
   {

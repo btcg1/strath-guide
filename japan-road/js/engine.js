@@ -357,7 +357,7 @@
     var fees = 0, seenP = {};
     r.days.forEach(function (x) { x.places.forEach(function (id) { if (!seenP[id] && P[id].feeYen) { fees += P[id].feeYen; seenP[id] = 1; } }); });
     line('fees', 'Admissions, boats, railbike and baths', fees, 'estimate', 'Sum of fees for places on your day plans and picks.', 'Daily');
-    line('luggage', 'Luggage forwarding and lockers', B.luggageYen, 'estimate', 'Yamato to Niigata plus station lockers.', 'Daily');
+    line('luggage', 'Luggage forwarding and lockers', B.luggageYen, 'estimate', B.luggageNote || 'Yamato to Niigata plus station lockers.', 'Daily');
     line('data', 'Mobile data (eSIM)', B.dataYen, 'estimate', '', 'Daily');
     line('laundry', 'Coin laundry', r.laundry.coinCount * B.washYen, 'estimate', r.laundry.coinCount + ' coin wash' + (r.laundry.coinCount === 1 ? '' : 'es') + ' at about ' + yen(B.washYen) + '.', 'Daily');
     var svc = r.laundry.washes.filter(function (w) { return w.f === 'service'; }).length;
