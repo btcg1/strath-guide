@@ -7,6 +7,8 @@
 
   var P = {}, LEG = {}, SRC = {};
   R.places.forEach(function (p) { P[p.id] = p; });
+  /* road site: hotel prices re-read for the new dates override the shared research file */
+  if (M.hotelRates) Object.keys(M.hotelRates).forEach(function (id) { if (P[id] && P[id].hotel) P[id].hotel = Object.assign({}, P[id].hotel, M.hotelRates[id]); });
   R.legs.forEach(function (l) { LEG[l.id] = l; });
   R.sources.forEach(function (s) { SRC[s.id] = s; });
   var STAGE = {}; M.stages.forEach(function (s) { STAGE[s.id] = s; });
@@ -43,7 +45,7 @@
       var o = chosen(state, s.id).opt;
       o.blocks.forEach(function (b) { stays.push({ block: b[0], base: b[1], nights: b[1], stage: s.id, opt: o.id }); });
     });
-    var ry = chosen(state, 's5').opt;
+    var ry = STAGE.s5 ? chosen(state, 's5').opt : {};
     if (ry.insert) {
       var at = -1;
       for (var i = 0; i < stays.length; i++) {
@@ -67,8 +69,8 @@
     var total = stays.reduce(function (a, s) { return a + s.nights; }, 0);
     var balance = total - M.trip.nights;
     if (balance !== 0) conflicts.push({ kind: 'nights', level: 'problem', text: (balance > 0 ? 'Over by ' + balance : 'Short by ' + (-balance)) + ' night' + (Math.abs(balance) === 1 ? '' : 's') + '. The route has ' + total + ' of 30 nights.' });
-    var gw = chosen(state, 's2').opt, sado = chosen(state, 's3').opt;
-    if (gw.port !== sado.entry) conflicts.push({ kind: 'port', level: 'problem', text: 'Gateway "' + gw.label + '" reaches ' + portName(gw.port) + ' but the Sado option enters from ' + portName(sado.entry) + '.', fix: { stage: 's2', to: gatewayFor(sado.entry) } });
+    var gw = STAGE.s2 ? chosen(state, 's2').opt : {}, sado = STAGE.s3 ? chosen(state, 's3').opt : {};
+    if (STAGE.s2 && STAGE.s3 && gw.port !== sado.entry) conflicts.push({ kind: 'port', level: 'problem', text: 'Gateway "' + gw.label + '" reaches ' + portName(gw.port) + ' but the Sado option enters from ' + portName(sado.entry) + '.', fix: { stage: 's2', to: gatewayFor(sado.entry) } });
     var r = { stays: stays, total: total, balance: balance, conflicts: conflicts, notes: notes, gateway: gw, sado: sado };
     r.days = buildDays(r, state);
     r.tokyoFull = r.days.filter(function (x) { return x.type === 'tokyo'; }).length;
@@ -111,7 +113,7 @@
   /* Put day templates on dates. Pinned plans first, then a small search that keeps weekday needs,
      avoids closed venues and keeps the template order where it can. */
   function assignTemplates(stay, state, dates) {
-    var plan = M.plans[stay.block] || { days: [] }, tpls = plan.days || [], out = {}, pins = state.dayPlan || {};
+    var plan = M.plans[stay.block] || { days: [] }, tpls = (plan.days || []).filter(function (t) { return (!t.opts || t.opts.indexOf(stay.opt) >= 0) && !(t.skipIf && STAGE[t.skipIf.stage] && t.skipIf.opts.indexOf(chosen(state, t.skipIf.stage).opt.id) >= 0); }), out = {}, pins = state.dayPlan || {};
     var used = {};
     dates.forEach(function (dt) { var t = pins[dt] && findTpl(stay.block, pins[dt]); if (t) { out[dt] = t; used[t.id] = 1; } });
     var free = dates.filter(function (dt) { return !out[dt]; }), rest = tpls.filter(function (t) { return !used[t.id]; });
@@ -175,8 +177,8 @@
         day.type = i === 0 ? 'arrival' : 'transfer';
         day.title = i === 0 ? 'Arrival day' : 'Transfer day';
         day.transfer = transferFor(i === 0 ? 'narita' : x.prev.block, st.block);
-        day.plan = (pl.arriveFrom && pl.arriveFrom[i === 0 ? 'narita' : x.prev.block]) || pl.arrive || { title: 'Arrive in ' + name(st.block), places: [] };
-        var gwo = chosen(state, 's2').opt, so = gwo.stopover && st.block === 'takada' && M.stopovers ? M.stopovers[gwo.stopover] : null;
+        day.plan = (pl.arriveOpt && pl.arriveOpt[st.opt]) || (pl.arriveFrom && pl.arriveFrom[i === 0 ? 'narita' : x.prev.block]) || pl.arrive || { title: 'Arrive in ' + name(st.block), places: [] };
+        var gwo = STAGE.s2 ? chosen(state, 's2').opt : {}, so = gwo.stopover && st.block === 'takada' && M.stopovers ? M.stopovers[gwo.stopover] : null;
         if (so) { day.stopover = so; day.plan = Object.assign({}, day.plan, { title: so.title + ', then Takada gangi and Sekaikan', places: so.places.concat(day.plan.places || []), pace: 'full', walk: 'about 8 km' }); }
         if (x.prev && M.plans[x.prev.block] && M.plans[x.prev.block].leave) day.leave = M.plans[x.prev.block].leave.map(function (l) { return Object.assign({ from: x.prev.block }, l); });
       } else if (x.stay) {
@@ -328,7 +330,14 @@
     var rail = 0, railQ = true, kz = 0;
     var nT = 0, nE = 0;
     r.days.forEach(function (x) { if (x.transfer) { nT++; if (!x.transfer.missing) rail += x.transfer.yen || 0; if (x.transfer.missing || !x.transfer.firm) { railQ = false; nE++; } } });
-    line('transfers', 'Trains, ferries and coaches between bases', rail, railQ ? 'quoted' : 'estimate', 'Sado ferries from the 2027 timetable and fare table. Most other fares from Yahoo! Transit (December 2026 fares). ' + (nE === 1 ? '1 of ' + nT + ' trips is still a planning estimate.' : nE ? nE + ' of ' + nT + ' trips are still planning estimates.' : 'No trip is a planning estimate.'), 'Travel');
+    if (B.car) {
+      var cst = STAGE[B.car.stage] ? chosen(state, B.car.stage).opt.id : null, cv = (B.car.variants && B.car.variants[cst]) || B.car;
+      if (r.stays.some(function (s) { return B.car.stages.indexOf(s.stage) >= 0; })) {
+        line('car', 'Rental car, your third (' + cv.label + ')', Math.round(cv.totalYen / B.car.share), cv.status || 'estimate', cv.note, 'Travel');
+        line('fuel', 'Fuel, your third', Math.round(B.car.fuelYen / B.car.share), 'estimate', B.car.fuelNote, 'Travel');
+      }
+    }
+    line('transfers', B.car ? 'Trains, ferries, tolls and coaches between bases (your share)' : 'Trains, ferries and coaches between bases', rail, railQ ? 'quoted' : 'estimate', 'Sado ferries from the 2027 timetable and fare table. Most other fares from Yahoo! Transit (December 2026 fares). ' + (nE === 1 ? '1 of ' + nT + ' trips is still a planning estimate.' : nE ? nE + ' of ' + nT + ' trips are still planning estimates.' : 'No trip is a planning estimate.'), 'Travel');
     var outing = 0; r.days.forEach(function (x) { x.legs.forEach(function (l) { if (l.fareYen) outing += l.fareYen; }); if (x.type === 'karuizawa') kz = 1; });
     var stopY = 0, stopN = ''; r.days.forEach(function (x) { if (x.stopover) { stopY += x.stopover.extraYen + x.stopover.lockerYen; stopN = x.stopover.costNote || stopN; } });
     if (stopY) line('stopover', 'Karuizawa stop: split express ticket and locker', stopY, 'estimate', stopN || 'Planning estimate. Price the split ticket on Eki-net.', 'Travel');
