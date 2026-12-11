@@ -128,15 +128,15 @@
    "region": "iwate",
    "flexible": true,
    "stay": {
-    "place": "ichinoseki-hotel-matakitai",
-    "name": "Minshuku & Guesthouse Matakitai",
-    "room": "Whole-house plan (一棟貸切プラン), 5 min walk from JR Mataki Station",
+    "place": "ichinoseki-hotel-at-ekimae",
+    "name": "@Hotel Ichinoseki Ekimae",
+    "room": "Single, room only (pick a no-smoking room)",
     "toilet": "private",
-    "washer": "inroom",
+    "washer": "unknown",
     "washNote": "Free washer in the house. No dryer or drying rack listed.",
-    "rateYen": 20000,
-    "rateStatus": "official-latest",
-    "rateNote": "Operator tariff: ¥20,000 a night including tax for 1 to 4 guests, not dated (checked 5 Dec 2026). Ask for 7 to 9 Jun 2027 and the free pickup from Ichinoseki Station."
+    "rateYen": 6600,
+    "rateStatus": "pub2027",
+    "rateNote": "Rakuten Travel: ¥13,200 for 7 to 9 Jun 2027, 1 adult, simple room-only plan (checked 11 Dec 2026). By Ichinoseki Station, so the Hiraizumi and Geibikei trains are a short walk. The Hachinohe coin laundry and the Yaizu laundry service keep washes 3 days apart. Matakitai, a whole house with a washer and a free station pickup, 3.5 km out, is ¥20,000 a night (operator tariff, not dated) if you want it: pick it in the hotel list."
    }
   },
   "yaizu": {
