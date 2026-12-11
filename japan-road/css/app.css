@@ -964,3 +964,6 @@ a.pcard { text-decoration: none; color: inherit; }
 .vd-drop a { text-decoration: underline; }
 .vd-add { border-left: 0; padding-left: 0; }
 .pp-near .pcimg { position: relative; }
+
+.vlink { margin: 10px 0 0; }
+.vlink textarea { width: 100%; box-sizing: border-box; font-size: .84rem; }

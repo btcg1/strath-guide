@@ -758,7 +758,7 @@
   var PEOPLE = [['ben', 'Ben'], ['jz', 'JZ'], ['yr', 'YR']], PNAME = { ben: 'Ben', jz: 'JZ', yr: 'YR' };
   var PLV = [['no', 'Not interested'], ['low', 'Low'], ['med', 'Medium'], ['high', 'High']], PSC = { no: 0, low: 1, med: 2, high: 3 }, PSHORT = { no: 'no', low: 'low', med: 'med', high: 'high' };
   var OLV = [['no', 'No'], ['ok', 'OK'], ['love', 'Love it']], OSC = { no: -2, ok: 1, love: 2 };
-  var VF = { show: 'all', region: '', hideNo: false }, pendingVotes = null;
+  var VF = { show: 'all', region: '', hideNo: false }, pendingVotes = null, sentLink = '', pasteOpen = false;
   function voter() { return state.voter || (isF() ? '' : 'ben'); }
   function vOf(w) { var v = (state.votes || {})[w] || {}; return { p: v.p || {}, o: v.o || {}, at: v.at || '' }; }
   function groupP(id) { var n = 0, s = 0, no = 0, hi = 0, by = {}; PEOPLE.forEach(function (x) { var l = vOf(x[0]).p[id]; if (l) { n++; s += PSC[l]; if (l === 'no') no++; if (l === 'high' || l === 'med') hi++; by[x[0]] = l; } }); return { n: n, avg: n ? s / n : null, no: no, hi: hi, by: by }; }
@@ -766,7 +766,7 @@
   function chips(by) { var h = PEOPLE.map(function (x) { var l = by[x[0]]; return l ? '<span class="vchip v-' + esc(l) + '">' + x[1] + ' ' + esc(PSHORT[l] || l) + '</span>' : ''; }).join(''); return h ? '<span class="vchips">' + h + '</span>' : ''; }
   function pVoteBtns(id) {
     var w = voter(), cur = w ? vOf(w).p[id] || '' : '';
-    if (!w) return '<p class="small"><a href="#/vote">Choose who is voting</a> to rate this place.</p>';
+    if (!w) return '<p class="small"><a href="#/vote" data-act="v-top">Choose who is voting</a> (Ben, JZ or YR) to rate this place.</p>';
     return '<div class="vbtns" role="group" aria-label="' + esc(PNAME[w]) + '\'s rating">' + PLV.map(function (l) { return '<button class="btn small vb v-' + l[0] + '" data-act="v-p" data-id="' + esc(id) + '" data-v="' + l[0] + '" data-k="vp-' + esc(id) + '-' + l[0] + '" aria-pressed="' + (cur === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div>';
   }
   function placeVotes(id) { var g = groupP(id); return '<div class="pvotes"><p class="small"><b>' + (voter() ? esc(PNAME[voter()]) + ', how keen are you?' : 'Votes') + '</b></p>' + pVoteBtns(id) + (g.n ? '<p class="small">Votes so far: ' + chips(g.by) + '</p>' : '') + '</div>'; }
@@ -789,44 +789,52 @@
       t.forEach(function (x) { ((x && x.places) || []).forEach(function (raw) { String(raw).split('|').forEach(function (id) { var p = P[id]; if (p && !p.hotel && !seen[id] && !(p.types || []).some(function (y) { return y === 'transport' || y === 'stay'; })) { seen[id] = 1; out.push(id); } }); }); }); }); }); });
     return out; }
   function schedMap() { var m = {}; route.days.forEach(function (x) { x.places.forEach(function (id) { (m[id] = m[id] || []).push(x.date); }); }); return m; }
-  function fmtAt(iso) { try { return new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+  function fmtAt(iso) { try { if (isNaN(Date.parse(iso))) return ''; return new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
   function bytesB64(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function b64Bytes(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var s = atob(t), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
   function packVotes(w) {
     var v = vOf(w), json = JSON.stringify({ w: w, at: v.at || new Date().toISOString(), p: v.p, o: v.o });
-    if (window.CompressionStream && window.Response) return new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer().then(function (b) { return 'z' + bytesB64(new Uint8Array(b)); });
-    return Promise.resolve('j' + b64e(json));
+    var plain = function () { return 'j' + b64e(json); };
+    if (!(window.CompressionStream && window.Response)) return Promise.resolve(plain());
+    return Promise.resolve().then(function () { return new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); })
+      .then(function (b) { return 'z' + bytesB64(new Uint8Array(b)); }, plain);
   }
   function unpackVotes(code) {
     code = String(code).trim(); var m = code.match(/[?&]votes=([^&#\s]+)/); if (m) code = m[1];
     if (code[0] === 'j') return Promise.resolve().then(function () { return JSON.parse(b64d(code.slice(1))); });
-    if (code[0] === 'z' && window.DecompressionStream) return new Response(new Blob([b64Bytes(code.slice(1))]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text().then(JSON.parse);
-    return Promise.reject(new Error('unsupported'));
+    if (code[0] !== 'z' || !window.DecompressionStream || !window.Response) return Promise.reject(new Error('unsupported'));
+    /* Read at most 256 KB of unpacked text, so a crafted link cannot swell into something huge. */
+    return Promise.resolve().then(function () {
+      var rd = new Blob([b64Bytes(code.slice(1))]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = [], size = 0;
+      var pump = function () { return rd.read().then(function (r) { if (r.done) return; size += r.value.length; if (size > 262144) { rd.cancel(); throw new Error('too big'); } parts.push(r.value); return pump(); }); };
+      return pump().then(function () { var all = new Uint8Array(size), at = 0; parts.forEach(function (p) { all.set(p, at); at += p.length; }); return JSON.parse(new TextDecoder().decode(all)); });
+    });
   }
   function sendVotes() {
     var w = voter(); if (!w) return;
     packVotes(w).then(function (code) {
       var lk = pageUrl() + '?votes=' + code + '#/vote/group', txt = PNAME[w] + '\'s votes for the road trip';
-      if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ title: txt, text: txt, url: lk }).catch(function () { /* closed */ }); return; }
-      if (navigator.clipboard) navigator.clipboard.writeText(lk).then(function () { toast('Link copied. Paste it in your group chat.'); }, function () { window.prompt('Copy this link', lk); });
-      else window.prompt('Copy this link', lk);
-    });
+      var show = function () { sentLink = lk; render(); }, copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(lk).then(function () { toast('Link copied. Paste it in your group chat.'); }, show); else show(); };
+      if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ title: txt, text: txt, url: lk }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); }); return; }
+      copy();
+    }).catch(function () { toast('Could not make the link in this browser.'); });
   }
   function readVotes(code) {
     unpackVotes(code).then(function (o) {
-      if (!o || typeof o !== 'object' || !Object.prototype.hasOwnProperty.call(PNAME, o.w) || !o.p || typeof o.p !== 'object') throw new Error('bad');
+      var obj = function (x) { return x && typeof x === 'object' && !Array.isArray(x); }, str = function (x) { return typeof x === 'string'; };
+      if (!obj(o) || !str(o.w) || !Object.prototype.hasOwnProperty.call(PNAME, o.w) || !obj(o.p)) throw new Error('bad');
       /* The link comes from someone else: keep only known places, stages, options and rating words. */
       var has = function (m, k) { return Object.prototype.hasOwnProperty.call(m, k); }, cp = {}, co = {};
-      Object.keys(o.p).forEach(function (id) { if (has(P, id) && has(PSC, o.p[id])) cp[id] = o.p[id]; });
-      Object.keys(o.o && typeof o.o === 'object' ? o.o : {}).forEach(function (sid) { var so = o.o[sid], stg = has(N.STAGE, sid) ? N.STAGE[sid] : null; if (!stg || !so || typeof so !== 'object') return; var keep = {}; Object.keys(so).forEach(function (oid) { if (has(OSC, so[oid]) && N.option(stg, oid)) keep[oid] = so[oid]; }); if (Object.keys(keep).length) co[sid] = keep; });
-      pendingVotes = { w: o.w, at: /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(o.at || '') ? o.at : '', p: cp, o: co };
+      Object.keys(o.p).forEach(function (id) { if (has(P, id) && str(o.p[id]) && has(PSC, o.p[id])) cp[id] = o.p[id]; });
+      Object.keys(obj(o.o) ? o.o : {}).forEach(function (sid) { var so = o.o[sid], stg = has(N.STAGE, sid) ? N.STAGE[sid] : null; if (!stg || !obj(so)) return; var keep = {}; Object.keys(so).forEach(function (oid) { if (str(so[oid]) && has(OSC, so[oid]) && N.option(stg, oid)) keep[oid] = so[oid]; }); if (Object.keys(keep).length) co[sid] = keep; });
+      pendingVotes = { w: o.w, at: str(o.at) && /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(o.at) && !isNaN(Date.parse(o.at)) ? o.at : '', p: cp, o: co }; pasteOpen = false;
       if (hashParts().view !== 'vote') location.hash = '#/vote/group'; else render();
     }).catch(function () { toast('That votes link did not open. Ask for a new one.'); });
   }
   function pendingHtml() {
     var o = pendingVotes, cur = vOf(o.w), np = Object.keys(o.p).length, no = Object.keys(o.o).length;
     return '<div class="panel vpend" role="status"><p><b>Votes from ' + PNAME[o.w] + '</b>' + (o.at ? ', saved ' + esc(fmtAt(o.at)) : '') + ': ' + np + ' places and ' + no + ' route stages.' +
-      (cur.at && o.at && cur.at > o.at ? ' This browser already has newer votes from ' + PNAME[o.w] + ', adding these replaces them.' : '') + (o.w === voter() ? ' These are your own votes from another phone or computer.' : '') + '</p>' +
+      (cur.at && o.at && Date.parse(cur.at) > Date.parse(o.at) ? ' This browser already has newer votes from ' + PNAME[o.w] + ', adding these replaces them.' : '') + (o.w === voter() ? ' These are your own votes from another phone or computer.' : '') + '</p>' +
       '<div class="row"><button class="btn primary" data-act="v-accept">Add ' + PNAME[o.w] + '\'s votes</button><button class="btn quiet" data-act="v-ignore">Ignore</button></div></div>';
   }
   function whoPanel() {
@@ -836,7 +844,9 @@
       '<p><b>Who is voting on this phone or computer?</b></p><div class="row" role="group" aria-label="Who is voting">' +
       PEOPLE.map(function (x) { return '<button class="btn" data-act="v-who" data-w="' + x[0] + '" aria-pressed="' + (w === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<p class="vprog">' + PEOPLE.map(function (x) { var p = vOf(x[0]).p, c = vp.filter(function (q) { return p[q.id]; }).length, at = vOf(x[0]).at; return '<span><b>' + x[1] + '</b> rated ' + c + ' of ' + vp.length + (at && x[0] !== w ? ' <small>(' + esc(fmtAt(at)) + ')</small>' : '') + '</span>'; }).join('') + '</p><p class="small muted">Counts are for the 18 to 31 May road trip places that all three of you share.</p>' +
-      '<div class="row"><button class="btn primary" data-act="v-send"' + (w ? '' : ' disabled') + '>Send my votes</button><button class="btn" data-act="v-paste">Add votes from a link</button></div>' +
+      '<div class="row"><button class="btn primary" data-act="v-send"' + (w ? '' : ' disabled') + '>Send my votes</button><button class="btn" data-act="v-paste" aria-expanded="' + pasteOpen + '">Add votes from a link</button></div>' +
+      (sentLink ? '<div class="vlink"><label class="f" for="v-sent">Your votes link. Copy it and paste it in your group chat.</label><textarea id="v-sent" rows="3" readonly>' + esc(sentLink) + '</textarea></div>' : '') +
+      (pasteOpen ? '<div class="vlink"><label class="f" for="v-in">Paste a votes link from JZ, YR or Ben</label><textarea id="v-in" rows="3" placeholder="https://...?votes=..."></textarea><div class="row"><button class="btn primary" data-act="v-read">Add these votes</button></div></div>' : '') +
       '<p class="small muted">Votes are kept in this browser. Send my votes makes a link with your ratings. Post it in your group chat. Whoever opens it can add your votes, and the group plan updates. Send a new link after you change votes.</p></div>';
   }
   function voteNav(sub) {
@@ -862,7 +872,7 @@
         default: return true;
       }
     });
-    var opt = function (v, t, cur) { return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + t + '</option>'; };
+    var opt = function (v, t, cur) { return '<option value="' + esc(v) + '"' + (cur === v ? ' selected' : '') + '>' + t + '</option>'; };
     var html = '<div class="panel vfilt"><div class="vf-row"><label class="f" for="vf-show">Show</label><select id="vf-show" data-bind="vf-show">' +
       [['all', 'All places'], ['todo', 'Not rated by me yet'], ['route', 'On my current route'], ['high', 'My high'], ['med', 'My medium'], ['low', 'My low'], ['no', 'My not interested'], ['fav', 'Group favourites'], ['split', 'We disagree']].map(function (x) { return opt(x[0], x[1], VF.show); }).join('') + '</select></div>' +
       '<div class="vf-row"><label class="f" for="vf-region">Area</label><select id="vf-region" data-bind="vf-region">' + opt('', 'Every area', VF.region) + blocks.map(function (b) { return opt(b, esc(N.name(b)), VF.region); }).join('') + '</select></div>' +
@@ -882,7 +892,7 @@
   }
   function voteOptions() {
     var w = voter(), st = groupStages();
-    return '<p class="small">Ben\'s solo weeks are his own choice on the Route tab, so only the shared road trip stages are here.</p><p class="small">Rate every option of each stage. Love it counts 2, OK counts 1, No counts minus 2, so one No weighs a lot. The group plan shows the result.</p>' + st.map(function (s) {
+    return (w ? '' : '<p class="flag warn small">Choose who is voting at the top of this page to vote on the options.</p>') + '<p class="small">Ben\'s solo weeks are his own choice on the Route tab, so only the shared road trip stages are here.</p><p class="small">Rate every option of each stage. Love it counts 2, OK counts 1, No counts minus 2, so one No weighs a lot. The group plan shows the result.</p>' + st.map(function (s) {
       var c = N.chosen(state, s.id);
       return '<section class="panel"><h3>Stage ' + s.n + ': ' + esc(s.title) + '</h3><ul class="vopts">' + s.options.map(function (o) {
         var g = groupO(s.id, o.id), mine = w ? (vOf(w).o[s.id] || {})[o.id] || '' : '';
@@ -903,7 +913,8 @@
     html += '<p class="small">' + (voters.length ? 'Votes from ' + voters.join(', ') + '.' : 'No votes yet. Rate places and options first, then send your votes to the others.') + ' Nothing changes in the route until you tap a button here.</p>';
     html += '<section class="panel"><h3>Route: the group pick per stage</h3><ul class="vstages">' + st.map(function (s) {
       var c = N.chosen(state, s.id), b = groupPick(s);
-      if (!b) return '<li><b>Stage ' + s.n + ': ' + esc(s.title) + '</b><br><span class="small muted">No votes yet. In the route now: ' + esc(c.opt.label) + '.</span></li>';
+      if (!b) return '<li><b>Stage ' + esc(s.n) + ': ' + esc(s.title) + '</b><br><span class="small muted">No votes yet. In the route now: ' + esc(c.opt.label) + '.</span></li>';
+      if (b.g.score <= 0) return '<li><b>Stage ' + esc(s.n) + ': ' + esc(s.title) + '</b><br><span class="flag warn small">No agreement yet: no option has more yes than no. Talk it over, then vote again.</span></li>';
       var same = c.opt.id === b.o.id && !c.draft;
       return '<li><b>Stage ' + s.n + ': ' + esc(s.title) + '</b><br>Group pick: <b>' + esc(b.o.label) + '</b> (score ' + b.g.score + ') ' + chips(b.g.by) +
         (b.g.no ? '<br><span class="flag warn small">' + PEOPLE.filter(function (x) { return b.g.by[x[0]] === 'no'; }).map(function (x) { return x[1]; }).join(' and ') + ' said no to this one. Talk it over.</span>' : '') +
@@ -914,7 +925,7 @@
       if (x.date > SPLIT || (!x.places.length && x.type === 'flight')) return;
       var drop = [], keep = [], adds = [];
       x.places.forEach(function (id) { var g = groupP(id); if (g.n && (g.no >= 2 || g.avg < 1)) drop.push(id); else keep.push(id); });
-      vp.forEach(function (q) { var p = P[q.id], g = groupP(q.id); if (sm[q.id] || !g.n || g.avg < 2 || g.no) return; var bl = [p.block].concat(p.alsoBlocks || []); if ((x.blocks || []).some(function (b) { return bl.indexOf(b) >= 0; }) && adds.indexOf(q.id) < 0) adds.push(q.id); });
+      vp.forEach(function (q) { var p = P[q.id], g = groupP(q.id); if (sm[q.id] || !g.n || g.no || !(g.avg >= 2.5 || (g.n >= 2 && g.avg >= 2))) return; var bl = [p.block].concat(p.alsoBlocks || []); if ((x.blocks || []).some(function (b) { return bl.indexOf(b) >= 0; }) && adds.indexOf(q.id) < 0) adds.push(q.id); });
       var row = function (id, kind) { var g = groupP(id); return '<li class="vd-' + kind + '"><span class="vd-n"><a href="' + placeHref(id) + '" target="_blank" rel="noopener">' + esc(P[id].name) + '</a>' + (kind === 'drop' ? ' <span class="tag no">Group says drop</span>' : kind === 'add' ? ' <span class="tag inroute">Group favourite</span>' : '') + ' ' + (g.n ? chips(g.by) : '<span class="small muted">no votes</span>') + '</span>' +
         (kind === 'drop' ? ' <button class="btn small danger" data-act="v-drop" data-d="' + x.date + '" data-id="' + esc(id) + '">Remove from this day</button>' : kind === 'add' ? ' <button class="btn small" data-act="v-add" data-d="' + x.date + '" data-id="' + esc(id) + '">Add to this day</button>' : '') + '</li>'; };
       html += '<details class="vday"' + (drop.length || adds.length ? ' open' : '') + '><summary><b>' + N.fmt(x.date) + '</b> ' + esc((x.plan && x.plan.title) || x.title) + ' <span class="small muted">' + keep.length + ' keep' + (drop.length ? ', ' + drop.length + ' to drop' : '') + (adds.length ? ', ' + adds.length + ' to add' : '') + '</span></summary>' +
@@ -1700,9 +1711,11 @@
       case 'place': openPlace(d.id); break;
       case 'v-who': commit(function (s) { s.voter = d.w; }, 'Voting as ' + PNAME[d.w] + ' on this phone or computer.'); break;
       case 'v-p': { var vw = voter(); if (!vw) break; commit(function (s) { s.votes = s.votes || {}; var v = s.votes[vw] = s.votes[vw] || { p: {}, o: {} }; v.p = v.p || {}; if (v.p[d.id] === d.v) delete v.p[d.id]; else v.p[d.id] = d.v; v.at = new Date().toISOString(); }); break; }
-      case 'v-o': { var ow = voter(); if (!ow) break; commit(function (s) { s.votes = s.votes || {}; var v = s.votes[ow] = s.votes[ow] || { p: {}, o: {} }; v.o = v.o || {}; var so = v.o[d.s] = v.o[d.s] || {}; if (so[d.o] === d.v) delete so[d.o]; else so[d.o] = d.v; v.at = new Date().toISOString(); }); break; }
+      case 'v-o': { var ow = voter(); if (!ow) break; commit(function (s) { s.votes = s.votes || {}; var v = s.votes[ow] = s.votes[ow] || { p: {}, o: {} }; v.o = v.o || {}; var so = v.o[d.s] = v.o[d.s] || {}; if (so[d.o] === d.v) delete so[d.o]; else so[d.o] = d.v; if (!Object.keys(so).length) delete v.o[d.s]; v.at = new Date().toISOString(); }); break; }
       case 'v-send': sendVotes(); break;
-      case 'v-paste': { var pt = window.prompt('Paste the votes link'); if (pt) readVotes(pt); break; }
+      case 'v-paste': pasteOpen = !pasteOpen; render(); if (pasteOpen) { var vi = document.getElementById('v-in'); if (vi) vi.focus(); } break;
+      case 'v-read': { var vin = document.getElementById('v-in'); if (vin && vin.value.trim()) readVotes(vin.value); break; }
+      case 'v-top': e.preventDefault(); window.scrollTo(0, 0); break;
       case 'v-accept': { var pv = pendingVotes; pendingVotes = null; if (pv) commit(function (s) { s.votes = s.votes || {}; s.votes[pv.w] = { p: pv.p, o: pv.o, at: pv.at }; }, PNAME[pv.w] + '\'s votes added.'); break; }
       case 'v-ignore': pendingVotes = null; render(); break;
       case 'v-useopt': commit(function (s) { s.choice[d.s] = d.o; }, 'The group pick is now in the route.'); break;
