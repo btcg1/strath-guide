@@ -2143,19 +2143,19 @@
    "share": 3,
    "fuelYen": 18800,
    "fuelNote": "About 1,850 km at 15 to 20 km a litre and ¥169 to ¥179 a litre: ¥15,600 to ¥22,100 for the car. Planning estimate.",
-   "label": "Toyota W1 (Sienta class), 13 days",
-   "totalYen": 173800,
+   "label": "Toyota C1 with the Roomy requested, 13 days",
+   "totalYen": 143330,
    "status": "estimate",
-   "note": "Toyota list price ¥132,000 for 13 days (¥13,200 first 24 h, ¥9,900 each later day), ¥118,800 with the free Toyota member discount for web bookings (10 percent off the base rate, used here, add ¥13,200 if the sign-up does not work from abroad), Anshin W cover ¥1,650 a day (¥21,450), ETC card ¥550, one-way fee about ¥30,000 to ¥36,000 (¥33,000 used) (Toyota and ORIX pages (checked 11 Dec 2026)). No company showed a dated bookable price for May 2027 yet. Toyota booking opens 6 months ahead, so May 2027 is bookable now. Compact cars cost less: C1 ¥8,580 then ¥7,260 a day (¥95,700 for 13 days, ¥86,130 with the member discount), C2 ¥10,120 then ¥8,250 (¥109,120, ¥98,208 with the discount), but check the boot takes 3 cases. Nippon charges one-way fees by distance (¥880 per 10 km for cars, ¥1,100 for wagons), so a W1 one-way fee may come out above ¥33,000. Check it in the Toyota simulator before booking. The Tohoku Expressway Pass (¥29,700 for 14 days) costs more than the tolls on this route. No rental company publishes a rule on car ferries, so ask the Shiroishi-Zao office in writing that the car may go on the Sado Kisen ferry.",
+   "note": "Toyota C1 class with the Roomy requested (¥2,200 option). Without it C1 can be a small Yaris or Passo that will not take 3 large cases, and a Roomy held 3 people and their luggage on your Hokkaido trip. List price ¥95,700 for 13 days (¥8,580 first 24 h, ¥7,260 each later day), ¥86,130 with the free Toyota member discount for web bookings (10 percent off the base rate, used here, add ¥9,570 if the sign-up does not work from abroad). Anshin W cover ¥1,650 a day (¥21,450), ETC card ¥550, one-way fee about ¥30,000 to ¥36,000 (¥33,000 used) (Toyota and ORIX pages (checked 11 Dec 2026)). Nippon charges one-way fees by distance (¥880 per 10 km for cars), so check the exact fee in the Toyota simulator before booking. Toyota booking opens 6 months ahead, so May 2027 is bookable now. The 7-seat W1 (Sienta) would cost ¥118,800 with the discount instead of ¥86,130. The Tohoku Expressway Pass (¥29,700 for 14 days) costs more than the tolls on this route. No rental company publishes a rule on car ferries, so ask the Shiroishi-Zao office in writing that the car may go on the Sado Kisen ferry.",
    "variants": {
     "zao": {
-     "label": "Toyota W1 (Sienta class) from Shiroishi-Zao, 13 days",
-     "totalYen": 173800,
+     "label": "Toyota C1 (Roomy) from Shiroishi-Zao, 13 days",
+     "totalYen": 143330,
      "status": "estimate"
     },
     "yonezawa": {
-     "label": "Toyota W1 (Sienta class) from Yonezawa, 13 days",
-     "totalYen": 173800,
+     "label": "Toyota C1 (Roomy) from Yonezawa, 13 days",
+     "totalYen": 143330,
      "status": "estimate",
      "note": "Same list price and cover as from Shiroishi-Zao. The one-way fee from Yonezawa to Shin-Aomori is not checked, so ¥33,000 is assumed."
     }
