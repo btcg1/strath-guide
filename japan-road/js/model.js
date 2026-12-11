@@ -1559,6 +1559,7 @@
     "places": [
      "yunokami-to-no-hetsuri",
      "matsunoyama-kiyotsu-gorge",
+     "matsunoyama-hegi-soba-yoshiya",
      "matsunoyama-kyororo",
      "matsunoyama-bijinbayashi",
      "matsunoyama-hoshitoge",
@@ -1566,7 +1567,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Kyororo and the beech forest at Matsunoyama, then Hoshitoge for the sunset water mirror."
+    "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest at Matsunoyama, then Hoshitoge for the sunset water mirror."
    },
    "arriveOpt": {
     "yonezawa": {
@@ -1574,13 +1575,14 @@
      "places": [
       "yunokami-to-no-hetsuri",
       "matsunoyama-kiyotsu-gorge",
+      "matsunoyama-hegi-soba-yoshiya",
       "matsunoyama-kyororo",
       "matsunoyama-bijinbayashi",
       "matsunoyama-hoshitoge"
      ],
      "walk": "about 5 km",
      "pace": "full",
-     "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Kyororo and the beech forest, then Hoshitoge for the sunset water mirror. The Taka-no-Yu public bath is closed on Thursdays, so use the inn bath tonight."
+     "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest, then Hoshitoge for the sunset water mirror. The Taka-no-Yu public bath is closed on Thursdays, so use the inn bath tonight."
     }
    },
    "days": []
@@ -1592,13 +1594,14 @@
      "naoetsu-port",
      "sado-ogi-port",
      "sado-tarai-rikiya",
+     "ogi-ogiya-burikatsu",
      "sado-shukunegi",
      "sado-ogi-folk-museum",
      "ryotsu-iwakubi-tanada"
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "An early start: about 1 h 45 min to Naoetsu for the 07:10 car ferry to Ogi, 09:50 (2026 timetable). The car check-in time is not checked, so allow 30 min and leave Matsunoyama by about 4:50. You saw Hoshitoge at sunset last night, so only stop at first light if you are up well before that. Tub boats, the Shukunegi lanes and the folk museum, then up the east coast past the Iwakubi rice terraces to the house, about 1 h 40 min (about 55 min direct). First wash tonight."
+    "note": "An early start: about 1 h 45 min to Naoetsu for the 07:10 car ferry to Ogi, 09:50 (2026 timetable). The car check-in time is not checked, so allow 30 min and leave Matsunoyama by about 4:50. You saw Hoshitoge at sunset last night, so only stop at first light if you are up well before that. Tub boats, then buri katsu don at Ogiya by the port (restaurant 11:00 to 14:00, closed Wednesdays, a limited number each day), the Shukunegi lanes and the folk museum, then up the east coast past the Iwakubi rice terraces to the house, about 1 h 40 min (about 55 min direct). First wash tonight."
    },
    "days": [
     {
@@ -1609,12 +1612,13 @@
       "sado-kirarium",
       "sado-bugyosho",
       "sado-kyomachi",
+      "aikawa-mochidaya",
       "aikawa-folk-museum",
       "sado-kitazawa"
      ],
      "walk": "about 6 km",
      "pace": "full",
-     "note": "Sado Kinzan in the morning (¥2,000 from 1 Jan 2027). Lunch in Aikawa. Kitazawa is lit 19:00 to 22:00 from April to September."
+     "note": "Sado Kinzan in the morning (¥2,000 from 1 Jan 2027). Lunch at Mochidaya, a dining room in an old Aikawa house run by a fish shop (11:00 to 13:30, closed Sunday evening and Monday). Kitazawa is lit 19:00 to 22:00 from April to September."
     },
     {
      "id": "sado-north",
@@ -1671,13 +1675,14 @@
     "places": [
      "tsuruoka-kamo-aquarium",
      "sakata-sankyo",
+     "sakata-mangetsu",
      "hijiori-jurokurakan",
      "sakata-maruike-sama",
      "hijiori-mototaki"
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Kamo Aquarium opens at 9:00 (¥1,500, last entry 16:00), about 5 min from Yunohama, and is best known for its jellyfish. Give it about 1 h 30 min. Then north through Sakata for the Sankyo rice warehouses, then the Sixteen Arhats rocks at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, about 3 h of driving in all. Mount Haguro makes it about 3 h 50 min of driving plus the stone steps, so only with a 7:00 start and without Kamo. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
+    "note": "Kamo Aquarium opens at 9:00 (¥1,500, last entry 16:00), about 5 min from Yunohama, and is best known for its jellyfish. Give it about 1 h 30 min. Then north to Sakata for the Sankyo rice warehouses and wonton ramen at Mangetsu (11:00 to 16:30, closed Tuesdays), then the Sixteen Arhats rocks at Fukura, Maruike-sama and the Mototaki spring falls (10 min walk from the free car park). About 1 h 45 min inland to Hijiori, about 3 h of driving in all. Mount Haguro makes it about 3 h 50 min of driving plus the stone steps, so only with a 7:00 start and without Kamo. The Chokai Blue Line adds about an hour. Without Chokai the day is about 1 h 20 min of driving."
    },
    "days": []
   },
