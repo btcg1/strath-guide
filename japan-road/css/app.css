@@ -701,9 +701,9 @@ label.f { display: block; font-weight: 600; font-size: .9rem; margin: 8px 0 3px;
 .step-h { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; }
 .step-h h3 { margin: 0 0 2px; }
 .step-h p { margin: 0; }
-.step .num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--card); font: 600 1rem var(--body); }
-.step.done .num { background: var(--ok); font-size: 0; }
-.step.done .num::after { content: '\2713'; font-size: 1rem; }
+.gstep .num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--card); font: 600 1rem var(--body); }
+.gstep.done .num { background: var(--ok); font-size: 0; }
+.gstep.done .num::after { content: '\2713'; font-size: 1rem; }
 .choices { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--rule); }
 .choices li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 2px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
 .choices .ct { font-size: .85rem; color: var(--muted); }
@@ -757,7 +757,7 @@ ol.glance a::after { content: '\203A'; position: absolute; right: 6px; top: 50%;
 .stack > .panel > .row:first-child { flex-wrap: nowrap; align-items: flex-start; }
 .stack > .panel > .row:first-child > div { flex: 1 1 auto; min-width: 0; }
 /* agy visual check 2 (11 Dec 2026) */
-.step .row { justify-content: flex-start; }
+.gstep .row { justify-content: flex-start; }
 .meter-top b, p.tot { font-family: var(--body); font-weight: 700; font-variant-numeric: tabular-nums; }
 .stack > .panel > .row:first-child > .btn { flex: none; white-space: nowrap; }
 .shd:focus:not(:focus-visible) { outline: none; }

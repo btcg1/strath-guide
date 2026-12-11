@@ -742,17 +742,17 @@
       '<p class="small muted">' + (B.allIn == null ? '' : (over ? N.sgd(B.allIn - cap) + ' over the limit. ' : N.sgd(cap - B.allIn) + ' left. ')) + '</p></div><div class="row">' + contBtn() + '<a class="btn quiet" href="#/book/budget">See the budget</a></div></section>';
     if (route.conflicts.length) html += issuesPanel();
     // step 1
-    html += '<section class="panel step' + (g.dec === g.nst ? ' done' : '') + '"><div class="step-h"><span class="num">1</span><div><h3>Choose your route</h3><p class="small muted">' + g.dec + ' of ' + g.nst + ' choices confirmed. The rest use the recommended option until you pick.</p></div></div>' +
+    html += '<section class="panel gstep' + (g.dec === g.nst ? ' done' : '') + '"><div class="step-h"><span class="num">1</span><div><h3>Choose your route</h3><p class="small muted">' + g.dec + ' of ' + g.nst + ' choices confirmed. The rest use the recommended option until you pick.</p></div></div>' +
       '<ol class="choices">' + STG().map(function (s) { var c = N.chosen(state, s.id);
         return '<li><a href="#/route/' + s.id + '"><span class="ct">' + esc(s.title) + '</span><span class="cv">' + esc(c.opt.label) + '</span><span class="tag ' + (c.draft ? 'draft' : 'inroute') + '">' + (c.draft ? 'Recommended' : 'Your choice') + '</span></a></li>'; }).join('') + '</ol>' +
       '<div class="row"><a class="btn primary" href="#/route/' + (STG().filter(function (s) { return N.chosen(state, s.id).draft; })[0] || STG()[0]).id + '">' + (g.dec ? 'Continue choosing' : 'Start with stage 1') + '</a><a class="btn quiet" href="#/options">Shortlist and hidden options</a></div></section>';
     // step 2
     var nx = route.days.filter(function (d) { return !(state.done && state.done[d.date]); })[0];
-    html += '<section class="panel step' + (g.dDone === g.nd ? ' done' : '') + '"><div class="step-h"><span class="num">2</span><div><h3>Check each day</h3><p class="small muted">' + g.dDone + ' of ' + g.nd + ' days marked as checked. Each day card has the plan, the times, the map and what to book.</p></div></div>' +
+    html += '<section class="panel gstep' + (g.dDone === g.nd ? ' done' : '') + '"><div class="step-h"><span class="num">2</span><div><h3>Check each day</h3><p class="small muted">' + g.dDone + ' of ' + g.nd + ' days marked as checked. Each day card has the plan, the times, the map and what to book.</p></div></div>' +
       (nx ? '<p>Next: <b>' + N.fmt(nx.date) + '</b>, ' + esc((nx.plan && nx.plan.title) || nx.title) + '</p><div class="row"><a class="btn primary" href="#/itinerary/days/' + nx.date + '">Open ' + N.fmt(nx.date) + '</a></div>' : '<p>Every day is checked.</p>') + '</section>';
     // step 3
     var todo = g.bk.filter(function (b) { return !b.done; }).sort(function (a, b) { return (a.date || '9999') < (b.date || '9999') ? -1 : (a.date || '9999') > (b.date || '9999') ? 1 : 0; });
-    html += '<section class="panel step' + (g.bkDone === g.bk.length ? ' done' : '') + '"><div class="step-h"><span class="num">3</span><div><h3>Book</h3><p class="small muted">' + g.bkDone + ' of ' + g.bk.length + ' bookings ticked. Rooms, car, ferries, tables and tickets, with when each one opens.</p></div></div>' +
+    html += '<section class="panel gstep' + (g.bkDone === g.bk.length ? ' done' : '') + '"><div class="step-h"><span class="num">3</span><div><h3>Book</h3><p class="small muted">' + g.bkDone + ' of ' + g.bk.length + ' bookings ticked. Rooms, car, ferries, tables and tickets, with when each one opens.</p></div></div>' +
       (todo.length ? '<ul class="plain next-bk">' + todo.slice(0, 4).map(function (b) { return '<li><span class="tag">' + esc(b.kind) + '</span> <b>' + esc(b.title) + '</b><br><span class="small muted">' + esc(b.when) + '</span></li>'; }).join('') + '</ul>' : '<p>All booked.</p>') +
       '<div class="row"><a class="btn primary" href="#/book">Open bookings</a><a class="btn quiet" href="#/book/stays">Rooms and Booking.com prices</a><a class="btn quiet" href="#/book/tickets">Cheaper tickets</a></div></section>';
     html += sharePanel();
