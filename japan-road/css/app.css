@@ -969,3 +969,6 @@ a.pcard { text-decoration: none; color: inherit; }
 .vlink textarea { width: 100%; box-sizing: border-box; font-size: .84rem; }
 
 .maphint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 500; padding: 4px 10px; border-radius: 99px; background: rgba(30, 28, 25, .75); color: #fff; font: 500 .78rem var(--body); pointer-events: none; }
+
+/* Maps keep their layers inside, so the fixed tab bar stays on top */
+.leaflet-container { z-index: 0; isolation: isolate; }

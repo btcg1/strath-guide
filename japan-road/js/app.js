@@ -47,7 +47,7 @@
   }
   function homeHtml() {
     return '<div class="home-tr"><h4>' + (isF() ? 'Your way home' : esc(FR) + '\'s way home') + ', Mon 31 May</h4>' +
-      '<p class="small">Car back at Shin-Aomori, one Hayabusa to Ueno or Tokyo, then a fast train to Narita. Pick the row that reaches the airport about 2 hours before the flight (judgement).</p>' +
+      '<p class="small">Car back at Shin-Aomori, one Hayabusa to Ueno or Tokyo, then a fast train to Narita. Pick the row that reaches the airport about 2 hours before the flight.</p>' +
       '<div class="cmp-wrap" tabindex="0" role="region" aria-label="Trains to Narita"><table class="tbl"><thead><tr><th scope="col">Shin-Aomori</th><th scope="col">Change at</th><th scope="col">Then</th><th scope="col" class="num">Narita T2 and 3</th><th scope="col" class="num">Fare each</th></tr></thead><tbody>' +
       HOME.map(function (r) { return '<tr' + (r.rec ? ' class="rec"' : '') + '><th scope="row" class="h-dep">' + r.dep + '<br><span class="small muted">' + r.hy + '</span></th><td class="h-mid"><span class="mlab">Change at </span>' + r.mid + '</td><td class="h-then">' + esc(r.then) + (r.note ? '<br><span class="small muted">' + esc(r.note) + '</span>' : '') + '</td><td class="num h-arr"><span class="mlab">Narita </span><b>' + r.arr + '</b></td><td class="num h-fare">' + N.yen(r.yen) + '<span class="mlab"> each</span></td></tr>'; }).join('') +
       '</tbody></table></div><p class="small muted">Terminal 1 is the next stop. Yahoo! Transit, December 2026 timetable and fares for a Monday (checked 11 Dec 2026). The May 2027 timetable can differ, so check again in April. Hayabusa seats go on sale one month ahead at 10:00 JST.</p></div>';
@@ -247,7 +247,7 @@
     if (sheet.open && sheetFn) { var sc = sheet.scrollTop; sheet.innerHTML = sheetFn(); sheet.scrollTop = sc; }
     mountMaps(document); document.querySelectorAll('.dpanel.open .rmap').forEach(mountRoute); document.querySelectorAll('[data-pmap]').forEach(mountPlaceMap);
     if (h.view !== 'place') document.title = baseTitle;
-    startHero();
+    startHero(); fitHero();
     if (fk) { var el = document.querySelector('[data-k="' + fk.replace(/"/g, '') + '"]'); if (el) el.focus({ preventScroll: true }); }
     if (jumpTo) { var jid = 'd-' + jumpTo; jumpTo = null; setTimeout(function () { var jd = document.getElementById(jid); if (jd) { jd.scrollIntoView(); jd.setAttribute('tabindex', '-1'); jd.focus({ preventScroll: true }); } }, 0); }
   }
@@ -258,6 +258,8 @@
   var TABOF = { start: 'start', route: 'route', options: 'route', itinerary: 'itinerary', book: 'book', discover: 'discover', research: 'discover', place: 'discover', vote: 'discover' };
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function wide() { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : false; }
+  /* On wide screens the station sign hangs off the photo. A long sign is taller, so lift the title above it. */
+  function fitHero() { document.querySelectorAll('.hero').forEach(function (h) { var e = h.querySelector('.eki'), t = h.querySelector('.hero-tx'); if (!e || !t) return; t.style.bottom = getComputedStyle(e).position === 'absolute' ? Math.max(96, e.offsetHeight - 34 + 18) + 'px' : ''; }); }
   function startHero() {
     clearInterval(heroT); heroT = null;
     var imgs = main.querySelectorAll('.hero-ph img');
@@ -460,6 +462,8 @@
     var c = centresFor([b])[0]; return c ? { lat: c.lat, lng: c.lng, name: c.name } : null;
   }
   /* A journey as a card: how you travel, from and to, the key facts spaced out, what happens one item per line, then clear links. */
+  /* A car day costs nothing extra on the day: car, fuel and tolls are shared in the budget. */
+  function tCost(t) { return tmKind(t.mode) === 'car' && !t.yen ? 'In the shared car budget' : N.yen(t.yen); }
   function transferHtml(t, compact, onTicket) {
     if (!t) return '';
     if (t.missing) return '<div class="flag">No transfer data for ' + esc(t.label) + '. This pairing is not part of a researched route. Check the stage choices.</div>';
@@ -470,7 +474,7 @@
       h += '<div class="jhead"><div class="jmodes">' + badges.map(function (m) { return tmBadge(m); }).join('') + '</div>' +
         '<p class="jroute">' + (two ? '<span>' + esc(N.name(ends[0])) + '</span><span class="jarrow" aria-hidden="true">→</span><span class="vh"> to </span><span>' + esc(N.name(ends[1])) + '</span>' : esc(t.label)) + '</p></div>';
     }
-    h += '<dl class="jfacts"><div><dt>Door to door</dt><dd>About ' + hm(t.min) + '</dd></div><div><dt>Your cost</dt><dd>' + N.yen(t.yen) + '</dd></div><div><dt>How sure</dt><dd>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</dd></div>' + (t.jr ? '<div><dt>JR East pass</dt><dd>Covered (judgement)</dd></div>' : '') + '</dl>';
+    h += '<dl class="jfacts"><div><dt>Door to door</dt><dd>About ' + hm(t.min) + '</dd></div><div><dt>Your cost</dt><dd>' + tCost(t) + '</dd></div><div><dt>How sure</dt><dd>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</dd></div>' + (t.jr ? '<div><dt>JR East pass</dt><dd>Covered (judgement)</dd></div>' : '') + '</dl>';
     if (t.estNote) h += '<h4 class="jh">What happens</h4>' + noteList(t.estNote);
     if (leg) h += legBody(leg);
     else if (!t.firm) h += '<p class="small muted">No researched leg yet. ' + esc(M.transferNote) + '</p>';
@@ -1522,7 +1526,7 @@
       '<p class="dc-sub"><span class="base">' + (x.night ? 'Night: ' + esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight home' : (x.homeF ? 'Way home' : 'No bed')) + '</span></p></div>' +
       (ph ? '<p class="dc-credit">Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></p>' : '') + '</div>';
     if (kip) h += '<div class="kippu slim"><div class="tkt"><p class="fromto"><span class="from"><b lang="ja">' + esc(jaName(ends[0])) + '</b><small>' + esc(N.name(ends[0])) + '</small></span><span class="arw" aria-hidden="true"></span><span class="vh"> to </span><span class="to"><b lang="ja">' + esc(jaName(ends[1])) + '</b><small>' + esc(N.name(ends[1])) + '</small></span></p>' +
-      '<p class="fare"><span>' + esc(MODE[t.mode] || 'Travel') + ', about ' + hm(t.min) + '</span><span class="yen">' + N.yen(t.yen) + '</span>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</p></div></div>';
+      '<p class="fare"><span>' + esc(MODE[t.mode] || 'Travel') + ', about ' + hm(t.min) + '</span><span class="yen">' + tCost(t) + '</span>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</p></div></div>';
     h += '<div class="dc-panels">' + panels + '</div>';
     return h + '</article>';
   }
@@ -1589,7 +1593,7 @@
   IT.laundry = function () {
     var L = route.laundry;
     var h = '<section class="panel"><h3>' + L.washes.length + ' washes, longest gap ' + L.longest + ' days</h3><p class="small">Rule: a washer in the room or a hotel laundry service at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days. Auto plan: wash in the room when it has been 3 days, and use coin laundry on the last night that keeps the gap at 5 days or less. Override any night below.</p>' +
-      '<p class="small muted">A hotel laundry service needs a full day there: hand it in at the front desk in the morning and collect it in the evening. Longest stretch without a washer in the room or a laundry service: ' + L.longestInroom + ' days' + (L.longestInroom > 5 ? '. Coin laundry covers it.' : '.') + '</p>' +
+      '<p class="small muted">A hotel laundry service needs a full day there: hand it in at the front desk in the morning and collect it in the evening. Longest stretch without a washer in the room or a laundry service: ' + (L.longestAccess != null ? L.longestAccess : L.longestInroom) + ' days' + ((L.longestAccess != null ? L.longestAccess : L.longestInroom) > 5 ? '. Coin laundry covers it.' : '.') + '</p>' +
       L.gaps.filter(function (g) { return g.fix; }).map(function (g) { return '<p class="flag warn"><b>' + g.days + '-day gap</b> from ' + N.fmt(g.from) + ' to ' + N.fmt(g.to) + '. ' + esc(g.fix) + '</p>'; }).join('') + '</section>';
     h += '<section class="panel"><div class="cmp-wrap" tabindex="0" role="region" aria-label="Laundry by night"><table class="tbl"><thead><tr><th>Night</th><th>Base</th><th>Laundry</th><th>Plan</th></tr></thead><tbody>' + L.nights.map(function (n) {
       var v = state.wash[n.date] === true ? 'wash' : state.wash[n.date] === false ? 'skip' : 'auto';
@@ -1908,6 +1912,8 @@
 
   window.NBAPP = { state: function () { return state; }, route: function () { return route; }, maps: function () { return maps; }, render: render };
   render();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
+  window.addEventListener('resize', function () { clearTimeout(fitHero._t); fitHero._t = setTimeout(fitHero, 150); });
   if (planNote) toast(planNote);
   (function () { var q = null; try { q = new URLSearchParams(location.search).get('votes'); } catch (e) { return; } if (!q) return; try { history.replaceState(null, '', pageUrl() + location.hash); } catch (e) { /* file:// */ } readVotes(q); })();
 })();
