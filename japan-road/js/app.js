@@ -1090,6 +1090,11 @@
       h += '<li class="rstop"><span class="rn">' + s.n + '</span><span class="rs"><button class="rlink rname" data-act="place" data-id="' + esc(s.id) + '">' + esc(s.p.name) + '</button><small>' + esc(s.p.town || '') + (isFood(s.id) ? ' · food' : '') + '</small></span></li>';
     });
     h += '</ol>';
+    if (used.car && r.stops.length > 2) {
+      var cs = r.stops, ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; }); if (ti >= 0) cs = cs.slice(ti + 1);
+      if (cs.length > 2) { var q = function (s) { return s.p.lat + ',' + s.p.lng; }, mid = cs.slice(1, -1).slice(0, 9);
+        h += '<p class="row"><a class="btn jbtn ext" style="--tc:' + TM.car.c + '" href="' + esc('https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + q(cs[0]) + '&destination=' + q(cs[cs.length - 1]) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(q).join('|')) : '')) + '" target="_blank" rel="noopener">' + tmIcon('car') + '<span>Drive the whole day in Google Maps, ' + cs.length + ' stops in this order</span></a></p>'; }
+    }
     if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (u) { var k = u.split(':')[0], lg = /:tr$/.test(u); return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : lg ? ' long' : '') + '"></i>' + TM[k].w + (lg ? ', long journey' : '') + '</span>'; }).join('') + '</p><p class="small muted">Numbers follow the order above. Lines on the map are straight, not the real road or track. Tap Directions for the real route and times.</p>';
     return h;
   }
