@@ -1,0 +1,596 @@
+/* Planning engine. Pure functions over (model, research, state). No DOM. */
+(function () {
+  var M = window.NB_MODEL, R = window.NB_RESEARCH;
+  var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var STATUS_LABEL = { pub2027: 'Published 2027', 'official-latest': 'Latest official (other period)', dated: 'Dated estimate', unverified: 'Unverified', judgement: 'Judgement', actual: 'Actual', quoted: 'Quoted', estimate: 'Estimate', unknown: 'Unknown' };
+
+  var P = {}, LEG = {}, SRC = {};
+  R.places.forEach(function (p) { P[p.id] = p; });
+  R.legs.forEach(function (l) { LEG[l.id] = l; });
+  R.sources.forEach(function (s) { SRC[s.id] = s; });
+  var STAGE = {}; M.stages.forEach(function (s) { STAGE[s.id] = s; });
+
+  function d(iso) { var a = iso.split('-'); return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); }
+  function iso(dt) { return dt.toISOString().slice(0, 10); }
+  function add(isoS, n) { var x = d(isoS); x.setUTCDate(x.getUTCDate() + n); return iso(x); }
+  function addMonths(isoS, n) { var x = d(isoS); x.setUTCMonth(x.getUTCMonth() + n); return iso(x); }
+  function wd(isoS) { return d(isoS).getUTCDay(); }
+  function fmt(isoS, long) { var x = d(isoS); return WD[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()] + (long ? ' ' + x.getUTCFullYear() : ''); }
+  function diff(a, b) { return Math.round((d(b) - d(a)) / 864e5); }
+  function yen(n) { return n == null ? 'unknown' : '¥' + Math.round(n).toLocaleString('en-US'); }
+  function sgd(n) { return n == null ? 'unknown' : 'S$' + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
+
+  var SLOTS = [['morning', 'Morning'], ['lunch', 'Lunch'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['any', 'Any time']];
+  function defaultState() {
+    return { v: 1, choice: {}, status: {}, nights: {}, places: {}, custom: [], notes: {}, dayPlan: {}, karuizawa: null,
+      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: {}, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, hotel: {} };
+  }
+
+  function option(stage, id) { for (var i = 0; i < stage.options.length; i++) if (stage.options[i].id === id) return stage.options[i]; return null; }
+  function recOf(stage) { return stage.options.filter(function (o) { return o.rec; })[0]; }
+  /* The option in use: deliberate choice, else the recommended one as a working draft. */
+  function chosen(state, stageId) {
+    var s = STAGE[stageId], c = state.choice[stageId];
+    var o = c && option(s, c);
+    return o ? { opt: o, draft: false } : { opt: recOf(s), draft: true };
+  }
+
+  function buildRoute(state) {
+    var stays = [], conflicts = [], notes = [];
+    M.stages.forEach(function (s) {
+      if (s.id === 's5') return;
+      var o = chosen(state, s.id).opt;
+      o.blocks.forEach(function (b) { stays.push({ block: b[0], base: b[1], nights: b[1], stage: s.id, opt: o.id }); });
+    });
+    var ry = chosen(state, 's5').opt;
+    if (ry.insert) {
+      var at = -1;
+      for (var i = 0; i < stays.length; i++) {
+        if (ry.insert.after === 's4' ? stays[i].stage === 's4' : stays[i].block === ry.insert.after) at = i;
+      }
+      if (at < 0) conflicts.push({ kind: 'ryokan', level: 'problem', text: M.blocks[ry.insert.block].name + ' attaches after ' + (STAGE[ry.insert.after] ? STAGE[ry.insert.after].title : M.blocks[ry.insert.after].name) + ', which is not in your route.' });
+      else stays.splice(at + 1, 0, { block: ry.insert.block, base: 1, nights: 1, stage: 's5', opt: ry.id });
+    }
+    /* night overrides apply to the first stay of each block */
+    var seen = {};
+    stays.forEach(function (st) {
+      if (seen[st.block]) return; seen[st.block] = 1;
+      var dl = state.nights[st.block] || 0;
+      st.nights = Math.max(0, st.base + dl); st.delta = dl;
+    });
+    var dropped = stays.filter(function (s) { return s.nights === 0 && s.base > 0; });
+    dropped.forEach(function (s) { notes.push(M.blocks[s.block].name + ' is at 0 nights, so it is out of the route.'); });
+    stays = stays.filter(function (s) { return s.nights > 0; });
+    var cur = M.trip.start;
+    stays.forEach(function (st) { st.checkIn = cur; cur = add(cur, st.nights); st.checkOut = cur; });
+    var total = stays.reduce(function (a, s) { return a + s.nights; }, 0);
+    var balance = total - M.trip.nights;
+    if (balance !== 0) conflicts.push({ kind: 'nights', level: 'problem', text: (balance > 0 ? 'Over by ' + balance : 'Short by ' + (-balance)) + ' night' + (Math.abs(balance) === 1 ? '' : 's') + '. The route has ' + total + ' of 30 nights.' });
+    var gw = chosen(state, 's2').opt, sado = chosen(state, 's3').opt;
+    if (gw.port !== sado.entry) conflicts.push({ kind: 'port', level: 'problem', text: 'Gateway "' + gw.label + '" reaches ' + portName(gw.port) + ' but the Sado option enters from ' + portName(sado.entry) + '.', fix: { stage: 's2', to: gatewayFor(sado.entry) } });
+    var r = { stays: stays, total: total, balance: balance, conflicts: conflicts, notes: notes, gateway: gw, sado: sado };
+    r.days = buildDays(r, state);
+    r.tokyoFull = r.days.filter(function (x) { return x.type === 'tokyo'; }).length;
+    if (r.tokyoFull < 3) conflicts.push({ kind: 'tokyo', level: 'problem', text: 'Only ' + r.tokyoFull + ' full Tokyo day' + (r.tokyoFull === 1 ? '' : 's') + '. The aim is at least three.' });
+    M.events.forEach(function (ev) {
+      if (ev.date || !r.stays.some(function (st) { return ev.near.indexOf(st.block) >= 0; })) return;
+      if (!r.days.some(function (x) { return x.events.some(function (e) { return e.ev === ev && e.here; }); })) conflicts.push({ kind: 'event', level: 'warn', text: ev.title + ' is missed. No ' + ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][ev.weekday] + (ev.morning ? ' morning' : '') + ' in ' + ev.near.map(name).join(' or ') + '. ' + ev.fix });
+    });
+    r.days.forEach(function (x) { if (x.transfer && x.transfer.missing) conflicts.push({ kind: 'transfer', level: 'warn', text: 'No transfer data for ' + x.transfer.label + ' on ' + fmt(x.date) + '.' }); });
+    r.laundry = laundry(r, state);
+    if (r.laundry.longest > 5) conflicts.push({ kind: 'laundry', level: 'warn', text: 'Longest laundry gap is ' + r.laundry.longest + ' days, even with coin laundry.' });
+    return r;
+  }
+  function portName(p) { return p === 'naoetsu' ? 'Naoetsu (Ogi ferry)' : 'Niigata (Ryotsu ferry)'; }
+  function gatewayFor(entry) { return entry === 'naoetsu' ? 'kzstop' : 'niigatadirect'; }
+  /* 'a|b' in a plan means: use a, or b when a is closed that day */
+  function pickAlt(id, dt) { if (id.indexOf('|') < 0) return id; var xs = id.split('|'); for (var i = 0; i < xs.length; i++) if (P[xs[i]] && !closedOn(P[xs[i]], dt)) return xs[i]; return xs[0]; }
+
+  function closedOn(place, isoS) {
+    var c = place && place.closed; if (!c) return null;
+    var w = wd(isoS), day = d(isoS).getUTCDate();
+    if (c.weekdays && c.weekdays.indexOf(w) >= 0) return c.note || 'Closed ' + WD[w] + 'days';
+    if (c.nth) for (var i = 0; i < c.nth.length; i++) { var n = c.nth[i]; if (n[1] === w && Math.ceil(day / 7) === n[0]) return c.note || 'Closed on this weekday of the month'; }
+    if (c.dates && c.dates.indexOf(isoS) >= 0) return c.note || 'Closed on this date';
+    return null;
+  }
+
+  function transferFor(from, to) {
+    var key = from + '>' + to, t = M.transfers[key];
+    var leg = t && t.leg ? LEG[t.leg] : null;
+    if (!leg) R.legs.forEach(function (l) { if (!leg && l.pair === key) leg = l; });
+    if (!t && !leg) return { key: key, label: name(from) + ' to ' + name(to), missing: true };
+    t = t || {};
+    var min = t.legPlusYen && t.min ? t.min : (leg && leg.totalMin ? leg.totalMin : t.min), yenV = t.firm && leg && leg.fareYen ? leg.fareYen + (t.legPlusYen || 0) : (t.yen != null ? t.yen : leg && leg.fareYen);
+    return { key: key, label: name(from) + ' to ' + name(to), mode: t.mode || (leg && leg.steps[0].mode), min: min, yen: yenV, jr: !!t.jr, leg: leg,
+      status: t.firm ? (t.status || (leg ? leg.status : 'judgement')) : 'judgement', estNote: t.note || '', firm: !!t.firm };
+  }
+  function name(b) { return b === 'narita' ? 'Narita Airport' : (M.blocks[b] ? M.blocks[b].name : b); }
+
+  /* Put day templates on dates. Pinned plans first, then a small search that keeps weekday needs,
+     avoids closed venues and keeps the template order where it can. */
+  function assignTemplates(stay, state, dates) {
+    var plan = M.plans[stay.block] || { days: [] }, tpls = plan.days || [], out = {}, pins = state.dayPlan || {};
+    var used = {};
+    dates.forEach(function (dt) { var t = pins[dt] && findTpl(stay.block, pins[dt]); if (t) { out[dt] = t; used[t.id] = 1; } });
+    var free = dates.filter(function (dt) { return !out[dt]; }), rest = tpls.filter(function (t) { return !used[t.id]; });
+    function score(t, dt, k) {
+      var w = wd(dt);
+      if (t.needs && t.needs.indexOf(w) < 0) return null;
+      var sc = 100 - k * 3;
+      if (t.avoid && t.avoid.indexOf(w) >= 0) sc -= 40;
+      (t.places || []).forEach(function (id) { if (P[id] && closedOn(P[id], dt)) sc -= 25; });
+      return sc;
+    }
+    var best = { sc: -1, pick: [] };
+    (function go(i, taken, sc, pick) {
+      if (i === free.length) { if (sc > best.sc) best = { sc: sc, pick: pick.slice() }; return; }
+      for (var k = 0; k < rest.length; k++) {
+        if (taken[k]) continue;
+        var v = score(rest[k], free[i], k); if (v == null) continue;
+        var order = pick.length && pick[pick.length - 1] > k ? 2 : 0;
+        taken[k] = 1; pick.push(k); go(i + 1, taken, sc + v - order, pick); pick.pop(); taken[k] = 0;
+      }
+      pick.push(-1); go(i + 1, taken, sc, pick); pick.pop();
+    })(0, {}, 0, []);
+    best.pick.forEach(function (k, i) { if (k >= 0) { out[free[i]] = rest[k]; used[rest[k].id] = 1; } });
+    var unplaced = tpls.filter(function (t) { return !used[t.id]; }).map(function (t) { return { t: t, why: t.needs ? 'needs ' + t.needs.map(function (w) { return WD[w]; }).join(' or ') : 'no free day' }; });
+    return { map: out, unplaced: unplaced };
+  }
+  function findTpl(block, id) { var pl = M.plans[block]; if (!pl) return null; for (var i = 0; i < pl.days.length; i++) if (pl.days[i].id === id) return pl.days[i]; return null; }
+  function altsFor(block, id) {
+    var pl = M.plans[block]; if (!pl || !pl.alts) return null;
+    for (var k in pl.alts) { var group = [k].concat(pl.alts[k]); if (group.indexOf(id) >= 0) return group; }
+    return null;
+  }
+
+  function buildDays(r, state) {
+    var days = [], end = M.trip.end;
+    var byDate = {};
+    r.stays.forEach(function (st, i) {
+      var full = [];
+      for (var k = 1; k < st.nights; k++) { var dt = add(st.checkIn, k); if (dt < end) full.push(dt); }
+      var kz = state.karuizawa && st.block === 'tokyo' && full.indexOf(state.karuizawa) >= 0 ? state.karuizawa : null;
+      var a = assignTemplates(st, state, full.filter(function (x) { return x !== kz; }));
+      st.unplaced = a.unplaced;
+      st.full = full;
+      byDate[st.checkIn] = byDate[st.checkIn] || {}; byDate[st.checkIn].arrive = st; byDate[st.checkIn].prev = r.stays[i - 1];
+      full.forEach(function (dt) { byDate[dt] = { stay: st, tpl: a.map[dt] || null, karuizawa: dt === kz }; });
+    });
+    for (var i = 0; i <= M.trip.nights; i++) {
+      var dt = add(M.trip.start, i), x = byDate[dt] || {}, day = { date: dt, i: i, wd: wd(dt), places: [], closures: [], events: [], leave: [] };
+      day.night = null;
+      r.stays.forEach(function (st) { if (st.checkIn <= dt && dt < st.checkOut) day.night = st; });
+      if (i === M.trip.nights) {
+        var last = r.stays[r.stays.length - 1];
+        day.type = 'flight'; day.title = 'Flight day';
+        day.transfer = transferFor(last ? last.block : 'tokyo', 'narita'.replace('narita', 'narita'));
+        day.transfer = transferFor('tokyo', 'narita');
+        if (last && last.block !== 'tokyo') r.conflicts.push({ kind: 'end', level: 'problem', text: 'The last night is not in Tokyo, so the airport morning is not low risk.' });
+        day.plan = { title: 'Low-risk morning, then Narita', note: M.trip.airport, places: ['narita-t1'] };
+        if (last && last.checkOut !== end) r.conflicts.push({ kind: 'end', level: 'problem', text: 'The last stay checks out on ' + fmt(last.checkOut) + ', not on the flight day.' });
+      } else if (x.arrive) {
+        var st = x.arrive, pl = M.plans[st.block] || {};
+        day.type = i === 0 ? 'arrival' : 'transfer';
+        day.title = i === 0 ? 'Arrival day' : 'Transfer day';
+        day.transfer = transferFor(i === 0 ? 'narita' : x.prev.block, st.block);
+        day.plan = (pl.arriveFrom && pl.arriveFrom[i === 0 ? 'narita' : x.prev.block]) || pl.arrive || { title: 'Arrive in ' + name(st.block), places: [] };
+        var gwo = chosen(state, 's2').opt, so = gwo.stopover && st.block === 'takada' && M.stopovers ? M.stopovers[gwo.stopover] : null;
+        if (so) { day.stopover = so; day.plan = Object.assign({}, day.plan, { title: so.title + ', then Takada gangi and Sekaikan', places: so.places.concat(day.plan.places || []), pace: 'full', walk: 'about 8 km' }); }
+        if (x.prev && M.plans[x.prev.block] && M.plans[x.prev.block].leave) day.leave = M.plans[x.prev.block].leave.map(function (l) { return Object.assign({ from: x.prev.block }, l); });
+      } else if (x.stay) {
+        day.type = x.stay.block === 'tokyo' ? (x.karuizawa ? 'karuizawa' : 'tokyo') : 'full';
+        day.title = x.karuizawa ? 'Karuizawa day trip, based in Tokyo' : x.stay.block === 'tokyo' ? 'Full Tokyo day' : 'Full day';
+        day.plan = x.karuizawa ? { id: 'karuizawa', title: 'Karuizawa day trip (not a Tokyo city day)', places: ['karuizawa'], leg: 'day-tokyo-karuizawa', pace: 'full' } : (x.tpl || { title: 'Free day in ' + name(x.stay.block), places: [], free: true, pace: 'gentle' });
+        day.stay = x.stay;
+      } else {
+        day.type = 'gap'; day.title = 'No bed planned'; day.plan = { title: 'No stay covers this night. Add a night in the night editor.', places: [] };
+      }
+      if ((day.plan.places || []).some(function (id) { return id.indexOf('|') >= 0; })) day.plan = Object.assign({}, day.plan, { places: day.plan.places.map(function (id) { return pickAlt(id, dt); }) });
+      day.leave = day.leave.map(function (l) { return l.places ? Object.assign({}, l, { places: l.places.map(function (id) { return pickAlt(id, dt); }) }) : l; });
+      var ids = (day.plan.places || []).slice();
+      day.leave.forEach(function (l) { (l.places || []).forEach(function (p) { if (ids.indexOf(p) < 0) ids.push(p); }); });
+      Object.keys(state.places).forEach(function (id) { var s = state.places[id], pp = P[id]; if (!pp || s.date !== dt || s.st === 'no' || ids.indexOf(id) >= 0) return; var bl = [pp.block].concat(pp.alsoBlocks || []); if (r.stays.some(function (st) { return bl.indexOf(st.block) >= 0 && dt >= st.checkIn && dt <= st.checkOut; })) ids.push(id); });
+      /* Bases this day touches, and a key so an edit made for one route is not applied to another */
+      var bset = [];
+      day.leave.forEach(function (l) { if (bset.indexOf(l.from) < 0) bset.push(l.from); });
+      [x.arrive && x.prev ? x.prev.block : null, day.night ? day.night.block : null, day.stay ? day.stay.block : null, day.type === 'flight' ? 'tokyo' : null].forEach(function (b) { if (b && bset.indexOf(b) < 0) bset.push(b); });
+      day.blocks = bset;
+      day.ctx = day.type + ':' + bset.join(',');
+      day.custom = state.custom.filter(function (c) { return c.date === dt; });
+      var ed = (state.dayEdit || {})[dt];
+      if (ed && ed.ctx !== day.ctx) { day.editStale = ed; ed = null; }
+      if (ed) {
+        var items = ed.items.filter(function (it) { return P[it.id] || day.custom.some(function (c) { return c.id === it.id; }); }).map(function (it) { return Object.assign({}, it); });
+        ids.forEach(function (id) { var s = state.places[id]; if (P[id] && s && s.date === dt && !items.some(function (it) { return it.id === id; })) items.push({ id: id, slot: 'any' }); });
+        day.custom.forEach(function (c) { if (!items.some(function (it) { return it.id === c.id; })) items.push({ id: c.id, slot: 'any' }); });
+        day.items = items; day.edited = true;
+        ids = items.filter(function (it) { return P[it.id]; }).map(function (it) { return it.id; });
+      }
+      day.places = ids.filter(function (id) { return P[id]; });
+      day.places.forEach(function (id) { var c = closedOn(P[id], dt); if (c) day.closures.push({ id: id, text: P[id].name + ': ' + c }); });
+      var prevNight = null, pdt = add(dt, -1);
+      r.stays.forEach(function (st) { if (st.checkIn <= pdt && pdt < st.checkOut) prevNight = st; });
+      M.events.forEach(function (ev) {
+        var nb = ev.morning ? prevNight : day.night;
+        var hit = ev.date ? (dt >= ev.date && dt <= (ev.dateEnd || ev.date)) : (ev.weekday === day.wd && nb && ev.near.indexOf(nb.block) >= 0);
+        if (!hit) return;
+        var base = nb ? nb.block : 'tokyo';
+        day.events.push({ ev: ev, here: ev.near.indexOf(base) >= 0, base: base });
+      });
+      day.cal = [];
+      (M.calendar || []).forEach(function (c) {
+        if (c.panelOnly) return;
+        var hit = c.weekday != null ? day.wd === c.weekday : (dt >= c.from && dt <= c.to);
+        if (!hit) return;
+        var first = c.weekday == null && dt === (c.from > M.trip.start ? c.from : M.trip.start);
+        var at = c.fullAt && day.night && day.night.block === c.fullAt && day.night.checkIn === dt;
+        day.cal.push({ c: c, full: first || at || !c.short || (c.fullOn || []).indexOf(dt) >= 0 });
+      });
+      day.legs = [];
+      if (day.plan.leg && LEG[day.plan.leg]) day.legs.push(LEG[day.plan.leg]);
+      days.push(day);
+    }
+    return days;
+  }
+
+  /* C7 part 2 (5 Dec 2026): Benny's hotel pick per base (state.hotel[block] = place id) replaces the draft stay
+     everywhere the stay is read: laundry rule, budget, bookings, export and day cards. */
+  var WASH = { 'in-room washer-dryer': 'inroom', 'in-room washer': 'inroom', 'coin laundry': 'coin', 'free shared washer': 'coin', 'none': 'none' };
+  function hotelOk(block, id) {
+    var p = typeof id === 'string' && P[id];
+    return !!(p && p.hotel && !p.hotel.notForTrip && M.blocks[block] && (p.block === block || (p.alsoBlocks || []).indexOf(block) >= 0));
+  }
+  function hotelsFor(block) {
+    return Object.keys(P).map(function (id) { return P[id]; })
+      .filter(function (p) { return hotelOk(block, p.id); })
+      .sort(function (a, b) { return rank(a) - rank(b) || (a.name < b.name ? -1 : 1); });
+    function rank(p) { return WASH[p.hotel.washer] === 'inroom' ? 0 : p.hotel.laundryService === 'yes' ? 1 : 2; }
+  }
+  function stayOf(block, state) {
+    var base = M.blocks[block].stay, id = state && state.hotel && state.hotel[block], p = hotelOk(block, id) ? P[id] : null;
+    if (!p || !p.hotel) {
+      var bp = base.place && P[base.place];
+      return bp && bp.hotel && bp.hotel.laundryService === 'yes' && !base.service ? Object.assign({}, base, { service: true, serviceNote: bp.hotel.laundryServiceNote || '' }) : base;
+    }
+    var h = p.hotel, own = h.rateYen != null;
+    return { place: p.id, name: p.name, room: h.room || '', toilet: h.toilet, washer: WASH[h.washer] || 'unknown',
+      washNote: (h.washer === 'in-room washer' ? 'Washer in the room, no dryer in the room. ' : h.washer === 'free shared washer' ? 'Free shared washer. ' : '') + (h.drying ? 'Drying: ' + h.drying : ''),
+      rateYen: own ? h.rateYen : base.rateYen, rateStatus: own ? (p.status || 'dated') : (base.rateYen != null ? 'judgement' : null),
+      rateNote: own ? (h.rateNote || '') : 'Planning figure from the draft stay, not this hotel. ' + (h.rateNote || 'No checked rate for this hotel yet.'),
+      rateDraft: !own && base.rateYen != null, service: h.laundryService === 'yes', serviceNote: h.laundryServiceNote || '', chosen: true, booking: h.booking || null };
+  }
+  function washShort(w, svc) { return (svc === 'yes' ? (w === 'in-room washer-dryer' || w === 'in-room washer' ? '' : 'laundry service, ') : '') + ({ 'in-room washer-dryer': 'washer-dryer in room', 'in-room washer': 'washer in room, no dryer', 'coin laundry': 'coin laundry', 'free shared washer': 'shared washer', 'none': 'no laundry' }[w] || 'laundry not checked'); }
+
+  function laundry(r, state) {
+    var nights = [];
+    for (var i = 0; i < M.trip.nights; i++) {
+      var dt = add(M.trip.start, i), st = null;
+      r.stays.forEach(function (s) { if (s.checkIn <= dt && dt < s.checkOut) st = s; });
+      var stay = st && stayOf(st.block, state), f = stay ? stay.washer : 'none';
+      if (stay && stay.service && f !== 'inroom' && add(dt, 1) < st.checkOut) f = 'service';   /* hand in next morning, back that evening */
+      nights.push({ i: i, date: dt, block: st && st.block, f: f, note: stay ? (f === 'service' ? stay.serviceNote || '' : stay.washNote || '') : '' });
+    }
+    /* Benny's rule (4 Dec 2026, changed 5 Dec 2026): a washer in the room at least every 5 days, unless that costs
+       "a hefty amount of money" more. Then hotel coin laundry is fine. A wash at least every 5 days either way. */
+    function facility(n) { return n.f === 'inroom' || n.f === 'service' || n.f === 'coin'; }
+    function nextUsable(i) { for (var j = i + 1; j < nights.length; j++) if (facility(nights[j]) && state.wash[nights[j].date] !== false) return j; return M.trip.nights; }
+    var last = 0, washes = [];
+    nights.forEach(function (n, i) {
+      var manual = state.wash[n.date], gap = i - last, wash = false;
+      if (manual === true) wash = true;
+      else if (manual === false) wash = false;
+      else if (n.f === 'inroom' || n.f === 'service') wash = gap >= 3 || (gap >= 1 && nextUsable(i) - last > 5);
+      /* coin: only on the last night that keeps the gap at 5 days or less */
+      else if (n.f === 'coin') wash = gap >= 1 && nextUsable(i) - last > 5;
+      n.wash = wash; n.manual = manual != null;
+      n.lastResort = wash && !n.manual && n.f === 'coin';   /* chosen by the fallback rule, not by Benny */
+      n.ownPlan = wash && n.manual && !facility(n);          /* Benny's own wash on a night with no known laundry */
+      if (wash) { washes.push(n); last = i; }
+    });
+    function gapsOf(idx) {
+      var out = [], prev = 0;
+      idx.forEach(function (i) { out.push({ from: add(M.trip.start, prev), to: nights[i].date, days: i - prev, a: prev, b: i }); prev = i; });
+      out.push({ from: add(M.trip.start, prev), to: M.trip.end, days: M.trip.nights - prev, a: prev, b: M.trip.nights });
+      return out;
+    }
+    var gaps = gapsOf(washes.map(function (w) { return w.i; }));
+    var longest = Math.max.apply(null, gaps.map(function (g) { return g.days; }));
+    /* in-room gaps count nights in rooms with a washer, planned wash or not */
+    var inroomGaps = gapsOf(nights.filter(function (n) { return n.f === 'inroom' || n.f === 'service'; }).map(function (n) { return n.i; }));
+    var longestInroom = Math.max.apply(null, inroomGaps.map(function (g) { return g.days; }));
+    gaps.forEach(function (g) {
+      if (g.days <= 5) return;
+      /* only nights with laundry that are not set to skip */
+      var opts = nights.filter(function (n) { return n.i > g.a && n.i < g.b && facility(n) && state.wash[n.date] !== false; });
+      var need = Math.ceil(g.days / 5) - 1;
+      var pick = opts.filter(function (n) { return n.i <= g.a + 5; }).pop() || opts[0];
+      g.fix = pick ? (need > 1 ? 'Plan at least ' + need + ' washes in this stretch. ' : '') + 'Wash on ' + fmt(pick.date) + ' (' + name(pick.block) + ', ' + facLabel(pick.f) + ').' :
+        'No usable laundry in this stretch (or every laundry night is set to skip). Choose a hotel with laundry or find a town coin laundry near the hotel.';
+    });
+    return { nights: nights, washes: washes, gaps: gaps, longest: longest, inroomGaps: inroomGaps, longestInroom: longestInroom,
+      coinCount: washes.filter(function (w) { return w.f === 'coin'; }).length };
+  }
+  function facLabel(f) { return { inroom: 'in-room washer', service: 'hotel laundry service', coin: 'shared coin laundry', none: 'no laundry', unknown: 'laundry not checked' }[f] || f; }
+
+  function budget(r, state) {
+    var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, lines = [];
+    function line(id, label, yenV, status, note, group) {
+      var a = act[id];
+      if (a != null && a !== '') lines.push({ id: id, label: label, yen: Math.round(+a), status: 'actual', note: 'You entered this. Planning figure was ' + yen(yenV) + '.', group: group });
+      else lines.push({ id: id, label: label, yen: yenV, status: yenV == null ? 'unknown' : status, note: note, group: group });
+    }
+    r.stays.forEach(function (st) {
+      var s = stayOf(st.block, state), rate = s.rateYen;
+      line('room:' + st.block, 'Room: ' + s.name + ', ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), rate == null ? null : rate * st.nights, (s.rateStatus === 'official-latest' || s.rateStatus === 'pub2027') ? 'quoted' : 'estimate', s.rateNote || '', 'Rooms');
+    });
+    var rail = 0, railQ = true, kz = 0;
+    var nT = 0, nE = 0;
+    r.days.forEach(function (x) { if (x.transfer) { nT++; if (!x.transfer.missing) rail += x.transfer.yen || 0; if (x.transfer.missing || !x.transfer.firm) { railQ = false; nE++; } } });
+    line('transfers', 'Trains, ferries and coaches between bases', rail, railQ ? 'quoted' : 'estimate', 'Sado ferries from the 2027 timetable and fare table. Most other fares from Yahoo! Transit (December 2026 fares). ' + (nE === 1 ? '1 of ' + nT + ' trips is still a planning estimate.' : nE ? nE + ' of ' + nT + ' trips are still planning estimates.' : 'No trip is a planning estimate.'), 'Travel');
+    var outing = 0; r.days.forEach(function (x) { x.legs.forEach(function (l) { if (l.fareYen) outing += l.fareYen; }); if (x.type === 'karuizawa') kz = 1; });
+    var stopY = 0, stopN = ''; r.days.forEach(function (x) { if (x.stopover) { stopY += x.stopover.extraYen + x.stopover.lockerYen; stopN = x.stopover.costNote || stopN; } });
+    if (stopY) line('stopover', 'Karuizawa stop: split express ticket and locker', stopY, 'estimate', stopN || 'Planning estimate. Price the split ticket on Eki-net.', 'Travel');
+    line('outings', 'Day outing fares with a known fare', outing, 'estimate', 'Only outings whose research leg has a fare. Others are in local transport.', 'Travel');
+    line('local', 'Local buses, metro and monorail', B.localPerDay * 31, 'estimate', yen(B.localPerDay) + ' a day.', 'Travel');
+    line('taxi', 'Taxis and contingency rides', B.taxiYen, 'estimate', 'No plan relies on a taxi. This is a reserve.', 'Travel');
+    var hb = r.stays.filter(function (s) { return stayOf(s.block, state).halfBoard; }).reduce(function (a, s) { return a + s.nights; }, 0);
+    line('meals', 'Meals, cafés and snacks', B.mealsPerDay * 31 - B.dinnerYen * hb, 'estimate', yen(B.mealsPerDay) + ' a day' + (hb ? ', minus ' + yen(B.dinnerYen) + ' dinner on ' + hb + ' half-board night' + (hb > 1 ? 's' : '') + ' so it is not counted twice' : '') + '.', 'Daily');
+    var fees = 0, seenP = {};
+    r.days.forEach(function (x) { x.places.forEach(function (id) { if (!seenP[id] && P[id].feeYen) { fees += P[id].feeYen; seenP[id] = 1; } }); });
+    line('fees', 'Admissions, boats, railbike and baths', fees, 'estimate', 'Sum of fees for places on your day plans and picks.', 'Daily');
+    line('luggage', 'Luggage forwarding and lockers', B.luggageYen, 'estimate', 'Yamato to Niigata plus station lockers.', 'Daily');
+    line('data', 'Mobile data (eSIM)', B.dataYen, 'estimate', '', 'Daily');
+    line('laundry', 'Coin laundry', r.laundry.coinCount * B.washYen, 'estimate', r.laundry.coinCount + ' coin wash' + (r.laundry.coinCount === 1 ? '' : 'es') + ' at about ' + yen(B.washYen) + '.', 'Daily');
+    var svc = r.laundry.washes.filter(function (w) { return w.f === 'service'; }).length;
+    if (svc) line('laundry-service', 'Hotel laundry service', null, 'unknown', svc + ' wash' + (svc === 1 ? '' : 'es') + ' by the hotel. No hotel page lists a price, so type what you pay.', 'Daily');
+    line('contingency', 'Disruption contingency', B.contingencyYen, 'estimate', 'Ferry cancellation, a missed bus, an extra night.', 'Reserve');
+    var groundYen = 0, unknown = [];
+    lines.forEach(function (l) { if (l.yen == null) unknown.push(l.label); else groundYen += l.yen; });
+    var ins = act.insurance != null && act.insurance !== '' ? +act.insurance : B.insuranceSgd;
+    var flight = state.budget.flightSgd;
+    function total(rate) { return groundYen / rate + ins; }
+    var cuts = [
+      { label: 'Lean meal days (¥4,500 instead of ¥5,000)', yen: (B.mealsPerDay - B.mealsLean) * 31 },
+      { label: 'Eki-net ticketless and Tokudane discounts on Inaho and Tsugaru (compendium figure)', yen: 7000 },
+      { label: 'Toyoko Inn member rate where you stay at a Toyoko (about 5 percent, check terms)', yen: Math.round(r.stays.filter(function (s) { return /Toyoko/.test(stayOf(s.block, state).name); }).reduce(function (a, s) { return a + (stayOf(s.block, state).rateYen || 0) * s.nights * 0.05; }, 0)) }
+    ];
+    var tk = r.stays.filter(function (s) { return s.block === 'tokyo'; })[0];
+    if (tk) cuts.push({ label: 'Tokyo hotel without a washer (about ¥15,000), using coin laundry', yen: 3000 * tk.nights });
+    if (kz) cuts.push({ label: 'Skip Karuizawa', yen: 11860 });
+    cuts = cuts.filter(function (c) { return c.yen > 0; });
+    var cutYen = cuts.reduce(function (a, c) { return a + c.yen; }, 0);
+    return { lines: lines, fx: fx, groundYen: groundYen, groundSgd: total(fx), insurance: ins, flight: flight,
+      allIn: flight == null ? null : total(fx) + flight, low: total(B.fxLow) + (flight || 0), high: total(B.fxHigh) + (flight || 0),
+      unknown: unknown, cuts: cuts, lowerYen: groundYen - cutYen, lowerSgd: (groundYen - cutYen) / fx + ins + (flight || 0), pass: passCheck(r) };
+  }
+
+  /* C9 (5 Dec 2026): the budget split by day. Same planning figures as budget(). A room figure you typed is
+     spread over its nights. Trip-wide items (taxi reserve, luggage, data, contingency, insurance, flights) stay apart,
+     and category figures you typed for other lines are not split by day, so the gap is shown, never hidden. */
+  function budgetByDay(r, state) {
+    var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, seenP = {}, rows = [], run = 0, sum = 0, cov = {};
+    var coin = {}; r.laundry.washes.forEach(function (w) { if (w.f === 'coin') coin[w.date] = 1; });
+    function a(id, v) { return act[id] != null && act[id] !== '' ? +act[id] : v; }
+    r.days.forEach(function (x) {
+      var nt = x.night, s = nt && stayOf(nt.block, state), p = { room: 0, travel: 0, food: 0, fees: 0 }, unknown = [], mine = false;
+      if (nt) {
+        var ra = act['room:' + nt.block];
+        if (ra != null && ra !== '') {
+          var all = Math.round(+ra), each = Math.floor(all / nt.nights), k = 0;
+          while (add(nt.checkIn, k) < x.date) k++;
+          p.room = each + (k < all - each * nt.nights ? 1 : 0); mine = true;
+        }
+        else if (s.rateYen == null) unknown.push('room rate');
+        else p.room = s.rateYen;
+      }
+      if (x.transfer && !x.transfer.missing) p.travel += x.transfer.yen || 0;
+      else if (x.transfer) unknown.push('transfer fare');
+      x.legs.forEach(function (l) { if (l.fareYen) p.travel += l.fareYen; });
+      if (x.stopover) p.travel += x.stopover.extraYen + x.stopover.lockerYen;
+      p.travel += B.localPerDay;
+      p.food = B.mealsPerDay - (nt && s.halfBoard ? B.dinnerYen : 0);
+      x.places.forEach(function (id) { if (!seenP[id] && P[id] && P[id].feeYen) { p.fees += P[id].feeYen; seenP[id] = 1; } });
+      if (coin[x.date]) p.fees += B.washYen;
+      if (nt) cov['room:' + nt.block] = (cov['room:' + nt.block] || 0) + p.room;
+      var tot = p.room + p.travel + p.food + p.fees;
+      sum += tot; run += tot;
+      rows.push({ date: x.date, block: nt ? nt.block : (x.stay ? x.stay.block : null), title: x.title, stay: s ? s.name : null, parts: p, yen: tot,
+        roomQuoted: !!(s && !s.rateDraft && (s.rateStatus === 'official-latest' || s.rateStatus === 'pub2027')), runSgd: run / fx, unknown: unknown, mine: mine, coin: !!coin[x.date] });
+    });
+    var wide = a('taxi', B.taxiYen) + a('luggage', B.luggageYen) + a('data', B.dataYen) + a('contingency', B.contingencyYen);
+    var full = budget(r, state), roomGap = 0, WIDE = ['taxi', 'luggage', 'data', 'contingency'];
+    full.lines.forEach(function (l) { if (/^room:/.test(l.id) && l.yen != null) roomGap += l.yen - (cov[l.id] || 0); });
+    var other = full.groundYen - sum - wide - roomGap;
+    var typed = full.lines.some(function (l) { return l.status === 'actual' && !/^room:/.test(l.id) && WIDE.indexOf(l.id) < 0; });
+    var top = rows.slice().sort(function (x, y) { return y.yen - x.yen; }).slice(0, 3).map(function (x) { return x.date; });
+    return { rows: rows, daysYen: sum, wideYen: wide, roomGapYen: roomGap, otherYen: other, otherTyped: typed, groundYen: full.groundYen, fx: fx, top: top,
+      maxYen: Math.max.apply(null, rows.map(function (x) { return x.yen; }).concat([1])) };
+  }
+
+  function passCheck(r) {
+    var per = r.days.map(function (x) { return x.transfer && x.transfer.jr && x.transfer.yen ? x.transfer.yen : 0; });
+    function best(n) { var m = 0, at = 0; for (var i = 0; i + n <= per.length; i++) { var s = 0; for (var k = i; k < i + n; k++) s += per[k]; if (s > m) { m = s; at = i; } } return { yen: m, from: add(M.trip.start, at), to: add(M.trip.start, at + n - 1) }; }
+    var b5 = best(5), b10 = best(10);
+    return { five: b5, ten: b10, verdict: b5.yen < M.budget.pass5 && b10.yen < M.budget.pass10 ? 'Point-to-point tickets look cheaper than either JR East pass on this route.' : 'A JR East pass may pay for itself. Check the window shown.' };
+  }
+
+  function bookings(r, state) {
+    var out = [];
+    r.stays.forEach(function (st) { var s = stayOf(st.block, state); out.push({ id: 'stay:' + st.block, kind: 'Room', title: s.name, when: fmt(st.checkIn) + ' for ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), note: (s.room ? s.room + '. ' : '') + (s.rateNote || ''), status: s.rateStatus }); });
+    var ferry = r.days.filter(function (x) { return x.transfer && x.transfer.key === 'takada>ogi'; })[0];
+    if (ferry) { var open = addMonths(ferry.date, -2); out.push({ id: 'ferry:ogi', kind: 'Ferry', title: 'Kogane Maru Naoetsu 14:00 to Ogi', when: 'Opens 00:00 JST ' + fmt(open, true) + ' (two months ahead)', date: open, note: 'Online, closes 30 min before sailing. Apr to Jun 2027 fare not yet published.', status: 'pub2027' }); }
+    var bir = r.days.filter(function (x) { return x.plan && x.plan.id === 'tokyo-biryani'; })[0];
+    if (bir) {
+      var rel = add(bir.date, -7), alarm = add(bir.date, -8);
+      out.push({ id: 'biryani', kind: 'Restaurant', title: 'Biryani Osawa dine-in, ' + fmt(bir.date) + ' dinner, party of 1', when: 'Opens ' + fmt(rel) + ' 00:00 JST, which is ' + fmt(alarm) + ' 23:00 SGT. Be ready ' + fmt(alarm) + ' 23:55 JST (22:55 SGT).', date: alarm, note: 'TableCheck dine-in page. 50 percent fee from 48 h, 100 percent from 24 h. Backup: the next Tue to Fri dinner or Wed, Fri, Sat lunch.', status: 'official-latest', url: 'https://www.tablecheck.com/en/shops/biriyani-osawa/reserve' });
+      var nxt = r.days.filter(function (x) { return x.type === 'tokyo' && x.date > bir.date && [2, 3, 4, 5].indexOf(x.wd) >= 0; })[0];
+      if (nxt) out.push({ id: 'biryani2', kind: 'Restaurant', title: 'Biryani Osawa backup, ' + fmt(nxt.date), when: 'Opens ' + fmt(add(nxt.date, -7)) + ' 00:00 JST (' + fmt(add(nxt.date, -8)) + ' 23:00 SGT)', date: add(nxt.date, -8), note: 'Only if the first try fails.', status: 'official-latest' });
+    }
+    var kos = r.days.filter(function (x) { return x.plan && x.plan.id === 'odate-kosaka'; })[0];
+    if (kos) { var m1 = kos.date.slice(0, 8) + '01'; out.push({ id: 'railbike', kind: 'Activity', title: 'Odate-Kosaka railbike, ' + fmt(kos.date), when: 'Web booking opened 00:00 on the 1st of the month before in 2026, so about ' + fmt(addMonths(m1, -1), true), date: addMonths(m1, -1), note: 'Solo riders accepted. Ask for e-assist car 10.', status: 'official-latest' }); }
+    if (r.stays.some(function (s) { return s.block === 'ito'; })) out.push({ id: 'hatoya', kind: 'Room', title: 'Hatoya Hotel solo half-board plan', when: 'When the June 2027 calendar opens on the official site', note: 'Solo dates showed only Fri, Sat and Sun in early 2027. Not Sun Hatoya.', status: 'official-latest', url: 'https://www.hatoyahotel.com/access/' });
+    if (r.stays.some(function (s) { return s.block === 'tsurunoyu'; })) out.push({ id: 'tsurunoyu', kind: 'Room', title: 'Tsurunoyu solo room and pickup', when: 'Book early. Arrange the Arupa Komakusa pickup if needed.', note: 'Shared toilet in the confirmed solo room.', status: 'official-latest', url: 'https://www.tsurunoyu.com/english.html' });
+    var sadoIn = r.stays.filter(function (s) { return s.stage === 's3'; })[0];
+    if (sadoIn) { var before = r.stays[r.stays.indexOf(sadoIn) - 1], after = r.stays.filter(function (s) { return s.stage === 's4'; })[0]; if (before && after) out.push({ id: 'yamato', kind: 'Luggage', title: 'Forward the main case to ' + name(after.block) + ' (arrives ' + fmt(after.checkIn) + ')', when: 'Send from ' + name(before.block) + ' on ' + fmt(before.checkIn) + ', or earlier from Soga after wash 1', note: 'Port-to-hotel service ended in 2026. Ask the receiving hotel and Yamato about lead time.', status: 'unverified' }); }
+    if (r.days.some(function (x) { return x.plan && x.plan.id === 'tokyo-gcans'; })) out.push({ id: 'gcans', kind: 'Activity', title: 'G-Cans tour', when: 'Check the booking rules', note: 'Access without a car is in the research leg.', status: 'dated' });
+    var nz = r.days.filter(function (x) { return x.plan && x.plan.id === 'tokyo-nissan-zama'; })[0];
+    if (nz) { var m5 = addMonths(nz.date.slice(0, 8) + '05', -1); out.push({ id: 'nissan-heritage', kind: 'Activity', title: 'Nissan Heritage Collection tour, ' + fmt(nz.date), when: 'The calendar for the next month opens at noon JST on the 5th, so ' + fmt(m5, true), date: m5, note: 'Booking only. Then book Isuzu Plaza for the afternoon at least two business days ahead.', status: 'official-latest' }); }
+    var yc = r.days.filter(function (x) { return x.plan && x.plan.id === 'yaizu-cars'; })[0];
+    if (yc) out.push({ id: 'suzuki-plaza', kind: 'Activity', title: 'Suzuki Plaza visit, ' + fmt(yc.date), when: 'When its booking calendar for that month opens (January 2027 opened on 29 Oct 2026)', note: 'Booking only, free. Yamaha Communication Plaza needs no booking.', status: 'official-latest' });
+    out.push({ id: 'ekinet', kind: 'Rail', title: 'Reserved seats on long trains', when: 'About one month ahead at 10:00 JST on Eki-net (check)', note: 'Compare ticketless discounts before buying.', status: 'unverified' });
+    out.forEach(function (b) { var s = state.bookings[b.id] || {}; b.done = !!s.done; b.price = s.price; b.memo = s.memo || ''; });
+    return out;
+  }
+
+  function mapsUrl(p) {
+    if (p.mapsKind === 'coords') return 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.mapsQuery || (p.ja + ' ' + (p.address || '')));
+  }
+  function km(a, b, c, e) { var r = Math.PI / 180, x = (e - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return 6371 * Math.hypot(x, y); }
+
+  /* Where a place stands relative to the active route */
+  function placeState(id, r, state) {
+    var p = P[id] || state.custom.filter(function (c) { return c.id === id; })[0]; if (!p) return {};
+    var s = state.places[id] || {}, blocks = [p.block].concat(p.alsoBlocks || []);
+    var inRoute = r.stays.some(function (st) { return blocks.indexOf(st.block) >= 0; });
+    var sched = r.days.filter(function (x) { return x.places.indexOf(id) >= 0; }).map(function (x) { return x.date; });
+    var dateOk = !s.date || r.stays.some(function (st) { return blocks.indexOf(st.block) >= 0 && s.date >= st.checkIn && s.date <= st.checkOut; });
+    return { st: s.st || null, date: s.date || null, inRoute: inRoute, scheduled: sched, dateOk: dateOk };
+  }
+  function datesFor(block, r) {
+    var out = [];
+    r.stays.forEach(function (st) { if (st.block === block || (block && block.indexOf && false)) for (var k = 0; k <= st.nights; k++) out.push(add(st.checkIn, k)); });
+    return out;
+  }
+
+  /* Preview what changes if a stage choice changes */
+  function preview(state, stageId, optId, extra) {
+    var before = buildRoute(state), next = JSON.parse(JSON.stringify(state));
+    next.choice[stageId] = optId;
+    (extra || []).forEach(function (fn) { fn(next); });
+    var after = buildRoute(next);
+    var bmap = {}; before.stays.forEach(function (s) { bmap[s.block] = s; });
+    var amap = {}; after.stays.forEach(function (s) { amap[s.block] = s; });
+    var added = after.stays.filter(function (s) { return !bmap[s.block]; }), removed = before.stays.filter(function (s) { return !amap[s.block]; });
+    var moved = after.stays.filter(function (s) { var b = bmap[s.block]; return b && (b.checkIn !== s.checkIn || b.nights !== s.nights); }).map(function (s) { return { s: s, b: bmap[s.block] }; });
+    var tb = {}; before.days.forEach(function (x) { if (x.transfer) tb[x.transfer.key] = 1; });
+    var ta = {}; after.days.forEach(function (x) { if (x.transfer) ta[x.transfer.key] = 1; });
+    var lostT = Object.keys(tb).filter(function (k) { return !ta[k]; }), newT = Object.keys(ta).filter(function (k) { return !tb[k]; });
+    var fallout = Object.keys(next.places).filter(function (id) { var s = next.places[id]; if (s.st === 'no') return false; var a = placeState(id, after, next), b = placeState(id, before, state); return (b.inRoute && !a.inRoute) || (s.date && b.dateOk && !a.dateOk); });
+    return { before: before, after: after, added: added, removed: removed, moved: moved, lostT: lostT, newT: newT, fallout: fallout, next: next };
+  }
+
+  function exportMd(r, state, opts) {
+    var priv = opts && opts.includePrivate, L = [], B = budget(r, state), bk = bookings(r, state);
+    function line(s) { L.push(s == null ? '' : s); }
+    var final = r.conflicts.filter(function (c) { return c.level === 'problem'; }).length === 0 && bk.every(function (b) { return b.done; });
+    line('# Northbound Japan 2027 route plan (Claude build export)');
+    line('');
+    line('Exported ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC from https://btcg1.github.io/strath-guide/japan/');
+    line('');
+    line('**Status: ' + (final ? 'All nights, travel and bookings resolve.' : 'Working draft. Not final.') + '** ' + (r.conflicts.length ? r.conflicts.length + ' open issue' + (r.conflicts.length > 1 ? 's' : '') + ' listed below.' : ''));
+    line('');
+    line('## Trip frame');
+    line('- Dates: Tue 18 May to Thu 17 Jun 2027. 31 dates, ' + r.total + ' of 30 nights planned.');
+    line('- Out: ' + M.trip.out.flight + ', ' + fmt(M.trip.out.date, true) + ', ' + M.trip.out.from + ' ' + M.trip.out.dep + ' to ' + M.trip.out.to + ' ' + M.trip.out.arr + '.');
+    line('- Return: ' + M.trip.ret.flight + ', ' + fmt(M.trip.ret.date, true) + ', ' + M.trip.ret.from + ' ' + M.trip.ret.dep + ' to ' + M.trip.ret.to + ' ' + M.trip.ret.arr + '.');
+    line('- Airport: ' + M.trip.airport);
+    line('- Singapore time is JST minus 1 hour.');
+    line('- Full Tokyo days: ' + r.tokyoFull + (state.karuizawa ? ' (plus a Karuizawa day trip on ' + fmt(state.karuizawa) + ', not counted as a Tokyo day)' : '') + '.');
+    line('');
+    if (r.conflicts.length) { line('## Open issues'); r.conflicts.forEach(function (c) { line('- [' + c.level + '] ' + c.text); }); line(''); }
+    line('## Route choices');
+    M.stages.forEach(function (s) {
+      var c = chosen(state, s.id), o = c.opt;
+      line('### ' + s.n + '. ' + s.title + ': ' + o.label + (c.draft ? ' (working draft, not yet chosen)' : ' (my choice)'));
+      line('- Verdict: ' + o.verdict);
+      line('- Gains: ' + o.gains.join(', ') + '.');
+      line('- Gives up: ' + o.loses.join(', ') + '.');
+      line('- Weakest link: ' + o.weak);
+      var others = s.options.filter(function (x) { return x.id !== o.id; });
+      var sh = others.filter(function (x) { return state.status[s.id + ':' + x.id] === 'short'; }), no = others.filter(function (x) { return state.status[s.id + ':' + x.id] === 'no'; }), open = others.filter(function (x) { return !state.status[s.id + ':' + x.id]; });
+      if (sh.length) line('- Shortlisted: ' + sh.map(function (x) { return x.label + ' (' + x.verdict + ')'; }).join(' / '));
+      if (open.length) line('- Undecided alternatives: ' + open.map(function (x) { return x.label; }).join(', ') + '.');
+      if (no.length) line('- Marked not interested: ' + no.map(function (x) { return x.label; }).join(', ') + '.');
+      if (state.notes[s.id] && priv) line('- My note: ' + state.notes[s.id].replace(/\n/g, ' '));
+      line('');
+    });
+    line('## Nights');
+    line('| Check-in | Nights | Base | Stay | Room | Laundry | Rate |');
+    line('|---|---:|---|---|---|---|---|');
+    r.stays.forEach(function (st) { var s = stayOf(st.block, state); line('| ' + fmt(st.checkIn) + ' | ' + st.nights + ' | ' + name(st.block) + ' | ' + s.name + ' | ' + (s.room || '') + (s.toilet === 'shared' ? ' (shared toilet)' : '') + ' | ' + facLabel(s.washer) + ' | ' + (s.rateYen == null ? 'unknown' : yen(s.rateYen) + (s.rateDraft ? ' (draft stay figure, not this hotel\'s price)' : ' (' + (STATUS_LABEL[s.rateStatus] || 'estimate') + ')')) + ' |'); });
+    line('');
+    line('## Day plan');
+    r.days.forEach(function (x) {
+      line('### ' + fmt(x.date, true) + ': ' + x.title + (x.night ? ', night in ' + name(x.night.block) : ''));
+      if (x.transfer) {
+        var t = x.transfer;
+        line('- Travel: ' + t.label + (t.missing ? ' (no data yet)' : ', ' + (t.min ? 'about ' + Math.round(t.min / 6) / 10 + ' h' : 'time unknown') + ', ' + yen(t.yen) + ' (' + (t.firm ? STATUS_LABEL[t.status] : 'planning estimate') + ')'));
+        if (t.leg) { t.leg.steps.forEach(function (st) { line('  - ' + st.mode + ': ' + (st.from || '') + ' to ' + (st.to || '') + (st.dep ? ' ' + st.dep : '') + (st.arr ? ' to ' + st.arr : '') + (st.service ? ', ' + st.service : '') + (st.fareYen ? ', ' + yen(st.fareYen) : '')); }); line('  - Valid for: ' + t.leg.validFor + '. Status: ' + STATUS_LABEL[t.leg.status] + '.'); if (t.leg.weakLink) line('  - Weak link: ' + t.leg.weakLink); line('  - Backup: ' + t.leg.backup); if (t.leg.luggage) line('  - Luggage: ' + t.leg.luggage); }
+      }
+      x.leave.forEach(function (l) { line('- Before leaving ' + name(l.from) + ': ' + l.title + (l.note ? '. ' + l.note : '')); });
+      line('- Plan: ' + x.plan.title + (x.plan.note ? '. ' + x.plan.note : ''));
+      if (x.plan.luggage) line('- Luggage: ' + x.plan.luggage);
+      function placeLine(id, pre) { var p = P[id]; line(pre + p.name + ' (' + p.ja + '). ' + (p.address || '') + '. Maps: ' + mapsUrl(p) + (p.mapsKind === 'area' ? ' (area overview)' : '')); }
+      function customLine(c, pre) { line(pre + 'My place: ' + c.name + (c.url ? ' ' + c.url : '') + (priv && c.note ? '. Note: ' + c.note : '')); }
+      if (x.edited) {
+        line('- Day edited by me:');
+        SLOTS.forEach(function (sl) {
+          x.items.filter(function (it) { return it.slot === sl[0]; }).forEach(function (it) {
+            var pre = '  - ' + sl[1] + (it.time ? ' ' + it.time : '') + ': ', c = x.custom.filter(function (cc) { return cc.id === it.id; })[0];
+            if (P[it.id]) placeLine(it.id, pre); else if (c) customLine(c, pre);
+          });
+        });
+      } else {
+        x.places.forEach(function (id) { placeLine(id, '  - '); });
+        x.custom.forEach(function (c) { customLine(c, '  - '); });
+      }
+      x.closures.forEach(function (c) { line('- Closed: ' + c.text); });
+      if (x.stopover) line('- ' + x.stopover.title + ': ' + x.stopover.note + ' ' + x.stopover.ticket);
+      x.cal.forEach(function (k) { line('- Holiday watch: ' + (k.full ? k.c.title + '. ' + k.c.body : k.c.short)); });
+      x.events.forEach(function (e) { line('- Event: ' + e.ev.title + ' (' + STATUS_LABEL[e.ev.status] + '). ' + (e.here ? 'You are nearby.' : 'You are in ' + name(e.base) + '. ' + e.ev.fix)); });
+      x.legs.forEach(function (l) { if (l.lastReturn) line('- Last return: ' + l.lastReturn); });
+      var w = r.laundry.nights[x.i]; if (w && w.wash) line('- Laundry tonight: ' + facLabel(w.f) + '.');
+    });
+    line('');
+    line('## Laundry');
+    line('Rule: a washer in the room or a hotel laundry service at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days.');
+    line('Washes: ' + r.laundry.washes.map(function (w) { return fmt(w.date) + ' (' + name(w.block) + ', ' + facLabel(w.f) + (w.ownPlan ? ', your own plan, no laundry known here' : '') + ')'; }).join(', ') + '. Longest gap ' + r.laundry.longest + ' days. Longest gap between in-room washers ' + r.laundry.longestInroom + ' days.');
+    r.laundry.gaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- Gap ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). Fix: ' + g.fix); });
+    line('');
+    line('## Bookings and release times');
+    bk.forEach(function (b) { line('- [' + (b.done ? 'x' : ' ') + '] ' + b.kind + ': ' + b.title + '. ' + b.when + '. ' + b.note + (b.price ? ' Paid ' + yen(+b.price) + '.' : '') + (b.url ? ' ' + b.url : '') + (priv && b.memo ? ' Note: ' + b.memo : '')); });
+    line('');
+    line('## Budget');
+    line('Exchange rate: ¥' + B.fx + ' per S$1 (planning base, ' + M.budget.fxNote + ')');
+    line('| Item | JPY | Status |'); line('|---|---:|---|');
+    B.lines.forEach(function (l) { line('| ' + l.label + ' | ' + yen(l.yen) + ' | ' + STATUS_LABEL[l.status] + ' |'); });
+    line('');
+    line('- Ground total: ' + yen(B.groundYen) + ' = ' + sgd(B.groundSgd) + ' including insurance S$' + B.insurance + ' (estimate).' + (B.unknown.length ? ' Unknown and not included: ' + B.unknown.join(', ') + '.' : ''));
+    line('- Flights: ' + (B.flight == null ? 'unknown (not zero)' : 'S$' + B.flight.toFixed(2) + ' (actual)') + '.');
+    line('- All in: ' + (B.allIn == null ? 'not complete until the flight cost is entered' : sgd(B.allIn) + ' at ¥' + B.fx + ', range ' + sgd(B.high) + ' to ' + sgd(B.low) + ' for ¥' + M.budget.fxHigh + ' to ¥' + M.budget.fxLow + '.') + ' Ceiling S$7,000.');
+    line('- Lower-cost version: ' + sgd(B.lowerSgd) + ' all in, by ' + B.cuts.map(function (c) { return c.label + ' (' + yen(c.yen) + ')'; }).join(', ') + '.');
+    line('- JR East Pass check: busiest 5 days ' + yen(B.pass.five.yen) + ' (' + fmt(B.pass.five.from) + ' on), busiest 10 days ' + yen(B.pass.ten.yen) + '. ' + B.pass.verdict + ' ' + M.budget.passNote);
+    line('');
+    var picks = Object.keys(state.places).filter(function (id) { return P[id]; });
+    if (picks.length || state.custom.length) {
+      line('## My places');
+      picks.forEach(function (id) { var s = state.places[id], p = P[id], ps = placeState(id, r, state); line('- ' + ({ pick: 'Picked', short: 'Shortlisted', no: 'Not interested' }[s.st] || 'Marked') + ': ' + p.name + ' (' + p.ja + ', ' + name(p.block) + '). ' + (s.date ? 'Assigned ' + fmt(s.date) + (ps.dateOk ? '' : ' (date no longer fits the route)') : 'Unassigned') + (ps.inRoute ? '' : ', out of the active route') + '. ' + mapsUrl(p)); });
+      state.custom.forEach(function (c) { line('- Custom: ' + c.name + ' (' + (c.type || 'place') + ', ' + (c.block ? name(c.block) : 'no stage') + '). ' + (c.date ? 'Assigned ' + fmt(c.date) : 'Unassigned') + (c.url ? '. ' + c.url : '') + (c.cost ? '. Cost ' + yen(+c.cost) + (c.costStatus === 'actual' ? ' (actual)' : '') : '') + (priv && c.note ? '. Note: ' + c.note : '') + (c.status ? '. Status: ' + c.status : '')); });
+      line('');
+    }
+    if (!priv) { line('_Private notes were left out of this export._'); line(''); }
+    line('## Key sources');
+    var used = {};
+    r.days.forEach(function (x) { if (x.transfer && x.transfer.leg) x.transfer.leg.sources.forEach(function (s) { used[s] = 1; }); x.places.forEach(function (id) { (P[id].sources || []).forEach(function (s) { used[s] = 1; }); }); });
+    Object.keys(used).map(function (k) { return SRC[k]; }).filter(Boolean).forEach(function (s) { line('- ' + s.title + ' (' + (s.publisher || '') + '). ' + s.url + '. ' + STATUS_LABEL[s.status] + '. Effective: ' + (s.effective || 'n/a') + '. Checked ' + s.checked + '.' + (s.open ? ' Recheck: ' + s.open : '')); });
+    return L.join('\n');
+  }
+
+  window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
+    add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
+    buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, km: km, placeState: placeState, preview: preview,
+    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor };
+})();
