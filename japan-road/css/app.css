@@ -873,3 +873,32 @@ h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, h2[tabindex="-1"]:focus-visibl
 .jbk { margin: 0 0 10px; font-size: .92rem; }
 .jbk p { margin: 0 0 4px; }
 .jbk ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+
+/* Place page (#/place/<id>) */
+.ppage { max-width: 960px; margin: 0 auto; padding: 0 0 32px; }
+.pp-back { margin: 4px 0 10px; }
+.pp-back a { color: var(--sea); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pp-back a::before { content: '\2190  '; }
+.pp-hero { position: relative; margin: 0 0 16px; border-radius: 6px; overflow: hidden; background: #E9E1D1; aspect-ratio: 16 / 9; }
+.pp-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pp-hero figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 12px 8px; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); color: #fff; font-size: .78rem; }
+.pp-hero figcaption a { color: #fff; }
+.pp-noph { display: grid; place-items: center; font: 700 4rem var(--mincho); color: #A79E8F; }
+.pp-head h1 { margin: 0; font: 600 clamp(1.6rem, 4vw, 2.4rem)/1.15 var(--display); }
+.pp-ja { margin: 6px 0 8px; font: 600 1.15rem var(--mincho); color: var(--muted); }
+.pp-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
+.pp-acts .btn { min-height: 48px; }
+.pp-sec { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
+.pp-sec h2 { margin: 0 0 10px; font: 600 1.2rem var(--display); }
+.pp-sec h3 { margin: 16px 0 6px; font-size: 1rem; }
+.pp-why { font-size: 1.05rem; line-height: 1.6; margin: 0; }
+.pp-facts { display: grid; gap: 12px; margin: 0; }
+@media (min-width: 760px) { .pp-facts { grid-template-columns: 1fr 1fr; } }
+.pp-facts div { padding: 10px 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; }
+.pp-facts dt { font: 600 .74rem/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pp-facts dd { margin: 4px 0 0; }
+.pp-days, .pp-opts { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.pp-days a, .pp-opts a { color: var(--sea); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pmap { height: 300px; border-radius: 4px; }
+a.pcard { text-decoration: none; color: inherit; }
+.btn.fullpage::after { content: ' \2197'; }
