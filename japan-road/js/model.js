@@ -2072,7 +2072,7 @@
    "yen": 2690,
    "firm": true,
    "status": "dated",
-   "note": "About 3 h 25 min of driving with Takayama Inari and Tsuru no Maihashi (OSRM plus 25 percent). Car back at Shin-Aomori by about 13:30. Then Limited Express Tsugaru 44 at 16:03, Odate 17:09, ¥2,690 (Yahoo! Transit, December 2026 timetable and fares(checked 11 Dec 2026)). Friends: Hayabusa 14:17 to Tokyo 17:32 (¥17,910) or 13:16 to Narita Airport 17:54 (¥20,280) if the car is back by about 12:45."
+   "note": "About 3 h 25 min of driving with Takayama Inari and Tsuru no Maihashi (OSRM plus 25 percent). Car back at Shin-Aomori by about 13:30. Then Limited Express Tsugaru 44 at 16:03, Odate 17:09, ¥2,690 (Yahoo! Transit, December 2026 timetable and fares(checked 11 Dec 2026)). YR and JZ: their trains home are on this day card."
   },
   "juniko>hirosaki": {
    "mode": "car",

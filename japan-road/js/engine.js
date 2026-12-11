@@ -36,7 +36,7 @@
   var SLOTS = [['morning', 'Morning'], ['lunch', 'Lunch'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['any', 'Any time']];
   function defaultState() {
     return { v: 1, choice: {}, status: {}, nights: {}, places: {}, custom: [], notes: {}, dayPlan: {}, karuizawa: null,
-      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: {}, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, hotel: {} };
+      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: {}, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, hotel: {}, friendNote: '' };
   }
 
   function option(stage, id) { for (var i = 0; i < stage.options.length; i++) if (stage.options[i].id === id) return stage.options[i]; return null; }
@@ -118,7 +118,7 @@
     return { key: key, label: name(from) + ' to ' + name(to), mode: t.mode || (leg && leg.steps[0].mode), min: min, yen: yenV, jr: !!t.jr, leg: leg,
       status: t.firm ? (t.status || (leg ? leg.status : 'judgement')) : 'judgement', estNote: t.note || '', firm: !!t.firm };
   }
-  function name(b) { return b === 'narita' ? 'Narita Airport' : (M.blocks[b] ? M.blocks[b].name : b); }
+  function name(b) { return b === 'narita' ? 'Narita Airport' : b === 'shinaomori' ? 'Shin-Aomori' : (M.blocks[b] ? M.blocks[b].name : b); }
 
   /* Put day templates on dates. Pinned plans first, then a small search that keeps weekday needs,
      avoids closed venues and keeps the template order where it can. */
@@ -324,8 +324,8 @@
   }
   function facLabel(f) { return { inroom: 'in-room washer', service: 'hotel laundry service', coin: 'shared coin laundry', none: 'no laundry', unknown: 'laundry not checked' }[f] || f; }
 
-  function budget(r, state) {
-    var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, lines = [];
+  function budget(r, state, o) {
+    var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, lines = [], nd = (o && o.days) || 31;
     function line(id, label, yenV, status, note, group) {
       var a = act[id];
       if (a != null && a !== '') lines.push({ id: id, label: label, yen: Math.round(+a), status: 'actual', note: 'You entered this. Planning figure was ' + yen(yenV) + '.', group: group });
@@ -350,10 +350,10 @@
     var stopY = 0, stopN = ''; r.days.forEach(function (x) { if (x.stopover) { stopY += x.stopover.extraYen + x.stopover.lockerYen; stopN = x.stopover.costNote || stopN; } });
     if (stopY) line('stopover', 'Karuizawa stop: split express ticket and locker', stopY, 'estimate', stopN || 'Planning estimate. Price the split ticket on Eki-net.', 'Travel');
     line('outings', 'Day outing fares with a known fare', outing, 'estimate', 'Only outings whose research leg has a fare. Others are in local transport.', 'Travel');
-    line('local', 'Local buses, metro and monorail', B.localPerDay * 31, 'estimate', yen(B.localPerDay) + ' a day.', 'Travel');
+    line('local', 'Local buses, metro and monorail', B.localPerDay * nd, 'estimate', yen(B.localPerDay) + ' a day.', 'Travel');
     line('taxi', 'Taxis and contingency rides', B.taxiYen, 'estimate', 'No plan relies on a taxi. This is a reserve.', 'Travel');
     var hb = r.stays.filter(function (s) { return stayOf(s.block, state).halfBoard; }).reduce(function (a, s) { return a + s.nights; }, 0);
-    line('meals', 'Meals, cafés and snacks', B.mealsPerDay * 31 - B.dinnerYen * hb, 'estimate', yen(B.mealsPerDay) + ' a day' + (hb ? ', minus ' + yen(B.dinnerYen) + ' dinner on ' + hb + ' half-board night' + (hb > 1 ? 's' : '') + ' so it is not counted twice' : '') + '.', 'Daily');
+    line('meals', 'Meals, cafés and snacks', B.mealsPerDay * nd - B.dinnerYen * hb, 'estimate', yen(B.mealsPerDay) + ' a day' + (hb ? ', minus ' + yen(B.dinnerYen) + ' dinner on ' + hb + ' half-board night' + (hb > 1 ? 's' : '') + ' so it is not counted twice' : '') + '.', 'Daily');
     var fees = 0, seenP = {};
     r.days.forEach(function (x) { x.places.forEach(function (id) { if (!seenP[id] && P[id].feeYen) { fees += P[id].feeYen; seenP[id] = 1; } }); });
     line('fees', 'Admissions, boats, railbike and baths', fees, 'estimate', 'Sum of fees for places on your day plans and picks.', 'Daily');
@@ -369,7 +369,7 @@
     var flight = state.budget.flightSgd;
     function total(rate) { return groundYen / rate + ins; }
     var cuts = [
-      { label: 'Lean meal days (¥4,500 instead of ¥5,000)', yen: (B.mealsPerDay - B.mealsLean) * 31 },
+      { label: 'Lean meal days (¥4,500 instead of ¥5,000)', yen: (B.mealsPerDay - B.mealsLean) * nd },
       { label: 'Toyoko Inn member rate where you stay at a Toyoko (about 5 percent, check terms)', yen: Math.round(r.stays.filter(function (s) { return /Toyoko/.test(stayOf(s.block, state).name); }).reduce(function (a, s) { return a + (stayOf(s.block, state).rateYen || 0) * s.nights * 0.05; }, 0)) }
     ];
     var tk = r.stays.filter(function (s) { return s.block === 'tokyo'; })[0];
@@ -447,6 +447,20 @@
     r.stays.forEach(function (st) { var s = stayOf(st.block, state); out.push({ id: 'stay:' + st.block, kind: 'Room', title: s.name, when: fmt(st.checkIn) + ' for ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), note: (s.room ? s.room + '. ' : '') + (s.rateNote || '') + (st.block === 'ito' ? ' Check the June 2027 calendar on the official site.' : ''), status: s.rateStatus }); });
     var ferry = r.days.filter(function (x) { return x.transfer && x.transfer.key === 'takada>ogi'; })[0];
     if (ferry) { var open = addMonths(ferry.date, -2); out.push({ id: 'ferry:ogi', kind: 'Ferry', title: 'Kogane Maru Naoetsu 14:00 to Ogi', when: 'Opens 00:00 JST ' + fmt(open, true) + ' (two months ahead)', date: open, note: 'Online, closes 30 min before sailing. Apr to Jun 2027 fare not yet published.', status: 'pub2027' }); }
+    /* Road trip bookings (11 Dec 2026): the car, the Sado car ferries and the taiko session. */
+    var CAR = M.budget.car;
+    if (CAR) {
+      var c0 = r.stays.filter(function (s) { return CAR.stages.indexOf(s.stage) >= 0; })[0];
+      if (c0) { var cst = STAGE[CAR.stage] ? chosen(state, CAR.stage).opt.id : null, cvv = (CAR.variants && CAR.variants[cst]) || CAR, co = addMonths(c0.checkIn, -6);
+        out.push({ id: 'car', kind: 'Car', title: cvv.label, when: 'Toyota Rent a Car opens bookings 6 months ahead, so from about ' + fmt(co, true), date: co, note: 'One way to Shin-Aomori. Ask for the Roomy. Check the one-way fee in the Toyota simulator before you pay.', status: cvv.status || 'estimate', url: 'https://rent.toyota.co.jp/en/' }); }
+    }
+    r.days.forEach(function (x) {
+      var t = x.transfer; if (!t || t.mode !== 'ferry' || t.key === 'takada>ogi' || x.date >= '2027-05-31') return;
+      var fo = addMonths(x.date, -2);
+      out.push({ id: 'ferry:' + t.key, kind: 'Ferry', title: 'Sado Kisen car ferry, ' + t.label + ', ' + fmt(x.date), when: 'Online booking opens about 2 months ahead at 00:00 JST, so ' + fmt(fo, true) + '. Check that this also holds for cars.', date: fo, note: t.estNote, status: t.status, url: 'https://www.sadokisen.co.jp/' });
+    });
+    var tko = r.days.filter(function (x) { return x.places.indexOf('sado-tatakokan') >= 0; })[0];
+    if (tko) out.push({ id: 'tatakokan', kind: 'Activity', title: 'Tatakokan taiko session, ' + fmt(tko.date), when: 'Book when you book the ferry. The lead time is not stated.', date: addMonths(tko.date, -2), note: 'Sessions at 11:00 and 13:30, 60 min, ¥3,000 a person. Closed Mondays.', status: 'official-latest' });
     var bir = r.days.filter(function (x) { return x.plan && x.plan.id === 'tokyo-biryani'; })[0];
     if (bir) {
       var rel = add(bir.date, -7), alarm = add(bir.date, -8);
