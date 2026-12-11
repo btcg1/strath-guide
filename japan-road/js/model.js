@@ -357,12 +357,13 @@
    "group": 3,
    "stay": {
     "place": "oirase-keigetsu",
-    "name": "Oirase Guesthouse Keigetsu",
-    "room": "Room for 3, room only",
+    "name": "Oirase Guesthouse Keigetsu (2 meals)",
+    "room": "Room for 3, dinner and breakfast",
     "washer": "unknown",
-    "rateYen": 5500,
+    "halfBoard": true,
+    "rateYen": 9900,
     "rateStatus": "pub2027",
-    "rateNote": "Rakuten Travel: ¥16,500 for 3 adults on 29 May 2027 room only, ¥29,700 with 2 meals (checked 11 Dec 2026). The 28 May price is not checked."
+    "rateNote": "Rakuten Travel: ¥29,700 for 3 adults on 29 May 2027 with 2 meals, ¥16,500 room only (checked 11 Dec 2026). The 28 May price is not checked. Almost nowhere near Yakeyama serves dinner, so the meal plan is the safe pick."
    }
   },
   "juniko": {
@@ -373,11 +374,12 @@
    "stay": {
     "place": "juniko-furofushi",
     "name": "Koganezaki Furofushi Onsen",
-    "room": "Japanese room for 3",
+    "room": "Japanese room for 3, buffet dinner and breakfast",
     "washer": "unknown",
-    "rateYen": 13750,
+    "halfBoard": true,
+    "rateYen": 19250,
     "rateStatus": "pub2027",
-    "rateNote": "Rakuten Travel: ¥41,250 for 3 adults on 30 May 2027 (cheapest plan) (checked 11 Dec 2026). Book early."
+    "rateNote": "Rakuten Travel: ¥57,750 for 3 adults on 30 May 2027 with the Tsugaru Fukaura buffet dinner (90 min, may be a set meal on quiet days), ¥41,250 with breakfast only (checked 11 Dec 2026). The nearest dinners found are 15 to 20 min away and close early, so the buffet plan is the safe pick. Book early."
    }
   },
   "mutsu": {
@@ -1550,7 +1552,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Over to Fukushima and up the Skyline, past the Tsubakuro Valley bridge, to Jododaira for the crater rim walk. Down to Urabandai for Bishamon-numa, the first Goshikinuma pond, 5 min on foot from the Goshikinuma-iriguchi stop by the visitor center (the whole 3.6 km trail is about 1 h 10 min one way). Then past Lake Inawashiro, where the 1914 Juroku-kyo sluice gate sits on the road. Ouchijuku in the afternoon, quieter as the tour buses leave. About 3 h 50 min of driving, or about 3 h 15 min without Goshikinuma. Night at Yunokami, which has a thatched station."
+    "note": "Over to Fukushima and up the Skyline, past the Tsubakuro Valley bridge, to Jododaira for the crater rim walk. Down to Urabandai for Bishamon-numa, the first Goshikinuma pond, 5 min on foot from the Goshikinuma-iriguchi stop by the visitor center (the whole 3.6 km trail is about 1 h 10 min one way). Then past Lake Inawashiro, where the 1914 Juroku-kyo sluice gate sits on the road. Ouchijuku in the afternoon, quieter as the tour buses leave. The inn is room only: dinner at Gyunyuya Shokudo by Ashinomaki Onsen station, 20 min north (17:00 to 20:00, last entry 19:45, closed Wednesdays), or book the inn 2-meal plan for about ¥8,700 more each. On the A2 dates this night is a Wednesday, so take the meal plan. About 3 h 50 min of driving, or about 3 h 15 min without Goshikinuma. Night at Yunokami, which has a thatched station."
    },
    "days": []
   },
@@ -1565,11 +1567,12 @@
      "matsunoyama-bijinbayashi",
      "matsunoyama-gamou-tanada",
      "matsunoyama-hoshitoge",
-     "matsunoyama-onsen"
+     "matsunoyama-onsen",
+     "matsunoyama-suzuki"
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Nishikigoi no Sato, the koi centre in Ojiya, adds about 25 min of driving plus the visit (¥550). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest at Matsunoyama, then the Gamou terraces and Hoshitoge for the sunset water mirror."
+    "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Nishikigoi no Sato, the koi centre in Ojiya, adds about 25 min of driving plus the visit (¥550). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest at Matsunoyama, then the Gamou terraces and Hoshitoge for the sunset water mirror. Dinner at Suzuki in the onsen street (17:30 to 21:00, last order 20:30, closed Mondays). It has few seats, so book ahead. Toji BAR at the visitor center (wood-fired pizza to 23:00) is the back-up."
    },
    "arriveOpt": {
     "yonezawa": {
@@ -1581,11 +1584,12 @@
       "matsunoyama-kyororo",
       "matsunoyama-bijinbayashi",
       "matsunoyama-gamou-tanada",
-      "matsunoyama-hoshitoge"
+      "matsunoyama-hoshitoge",
+      "matsunoyama-suzuki"
      ],
      "walk": "about 5 km",
      "pace": "full",
-     "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Nishikigoi no Sato, the koi centre in Ojiya, adds about 25 min of driving plus the visit (¥550). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest, then the Gamou terraces and Hoshitoge for the sunset water mirror. The Taka-no-Yu public bath is closed on Thursdays, so use the inn bath tonight."
+     "note": "Back to Ouchijuku at about 7:00 while it is empty, and To-no-hetsuri 10 min away. Expressway Aizu-Wakamatsu to Ojiya (¥4,220). Nishikigoi no Sato, the koi centre in Ojiya, adds about 25 min of driving plus the visit (¥550). Kiyotsu Gorge Tunnel (buy tickets ahead for busy days). Lunch at Yoshiya in Tokamachi for hegi soba, bound with funori seaweed and eaten with mustard (weekday last order 13:30, closed Tuesdays). Kyororo and the beech forest, then the Gamou terraces and Hoshitoge for the sunset water mirror. Dinner at Suzuki in the onsen street (17:30 to 21:00, last order 20:30, closed Mondays). It has few seats, so book ahead. Toji BAR at the visitor center (wood-fired pizza to 23:00) is the back-up. The Taka-no-Yu public bath is closed on Thursdays, so use the inn bath tonight."
     }
    },
    "days": []
@@ -1668,11 +1672,12 @@
      "yunohama-kotohiraso",
      "tsuruoka-chidokan",
      "tsuruoka-tenjin",
+     "tsuruoka-shonai-zakko",
      "yunohama-shimoku-bath"
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Ryotsu 05:30, Niigata 08:00 (May 2026 timetable). In Murakami, the hanging salted salmon at Kikkawa (opens 9:00). The Sasagawa-nagare coast north of Murakami comes next: a short boat if the sea is calm, then Kotohira-so ramen for lunch (check its season on the place card). Tsuruoka for the Bakemono parade from 14:00 (2026 programme). The old domain school Chidokan is free and closes at 16:30. Night bath by the sea at Yunohama."
+    "note": "Ryotsu 05:30, Niigata 08:00 (May 2026 timetable). In Murakami, the hanging salted salmon at Kikkawa (opens 9:00). The Sasagawa-nagare coast north of Murakami comes next: a short boat if the sea is calm, then Kotohira-so ramen for lunch (check its season on the place card). Tsuruoka for the Bakemono parade from 14:00 (2026 programme). The old domain school Chidokan is free and closes at 16:30. Stay in town for dinner at Shonai Zakko (from 17:00, call to check its closed day), 16 min from the inn. Night bath by the sea at Yunohama."
    },
    "days": []
   },
@@ -1720,11 +1725,12 @@
      "hachimantai-onuma",
      "hachimantai-dragon-eye",
      "hachimantai-kuroyachi",
-     "hachimantai-fujishichi-onsen"
+     "hachimantai-fujishichi-onsen",
+     "hachimantai-lamp"
     ],
     "walk": "about 5 km",
     "pace": "medium",
-    "note": "North from Nyuto to Tamagawa for the boardwalk over the steaming ground and a strongly acidic bath. Up the Aspite Line, with the boardwalk round Onuma pond on the way, to the summit car park and the short walk to the Dragon Eye pond, which usually shows its ring in late May or early June, depending on the snow. Lunch and a mud bath at Fujishichi, 3 min from the Dragon Eye car park (canteen 11:30 to 14:00, last order 13:30). Wind damaged its roof in autumn 2026. A temporary fix is done and the full repair is due in spring 2027, so check it is open. On the way down, the Kuroyachi wetland is a 15 min walk from the road. Snow can still lie on the Onuma and Kuroyachi paths in late May. Check the road and bath seasons on each card."
+    "note": "North from Nyuto to Tamagawa for the boardwalk over the steaming ground and a strongly acidic bath. Up the Aspite Line, with the boardwalk round Onuma pond on the way, to the summit car park and the short walk to the Dragon Eye pond, which usually shows its ring in late May or early June, depending on the snow. Lunch and a mud bath at Fujishichi, 3 min from the Dragon Eye car park (canteen 11:30 to 14:00, last order 13:30). Wind damaged its roof in autumn 2026. A temporary fix is done and the full repair is due in spring 2027, so check it is open. On the way down, the Kuroyachi wetland is a 15 min walk from the road. Snow can still lie on the Onuma and Kuroyachi paths in late May. Dinner at LAMP, 5 min from the annex (from about 17:30, call ahead). Check the road and bath seasons on each card."
    },
    "days": []
   },
@@ -1742,7 +1748,7 @@
     ],
     "walk": "about 7 km",
     "pace": "full",
-    "note": "The empty concrete flats of the Matsuo sulphur mine first, then the Jomon stone circles at Oyu. Over the Hakka pass for the view down on Lake Towada, a walk to Towada Shrine, the Kankodai lookout, lake trout at Towadaya Shokudo on the east shore (11:00 to 16:00), and the Oirase stream in the late afternoon when the tour buses have gone."
+    "note": "The empty concrete flats of the Matsuo sulphur mine first, then the Jomon stone circles at Oyu. Over the Hakka pass for the view down on Lake Towada, a walk to Towada Shrine, the Kankodai lookout, lake trout at Towadaya Shokudo on the east shore (11:00 to 16:00), and the Oirase stream in the late afternoon when the tour buses have gone. Dinner and breakfast are in the Keigetsu plan."
    },
    "arriveOpt": {
     "railbike": {
@@ -1794,7 +1800,7 @@
     ],
     "walk": "about 5 km",
     "pace": "medium",
-    "note": "West past Hirosaki to Iwakiyama Shrine, then the coast road: grilled squid at Ajigasawa, the giant ginkgo at Kitakanegasawa, the flat rock shelf at Senjojiki, and the blue Aoike pond at Juniko. Back up the coast for the seaside bath at Furofushi at sunset. The road over Hakkoda (Tsuta, Sukayu, the ropeway) is the other way west, with a longer drive."
+    "note": "West past Hirosaki to Iwakiyama Shrine, then the coast road: grilled squid at Ajigasawa, the giant ginkgo at Kitakanegasawa, the flat rock shelf at Senjojiki, and the blue Aoike pond at Juniko. Back up the coast for the seaside bath at Furofushi at sunset, then the buffet dinner in the plan. The road over Hakkoda (Tsuta, Sukayu, the ropeway) is the other way west, with a longer drive."
    },
    "days": []
   },
