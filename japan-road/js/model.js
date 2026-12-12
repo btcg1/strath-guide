@@ -274,13 +274,13 @@
    "ja": "水上温泉",
    "region": "south",
    "stay": {
-    "name": "Minakami hotel with coin laundry to find",
-    "place": "minakami-onsen",
+    "name": "Oyado Matsubaya",
+    "place": "minakami-matsubaya",
     "room": "Room shared by three",
-    "washer": "unknown",
-    "rateYen": null,
-    "rateStatus": "unverified",
-    "rateNote": "Rate for this night is unverified."
+    "washer": "coin",
+    "rateYen": 6000,
+    "rateStatus": "pub2027",
+    "rateNote": "Researched rate for 30 May 2027."
    },
    "group": 3
   },
@@ -1405,7 +1405,7 @@
      "doai-ropeway-base",
      "doai-station"
     ],
-    "note": "Drive 216 km, planning estimate. Small tolls on the Konsei route are not priced. Pass opening unverified. Doai has no parking. Walk 1.5 km from the ropeway base on a narrow pavement.",
+    "note": "Drive 216 km, planning estimate. Small tolls on the Konsei route are not priced. The Konsei Pass road is planned to reopen on 23 Apr 2027, weather permitting (Tochigi prefecture page, updated 1 Dec 2026). Doai has no parking. Park at the ropeway base (500 yen a car in the green season, ropeway site, read 13 Dec 2026) and walk 1.5 km on a narrow pavement.",
     "driveKm": 216,
     "tollYen": 0
    },
@@ -1954,34 +1954,36 @@
   "yunohama>ryotsu": {
    "label": "Car ferry Niigata to Ryotsu",
    "mode": "ferry",
-   "yen": 9243,
+   "yen": 9873,
+   "min": 150,
    "firm": true,
    "status": "dated",
-   "note": "Car ferry Niigata to Ryotsu. Car ferry fare from the October 2026 Sado tariff, divided by three. This is not a May 2027 quote. Recheck the vehicle fare and rental permission."
+   "note": "Car ferry Niigata to Ryotsu. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
   },
   "ogi>matsunoyama": {
    "label": "Car ferry Ogi to Naoetsu",
    "mode": "ferry",
-   "yen": 9943,
+   "yen": 10573,
+   "min": 160,
    "firm": true,
    "status": "dated",
-   "note": "Car ferry Ogi to Naoetsu. Car ferry fare from the October 2026 Sado tariff, divided by three. This is not a May 2027 quote. Recheck the vehicle fare and rental permission."
+   "note": "Car ferry Ogi to Naoetsu. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
   },
   "matsunoyama>ogi": {
    "label": "Car ferry Naoetsu to Ogi",
    "mode": "ferry",
-   "yen": 9943,
+   "yen": 10573,
    "firm": true,
    "status": "dated",
-   "note": "Car ferry Naoetsu to Ogi. Car ferry fare from the October 2026 Sado tariff, divided by three. This is not a May 2027 quote. Recheck the vehicle fare and rental permission."
+   "note": "Car ferry Naoetsu to Ogi. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
   },
   "aikawa>yunohama": {
    "label": "Car ferry Ryotsu to Niigata",
    "mode": "ferry",
-   "yen": 9243,
+   "yen": 9873,
    "firm": true,
    "status": "dated",
-   "note": "Car ferry Ryotsu to Niigata. Car ferry fare from the October 2026 Sado tariff, divided by three. This is not a May 2027 quote. Recheck the vehicle fare and rental permission."
+   "note": "Car ferry Ryotsu to Niigata. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
   },
   "mito>zao": {
    "mode": "car",
