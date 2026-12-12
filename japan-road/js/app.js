@@ -1287,7 +1287,7 @@
      travel, or far from every stop on a train day, makes it low priority. */
   function optStops(x) {
     var ids = (x.places || []).filter(function (id) { return P[id] && P[id].lat != null; }), d = driveFor(x.date), out = [];
-    function cost(a, b) { var km = N.km(a.lat, a.lng, b.lat, b.lng); if (km < 0.05) return { min: 0, k: 'walk' }; var k = km <= 1.2 ? 'walk' : 'car', g = geoOf(a, b, k); return g ? { min: k === 'car' ? g.min * 1.25 : g.min, k: k } : null; }
+    function cost(a, b) { var km = N.km(a.lat, a.lng, b.lat, b.lng); if (km < 0.05) return { min: 0, k: 'walk' }; var k = km <= 1.2 ? 'walk' : 'car', g = geoOf(a, b, k); return g ? { min: k === 'car' ? g.min * 1.25 : g.min, k: k } : k === 'walk' ? { min: km * 1.3 / 4.5 * 60, k: k } : null; }
     (x.extras || []).forEach(function (id) {
       var e = P[id]; if (!e || e.lat == null) return;
       var o = { id: id, after: 0, add: null, mode: 'off', km: null, low: false };

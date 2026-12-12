@@ -121,11 +121,15 @@ if (process.env.DRY) { const NB = loadNB(), x = allHops(NB); console.log('car', 
   const seg = {}, walk = {}, ferry = {}; let pts = 0;
   /* a ferry track counts only when the car route is mostly the sea crossing (OSRM follows the mapped ferry line) */
   for (const key of ferries.keys()) { const c = cache['f:' + key], h = ferries.get(key); if (!c || c.error) continue; const st = NB.km(h.a.lat, h.a.lng, h.b.lat, h.b.lng); if (c.km > st * 1.6) { console.log('ferry track rejected', key, c.km, 'km vs', st.toFixed(0)); continue; } const s = simplify(c.g, 60); pts += s.length; ferry[key] = { g: encode(s), km: +c.km.toFixed(1) }; }
-  for (const key of hops.keys()) { const c = cache[key]; if (!c || c.error) continue; const s = simplify(c.g, 35); pts += s.length; seg[key] = { g: encode(s), km: +c.km.toFixed(1), min: c.min }; }
-  for (const key of walks.keys()) { const c = cache['w:' + key]; if (!c || c.error) continue; const s = simplify(c.g, 8); pts += s.length; walk[key] = { g: encode(s), km: c.km, min: c.min }; }
+  /* a routed line far longer than the straight line means the pin snapped to a road or path that does not connect: drop it */
+  const rejected = [];
+  const sane = (h, c, foot) => { const st = NB.km(h.a.lat, h.a.lng, h.b.lat, h.b.lng); const ok = foot ? c.km <= Math.max(1, 3 * st) : c.km <= 5 * st + 5; if (!ok) rejected.push((foot ? 'walk ' : 'car ') + (h.a.name || '') + ' > ' + (h.b.name || '') + ' ' + c.km + ' km vs ' + st.toFixed(2)); return ok; };
+  for (const [key, h] of hops) { const c = cache[key]; if (!c || c.error || !sane(h, c, false)) continue; const s = simplify(c.g, 35); pts += s.length; seg[key] = { g: encode(s), km: +c.km.toFixed(1), min: c.min }; }
+  for (const [key, h] of walks) { const c = cache['w:' + key]; if (!c || c.error || !sane(h, c, true)) continue; const s = simplify(c.g, 8); pts += s.length; walk[key] = { g: encode(s), km: c.km, min: c.min }; }
   const pins = {}; Object.keys(PINS).forEach(k => { pins[k] = typeof PINS[k] === 'string' ? PINS[k] : Object.assign({ src: PIN_SRC }, PINS[k]); });
   const body = { built: '2026-12-12', src: 'Road shapes and times: OSRM route service (router.project-osrm.org), walking shapes and times: FOSSGIS foot router (routing.openstreetmap.de), both on OpenStreetMap data, fetched 12 Dec 2026. Driving times are wheels turning only.', pins, seg, walk, ferry };
   fs.writeFileSync(OUT, '/* Built by japan-road/tools/build_drive.js. Do not edit by hand. */\nwindow.NB_DRIVE = ' + JSON.stringify(body) + ';\n');
   console.log('combos', combos, 'car days seen', days, 'car hops', hops.size, 'walk hops', walks.size, 'fetched', fetched, 'stored', Object.keys(seg).length + '+' + Object.keys(walk).length, 'points', pts, 'bytes', fs.statSync(OUT).size);
   if (failed.length) console.log('FAILED\n' + failed.join('\n'));
+  if (rejected.length) console.log('REJECTED (straight line used)\n' + rejected.join('\n'));
 })();

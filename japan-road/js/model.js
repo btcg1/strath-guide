@@ -1637,22 +1637,27 @@
   },
   "zao": {
    "arrive": {
-    "title": "One Shinkansen north, the foxes, Togatta onsen",
+    "title": "One Shinkansen north, a stop of your choice, Togatta onsen",
     "places": [
      "narita-t1",
-     "zao-fox-village",
      "zao-katta-mine-satomiya"
     ],
     "walk": "about 2 km",
     "pace": "gentle",
-    "note": "Rough timing, leaving at 14:45 (car from the station): Zao Fox Village about 15:20, Katta-mine Shrine Satomiya about 17:22. At tonight's hotel about 17:42.",
+    "note": "Car from the station office about 14:45, at the inn by about 17:45. Pick one or two of the optional stops, each with the time it adds. Last entries: Miyagi Zao Kokeshi Museum 15:30, Zao Fox Village 16:00, Shiroishi Castle 16:30. Yajiro Kokeshi Village and the Zao Dairy Center close at 17:00.",
     "luggage": "Everything rides in the car until Shin-Aomori.",
     "extras": [
+     "zao-shiroishi-castle",
+     "zao-fox-village",
      "zao-yajiro-kokeshi",
-     "zao-togatta-onsen",
-     "zao-hasegawaya-tofu"
+     "zao-kokeshi-museum",
+     "zao-dairy-center",
+     "zao-zaimokuiwa",
+     "zao-kamasaki-onsen",
+     "zao-hasegawaya-tofu",
+     "zao-togatta-onsen"
     ],
-    "more": "Land 08:55. Skyliner 118 at 11:15 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable, platforms in Move). Car from the station office, then 20 min to the fox village (last entry 16:00, closed Wednesdays, so today is the day). If you still have energy, Yajiro Kokeshi Village is close by: watch the makers and paint your own doll (¥1,000, open to 17:00, closed Wednesdays), about 15 min more driving. Bath at Kami-no-Yu and an early night. The Katta-mine village shrine, where the Zao mountain god spends the winter, is a 2 min walk from the bath."
+    "more": "Land 08:55. Skyliner 118 at 11:15 and Yamabiko 61 from Ueno, Shiroishi-Zao 14:23 (December 2026 timetable, platforms in Move). Car from the station office. Closest to the station is Shiroishi Castle, rebuilt in wood in 1995 (¥400, last entry 16:30). Zao Fox Village (¥1,500, last entry 16:00) is closed on Wednesdays, so a Tuesday works. At Yajiro Kokeshi Village you can watch the makers and paint your own doll (¥1,000, open to 17:00, closed Wednesdays). Bath at Kami-no-Yu and an early night. The Katta-mine village shrine, where the Zao mountain god spends the winter, is a 2 min walk from the bath."
    },
    "days": []
   },
@@ -2012,7 +2017,8 @@
     "note": "Rough timing, leaving at 9:00: Hijiori Onsen about 9:16, Hijiori Caldera about 10:06, Innai Silver Mine Ijinkan Museum about 12:04, lunch at Sato Yosuke Sohonten about 13:30, Oyasukyo Daifunto about 14:54. At tonight's hotel about 17:30.",
     "extras": [
      "nyuto-hachimitsuya",
-     "tsurunoyu"
+     "tsurunoyu",
+     "hijiori-ginzan-onsen"
     ],
     "more": "Morning market from 5:30 (usually to 7:30), the caldera dam and the curved Kibo Ohashi bridge. North on Route 13 past the Innai silver mine, then lunch at Inaniwa, at the Sato Yosuke main shop, where you can watch the udon being hand-stretched for free on weekdays (meals from 11:00), then the Oyasukyo steam vent and Nyuto, with free honey tasting at Yama no Hachimitsuya on Route 341. Tsurunoyu day bathing ends at 15:00. The Yumeguri-cho bath pass (¥2,500, overnight guests only, sold at the front desk of each of the 7 Nyuto inns) covers one bath at each inn, Tsurunoyu and Kuroyu included, so ask for it at Tsurunoyu with your Kyukamura booking or buy it at check-in for the evening and morning baths. About 4 h of driving. Dakigaeri Gorge near Kakunodate adds about 1 h 10 min of driving (about 5 h 10 min in all), so take it only if you skip the Tsurunoyu day bath. Craft option at Kakunodate: a 2 h cherry bark (kabazaiku) workshop with a craftsman, ¥3,000 each for 2 to 3 people, booked through Semboku City 10 days ahead."
    },
