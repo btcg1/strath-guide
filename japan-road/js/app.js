@@ -43,6 +43,8 @@
   var FKEEP = ['car', 'fuel', 'tolls', 'transfers', 'outings', 'local', 'meals', 'fees', 'fujiq', 'ikawa', 'laundry'];
   function fBudget() {
     var B = N.budget(route, state, { days: route.days.length }), lines = B.lines.filter(function (l) { return /^room:/.test(l.id) || FKEEP.indexOf(l.id) >= 0; }), y = 0, unk = [];
+    /* YR sleeps near Narita on 3 June, after the Hatoya drop. Not in the route, so added here. */
+    if (route.days.some(function (x) { return x.date === '2027-06-03'; })) lines.push({ id: 'yr-narita', label: 'Room near Narita for YR, 3 June, 1 night', yen: 7450, status: 'estimate', note: 'Rakuten, 13 Dec 2026: Toyoko Inn Narita Airport Honkan, twin for one, 7,450 yen. Not booked. Only YR pays this, JZ does not.', group: 'Rooms' });
     lines.forEach(function (l) { if (l.yen == null) unk.push(l.label); else y += l.yen; });
     return { lines: lines, yen: y, fx: B.fx, unknown: unk };
   }
