@@ -844,7 +844,7 @@ ol.glance a::after { content: '\203A'; position: absolute; right: 6px; top: 50%;
 .jbtn, .dpc .walks .btn.jbtn { color: var(--sea); border-color: #9FB0CC; background: #F3F5FA; font-weight: 600; }
 .jbtn > span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .jbtn::after { content: '\2197'; margin-left: auto; padding-left: 6px; font-weight: 400; }
-.btn.st-use:not([aria-pressed="true"]) { background: var(--ai); color: var(--ai-ink); border-color: var(--ai); }
+.btn.st-use[data-act="use"]:not([aria-pressed="true"]) { background: var(--ai); color: var(--ai-ink); border-color: var(--ai); }
 h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, h2[tabindex="-1"]:focus-visible { outline: none; }
 .rlegend .sw.long { border-top-style: dashed; border-top-width: 3px; }
 .rmapbtn { font: 600 .84rem var(--body); min-height: 40px; padding: 6px 12px; background: #fff; color: var(--sea); border: 2px solid rgba(0, 0, 0, .25); border-radius: 4px; cursor: pointer; }
@@ -980,3 +980,18 @@ a.pcard { text-decoration: none; color: inherit; }
 .nophoto { margin: 0 0 8px; }
 .pp-band { display: grid; gap: 10px; justify-items: start; }
 .pp-band small { font: 400 .8rem var(--body); color: var(--muted); letter-spacing: 0; }
+
+/* Visual check 12 Dec, afternoon */
+.dct { -webkit-line-clamp: 3; max-width: min(32ch, calc(100% - 48px)); }
+.hero-tx h2 { text-shadow: 0 2px 26px rgba(14, 20, 34, .75), 0 0 3px rgba(14, 20, 34, .55); }
+.eki .kanji { word-break: keep-all; }
+.stamps .nm { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+@media (max-width: 639px) { .stamps .nm { font-size: .64rem; letter-spacing: -.01em; }
+  main nav.seg { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; } }
+.pdet .nophoto { margin-top: 10px; }
+.ppage .where { margin: 6px 0 10px; }
+.tbl select { max-width: 100%; box-sizing: border-box; }
+
+/* The station sign band ends are links to the stage before and after */
+.eki .band a { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 44px; color: inherit; text-decoration: none; font-weight: 600; }
+.eki .band a:hover, .eki .band a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }

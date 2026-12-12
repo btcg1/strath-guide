@@ -396,7 +396,7 @@
       '<p class="tate n' + bases.length + '" lang="ja" aria-hidden="true">' + bases.map(esc).join('<br>') + '</p>' +
       '<div class="hero-tx"><p class="eyebrow">Stage ' + stage.n + ' of ' + STG().length + '</p><h2 id="hero-h">' + esc(stage.title) + '</h2><p class="hero-dates">' + esc(dates) + '</p></div></div>' +
       '<div class="eki"><div class="nm"><span class="kanji" lang="ja">' + esc(stage.ja) + '</span><span class="romaji">' + esc(stage.romaji.toUpperCase()) + '</span></div>' +
-      '<div class="band"><span class="prev"><span class="vh">Before: </span>' + (prev ? esc(N.name(prev.block)) : 'Narita') + '</span><span class="next"><span class="vh">After: </span>' + (next ? esc(N.name(next.block)) : 'Narita, flight home') + '</span></div></div>';
+      '<div class="band"><a class="prev" href="' + bandHref(prev, true) + '"><span class="vh">Before: </span>' + (prev ? esc(N.name(prev.block)) : 'Narita') + '</a><a class="next" href="' + bandHref(next, false) + '"><span class="vh">After: </span>' + (next ? esc(N.name(next.block)) : (isF() ? 'Narita, home' : 'Narita, flight home')) + '</a></div></div>';
     if (ids.length) {
       var ph0 = R.photos[ids[0]];
       h += '<div class="hero-cap"><p>In the photo: <span data-hero-cap>' + esc(ph0.caption) + '</span>. Photo: <a data-hero-by href="' + esc(ph0.page) + '" target="_blank" rel="noopener">' + esc(ph0.author + ', ' + ph0.license) + '</a></p>' +
@@ -415,6 +415,11 @@
     }).join('') + '</nav>';
   }
   /* Whole trip as a route line. Each base is a station, nights are ticks, a tap opens that day in the itinerary. */
+  /* The sign's before and after ends lead on: to that stage when it can be shown here, else to that day. */
+  function bandHref(st, before) {
+    if (!st) return '#/itinerary/days/' + (before ? route.days[0].date : route.days[route.days.length - 1].date);
+    return STG().some(function (x) { return x.id === st.stage; }) ? '#/route/' + esc(st.stage) : '#/itinerary/days/' + esc(st.checkIn);
+  }
   function lineMap(sid) {
     var term = function (t) { return '<li><span class="term" style="--c:#A79E8F"><span class="dot"></span><span class="k" lang="ja">成田</span><span class="en">Narita, ' + t + '</span></span></li>'; };
     var tr = {}, used = {}; (route.days || []).forEach(function (x) { if (x.transfer && !x.transfer.missing) tr[x.date] = x.transfer; });
@@ -758,7 +763,7 @@
       '<section class="pp-sec"><h2>On your trip</h2>' +
         (days.length ? '<ul class="pp-days">' + days.map(function (d) { var s2 = stayOn(d); return '<li><a href="#/itinerary/days/' + d + '">' + N.fmt(d) + '</a>' + (s2 ? ' <span class="muted">night in ' + esc(N.name(s2.block)) + '</span>' : ' <span class="muted">last day of the trip</span>') + '</li>'; }).join('') + '</ul>' : '<p>Not on a day of your current route yet. Pick it below, or choose a route option that passes here.</p>') +
         (opts.length ? '<h3>Route options that pass here</h3><ul class="pp-opts">' + opts.map(function (x) { var c = N.chosen(state, x.sid); return '<li><button class="rlink" data-act="opt" data-s="' + esc(x.sid) + '" data-o="' + esc(x.o.id) + '">Stage ' + esc(x.stage.n) + ': ' + esc(x.o.label) + '</button>' + (c.opt.id === x.o.id ? ' <span class="tag inroute">In your route</span>' : '') + '</li>'; }).join('') + '</ul>' : '') +
-        '<p class="where">' + placeWhere(id) + '</p>' + placeActions(id) + placeVotes(id) + '</section>' +
+        '<h3>On your plan</h3><p class="where">' + placeWhere(id) + '</p>' + placeActions(id) + placeVotes(id) + '</section>' +
       (p.lat != null ? '<section class="pp-sec"><h2>Map</h2><div class="map pmap" data-pmap="' + idx + '" role="region" aria-label="Map of ' + esc(p.name) + ' and places nearby"></div>' +
         '<p class="small muted">' + (/approx/i.test(p.coordSource || '') ? 'The pin is approximate. ' : '') + 'The star is this place. Numbered pins match the Nearby cards below. Tap a pin for its page.</p></section>' : '') +
       (near.length ? '<section class="pp-sec"><h2>Nearby</h2><ul class="pcards pp-near">' + near.map(function (x, ni) { var q = P[x.id], qp = R.photos[x.id]; return '<li><a class="pcard" href="' + placeHref(x.id) + '"><span class="pcimg"><span class="pord">' + (ni + 1) + '</span>' + (qp ? pimg(qp, { sizes: '(min-width: 760px) 240px, 50vw', alt: '' }) : '<span aria-hidden="true" lang="ja">' + esc((q.ja || q.name).slice(0, 1)) + '</span>') + '</span><span class="pcb"><b>' + esc(q.name) + '</b><small>' + x.km.toFixed(1) + ' km away' + (q.types && q.types[0] ? ' · ' + esc(q.types[0]) : '') + '</small></span></a></li>'; }).join('') + '</ul></section>' : '') +
@@ -1476,7 +1481,7 @@
     var wr = walkRoutes(places), wb = routeHtml(x);
     if (x.plan.note) wb += noteList(x.plan.note);
     wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ' (judgement)</span>' : '') + '</p>';
-    if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn jbtn ext" href="' + esc(r.url) + '" target="_blank" rel="noopener" style="--tc:' + TM.walk.c + '">' + tmIcon('walk') + '<span>Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</span></a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Straight-line groups within 2.5 km (judgement).</p>';
+    if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn jbtn ext" href="' + esc(r.url) + '" target="_blank" rel="noopener" style="--tc:' + TM.walk.c + '">' + tmIcon('walk') + '<span>Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</span></a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Each walking link covers stops that are close together.</p>';
     add('walk', x.plan.walk ? (x.date <= SPLIT ? 'Car day, walk ' : 'Walk ') + x.plan.walk.replace(/^about /, '') : (PACE[x.plan.pace] || 'Plan'), wb);
 
     /* Move */
@@ -1599,7 +1604,7 @@
   IT.laundry = function () {
     var L = route.laundry;
     var h = '<section class="panel"><h3>' + L.washes.length + ' washes, longest gap ' + L.longest + ' days</h3><p class="small">Rule: a washer in the room or a hotel laundry service at least every 5 days, unless that costs a lot more. Then coin laundry at the hotel is fine, as long as you can wash at least every 5 days. Auto plan: wash in the room when it has been 3 days, and use coin laundry on the last night that keeps the gap at 5 days or less. Override any night below.</p>' +
-      '<p class="small muted">A hotel laundry service needs a full day there: hand it in at the front desk in the morning and collect it in the evening. Longest stretch without a washer in the room or a laundry service: ' + (L.longestAccess != null ? L.longestAccess : L.longestInroom) + ' days' + ((L.longestAccess != null ? L.longestAccess : L.longestInroom) > 5 ? '. Coin laundry covers it.' : '.') + '</p>' +
+      '<p class="small muted">A hotel laundry service needs a full day there: hand it in at the front desk in the morning and collect it in the evening. Hotels with some way to wash (in the room, a laundry service or coin machines) come at least every ' + (L.longestAccess != null ? L.longestAccess : L.longestInroom) + ' days, so you can wash earlier than planned if you need to.' + '</p>' +
       L.gaps.filter(function (g) { return g.fix; }).map(function (g) { return '<p class="flag warn"><b>' + g.days + '-day gap</b> from ' + N.fmt(g.from) + ' to ' + N.fmt(g.to) + '. ' + esc(g.fix) + '</p>'; }).join('') + '</section>';
     h += '<section class="panel"><div class="cmp-wrap" tabindex="0" role="region" aria-label="Laundry by night"><table class="tbl"><thead><tr><th>Night</th><th>Base</th><th>Laundry</th><th>Plan</th></tr></thead><tbody>' + L.nights.map(function (n) {
       var v = state.wash[n.date] === true ? 'wash' : state.wash[n.date] === false ? 'skip' : 'auto';
