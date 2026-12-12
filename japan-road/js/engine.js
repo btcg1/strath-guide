@@ -493,6 +493,55 @@
   }
   function km(a, b, c, e) { var r = Math.PI / 180, x = (e - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return 6371 * Math.hypot(x, y); }
 
+  /* The drive, day by day, for the whole-drive map (12 Dec 2026). For each day with the car: the points in order and how each
+     hop is made (car, ferry, train or a short walk). Points are last night's bed, the day's stops with pins and tonight's bed.
+     The train in to the car pickup and the train on from the car return use station pins from data/drive-geo.js. */
+  var FERRY = { 'naoetsu-port': 'sado-ogi-port', 'sado-ogi-port': 'naoetsu-port', 'sado-ryotsu-port': 'niigata-port-terminal', 'niigata-port-terminal': 'sado-ryotsu-port' };
+  function driveKey(a, b) { return a.lat.toFixed(5) + ',' + a.lng.toFixed(5) + '>' + b.lat.toFixed(5) + ',' + b.lng.toFixed(5); }
+  function drivePath(r, state, pins) {
+    pins = pins || {};
+    var cs = (M.budget.car && M.budget.car.stages) || [], out = [];
+    function pt(p, kind) { return p && p.lat != null ? { id: p.id || null, name: p.name, lat: p.lat, lng: p.lng, kind: kind || 'stop' } : null; }
+    function bed(st) {
+      if (!st) return null;
+      var s = stayOf(st.block, state), p = s && s.place && P[s.place], c = R.centres.filter(function (z) { return z.block === st.block; })[0], b = p && p.lat != null ? pt(p, 'bed') : c ? pt(c, 'bed') : null;
+      if (b) { b.block = st.block; b.stay = s && s.name || b.name; }
+      return b;
+    }
+    function station(nm) { var s = nm && pins[String(nm).replace(/\s*\(.*\)\s*$/, '')]; return s ? { id: null, name: s.name, lat: s.lat, lng: s.lng, kind: 'station' } : null; }
+    r.days.forEach(function (x, i) {
+      var pn = i ? r.days[i - 1].night : null, tn = x.night, carAM = !!pn && cs.indexOf(pn.stage) >= 0, carPM = !!tn && cs.indexOf(tn.stage) >= 0;
+      if (!carAM && !carPM) return;
+      var t = x.transfer && !x.transfer.missing ? x.transfer : null, ferryDay = !!t && /ferry/i.test(t.mode || ''), seq = [], stops = (x.places || []).map(function (id) { return P[id]; }).filter(function (p) { return p && p.lat != null; });
+      if (carAM) seq.push({ p: bed(pn) });
+      else {
+        var leg = t && t.leg, last = leg ? leg.steps.filter(function (s) { return !/walk/i.test(s.mode || ''); }).pop() : null;
+        if (stops.length && stops[0].id === 'narita-t1') seq.push({ p: pt(stops.shift(), 'airport') });
+        seq.push({ p: station(last && last.to), how: 'train' });
+      }
+      stops.forEach(function (p, k) {
+        seq.push({ p: pt(p) });
+        var pair = FERRY[p.id], nx = stops[k + 1];
+        if (ferryDay && pair && P[pair] && (!nx || nx.id !== pair) && (k === 0 || stops[k - 1].id !== pair)) seq.push({ p: pt(P[pair]) });
+      });
+      if (carPM) seq.push({ p: bed(tn) });
+      else { seq.push({ p: station(pins.carReturn) }); if (tn) seq.push({ p: bed(tn), how: 'train' }); }
+      var pts = [], hops = [];
+      seq.forEach(function (q) {
+        if (!q.p) return;
+        var a = pts[pts.length - 1];
+        if (a && km(a.lat, a.lng, q.p.lat, q.p.lng) < 0.05) return;
+        if (a) {
+          var d = km(a.lat, a.lng, q.p.lat, q.p.lng), k = q.how || (FERRY[a.id] === q.p.id ? 'ferry' : d <= 1.2 ? 'walk' : 'car');
+          hops.push({ k: k, a: a, b: q.p, km: d, key: k === 'car' ? driveKey(a, q.p) : null });
+        }
+        pts.push(q.p);
+      });
+      out.push({ date: x.date, i: x.i, type: x.type, title: (x.plan && x.plan.title) || x.title, from: carAM ? name(pn.block) : name('narita'), to: tn ? name(tn.block) : 'Shin-Aomori', pts: pts, hops: hops, carAM: carAM, carPM: carPM });
+    });
+    return out;
+  }
+
   /* Where a place stands relative to the active route */
   function placeState(id, r, state) {
     var p = P[id] || state.custom.filter(function (c) { return c.id === id; })[0]; if (!p) return {};
@@ -649,5 +698,5 @@
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
     add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
     buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, km: km, placeState: placeState, preview: preview,
-    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor };
+    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey };
 })();
