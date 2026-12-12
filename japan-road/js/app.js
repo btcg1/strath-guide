@@ -1351,6 +1351,35 @@
     }
     return { stops: stops, hops: hops, dp: driveFor(x.date), date: x.date };
   }
+  /* Chained Google Maps links (12 Dec 2026). Google chains stops for driving and walking, not for trains, buses or ferries
+     ("not available for public transit"), and its app takes up to 9 stops after the start, so one link holds at most 10 points.
+     Car days run from last night's hotel to tonight's (or the car pickup and return stations). Each train or ferry hop splits the day. */
+  function chainLinks(r) {
+    var num = {}; r.stops.forEach(function (s) { num[s.id] = s.n; });
+    var dp = r.dp, pts = dp ? dp.pts : r.stops.map(function (s) { return { id: s.id, name: s.p.name, lat: s.p.lat, lng: s.p.lng, kind: 'stop' }; });
+    var ks = dp ? dp.hops.map(function (hp) { return hp.k; }) : r.hops.map(function (hp) { return hp.tr ? 'tr' : hp.k; });
+    if (pts.length < 2 || ks.length !== pts.length - 1) return '';
+    var runs = [], cur = null;
+    ks.forEach(function (k, i) { if (k === 'car' || k === 'walk') { if (!cur) { cur = { p: [pts[i]], car: false }; runs.push(cur); } cur.p.push(pts[i + 1]); if (k === 'car') cur.car = true; } else cur = null; });
+    var p0 = pts[0], pz = pts[pts.length - 1], same = p0.kind === 'bed' && pz.kind === 'bed' && N.km(p0.lat, p0.lng, pz.lat, pz.lng) <= 0.05;
+    var nm = function (q) { if (q.kind === 'stop' && num[q.id]) return 'stop ' + num[q.id]; if (q.kind === 'bed') return same ? 'your hotel' : q === pz ? 'tonight\'s hotel' : 'last night\'s hotel'; return q.name; };
+    var ll = function (q) { return q.lat + ',' + q.lng; }, links = [];
+    runs.forEach(function (run) {
+      if (!run.car) return;  /* walks have their own links from walkRoutes, grouped by distance */
+      var ends = run.p[0].kind !== 'stop' || run.p[run.p.length - 1].kind !== 'stop';
+      if (run.p.length < 3 && !ends) return;  /* one hop between two stops already has its own link */
+      var parts = []; for (var s0 = 0; s0 < run.p.length - 1; s0 += 9) parts.push(run.p.slice(s0, s0 + 10));
+      parts.forEach(function (pc, pi) {
+        var a = pc[0], z = pc[pc.length - 1], mid = pc.slice(1, -1), mn = mid.map(function (q) { return num[q.id]; }).filter(Boolean), v = run.car ? 'Drive' : 'Walk';
+        var txt = a.kind === 'stop' && z.kind === 'stop' && num[a.id] && num[z.id] ? v + ' stops ' + num[a.id] + (num[z.id] - num[a.id] === 1 ? ' and ' : ' to ') + num[z.id] :
+          v + ' from ' + nm(a) + (mn.length ? ' through ' + (mn.length === 1 ? 'stop ' + mn[0] : 'stops ' + mn[0] + (mn.length === 2 ? ' and ' : ' to ') + mn[mn.length - 1]) : '') + ' to ' + nm(z);
+        var url = 'https://www.google.com/maps/dir/?api=1&travelmode=' + (run.car ? 'driving' : 'walking') + '&origin=' + ll(a) + '&destination=' + ll(z) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(ll).join('|')) : '');
+        links.push('<a class="btn jbtn ext" style="--tc:' + TM[run.car ? 'car' : 'walk'].c + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + tmIcon(run.car ? 'car' : 'walk') + '<span>' + esc(txt) + (parts.length > 1 ? ' (part ' + (pi + 1) + ' of ' + parts.length + ')' : '') + (mid.length ? ', in this order' : '') + '</span></a>');
+      });
+    });
+    if (!links.length) return '';
+    return '<h4 class="jh">The whole drive in Google Maps</h4><p class="row">' + links.join('') + '</p><p class="small muted">Best opened in the Google Maps app, which takes up to 9 stops in one route. A phone browser keeps only 3 stops in between. Google Maps cannot chain trains, buses or ferries, so the drive splits there and those steps keep their own Directions link above.</p>';
+  }
   function routeHtml(x) {
     var r = dayRoute(x); if (!r.stops.length) return '';
     var used = {}, wk = 0;
@@ -1369,12 +1398,7 @@
     });
     h += '</ol>';
     if (low.length) h += '<p class="small rlow"><b>Low priority:</b> ' + low.map(function (o) { return '<button class="rlink" data-act="place" data-id="' + esc(o.id) + '">' + esc(P[o.id].name) + '</button> (' + esc(o.text.split('.')[0].replace(/^Adds/, 'adds')) + ')'; }).join(', ') + '.</p>';
-    if (used.car && r.stops.length > 2) {
-      var cs = r.stops, ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; }); if (ti >= 0) cs = cs.slice(ti + 1);
-      if (cs.length > 2) { var q = function (s) { return s.p.lat + ',' + s.p.lng; }, parts = [];
-        for (var a0 = 0; a0 < cs.length - 1; a0 += 10) parts.push(cs.slice(a0, Math.min(cs.length, a0 + 11)));  /* Google takes up to 9 stops between start and end */
-        h += '<p class="row">' + parts.map(function (pc) { var mid = pc.slice(1, -1); return '<a class="btn jbtn ext" style="--tc:' + TM.car.c + '" href="' + esc('https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + q(pc[0]) + '&destination=' + q(pc[pc.length - 1]) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(q).join('|')) : '')) + '" target="_blank" rel="noopener">' + tmIcon('car') + '<span>Drive stops ' + pc[0].n + ' to ' + pc[pc.length - 1].n + ' in Google Maps, in this order</span></a>'; }).join('') + '</p>'; }
-    }
+    h += chainLinks(r);
     if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (u) { var k = u.split(':')[0], lg = /:tr$/.test(u); return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : lg ? ' long' : k !== 'car' ? ' str' : '') + '"></i>' + TM[k].w + (lg ? ', long journey' : k !== 'car' && k !== 'walk' ? ' or bus, drawn straight' : '') + '</span>'; }).join('') + (r.dp && r.dp.pts.some(function (q) { return q.kind === 'station'; }) ? '<span><i class="ssw"></i>' + (r.dp.carAM ? 'Station where the car goes back' : 'Station where you pick up the car') + '</span>' : '') + (r.dp ? '<span><i class="hsw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/></svg></i>Your bed' + (r.dp.pts[0].kind === 'bed' && r.dp.pts[r.dp.pts.length - 1].kind === 'bed' && N.km(r.dp.pts[0].lat, r.dp.pts[0].lng, r.dp.pts[r.dp.pts.length - 1].lat, r.dp.pts[r.dp.pts.length - 1].lng) > 0.05 ? ' (dashed: last night)' : '') + '</span>' : '') + (opts.length ? '<span><i class="osw">+</i>Optional stop</span>' : '') + '</p><p class="small muted">Numbers follow the order above. ' + (r.hops.some(function (hp) { return hp.g; }) || r.dp ? 'Drives and walks follow the real roads and paths (OpenStreetMap routing, driving times plus 25 percent). Trains, buses and ferries are drawn straight.' : 'Lines on the map are straight, not the real road or track.') + ' Tap Directions for live times.</p>';
     return h;
   }
@@ -1483,8 +1507,9 @@
     var pts = ids.map(function (id) { return P[id]; }).filter(function (p) { return p && p.lat != null && p.lng != null; }), groups = [], g = [];
     pts.forEach(function (p) { if (g.length && N.km(g[g.length - 1].lat, g[g.length - 1].lng, p.lat, p.lng) > 2.5) { groups.push(g); g = []; } g.push(p); });
     if (g.length) groups.push(g);
-    return groups.filter(function (x) { return x.length > 1; }).map(function (x) {
-      var q = function (p) { return p.lat + ',' + p.lng; }, mid = x.slice(1, -1).slice(0, 9);
+    var parts = []; groups.filter(function (x) { return x.length > 1; }).forEach(function (x) { for (var s0 = 0; s0 < x.length - 1; s0 += 9) parts.push(x.slice(s0, s0 + 10)); });  /* the app takes 9 stops after the start */
+    return parts.map(function (x) {
+      var q = function (p) { return p.lat + ',' + p.lng; }, mid = x.slice(1, -1);
       return { from: x[0].name, to: x[x.length - 1].name, n: x.length, url: 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=' + q(x[0]) + '&destination=' + q(x[x.length - 1]) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(q).join('|')) : '') };
     });
   }
@@ -1618,7 +1643,7 @@
     wb += routeHtml(x);
     if (x.plan.more) wb += '<details class="more-notes"><summary>Background notes</summary>' + noteList(x.plan.more, 'small') + '</details>';
     wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ', estimated</span>' : '') + '</p>';
-    if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn jbtn ext" href="' + esc(r.url) + '" target="_blank" rel="noopener" style="--tc:' + TM.walk.c + '">' + tmIcon('walk') + '<span>Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</span></a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Each walking link covers stops that are close together.</p>';
+    if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn jbtn ext" href="' + esc(r.url) + '" target="_blank" rel="noopener" style="--tc:' + TM.walk.c + '">' + tmIcon('walk') + '<span>Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</span></a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Each walking link covers stops that are close together. Open them in the Google Maps app, because a phone browser keeps only 3 stops in between.</p>';
     add('walk', x.plan.walk ? (x.date <= SPLIT ? 'Car day, walk ' : 'Walk ') + x.plan.walk.replace(/^about /, '') : (PACE[x.plan.pace] || 'Plan'), wb);
 
     /* Move */
