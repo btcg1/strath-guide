@@ -456,8 +456,8 @@
     var CAR = M.budget.car;
     if (CAR) {
       var c0 = r.stays.filter(function (s) { return CAR.stages.indexOf(s.stage) >= 0; })[0];
-      if (c0) { var cst = STAGE[CAR.stage] ? chosen(state, CAR.stage).opt.id : null, cvv = (CAR.variants && CAR.variants[cst]) || CAR, co = addMonths(c0.checkIn, -6);
-        out.push({ id: 'car', kind: 'Car', title: cvv.label, when: 'Toyota Rent a Car opens bookings 6 months ahead, so from about ' + fmt(co, true), date: co, note: 'One way to Shin-Aomori. Ask for the Roomy. Check the one-way fee in the Toyota simulator before you pay. Ask the office in writing that the car may go on the Sado Kisen ferry.', status: cvv.status || 'estimate', url: 'https://rent.toyota.co.jp/eng/' }); }
+      if (c0) { var cst = STAGE[CAR.stage] ? chosen(state, CAR.stage).opt.id : null, cvv = (CAR.variants && CAR.variants[cst]) || CAR, co = addMonths(c0.checkIn, -3), cj = addMonths(c0.checkIn, -6);
+        out.push({ id: 'car', kind: 'Car', title: cvv.label, when: 'Toyota\'s English site takes bookings 3 months ahead, so from ' + fmt(co, true) + '. Its Japanese site takes them 6 months ahead (from ' + fmt(cj, true) + ')', date: co, note: 'Join as a free Toyota member and sign in before you get a quote, for the member price. One way to Shin-Aomori. Ask for the Roomy. Check the one-way fee in the Toyota simulator before you pay. Ask the office in writing that the car may go on the Sado Kisen ferry.', status: cvv.status || 'estimate', url: 'https://rent.toyota.co.jp/eng/', url2: 'https://id.toyota/user/regist/now', u2t: 'Toyota member sign-up' }); }
     }
     r.days.forEach(function (x) {
       var t = x.transfer; if (!t || t.mode !== 'ferry' || t.key === 'takada>ogi' || x.date >= '2027-05-31') return;
@@ -672,7 +672,7 @@
     r.laundry.gaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- Gap ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). Fix: ' + g.fix); });
     line('');
     line('## Bookings and release times');
-    bk.forEach(function (b) { line('- [' + (b.done ? 'x' : ' ') + '] ' + b.kind + ': ' + b.title + '. ' + String(b.when || '').replace(/\.$/, '') + '. ' + b.note + (b.price ? ' Paid ' + yen(+b.price) + '.' : '') + (b.url ? ' ' + b.url : '') + (priv && b.memo ? ' Note: ' + b.memo : '')); });
+    bk.forEach(function (b) { line('- [' + (b.done ? 'x' : ' ') + '] ' + b.kind + ': ' + b.title + '. ' + String(b.when || '').replace(/\.$/, '') + '. ' + b.note + (b.price ? ' Paid ' + yen(+b.price) + '.' : '') + (b.url ? ' ' + b.url : '') + (b.url2 ? ' ' + b.u2t + ': ' + b.url2 : '') + (priv && b.memo ? ' Note: ' + b.memo : '')); });
     line('');
     line('## Budget');
     line('Exchange rate: ¥' + B.fx + ' per S$1 (planning base, ' + M.budget.fxNote + ')');

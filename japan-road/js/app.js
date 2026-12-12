@@ -1777,7 +1777,7 @@
   IT.bookings = function () {
     var bk = myBookings();
     return (isF() ? '<p class="flag warn">' + BOOKSPLIT + '</p>' : '') + '<p class="small muted">Tick when done. Prices and notes you type stay in this browser. Never type booking references or passport details here.</p><div class="stack">' + bk.map(function (b) {
-      return '<section class="panel"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="tag">' + esc(b.kind) + '</span> ' + (isF() ? '<span class="tag">' + (b.id === 'f-flight' ? 'Each of you' : b.id === 'f-home' ? 'YR and JZ' : 'All three of you') + '</span> ' : '') + st(b.status) + '<h4 style="margin:4px 0">' + esc(b.title) + '</h4><p class="small" style="margin:0"><b>When:</b> ' + esc(b.when) + '</p><p class="small">' + esc(b.note) + (b.url ? ' <a href="' + esc(b.url) + '" target="_blank" rel="noopener">Official page</a>' : '') + '</p></div>' +
+      return '<section class="panel"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="tag">' + esc(b.kind) + '</span> ' + (isF() ? '<span class="tag">' + (b.id === 'f-flight' ? 'Each of you' : b.id === 'f-home' ? 'YR and JZ' : 'All three of you') + '</span> ' : '') + st(b.status) + '<h4 style="margin:4px 0">' + esc(b.title) + '</h4><p class="small" style="margin:0"><b>When:</b> ' + esc(b.when) + '</p><p class="small">' + esc(b.note) + (b.url ? ' <a href="' + esc(b.url) + '" target="_blank" rel="noopener">Official page</a>' : '') + (b.url2 ? ' <a href="' + esc(b.url2) + '" target="_blank" rel="noopener">' + esc(b.u2t) + '</a>' : '') + '</p></div>' +
         '<button class="btn small ' + (b.done ? 'st-use' : '') + '" data-act="bk-done" data-id="' + esc(b.id) + '" data-k="bk-' + esc(b.id) + '" aria-pressed="' + b.done + '">' + (b.done ? 'Done' : 'Mark done') + '</button></div>' +
         '<div class="two"><div><label class="f" for="bp-' + esc(b.id) + '">Price paid (yen)</label><input id="bp-' + esc(b.id) + '" type="number" min="0" data-bind="bk-price" data-id="' + esc(b.id) + '" value="' + esc(b.price || '') + '"></div><div><label class="f" for="bm-' + esc(b.id) + '">Private note</label><input id="bm-' + esc(b.id) + '" type="text" data-bind="bk-memo" data-id="' + esc(b.id) + '" value="' + esc(b.memo) + '"></div></div></section>';
     }).join('') + '</div>';
@@ -1866,7 +1866,7 @@
     myBookings().forEach(function (b) {
       if (skip[b.id]) return;
       if (!b.date) { any.push(b); return; }
-      out.push({ id: b.id, bid: b.id, d: b.opens || b.date, t: b.at || '', k: b.kind === 'Luggage' ? 'Send luggage' : 'Booking opens', title: b.title, lines: [b.when, b.note], url: b.url, st: b.status, act: true });
+      out.push({ id: b.id, bid: b.id, d: b.opens || b.date, t: b.at || '', k: b.kind === 'Luggage' ? 'Send luggage' : 'Booking opens', title: b.title, lines: [b.when, b.note], url: b.url, url2: b.url2, u2t: b.u2t, st: b.status, act: true });
     });
     /* Long trains: one row a day, dated on the seat sale. */
     var sky = tipOf('Buy the Skyliner online'), pk = tipOf('Cheaper ways from Tokyo to Shizuoka'), usedJrc = false;
@@ -1940,7 +1940,7 @@
       '<div class="dt-body"><p class="dt-meta">' + (q.id === nx ? '<span class="tag k-next">Next</span>' : '') + '<span class="tag k-' + (DK[q.k] || 'open') + '">' + esc(q.k) + '</span>' + (q.half ? '<span class="tag k-dead">50% sale watch</span>' : '') +
       '<span class="dt-rel">' + (q.d ? (now ? 'Open now, since ' + N.fmt(q.d) : dRel(td, q.d)) : 'Sometime in ' + MONS[+q.m.slice(5, 7) - 1]) + (q.t ? ', ' + esc(q.t) : '') + '</span></p>' +
       '<h4>' + esc(q.title) + '</h4>' + q.lines.filter(Boolean).map(function (l) { return '<p class="small">' + esc(l) + '</p>'; }).join('') +
-      (q.url || q.href || q.st ? '<p class="small dt-links">' + (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener">Official page</a>' : '') + (q.href ? '<a href="' + esc(q.href) + '">' + esc(q.hrefT) + '</a>' : '') + st(q.st) + '</p>' : '') + '</div>' +
+      (q.url || q.href || q.st ? '<p class="small dt-links">' + (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener">Official page</a>' : '') + (q.url2 ? '<a href="' + esc(q.url2) + '" target="_blank" rel="noopener">' + esc(q.u2t) + '</a>' : '') + (q.href ? '<a href="' + esc(q.href) + '">' + esc(q.hrefT) + '</a>' : '') + st(q.st) + '</p>' : '') + '</div>' +
       (q.tick ? '<button class="btn small' + (q.done ? ' st-use' : '') + '" data-act="bk-done" data-id="' + esc(q.tick) + '" data-k="dt-' + esc(q.tick) + '" aria-pressed="' + q.done + '">' + (q.done ? 'Done' : 'Mark done') + '</button>' : '') + '</li>';
   }
   function dGroup(list, td, nx) {
