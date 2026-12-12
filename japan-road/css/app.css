@@ -136,7 +136,7 @@ ul.ticks { padding-left: 1.1em; margin: 0 0 .6em; }
 ul.ticks li { margin: 2px 0; }
 
 /* Stamp card: one eki stamp per stage. Chosen stages are inked in shu, drafts are a faint outline. */
-.stamps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: 4px 0 18px; padding: 10px 6px 8px; background: none; border: 0; position: relative; }
+.stamps { display: grid; grid-template-columns: repeat(var(--sn, 7), minmax(0, 1fr)); max-width: calc(var(--sn, 7) * 150px); gap: 2px; margin: 4px 0 18px; padding: 10px 6px 8px; background: none; border: 0; position: relative; }
 .stamps::before { content: none; }
 .stamps a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 72px; padding: 2px 0 8px; text-decoration: none; color: var(--ink); border-radius: 3px; }
 .stamps svg { width: min(100%, 58px); height: auto; overflow: visible; }
@@ -987,7 +987,9 @@ a.pcard { text-decoration: none; color: inherit; }
 .eki .kanji { word-break: keep-all; }
 .stamps .nm { overflow-wrap: normal; word-break: normal; hyphens: manual; }
 @media (max-width: 639px) { .stamps .nm { font-size: .64rem; letter-spacing: -.01em; }
-  main nav.seg { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; } }
+  main nav.seg { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+  main nav.seg.wrap { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 0; gap: 0 2px; }
+  main nav.seg.wrap a { padding: 8px 9px; } }
 .pdet .nophoto { margin-top: 10px; }
 .ppage .where { margin: 6px 0 10px; }
 .tbl select { max-width: 100%; box-sizing: border-box; }

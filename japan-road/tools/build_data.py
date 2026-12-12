@@ -10,6 +10,53 @@ KEEP_PLACE = ("id name ja block alsoBlocks town types fit isNew lat lng coordSou
 PRIVATE = re.compile(r"passport|booking ref|reservation number|passenger name", re.I)
 
 
+# Plain words for the road site (12 Dec 2026). Exact phrases first, each must still match. Then LO and Benny everywhere.
+PLAIN_EXACT = [
+    ("On Benny's named list.", "Ben asked for this place."),
+    ("MLIT dam tours run on weekdays", "Government dam tours run on weekdays"),
+    ("MLIT does not run dam tours", "The dam office does not run dam tours"),
+    ("an MLIT dam tour", "a government dam tour"),
+    ("MLIT's guide lists parking", "The dam office's guide lists parking"),
+    ("MLIT accepts dam tours", "The dam office accepts dam tours"),
+    ("the MLIT dam management office", "the government dam management office"),
+    ("Huge MLIT rockfill dam", "Huge government rockfill dam"),
+    ("the MLIT Shirakawa Dam management office", "the government Shirakawa Dam management office"),
+    ("The MLIT rockfill dam", "The government rockfill dam"),
+    ("Designated METI Modern Industrial Heritage", "Listed as Modern Industrial Heritage by the industry ministry,"),
+    ("the steep 33 per mille Itaya Pass grade", "the steep Itaya Pass grade (a climb of 33 m every km)"),
+    ("Pure legal industrial haikyo atmosphere.", "It feels like an abandoned industrial site, and you are allowed to be there."),
+    ("the strongest legal haikyo exterior on the trip", "the best abandoned industrial ruins on the trip that you may legally see from outside"),
+]
+PLAIN_RE = [(re.compile(r"(\d{1,2}:\d\d) LO\b"), r"last order \1"), (re.compile(r"\bLO\b"), "last order"),
+            (re.compile(r"\bBenny's\b"), "Ben's"), (re.compile(r"\bBenny\b"), "Ben")]
+
+
+def plain_all(places):
+    used = {a: 0 for a, _ in PLAIN_EXACT}
+    def fix(v):
+        if isinstance(v, str):
+            for a, b in PLAIN_EXACT:
+                if a in v:
+                    used[a] += 1
+                    v = v.replace(a, b)
+            for rx, b in PLAIN_RE:
+                v = rx.sub(b, v)
+            return v
+        if isinstance(v, list):
+            return [fix(x) for x in v]
+        if isinstance(v, dict):
+            return {k: (x if k in ("id", "sources", "block", "alsoBlocks", "mapsQuery", "ja", "address") else fix(x)) for k, x in v.items()}
+        return v
+    for pid in list(places):
+        places[pid] = fix(places[pid])
+    gone = [a for a, n in used.items() if not n]
+    if gone:
+        sys.exit(f"Plain-word phrases no longer found, update PLAIN_EXACT: {gone}")
+    left = [pid for pid, p in places.items() if re.search(r"\b(MLIT|METI)\b|haikyo|per mille", json.dumps(p, ensure_ascii=False))]
+    if left:
+        print("plain words: jargon still in", left)
+
+
 def main(rdir, centres_path):
     places, legs, sources, notes = {}, {}, {}, []
     # Files not yet cleared by an audit stay out of the site. One glob pattern per line in research/hold.txt.
@@ -65,6 +112,7 @@ def main(rdir, centres_path):
                 if k in v:
                     places[pid][k] = v[k]
             places[pid]["sources"] = list(places[pid]["sources"]) + [x for x in v["sources"] if x not in places[pid]["sources"]]
+    plain_all(places)
     photos = {p["id"]: p for p in json.load(open(os.path.join(rdir, "out", "photos.json"), encoding="utf-8"))["photos"]}
     centres = json.load(open(centres_path, encoding="utf-8"))
     out = {"built": __import__("datetime").date.today().isoformat(), "places": list(places.values()), "legs": list(legs.values()),

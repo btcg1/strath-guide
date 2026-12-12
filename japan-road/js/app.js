@@ -67,6 +67,7 @@
     lines.forEach(function (l) { if (l.yen == null) unk.push(l.label); else y += l.yen; });
     return { lines: lines, yen: y, fx: B.fx, unknown: unk };
   }
+  var BOOKSPLIT = 'Each of you books your own flights. Ben has not yet said who books the rest: the rooms, car, ferries, tours and trains. Ask him before you book any of them, so nothing is booked twice.';
   function myBookings() {
     var bk = N.bookings(route, state);
     if (!isF()) return bk;
@@ -409,7 +410,7 @@
   }
   /* Stamp card. Each stage is an original round ink stamp: chosen stages are inked with their dates, drafts are an outline. */
   function rail(cur) {
-    return '<nav class="stamps" aria-label="Stages">' + STG().map(function (s) {
+    return '<nav class="stamps" aria-label="Stages" style="--sn:' + STG().length + '">' + STG().map(function (s) {
       var c = N.chosen(state, s.id), ss = stageStays(s.id), d = ss.length ? dm(ss[0].checkIn) + '-' + dm(ss[ss.length - 1].checkOut) : '';
       return '<a href="#/route/' + s.id + '" ' + (s.id === cur ? 'aria-current="step"' : '') + ' class="' + (c.draft ? '' : 'chosen') + '">' +
         '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="29"/><circle class="ring2" cx="32" cy="32" r="25.5"/>' +
@@ -979,8 +980,9 @@
     html += rail(sid);
     if (h.arg === 'issues' || route.conflicts.some(function (x) { return x.level === 'problem'; })) html += issuesPanel();
     html += stageHero(stage);
-    html += '<details class="panel line"' + (wide() ? ' open' : '') + '><summary>Whole trip line: ' + route.stays.length + ' bases, ' + route.total + ' nights</summary><div class="in" style="padding-left:0">' + lineMap(sid) + '<p class="small"><a href="#/drive">See the whole drive on a map, with the roads and both ferries</a></p></div></details>';
-    html += '<details class="panel" ' + (route.balance ? 'open' : '') + '><summary>Night editor: ' + route.total + ' of 30 nights</summary><div class="in" style="padding-left:0">' + nightEditor() + '</div></details>';
+    var fN = isF() ? route.days.filter(function (x) { return x.date < SPLIT; }).length : route.total;
+    html += '<details class="panel line"' + (wide() ? ' open' : '') + '><summary>' + (isF() ? 'Your trip line: ' : 'Whole trip line: ') + route.stays.length + ' bases, ' + fN + ' nights</summary><div class="in" style="padding-left:0">' + lineMap(sid) + '<p class="small"><a href="#/drive">See the whole drive on a map, with the roads and both ferries</a></p></div></details>';
+    if (!isF()) html += '<details class="panel" ' + (route.balance ? 'open' : '') + '><summary>Night editor: ' + route.total + ' of 30 nights</summary><div class="in" style="padding-left:0">' + nightEditor() + '</div></details>';
     html += '<p class="lede">' + esc(stage.intro) + '</p>';
     var vis = stage.options.filter(function (o) { return optStatus(sid, o.id) !== 'no' || c.opt.id === o.id; }), hid = stage.options.filter(function (o) { return optStatus(sid, o.id) === 'no' && c.opt.id !== o.id; });
     html += '<div class="cards ' + (vis.length > 3 ? 'four' : '') + '">' + vis.map(function (o) { return optCard(sid, o); }).join('') + '</div>';
@@ -1093,7 +1095,7 @@
     var tabs = [['bookings', 'Bookings'], ['stays', 'Rooms'], ['budget', isF() ? 'Your share' : 'Budget'], ['tickets', 'Cheaper tickets'], ['laundry', 'Laundry']].concat(isF() ? [] : [['export', 'Export']]);
     var sub = tabs.some(function (t) { return t[0] === h.arg; }) ? h.arg : (h.arg === 'nights' ? 'stays' : 'bookings');
     var body = sub === 'stays' ? IT.nights(h) : sub === 'budget' && isF() ? fBudgetView() : sub === 'tickets' ? ticketsView() : IT[sub](h);
-    return '<h2 class="vh">Step 3: book and budget</h2>' + stepBar(3) + '<nav class="seg" aria-label="Book sections">' + tabs.map(function (t) { return '<a href="#/book/' + t[0] + '"' + (t[0] === sub ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>' + body;
+    return '<h2 class="vh">Step 3: book and budget</h2>' + stepBar(3) + '<nav class="seg wrap" aria-label="Book sections">' + tabs.map(function (t) { return '<a href="#/book/' + t[0] + '"' + (t[0] === sub ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>' + body;
   };
   function exploreNav(cur) {
     return '<nav class="seg" aria-label="Explore sections"><a href="#/discover"' + (cur === 'places' ? ' aria-current="page"' : '') + '>Places</a><a href="#/vote"' + (cur === 'vote' ? ' aria-current="page"' : '') + '>Vote together</a><a href="#/research"' + (cur === 'research' ? ' aria-current="page"' : '') + '>Research and sources</a></nav>';
@@ -1409,13 +1411,15 @@
       var fitFocus = function () { fit(focus); var vb = m.getBounds().pad(0.25), fbb = L.latLngBounds(focus), near = all.filter(function (q) { return !fbb.contains(q) && vb.contains(q); }); if (near.length) { focus = focus.concat(near); fit(focus); } };
       var SP = { small: true, extra: om };
       m.on('zoomend', function () { spreadPins(m, mk, SP); });
+      var whole = false, bt = null, lz = dp && dp.pts[dp.pts.length - 1], bedLL = lz && lz.kind === 'bed' ? L.latLng(lz.lat, lz.lng) : null;
+      var lab = function () { if (bt) bt.textContent = whole ? 'Zoom to the stops' : bedLL && !m.getBounds().contains(bedLL) ? 'Show tonight\'s bed too' : 'Show the whole day'; };
       if (all.some(function (q) { return !fb.contains(q); })) {
-        var whole = false, C = L.control({ position: 'topright' });
-        C.onAdd = function () { var bt = L.DomUtil.create('button', 'rmapbtn'); bt.type = 'button'; bt.textContent = 'Show the whole day'; L.DomEvent.disableClickPropagation(bt); bt.onclick = function () { whole = !whole; bt.textContent = whole ? 'Zoom to the stops' : 'Show the whole day'; fit(whole ? all : focus); }; return bt; };
+        var C = L.control({ position: 'topright' });
+        C.onAdd = function () { bt = L.DomUtil.create('button', 'rmapbtn'); bt.type = 'button'; bt.textContent = 'Show the whole day'; L.DomEvent.disableClickPropagation(bt); bt.onclick = function () { whole = !whole; fit(whole ? all : focus); lab(); }; return bt; };
         C.addTo(m);
       }
-      fitFocus(); spreadPins(m, mk, SP);
-      requestAnimationFrame(function () { if (!el.isConnected || maps.indexOf(m) < 0) return; try { m.invalidateSize(); fitFocus(); spreadPins(m, mk, SP); } catch (e) { /* map gone */ } });
+      fitFocus(); lab(); spreadPins(m, mk, SP);
+      requestAnimationFrame(function () { if (!el.isConnected || maps.indexOf(m) < 0) return; try { m.invalidateSize(); if (whole) fit(all); else fitFocus(); lab(); spreadPins(m, mk, SP); } catch (e) { /* map gone */ } });
       phoneDrag(m, el);
     } catch (e) { el.innerHTML = '<p class="maperr">The map could not start. The list above has the order and directions.</p>'; }
   }
@@ -1747,8 +1751,8 @@
   };
   IT.bookings = function () {
     var bk = myBookings();
-    return '<p class="small muted">Tick when done. Prices and notes you type stay in this browser. Never type booking references or passport details here.</p><div class="stack">' + bk.map(function (b) {
-      return '<section class="panel"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="tag">' + esc(b.kind) + '</span> ' + st(b.status) + '<h4 style="margin:4px 0">' + esc(b.title) + '</h4><p class="small" style="margin:0"><b>When:</b> ' + esc(b.when) + '</p><p class="small">' + esc(b.note) + (b.url ? ' <a href="' + esc(b.url) + '" target="_blank" rel="noopener">Official page</a>' : '') + '</p></div>' +
+    return (isF() ? '<p class="flag warn">' + BOOKSPLIT + '</p>' : '') + '<p class="small muted">Tick when done. Prices and notes you type stay in this browser. Never type booking references or passport details here.</p><div class="stack">' + bk.map(function (b) {
+      return '<section class="panel"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="tag">' + esc(b.kind) + '</span> ' + (isF() ? '<span class="tag">' + (b.id === 'f-flight' ? 'Each of you' : b.id === 'f-home' ? 'YR and JZ' : 'All three of you') + '</span> ' : '') + st(b.status) + '<h4 style="margin:4px 0">' + esc(b.title) + '</h4><p class="small" style="margin:0"><b>When:</b> ' + esc(b.when) + '</p><p class="small">' + esc(b.note) + (b.url ? ' <a href="' + esc(b.url) + '" target="_blank" rel="noopener">Official page</a>' : '') + '</p></div>' +
         '<button class="btn small ' + (b.done ? 'st-use' : '') + '" data-act="bk-done" data-id="' + esc(b.id) + '" data-k="bk-' + esc(b.id) + '" aria-pressed="' + b.done + '">' + (b.done ? 'Done' : 'Mark done') + '</button></div>' +
         '<div class="two"><div><label class="f" for="bp-' + esc(b.id) + '">Price paid (yen)</label><input id="bp-' + esc(b.id) + '" type="number" min="0" data-bind="bk-price" data-id="' + esc(b.id) + '" value="' + esc(b.price || '') + '"></div><div><label class="f" for="bm-' + esc(b.id) + '">Private note</label><input id="bm-' + esc(b.id) + '" type="text" data-bind="bk-memo" data-id="' + esc(b.id) + '" value="' + esc(b.memo) + '"></div></div></section>';
     }).join('') + '</div>';
@@ -2049,7 +2053,7 @@
   function discoverView(h) {
     var f = state.disc || {}, blk = h.arg || f.block || '';
     var routeBlocks = route.stays.map(function (s) { return s.block; });
-    var q = (f.q || '').toLowerCase(), type = f.type || '', show = f.show || 'all';
+    var q = (f.q || '').toLowerCase(), type = f.type || '', show = f.show || 'all'; if (isF() && (show === 'route' || show === 'out')) show = 'all';
     var list = R.places.filter(function (p) {
       var s = state.places[p.id] || {}, ps;
       if (isF() && routeBlocks.indexOf(p.block) < 0 && !(p.alsoBlocks || []).some(function (b) { return routeBlocks.indexOf(b) >= 0; })) return false;
@@ -2071,11 +2075,12 @@
       return true;
     }).sort(function (a, b) { var ia = routeBlocks.indexOf(a.block), ib = routeBlocks.indexOf(b.block); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || 'hgdo'.indexOf(a.fit[0]) - 'hgdo'.indexOf(b.fit[0]); });
     var allBlocks = Object.keys(M.blocks).filter(function (b) { return R.places.some(function (p) { return p.block === b; }); });
-    var html = '<h2>Discover</h2><p class="small muted">' + R.places.length + ' researched places, plus your own.</p>' +
+    var nAll = isF() ? R.places.filter(function (p) { return routeBlocks.indexOf(p.block) >= 0 || (p.alsoBlocks || []).some(function (b) { return routeBlocks.indexOf(b) >= 0; }); }).length : R.places.length;
+    var html = '<h2>Discover</h2><p class="small muted">' + nAll + ' researched places' + (isF() ? ' on the road trip' : '') + ', plus your own.</p>' +
       '<div class="filters"><div class="wide"><label class="f" for="dq">Search</label><input id="dq" type="search" data-bind="disc-q" value="' + esc(f.q || '') + '" placeholder="Name, Japanese name or town"></div>' +
-      '<div><label class="f" for="db">Base and map</label><select id="db" data-bind="disc-block"><option value="">All bases</option><optgroup label="In my route">' + routeBlocks.filter(function (b, i) { return routeBlocks.indexOf(b) === i; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup><optgroup label="Other bases">' + allBlocks.filter(function (b) { return routeBlocks.indexOf(b) < 0; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup></select></div>' +
+      '<div><label class="f" for="db">Base and map</label><select id="db" data-bind="disc-block"><option value="">All bases</option><optgroup label="' + (isF() ? 'On the road trip' : 'In my route') + '">' + routeBlocks.filter(function (b, i) { return routeBlocks.indexOf(b) === i; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup>' + (isF() ? '' : '<optgroup label="Other bases">' + allBlocks.filter(function (b) { return routeBlocks.indexOf(b) < 0; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup>') + '</select></div>' +
       '<div><label class="f" for="dt">Type</label><select id="dt" data-bind="disc-type"><option value="">All types</option>' + TYPES.map(function (t) { return '<option' + (type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>' +
-      '<div><label class="f" for="ds">Show</label><select id="ds" data-bind="disc-show">' + [['all', 'All not ruled out'], ['route', 'In my route'], ['pick', 'Picked'], ['short', 'Shortlisted'], ['sched', 'On a day plan'], ['unassigned', 'Picked but unassigned'], ['closed', 'Closed on its day'], ['out', 'Out of the active route'], ['no', 'Not interested'], ['new', 'New leads'], ['lookout', 'Chain lookout (udon, burgers, mentaiko)']].map(function (o) { return '<option value="' + o[0] + '"' + (show === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>';
+      '<div><label class="f" for="ds">Show</label><select id="ds" data-bind="disc-show">' + [['all', 'All not ruled out'], ['route', 'In my route'], ['pick', 'Picked'], ['short', 'Shortlisted'], ['sched', 'On a day plan'], ['unassigned', 'Picked but unassigned'], ['closed', 'Closed on its day'], ['out', 'Out of the active route'], ['no', 'Not interested'], ['new', 'New leads'], ['lookout', 'Chain lookout (udon, burgers, mentaiko)']].filter(function (o) { return !isF() || ['route', 'out'].indexOf(o[0]) < 0; }).map(function (o) { return '<option value="' + o[0] + '"' + (show === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>';
     if (blk) html += '<div class="panel">' + mapBox('disc-' + blk, [blk], 'Map: ' + N.name(blk)) + '</div>';
     html += '<details class="panel" style="border-top:1px solid var(--rule)" ' + (state.editCustom ? 'open' : '') + '><summary>Add my own place or note</summary><div class="in" style="padding-left:0">' + customForm() + '</div></details>';
     if (state.custom.length) html += '<section class="panel"><h3>My own places (' + state.custom.length + ')</h3>' + customList() + '</section>';
