@@ -67,7 +67,7 @@ def main(rdir, centres_path):
             places[pid]["sources"] = list(places[pid]["sources"]) + [x for x in v["sources"] if x not in places[pid]["sources"]]
     photos = {p["id"]: p for p in json.load(open(os.path.join(rdir, "out", "photos.json"), encoding="utf-8"))["photos"]}
     centres = json.load(open(centres_path, encoding="utf-8"))
-    out = {"built": "2026-12-04", "places": list(places.values()), "legs": list(legs.values()),
+    out = {"built": __import__("datetime").date.today().isoformat(), "places": list(places.values()), "legs": list(legs.values()),
            "sources": list(sources.values()), "notes": notes, "photos": photos, "centres": centres}
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     hits = PRIVATE.findall(text)

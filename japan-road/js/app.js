@@ -488,7 +488,7 @@
       return '<li style="--tc:' + TM[k].c + '"><div class="jt">' + (x.frequent ? '<b>Any</b><small>' + esc(x.frequent) + '</small>' : (x.dep && /^\d{1,2}:\d\d$/.test(x.dep) ? '<b>' + esc(x.dep) + '</b>' : x.dep ? '<small>see times</small>' : '') + (x.arr ? '<small>arrive ' + esc(x.arr) + '</small>' : '')) + '</div><div class="jb">' + tmBadge(x.mode, x.service || null) +
         '<p class="jfrom">' + esc(x.from || '') + (x.to ? ' <span aria-hidden="true">→</span><span class="vh"> to</span> ' + esc(x.to) : '') + '</p>' +
         (x.platform ? '<p class="small"><b>Platform:</b> ' + esc(x.platform) + '</p>' : '') +
-        (!x.frequent && (x.depPlatform || x.arrPlatform) ? '<p class="jpl">' + (x.depPlatform ? '<span><b>Leaves from platform ' + esc(x.depPlatform) + '</b></span>' : '') + (x.arrPlatform ? '<span>Arrives at platform ' + esc(x.arrPlatform) + '</span>' : '') + '</p>' : '') +
+        (x.depPlatform || x.arrPlatform ? '<p class="jpl">' + (x.depPlatform ? '<span><b>Leaves from platform ' + esc(x.depPlatform) + '</b></span>' : '') + (x.arrPlatform ? '<span>Arrives at platform ' + esc(x.arrPlatform) + '</span>' : '') + '</p>' : '') +
         (x.dep && !x.frequent && !/^\d{1,2}:\d\d$/.test(x.dep) ? '<p class="small"><b>Runs:</b> ' + esc(x.dep) + '</p>' : '') + (x.frequent ? '<p class="small">Trains run ' + esc(x.frequent) + ', so take any one' + (x.arr ? ' and reach ' + esc(x.to) + ' by ' + esc(x.arr) : '') + '.</p>' : '') + (x.startsHere ? '<p class="small muted">The train starts at this station.</p>' : '') + (x.operator ? '<p class="small muted">' + esc(x.operator) + '</p>' : '') +
         (x.fareYen ? '<p class="small"><b>Fare:</b> ' + N.yen(x.fareYen) + (x['class'] ? ', ' + esc(x['class']) : '') + '</p>' : '') +
         (x.reserve ? '<p class="small"><b>Book:</b> ' + esc(x.reserve) + '</p>' : '') + (x.pay ? '<p class="small"><b>Pay:</b> ' + esc(x.pay) + '</p>' : '') +
@@ -752,7 +752,7 @@
         (p.address ? '<p class="small">Address: <span lang="ja">' + esc(p.address) + '</span></p>' : '') + (p.notes ? '<p class="small muted">' + esc(p.notes) + '</p>' : '') + '</section>' +
       '<section class="pp-sec"><h2>On your trip</h2>' +
         (days.length ? '<ul class="pp-days">' + days.map(function (d) { var s2 = stayOn(d); return '<li><a href="#/itinerary/days/' + d + '">' + N.fmt(d) + '</a>' + (s2 ? ' <span class="muted">night in ' + esc(N.name(s2.block)) + '</span>' : ' <span class="muted">last day of the trip</span>') + '</li>'; }).join('') + '</ul>' : '<p>Not on a day of your current route yet. Pick it below, or choose a route option that passes here.</p>') +
-        (opts.length ? '<h3>Route options that pass here</h3><ul class="pp-opts">' + opts.map(function (x) { var c = N.chosen(state, x.sid); return '<li><a href="#/route/' + x.sid + '">Stage ' + x.stage.n + ': ' + esc(x.o.label) + '</a>' + (c.opt.id === x.o.id ? ' <span class="tag inroute">In your route</span>' : '') + '</li>'; }).join('') + '</ul>' : '') +
+        (opts.length ? '<h3>Route options that pass here</h3><ul class="pp-opts">' + opts.map(function (x) { var c = N.chosen(state, x.sid); return '<li><button class="rlink" data-act="opt" data-s="' + esc(x.sid) + '" data-o="' + esc(x.o.id) + '">Stage ' + esc(x.stage.n) + ': ' + esc(x.o.label) + '</button>' + (c.opt.id === x.o.id ? ' <span class="tag inroute">In your route</span>' : '') + '</li>'; }).join('') + '</ul>' : '') +
         '<p class="where">' + placeWhere(id) + '</p>' + placeActions(id) + placeVotes(id) + '</section>' +
       (p.lat != null ? '<section class="pp-sec"><h2>Map</h2><div class="map pmap" data-pmap="' + idx + '" role="region" aria-label="Map of ' + esc(p.name) + ' and places nearby"></div>' +
         '<p class="small muted">' + (/approx/i.test(p.coordSource || '') ? 'The pin is approximate. ' : '') + 'The star is this place. Numbered pins match the Nearby cards below. Tap a pin for its page.</p></section>' : '') +
@@ -1292,8 +1292,9 @@
     h += '</ol>';
     if (used.car && r.stops.length > 2) {
       var cs = r.stops, ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; }); if (ti >= 0) cs = cs.slice(ti + 1);
-      if (cs.length > 2) { var q = function (s) { return s.p.lat + ',' + s.p.lng; }, mid = cs.slice(1, -1).slice(0, 9);
-        h += '<p class="row"><a class="btn jbtn ext" style="--tc:' + TM.car.c + '" href="' + esc('https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + q(cs[0]) + '&destination=' + q(cs[cs.length - 1]) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(q).join('|')) : '')) + '" target="_blank" rel="noopener">' + tmIcon('car') + '<span>Drive stops ' + cs[0].n + ' to ' + cs[cs.length - 1].n + ' in Google Maps, in this order</span></a></p>'; }
+      if (cs.length > 2) { var q = function (s) { return s.p.lat + ',' + s.p.lng; }, parts = [];
+        for (var a0 = 0; a0 < cs.length - 1; a0 += 10) parts.push(cs.slice(a0, Math.min(cs.length, a0 + 11)));  /* Google takes up to 9 stops between start and end */
+        h += '<p class="row">' + parts.map(function (pc) { var mid = pc.slice(1, -1); return '<a class="btn jbtn ext" style="--tc:' + TM.car.c + '" href="' + esc('https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + q(pc[0]) + '&destination=' + q(pc[pc.length - 1]) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(q).join('|')) : '')) + '" target="_blank" rel="noopener">' + tmIcon('car') + '<span>Drive stops ' + pc[0].n + ' to ' + pc[pc.length - 1].n + ' in Google Maps, in this order</span></a>'; }).join('') + '</p>'; }
     }
     if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (u) { var k = u.split(':')[0], lg = /:tr$/.test(u); return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : lg ? ' long' : '') + '"></i>' + TM[k].w + (lg ? ', long journey' : '') + '</span>'; }).join('') + '</p><p class="small muted">Numbers follow the order above. Lines on the map are straight, not the real road or track. Tap Directions for the real route and times.</p>';
     return h;
@@ -1739,7 +1740,7 @@
       case 'v-top': e.preventDefault(); window.scrollTo(0, 0); break;
       case 'v-accept': { var pv = pendingVotes; pendingVotes = null; if (pv) commit(function (s) { s.votes = s.votes || {}; s.votes[pv.w] = { p: pv.p, o: pv.o, at: pv.at }; }, PNAME[pv.w] + '\'s votes added.'); break; }
       case 'v-ignore': pendingVotes = null; render(); break;
-      case 'v-useopt': commit(function (s) { s.choice[d.s] = d.o; }, 'The group pick is now in the route.'); break;
+      case 'v-useopt': startUse(d.s, d.o); break;
       case 'v-drop': editDay(d.d, function (ed, s) { ed.items = ed.items.filter(function (it) { return it.id !== d.id; }); if (s.places[d.id] && s.places[d.id].date === d.d) delete s.places[d.id].date; }, 'Removed from ' + N.fmt(d.d) + '.'); break;
       case 'v-add': commit(function (s) { s.places[d.id] = Object.assign({}, s.places[d.id] || {}, { st: 'pick', date: d.d }); }, 'Added to ' + N.fmt(d.d) + '.'); break;
       case 'pp-back': if (history.length > 1) { e.preventDefault(); history.back(); } break;
