@@ -456,7 +456,7 @@
     if (CAR) {
       var c0 = r.stays.filter(function (s) { return CAR.stages.indexOf(s.stage) >= 0; })[0];
       if (c0) { var cst = STAGE[CAR.stage] ? chosen(state, CAR.stage).opt.id : null, cvv = (CAR.variants && CAR.variants[cst]) || CAR, co = addMonths(c0.checkIn, -6);
-        out.push({ id: 'car', kind: 'Car', title: cvv.label, when: 'Toyota Rent a Car opens bookings 6 months ahead, so from about ' + fmt(co, true), date: co, note: 'One way to Shin-Aomori. Ask for the Roomy. Check the one-way fee in the Toyota simulator before you pay.', status: cvv.status || 'estimate', url: 'https://rent.toyota.co.jp/eng/' }); }
+        out.push({ id: 'car', kind: 'Car', title: cvv.label, when: 'Toyota Rent a Car opens bookings 6 months ahead, so from about ' + fmt(co, true), date: co, note: 'One way to Shin-Aomori. Ask for the Roomy. Check the one-way fee in the Toyota simulator before you pay. Ask the office in writing that the car may go on the Sado Kisen ferry.', status: cvv.status || 'estimate', url: 'https://rent.toyota.co.jp/eng/' }); }
     }
     r.days.forEach(function (x) {
       var t = x.transfer; if (!t || t.mode !== 'ferry' || t.key === 'takada>ogi' || x.date >= '2027-05-31') return;

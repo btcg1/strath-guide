@@ -1840,15 +1840,18 @@
     var sky = tipOf('Buy the Skyliner online'), pk = tipOf('Cheaper ways from Tokyo to Shizuoka'), usedJrc = false;
     route.days.forEach(function (x) {
       if (x.date > T1) return;
-      var t = x.transfer, steps = t && !t.missing && t.leg ? t.leg.steps : [], rides = [];
+      var t = x.transfer, steps = (t && !t.missing && t.leg ? t.leg.steps : []).slice(), rides = [];
+      (x.legs || []).forEach(function (l) { if (!(t && t.leg && t.leg.id === l.id)) steps = steps.concat(l.steps || []); });
       steps.forEach(function (s) {
-        if (!/shinkansen|limited-express/.test(s.mode || '')) return;
+        var allres = /^Resort Shirakami/.test(s.service || '');
+        if (!/shinkansen|limited-express/.test(s.mode || '') && !allres) return;
         var svc = (s.service || '').replace(/\s+for\s+.*$/, ''), keisei = /Keisei/.test(s.operator || '') || /^Skyliner/.test(svc), jrc = /^(Kodama|Hikari|Nozomi)/.test(svc);
         if (jrc) usedJrc = true;
-        rides.push({ svc: svc, from: s.from, to: s.to, shin: s.mode === 'shinkansen', keisei: keisei, jrc: jrc });
+        rides.push({ svc: svc, from: s.from, to: s.to, shin: s.mode === 'shinkansen', keisei: keisei, jrc: jrc, allres: allres });
       });
       if (!rides.length) return;
       var extra = [];
+      if (rides.some(function (q) { return q.allres; })) extra.push('The Resort Shirakami runs with reserved seats only, so book a seat even for a short hop. Check this and the seat fee on Eki-net.');
       if (rides.some(function (q) { return q.keisei; }) && sky.b) extra.push(sky.b + ' How early it sells is not stated.');
       if (rides.some(function (q) { return /^Kodama/.test(q.svc); }) && [1, 2, 3, 4].indexOf(N.wd(x.date)) >= 0 && pk.b && !F) extra.push(pk.b);
       out.push(trainItem('train:' + x.date, F && x.date === T0 ? 'f-arrive' : null, x.date, rides, extra));

@@ -420,7 +420,7 @@
    "ja": "蔵王・佐渡",
    "romaji": "Zao, Yonezawa, Aizu, Sado",
    "region": "south",
-   "intro": "One Shinkansen from Narita, pick up the car, an easy first evening. Then Yonezawa, Aizu and the Niigata hills to the car ferry, a whole house on Sado, and back from Ryotsu at 05:30 for the Tsuruoka festival.",
+   "intro": "One Shinkansen from Narita, pick up the car, an easy first evening. Then Yonezawa, Aizu and the Niigata hills to the car ferry, a whole house on Sado, and back from Ryotsu on the 09:15 ferry for the Tsuruoka festival.",
    "options": [
     {
      "id": "zao",
@@ -450,12 +450,12 @@
        3
       ]
      ],
-     "verdict": "One Shinkansen to Shiroishi-Zao, 20 minutes to the foxes, then an onsen night in Togatta. Okama crater and Yonezawa beef on day 2, Aizu on day 3, the Niigata hills on day 4, then the ferry Sat 22 May 07:10 and 3 nights on Sado, back Tue 25 May at 05:30.",
+     "verdict": "One Shinkansen to Shiroishi-Zao, a stop of your choice on the way, then an onsen night in Togatta. Okama crater and Yonezawa beef on day 2, Aizu on day 3, the Niigata hills on day 4, then the 14:00 ferry on Sat 22 May and 3 nights on Sado, back on the 09:15 ferry on Tue 25 May.",
      "gains": [
-      "Zao Fox Village on Tue 18 May, the only day it fits (closed Wednesdays)",
+      "Zao Fox Village or another optional stop on Tue 18 May (the fox village is closed Wednesdays)",
       "Okama crater by the Echo Line and Highline",
       "Jododaira, Ouchijuku, Kiyotsu Gorge and Hoshitoge",
-      "Shukunegi, the gold mine and the north coast of Sado by car",
+      "The gold mine and the north coast of Sado by car, and Shukunegi if you take the 07:10 ferry version on 22 May",
       "A washer in the Sado house (first wash)"
      ],
      "loses": [
@@ -466,7 +466,7 @@
      "time": "Day 1 about 1 h of driving. Day 2 about 2 h. Under 2 h a day on Sado.",
      "moves": 5,
      "weak": "Ask the rental office in writing that the car may go on the Sado Kisen ferry.",
-     "later": "The 05:30 sailing on 25 May means an early night on the 24th."
+     "later": "The 09:15 sailing on 25 May gives an easy morning. The 05:30 version adds the Sasagawa boat but means an early night on the 24th."
     },
     {
      "id": "yonezawa",
@@ -1915,13 +1915,13 @@
      "pace": "gentle",
      "note": "Rough timing, leaving at 9:00: Toki Forest Park about 9:20, Seisuiji Temple about 10:24, Himesaki Lighthouse exterior about 11:44, Lake Kamo oyster rafts and Ryotsu port streets about 13:06. Back at the base about 14:28.",
      "extras": [],
-     "more": "Toki Forest Park and the cedar stair at Seisuiji temple nearby, the oyster rafts on Lake Kamo, then the Himesaki lighthouse. Early night before the 05:30 ferry."
+     "more": "Toki Forest Park and the cedar stair at Seisuiji temple nearby, the oyster rafts on Lake Kamo, then the Himesaki lighthouse. An early night if you take the 05:30 ferry."
     }
    ],
    "leave": [
     {
-     "title": "Ferry Ryotsu 05:30",
-     "note": "Leave the house by about 4:45. Car check-in time for 2027 not checked."
+     "title": "Car ferry from Ryotsu",
+     "note": "Leave the house about 08:20 for the 09:15 ferry (check-in by 08:45), or about 04:35 for the 05:30 version (check-in by 05:00)."
     }
    ]
   },
