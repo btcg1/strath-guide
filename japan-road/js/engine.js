@@ -326,6 +326,7 @@
     return { nights: nights, washes: washes, gaps: gaps, longest: longest, accessGaps: accessGaps, longestAccess: longestAccess,
       coinCount: washes.filter(function (w) { return w.f === 'coin'; }).length };
   }
+  function stayLaundry(s) { return facLabel(s.washer) + (s.service && s.washer !== 'inroom' ? ' and a hotel laundry service' : ''); }
   function facLabel(f) { return { inroom: 'in-room washer', service: 'hotel laundry service', coin: 'shared coin laundry', none: 'no laundry', unknown: 'laundry not checked' }[f] || f; }
 
   function budget(r, state, o) {
@@ -450,7 +451,7 @@
     var out = [];
     r.stays.forEach(function (st) { var s = stayOf(st.block, state); out.push({ id: 'stay:' + st.block, kind: 'Room', title: s.name, when: fmt(st.checkIn) + ' for ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), note: (s.room ? s.room + '. ' : '') + (s.rateNote || '') + (st.block === 'ito' ? ' Check the June 2027 calendar on the official site.' : ''), status: s.rateStatus }); });
     var ferry = r.days.filter(function (x) { return x.transfer && x.transfer.key === 'takada>ogi'; })[0];
-    if (ferry) { var open = addMonths(ferry.date, -2); out.push({ id: 'ferry:ogi', kind: 'Ferry', title: 'Kogane Maru Naoetsu 14:00 to Ogi', when: 'Opens 00:00 JST ' + fmt(open, true) + ' (two months ahead)', date: open, note: 'Online, closes 30 min before sailing. Apr to Jun 2027 fare not yet published.', status: 'pub2027' }); }
+    if (ferry) { var open = addMonths(ferry.date, -2); out.push({ id: 'ferry:ogi', kind: 'Ferry', title: 'Kogane Maru Naoetsu 14:00 to Ogi', when: 'Opens 00:00 JST ' + fmt(open, true) + ' (two months ahead)', date: open, at: '00:00 JST', note: 'Online, closes 30 min before sailing. Apr to Jun 2027 fare not yet published.', status: 'pub2027' }); }
     /* Road trip bookings (11 Dec 2026): the car, the Sado car ferries and the taiko session. */
     var CAR = M.budget.car;
     if (CAR) {
@@ -461,27 +462,31 @@
     r.days.forEach(function (x) {
       var t = x.transfer; if (!t || t.mode !== 'ferry' || t.key === 'takada>ogi' || x.date >= '2027-05-31') return;
       var fo = addMonths(x.date, -2);
-      out.push({ id: 'ferry:' + t.key, kind: 'Ferry', title: 'Sado Kisen car ferry, ' + t.label + ', ' + fmt(x.date), when: 'Online booking opens about 2 months ahead at 00:00 JST, so ' + fmt(fo, true) + '. Check that this also holds for cars.', date: fo, note: t.estNote, status: t.status, url: 'https://www.sadokisen.co.jp/' });
+      out.push({ id: 'ferry:' + t.key, kind: 'Ferry', title: 'Sado Kisen car ferry, ' + t.label + ', ' + fmt(x.date), when: 'Online booking opens about 2 months ahead at 00:00 JST, so ' + fmt(fo, true) + '. Check that this also holds for cars.', date: fo, at: '00:00 JST', note: t.estNote, status: t.status, url: 'https://www.sadokisen.co.jp/' });
     });
     var tko = r.days.filter(function (x) { return x.places.indexOf('sado-tatakokan') >= 0; })[0];
     if (tko) out.push({ id: 'tatakokan', kind: 'Activity', title: 'Tatakokan taiko session, ' + fmt(tko.date), when: 'Book when you book the ferry. The lead time is not stated.', date: addMonths(tko.date, -2), note: 'Sessions at 11:00 and 13:30, 60 min, ¥3,000 a person. Closed Mondays.', status: 'official-latest' });
     var bir = r.days.filter(function (x) { return x.plan && x.plan.id === 'tokyo-biryani'; })[0];
     if (bir) {
       var rel = add(bir.date, -7), alarm = add(bir.date, -8);
-      out.push({ id: 'biryani', kind: 'Restaurant', title: 'Biryani Osawa dine-in, ' + fmt(bir.date) + ' dinner, party of 1', when: 'Opens ' + fmt(rel) + ' 00:00 JST, which is ' + fmt(alarm) + ' 23:00 SGT. Be ready ' + fmt(alarm) + ' 23:55 JST (22:55 SGT).', date: alarm, note: 'TableCheck dine-in page. 50 percent fee from 48 h, 100 percent from 24 h. Backup: the next Tue to Fri dinner or Wed, Fri, Sat lunch.', status: 'official-latest', url: 'https://www.tablecheck.com/en/shops/biriyani-osawa/reserve' });
+      out.push({ id: 'biryani', kind: 'Restaurant', title: 'Biryani Osawa dine-in, ' + fmt(bir.date) + ' dinner, party of 1', when: 'Opens ' + fmt(rel) + ' 00:00 JST, which is ' + fmt(alarm) + ' 23:00 SGT. Be ready ' + fmt(alarm) + ' 23:55 JST (22:55 SGT).', date: alarm, opens: rel, at: '00:00 JST', note: 'TableCheck dine-in page. 50 percent fee from 48 h, 100 percent from 24 h. Backup: the next Tue to Fri dinner or Wed, Fri, Sat lunch.', status: 'official-latest', url: 'https://www.tablecheck.com/en/shops/biriyani-osawa/reserve' });
       var nxt = r.days.filter(function (x) { return x.type === 'tokyo' && x.date > bir.date && [2, 3, 4, 5].indexOf(x.wd) >= 0; })[0];
-      if (nxt) out.push({ id: 'biryani2', kind: 'Restaurant', title: 'Biryani Osawa backup, ' + fmt(nxt.date), when: 'Opens ' + fmt(add(nxt.date, -7)) + ' 00:00 JST (' + fmt(add(nxt.date, -8)) + ' 23:00 SGT)', date: add(nxt.date, -8), note: 'Only if the first try fails.', status: 'official-latest' });
+      if (nxt) out.push({ id: 'biryani2', kind: 'Restaurant', title: 'Biryani Osawa backup, ' + fmt(nxt.date), when: 'Opens ' + fmt(add(nxt.date, -7)) + ' 00:00 JST (' + fmt(add(nxt.date, -8)) + ' 23:00 SGT)', date: add(nxt.date, -8), opens: add(nxt.date, -7), at: '00:00 JST', note: 'Only if the first try fails.', status: 'official-latest' });
     }
     var kos = r.days.filter(function (x) { return x.plan && ((x.plan.places || []).indexOf('odate-railbike') >= 0 || x.plan.id === 'odate-kosaka'); })[0];
-    if (kos) { var m1 = kos.date.slice(0, 8) + '01'; out.push({ id: 'railbike', kind: 'Activity', title: 'Odate-Kosaka railbike, ' + fmt(kos.date), when: 'Web booking opened 00:00 on the 1st of the month before in 2026, so about ' + fmt(addMonths(m1, -1), true), date: addMonths(m1, -1), note: kos.date < '2027-05-31' ? 'Book ahead. The 2027 calendar is not checked.' : 'Solo riders accepted. Ask for e-assist car 10.', status: 'official-latest' }); }
+    if (kos) { var m1 = kos.date.slice(0, 8) + '01'; out.push({ id: 'railbike', kind: 'Activity', title: 'Odate-Kosaka railbike, ' + fmt(kos.date), when: 'Web booking opened 00:00 on the 1st of the month before in 2026, so about ' + fmt(addMonths(m1, -1), true), date: addMonths(m1, -1), at: '00:00 JST', note: kos.date < '2027-05-31' ? 'Book ahead. The 2027 calendar is not checked.' : 'Solo riders accepted. Ask for e-assist car 10.', status: 'official-latest' }); }
     if (r.stays.some(function (s) { return s.block === 'tsurunoyu'; })) out.push({ id: 'tsurunoyu', kind: 'Room', title: 'Tsurunoyu solo room and pickup', when: 'Book early. Arrange the Arupa Komakusa pickup if needed.', note: 'Shared toilet in the confirmed solo room.', status: 'official-latest', url: 'https://www.tsurunoyu.com/english.html' });
     var sadoIn = r.stays.filter(function (s) { return s.stage === 's3'; })[0];
     if (sadoIn) { var before = r.stays[r.stays.indexOf(sadoIn) - 1], after = r.stays.filter(function (s) { return s.stage === 's4'; })[0]; if (before && after) out.push({ id: 'yamato', kind: 'Luggage', date: before.checkIn, title: 'Forward the main case to ' + name(after.block) + ' (arrives ' + fmt(after.checkIn) + ')', when: 'Send from ' + name(before.block) + ' on ' + fmt(before.checkIn) + ', or earlier from Soga after wash 1', note: 'Port-to-hotel service ended in 2026. Ask the receiving hotel and Yamato about lead time.', status: 'unverified' }); }
     if (r.days.some(function (x) { return x.plan && x.plan.id === 'tokyo-gcans'; })) out.push({ id: 'gcans', kind: 'Activity', title: 'G-Cans tour', when: 'Check the booking rules', note: 'Access without a car is in the research leg.', status: 'dated' });
     var nz = r.days.filter(function (x) { return x.plan && x.plan.id === 'tokyo-nissan-zama'; })[0];
-    if (nz) { var m5 = addMonths(nz.date.slice(0, 8) + '05', -1); out.push({ id: 'nissan-heritage', kind: 'Activity', title: 'Nissan Heritage Collection tour, ' + fmt(nz.date), when: 'The calendar for the next month opens at noon JST on the 5th, so ' + fmt(m5, true), date: m5, note: 'Booking only. Then book Isuzu Plaza for the afternoon at least two business days ahead.', status: 'official-latest' }); }
+    if (nz) { var m5 = addMonths(nz.date.slice(0, 8) + '05', -1); out.push({ id: 'nissan-heritage', kind: 'Activity', title: 'Nissan Heritage Collection tour, ' + fmt(nz.date), when: 'The calendar for the next month opens at noon JST on the 5th, so ' + fmt(m5, true), date: m5, at: '12:00 JST', note: 'Booking only. Then book Isuzu Plaza for the afternoon at least two business days ahead.', status: 'official-latest' }); }
     var yc = r.days.filter(function (x) { return x.plan && x.plan.id === 'yaizu-cars'; })[0];
     if (yc) out.push({ id: 'suzuki-plaza', kind: 'Activity', title: 'Suzuki Plaza visit, ' + fmt(yc.date), when: 'When its booking calendar for that month opens (January 2027 opened on 29 Oct 2026)', note: 'Booking only, free. Yamaha Communication Plaza needs no booking.', status: 'official-latest' });
+    var kg = r.days.filter(function (x) { return x.places.indexOf('matsunoyama-kiyotsu-gorge') >= 0; })[0];
+    if (kg) out.push({ id: 'kiyotsu', kind: 'Activity', title: 'Kiyotsu Gorge Tunnel, ' + fmt(kg.date), when: 'Check its reservation calendar in spring 2027. Timed tickets are needed on busy days.', note: 'If the calendar asks for them, buy timed tickets on Asoview or Seven Ticket. Last entry 16:30.', status: 'unverified' });
+    var ut = r.days.filter(function (x) { return x.places.indexOf('tokyo-unatetsu') >= 0; })[0];
+    if (ut) out.push({ id: 'unatetsu', kind: 'Restaurant', title: 'Asakusa Unatetsu, ' + fmt(ut.date), when: 'Book online through ebica, linked from the official access page. How early it opens is not stated.', note: 'Book the main store by Asakusa Station. Check the June 2027 calendar first.', status: 'official-latest' });
     out.push({ id: 'ekinet', kind: 'Rail', title: 'Reserved seats on long trains', when: 'About one month ahead at 10:00 JST on Eki-net (check)', note: 'Compare ticketless discounts before buying.', status: 'unverified' });
     out.forEach(function (b) { var s = state.bookings[b.id] || {}; b.done = !!s.done; b.price = s.price; b.memo = s.memo || ''; });
     return out;
@@ -501,7 +506,7 @@
   function drivePath(r, state, pins) {
     pins = pins || {};
     var cs = (M.budget.car && M.budget.car.stages) || [], out = [];
-    function pt(p, kind) { return p && p.lat != null ? { id: p.id || null, name: p.name, lat: p.lat, lng: p.lng, kind: kind || 'stop' } : null; }
+    function pt(p, kind) { return p && p.lat != null && p.lng != null ? { id: p.id || null, name: p.name, lat: p.lat, lng: p.lng, kind: kind || 'stop' } : null; }
     function bed(st) {
       if (!st) return null;
       var s = stayOf(st.block, state), p = s && s.place && P[s.place], c = R.centres.filter(function (z) { return z.block === st.block; })[0], b = p && p.lat != null ? pt(p, 'bed') : c ? pt(c, 'bed') : null;
@@ -582,7 +587,7 @@
     });
     (leg.changes || []).forEach(function (c) { line('  - ' + (c.stop ? 'Stop at ' : 'Change at ') + c.at + ': arrive ' + c.arrive + (c.arrPlatform ? ' (platform ' + c.arrPlatform + ')' : '') + ', ' + c.next + ' leaves ' + c.leave + (c.depPlatform ? ' (platform ' + c.depPlatform + ')' : '') + ', ' + c.min + ' min'); });
     (leg.backups || []).forEach(function (b) { line('  - If you miss it, ' + b['for'] + ': ' + b.options.join('. Or ')); });
-    line('  - Valid for: ' + leg.validFor + '. Status: ' + STATUS_LABEL[leg.status] + '.');
+    line('  - Valid for: ' + String(leg.validFor || '').replace(/\.$/, '') + '. Status: ' + STATUS_LABEL[leg.status] + '.');
     if (leg.weakLink) line('  - Weak link: ' + leg.weakLink);
     if (!(leg.backups || []).length && leg.backup) line('  - Backup: ' + leg.backup);
     if (leg.luggage) line('  - Luggage: ' + leg.luggage);
@@ -611,7 +616,7 @@
       var c = chosen(state, s.id), o = c.opt;
       line('### ' + s.n + '. ' + s.title + ': ' + o.label + (c.draft ? ' (working draft, not yet chosen)' : ' (my choice)'));
       line('- Verdict: ' + o.verdict);
-      line('- Gains: ' + o.gains.join(', ') + '.');
+      line('- Gains: ' + o.gains.map(function (g, i) { return i ? g.replace(/^(The|A|An|One|Two|Three|Four|Five) /, function (w) { return w.toLowerCase(); }) : g; }).join(', ') + '.');
       if (o.loses.length) line('- Gives up: ' + o.loses.join(', ') + '.');
       if (o.weak) line('- Weakest link: ' + o.weak);
       var others = s.options.filter(function (x) { return x.id !== o.id; });
@@ -625,7 +630,7 @@
     line('## Nights');
     line('| Check-in | Nights | Base | Stay | Room | Laundry | Rate |');
     line('|---|---:|---|---|---|---|---|');
-    r.stays.forEach(function (st) { var s = stayOf(st.block, state); line('| ' + fmt(st.checkIn) + ' | ' + st.nights + ' | ' + name(st.block) + ' | ' + s.name + ' | ' + (s.room || '') + (s.toilet === 'shared' ? ' (shared toilet)' : '') + ' | ' + facLabel(s.washer) + ' | ' + (s.rateYen == null ? 'unknown' : yen(s.rateYen) + (s.rateDraft ? ' (draft stay figure, not this hotel\'s price)' : ' (' + (STATUS_LABEL[s.rateStatus] || 'estimate') + ')')) + ' |'); });
+    r.stays.forEach(function (st) { var s = stayOf(st.block, state); line('| ' + fmt(st.checkIn) + ' | ' + st.nights + ' | ' + name(st.block) + ' | ' + s.name + ' | ' + (s.room || '') + (s.toilet === 'shared' ? ' (shared toilet)' : '') + ' | ' + stayLaundry(s) + ' | ' + (s.rateYen == null ? 'unknown' : yen(s.rateYen) + (s.rateDraft ? ' (draft stay figure, not this hotel\'s price)' : ' (' + (STATUS_LABEL[s.rateStatus] || 'estimate') + ')')) + ' |'); });
     line('');
     line('## Day plan');
     r.days.forEach(function (x) {
@@ -652,6 +657,7 @@
         x.places.forEach(function (id) { placeLine(id, '  - '); });
         x.custom.forEach(function (c) { customLine(c, '  - '); });
       }
+      if (x.extras && x.extras.length) line('- Optional stops: ' + x.extras.map(function (id) { return P[id].name.replace(', ', ' in '); }).join(', ') + '.');
       x.closures.forEach(function (c) { line('- Closed: ' + c.text); });
       if (x.stopover) line('- ' + x.stopover.title + ': ' + x.stopover.note + ' ' + x.stopover.ticket);
       x.cal.forEach(function (k) { line('- Holiday watch: ' + (k.full ? k.c.title + '. ' + k.c.body : k.c.short)); });
@@ -666,7 +672,7 @@
     r.laundry.gaps.filter(function (g) { return g.fix; }).forEach(function (g) { line('- Gap ' + fmt(g.from) + ' to ' + fmt(g.to) + ' (' + g.days + ' days). Fix: ' + g.fix); });
     line('');
     line('## Bookings and release times');
-    bk.forEach(function (b) { line('- [' + (b.done ? 'x' : ' ') + '] ' + b.kind + ': ' + b.title + '. ' + b.when + '. ' + b.note + (b.price ? ' Paid ' + yen(+b.price) + '.' : '') + (b.url ? ' ' + b.url : '') + (priv && b.memo ? ' Note: ' + b.memo : '')); });
+    bk.forEach(function (b) { line('- [' + (b.done ? 'x' : ' ') + '] ' + b.kind + ': ' + b.title + '. ' + String(b.when || '').replace(/\.$/, '') + '. ' + b.note + (b.price ? ' Paid ' + yen(+b.price) + '.' : '') + (b.url ? ' ' + b.url : '') + (priv && b.memo ? ' Note: ' + b.memo : '')); });
     line('');
     line('## Budget');
     line('Exchange rate: ¥' + B.fx + ' per S$1 (planning base, ' + M.budget.fxNote + ')');
@@ -698,5 +704,5 @@
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
     add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
     buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, km: km, placeState: placeState, preview: preview,
-    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey };
+    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayLaundry: stayLaundry, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey };
 })();
