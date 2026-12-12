@@ -148,7 +148,7 @@
     var unplaced = tpls.filter(function (t) { return !used[t.id]; }).map(function (t) { return { t: t, why: t.needs ? 'needs ' + t.needs.map(function (w) { return WD[w]; }).join(' or ') : 'no free day' }; });
     return { map: out, unplaced: unplaced };
   }
-  function findTpl(block, id) { var pl = M.plans[block]; if (!pl) return null; for (var i = 0; i < pl.days.length; i++) if (pl.days[i].id === id) return pl.days[i]; return null; }
+  function findTpl(block, id) { var pl = M.plans[block]; if (!pl) return null; for (var i = 0; i < pl.days.length; i++) if (pl.days[i].id === id || (pl.days[i].alt && pl.days[i].alt.id === id)) return pl.days[i]; return null; }
   function altsFor(block, id) {
     var pl = M.plans[block]; if (!pl || !pl.alts) return null;
     for (var k in pl.alts) { var group = [k].concat(pl.alts[k]); if (group.indexOf(id) >= 0) return group; }
@@ -191,11 +191,13 @@
         if (day.plan.transferLeg && LEG[day.plan.transferLeg] && day.transfer && !day.transfer.missing) day.transfer = Object.assign({}, day.transfer, { leg: LEG[day.plan.transferLeg], estNote: day.plan.transferNote || day.transfer.estNote });
         var gwo = STAGE.s2 ? chosen(state, 's2').opt : {}, so = gwo.stopover && st.block === 'takada' && M.stopovers ? M.stopovers[gwo.stopover] : null;
         if (so) { day.stopover = so; day.plan = Object.assign({}, day.plan, { title: so.title + ', then Takada gangi and Sekaikan', places: so.places.concat(day.plan.places || []), pace: 'full', walk: 'about 8 km' }); }
-        if (x.prev && M.plans[x.prev.block] && M.plans[x.prev.block].leave) day.leave = M.plans[x.prev.block].leave.map(function (l) { return Object.assign({ from: x.prev.block }, l); });
+        if (x.prev && M.plans[x.prev.block] && M.plans[x.prev.block].leave && !day.plan.noLeave) day.leave = M.plans[x.prev.block].leave.map(function (l) { return Object.assign({ from: x.prev.block }, l); });
       } else if (x.stay) {
         day.type = x.stay.block === 'tokyo' ? (x.karuizawa ? 'karuizawa' : 'tokyo') : 'full';
         day.title = x.karuizawa ? 'Karuizawa day trip, based in Tokyo' : x.stay.block === 'tokyo' ? 'Full Tokyo day' : 'Full day';
         day.plan = x.karuizawa ? { id: 'karuizawa', title: 'Karuizawa day trip (not a Tokyo city day)', places: ['karuizawa'], leg: 'day-tokyo-karuizawa', pace: 'full' } : (x.tpl || { title: 'Free day in ' + name(x.stay.block), places: [], free: true, pace: 'gentle' });
+        /* two versions of a full day (the 9:00 plan, or the early one when it is pinned for this date) */
+        if (day.plan.alt && state.dayPlan && state.dayPlan[dt] === day.plan.alt.id) { var b0 = day.plan; day.plan = Object.assign({}, b0, b0.alt, { id: b0.id, isAlt: true, base: b0, alt: null }); }
         day.stay = x.stay;
       } else {
         day.type = 'gap'; day.title = 'No bed planned'; day.plan = { title: 'No stay covers this night. Add a night in the night editor.', places: [] };

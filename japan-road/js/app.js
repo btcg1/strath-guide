@@ -185,6 +185,9 @@
   function nights(n) { return n + ' night' + (n === 1 ? '' : 's'); }
   /* Day notes read one item per line: a new line after each full stop that starts a new sentence. */
   function noteList(t, cls) { var l = String(t).replace(/([.!?])\s+(?=[A-Z0-9¥(])/g, '$1\n').split('\n').filter(function (x) { return x.trim(); }); return l.length < 2 ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</p>' : '<ul class="plan-lines' + (cls ? ' ' + cls : '') + '">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  /* first departure to last arrival of a leg, for day outings without a stated total */
+  function legSpan(leg) { var s = (leg && leg.steps || []).filter(function (x) { return x.mode !== 'walk'; }); if (s.length < 2) return 0;
+    var a = s[0].dep, b = s[s.length - 1].arr; if (!/^\d{1,2}:\d\d$/.test(a || '') || !/^\d{1,2}:\d\d$/.test(b || '')) return 0; var m = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }, d = m(b) - m(a); return d > 0 ? d : 0; }
   function hm(min) { if (!min) return 'time unknown'; var h = Math.floor(min / 60), m = min % 60; return (h ? h + ' h' : '') + (m ? ' ' + m + ' min' : ''); }
   function md(text) {
     var out = [], list = null;
@@ -484,7 +487,7 @@
       h += '<div class="jhead"><div class="jmodes">' + badges.map(function (m) { return tmBadge(m); }).join('') + '</div>' +
         '<p class="jroute">' + (two ? '<span>' + esc(N.name(ends[0])) + '</span><span class="jarrow" aria-hidden="true">→</span><span class="vh"> to </span><span>' + esc(N.name(ends[1])) + '</span>' : esc(t.label)) + '</p></div>';
     }
-    h += '<dl class="jfacts"><div><dt>Door to door</dt><dd>About ' + hm(t.min) + '</dd></div><div><dt>Your cost</dt><dd>' + tCost(t) + '</dd></div><div><dt>How sure</dt><dd>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</dd></div>' + (t.jr ? '<div><dt>JR East pass</dt><dd>Covered (judgement)</dd></div>' : '') + '</dl>';
+    h += '<dl class="jfacts"><div><dt>Door to door</dt><dd>' + (t.min || legSpan(t.leg) ? 'About ' + hm(t.min || legSpan(t.leg)) : 'See the steps') + '</dd></div><div><dt>Your cost</dt><dd>' + tCost(t) + '</dd></div><div><dt>How sure</dt><dd>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</dd></div>' + (t.jr ? '<div><dt>JR East pass</dt><dd>Covered (judgement)</dd></div>' : '') + '</dl>';
     if (t.estNote) h += '<h4 class="jh">What happens</h4>' + noteList(t.estNote);
     if (leg) h += legBody(leg);
     else if (!t.firm) h += '<p class="small muted">No researched leg yet. ' + esc(M.transferNote) + '</p>';
@@ -1469,7 +1472,7 @@
     var vb = x.plan.isAlt ? x.plan.base : (x.plan.alt ? x.plan : null);
     if (vb && vb.alt) {
       var on = !!x.plan.isAlt, ver = function (cur, label, title, gives, t) { return '<div class="ver' + (cur ? ' cur' : '') + '"><p><b>' + esc(label) + '</b>' + (cur ? ' <span class="tag inroute">In the plan</span>' : '') + '<br>' + esc(title) + '</p><p class="small">' + (gives && gives.length ? 'Gives up: ' + gives.map(esc).join(', ') + '.' : 'Leaves nothing out.') + '</p>' + (cur ? '' : '<button class="btn small primary" data-act="pin" data-d="' + D + '" data-t="' + esc(t) + '">Use this version</button>') + '</div>'; };
-      sb += '<h4>Two versions of this day</h4><div class="vers">' + ver(!on, (vb.version && vb.version.label) || '9:00 version', vb.title, vb.version && vb.version.gives, '') + ver(on, vb.alt.label, vb.alt.title, vb.alt.gives, vb.alt.id) + '</div>';
+      sb += '<h4>Two versions of this day</h4><div class="vers">' + ver(!on, (vb.version && vb.version.label) || '9:00 version', vb.title, vb.version && vb.version.gives, (x.type === 'full' || x.type === 'tokyo') && vb.id ? vb.id : '') + ver(on, vb.alt.label, vb.alt.title, vb.alt.gives, vb.alt.id) + '</div>';
     }
     if (x.stay && (x.type === 'full' || x.type === 'tokyo' || x.type === 'karuizawa')) {
       var pl = M.plans[x.stay.block], others = (pl && pl.days || []).filter(function (tp) { return !x.plan || tp.id !== x.plan.id; });
@@ -1498,7 +1501,7 @@
       var wl = x.plan.warn.left.filter(function (id) { return P[id]; }), wa = (x.plan.warn.adds || []).filter(function (id) { return P[id]; }), ew = String(x.plan.warn.early || '8:00').replace(/^0/, '');
       var nm2 = function (ids) { var n = ids.map(function (id) { return esc(P[id].name.replace(/\s*\(.*$/, '')); }); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n.join(''); };
       var allIn = wa.length === wl.length && wa.every(function (id) { return wl.indexOf(id) >= 0; });
-      wb = '<p class="flag warn small"><b>Starting at 9:00 leaves out ' + nm2(wl) + '.</b> ' + (wa.length ? (allIn ? 'Leave at ' + ew + ' to fit ' + (wl.length > 1 ? 'them' : 'it') + ' in.' : 'Leave at ' + ew + ' to add ' + nm2(wa) + '.') : 'They are under If you have time in See.') + '</p>' + wb;
+      wb = '<p class="flag warn small"><b>Starting at 9:00 leaves out ' + nm2(wl) + '.</b> ' + (wa.length ? (allIn ? 'Leave at ' + ew + ' to fit ' + (wl.length > 1 ? 'them' : 'it') + ' in.' : 'Leave at ' + ew + ' to add ' + nm2(wa) + '.') : (wl.length > 1 ? 'They are' : 'It is') + ' under If you have time in See.') + (x.plan.alt ? ' The early version is under Stay.' : '') + '</p>' + wb;
     }
     wb += routeHtml(x);
     if (x.plan.more) wb += '<details class="more-notes"><summary>Background notes</summary>' + noteList(x.plan.more, 'small') + '</details>';

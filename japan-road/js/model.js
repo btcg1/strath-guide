@@ -878,17 +878,18 @@
      ],
      "walk": "about 5 km",
      "pace": "full",
-     "leg": "odate-railbike-kosaka-day",
+     "leg": "odate-railbike-kosaka-day-9",
      "avoid": [
       3
      ],
-     "note": "Bus 7:40, ride 9:00, bus 10:22 to Kosaka, last bus back 17:44 (2026). Kosaka Rail Park is closed Wednesdays. Avoid the last Wednesday of a month for the railbike. Lunch in Kosaka: katsu ramen at Naraokaya, where it is said to have started (11:00 to 22:00, closed Sundays).",
+     "note": "Leave the hotel for the 10:00 bus from Odate Station (Seifuso-mae 10:22) and ride the 11:00 railbike run (reception closes 10:45). Then the 12:22 bus to Kosaka (12:49): lunch at Naraokaya, the Rail Park, Korakukan and the Mine Office (both last entry 16:30). Bus back 16:34 on weekdays (Odate 17:26) or 17:44 daily (Odate 18:36).",
      "skipIf": {
       "stage": "r4",
       "opts": [
        "railbike"
       ]
-     }
+     },
+     "more": "Kosaka Rail Park is closed Wednesdays. Avoid the last Wednesday of a month for the railbike. Lunch in Kosaka: katsu ramen at Naraokaya, where it is said to have started (11:00 to 22:00, closed Sundays). If you are up early, the 7:40 bus makes the 9:00 ride and the 10:22 bus to Kosaka, for a slower afternoon there."
     },
     {
      "id": "odate-dome",
@@ -978,19 +979,20 @@
      ],
      "walk": "about 8 km",
      "pace": "full",
-     "leg": "day-takayama-inari",
+     "leg": "day-takayama-inari-9",
      "avoid": [
       0,
       6
      ],
-     "note": "Bus 09:45 from Goshogawara, 3.3 km walk each way, bus back 16:07. Some runs skip weekends.",
+     "note": "Leave the hotel for the 10:21 Gono Line from Hirosaki (Goshogawara 11:04). The Tachineputa museum and the Tsugaru Railway station while you wait, then the 12:05 bus to Takayama Jinja Iriguchi (12:51) and the 3.3 km walk to the shrine. Bus back 16:07, then a bus and the Ou Line get you to Hirosaki at 19:07, the same as with an early start.",
      "skipIf": {
       "stage": "r4",
       "opts": [
        "loop",
        "railbike"
       ]
-     }
+     },
+     "more": "Some runs skip weekends. With an early start the 06:47 train makes the 09:45 bus, but the bus back is still the 16:07."
     },
     {
      "id": "hirosaki-kuroishi",
@@ -1009,6 +1011,7 @@
      "id": "hirosaki-tsugaru",
      "title": "Tsugaru Railway and Kizukuri",
      "places": [
+      "goshogawara-tachineputa",
       "tsugaru-railway",
       "kanagi-shamisen-hall",
       "kanagi-melos-shokudo",
@@ -1017,8 +1020,9 @@
      ],
      "walk": "about 4 km",
      "pace": "medium",
-     "leg": "day-goshogawara-tsugaru",
-     "note": "Early start: the 06:47 train from Hirosaki, then the 08:10 Tsugaru Railway to Kanagi, back on the 12:30 and the 13:30 Gono Line to Kizukuri (trains are few, see Move). At Kanagi: live Tsugaru shamisen at the Shamisen Hall, 5 sets a day of 20 min (¥600, 9:00 to 16:00), and lunch next door at Melos Shokudo (meals 11:00 to 15:00). At Kizukuri: the small Karuko Jomon museum (9:00 to 16:00, closed Mondays)."
+     "leg": "day-goshogawara-tsugaru-9",
+     "note": "Leave the hotel for the 10:21 Gono Line from Hirosaki (Goshogawara 11:04). The Tachineputa museum while you wait, then the 12:00 Tsugaru Railway to Kanagi (12:25): lunch at Melos Shokudo and a live set at the Shamisen Hall. Back on the 13:56, then the 15:11 Resort Shirakami to Kizukuri (15:17) for the dogu station and the Karuko museum (to 16:00). The 16:35 Gono Line gets you back to Hirosaki at 17:37.",
+     "more": "At Kanagi: live Tsugaru shamisen at the Shamisen Hall, 5 sets a day of 20 min (¥600, 9:00 to 16:00), and lunch next door at Melos Shokudo (meals 11:00 to 15:00). At Kizukuri: the small Karuko Jomon museum (9:00 to 16:00, closed Mondays). Trains are few, see Move. The Resort Shirakami ran on the Friday search but not on the Wednesday one, so check it runs on your day (Move has a bus instead)."
     }
    ],
    "alts": {
@@ -1033,15 +1037,18 @@
      "places": [
       "akita-inu-no-sato",
       "hirosaki-castle",
+      "hirosaki-fujita-garden",
       "hirosaki-city-hall",
-      "hirosaki-civic-hall",
-      "hirosaki-59bank",
-      "hirosaki-brick-museum",
-      "hirosaki-fujita-garden"
+      "hirosaki-civic-hall"
      ],
      "walk": "about 6 km",
      "pace": "medium",
-     "note": "The dog room is closed Mondays, so Wed 2 Jun works. Odate to Hirosaki is about an hour by train. Hirosaki Castle grounds sit across from the Maekawa city hall (Honmaru ¥320, tickets until 16:30, the keep is closed inside until 2033). Check the dog room hours on its card. Fujita Memorial Garden is across the road from the castle (¥320, tickets until 16:30), with a tea room in its Western house (9:30 to 16:30). Lacquer option: polish Tsugaru-nuri chopsticks at Neputa Village by the north side of the castle (¥3,000, book by the day before)."
+     "note": "Akita dogs from 9:30, when the viewing room opens, then the 11:34 train to Hirosaki (12:18). Drop the bags at the hotel and have lunch, then Hirosaki Castle, Fujita Memorial Garden across the road and the Maekawa city hall and civic hall (castle and garden tickets until 16:30).",
+     "extras": [
+      "hirosaki-59bank",
+      "hirosaki-brick-museum"
+     ],
+     "more": "The dog room is closed Mondays, so Wed 2 Jun works. Odate to Hirosaki is about an hour by train. Hirosaki Castle grounds sit across from the Maekawa city hall (Honmaru ¥320, tickets until 16:30, the keep is closed inside until 2033). Check the dog room hours on its card. Fujita Memorial Garden is across the road from the castle (¥320, tickets until 16:30), with a tea room in its Western house (9:30 to 16:30). Lacquer option: polish Tsugaru-nuri chopsticks at Neputa Village by the north side of the castle (¥3,000, book by the day before)."
     },
     "juniko": {
      "title": "Kamegaoka, Tsuru no Maihashi, car back, train to Hirosaki",
@@ -1137,20 +1144,54 @@
    "days": [
     {
      "id": "hachinohe-sunday",
-     "title": "Tatehana Sunday market, Kabushima, Tanesashi",
+     "title": "Kabushima, the Tanesashi coast and a Hako Shokudo lunch",
      "places": [
-      "hachinohe-tatehana",
       "hachinohe-kabushima",
       "hachinohe-hako-shokudo",
       "tanesashi-coast"
      ],
      "walk": "about 10 km",
      "pace": "full",
-     "leg": "day-tatehana-tanesashi",
+     "leg": "day-tatehana-tanesashi-9",
      "needs": [
       0
      ],
-     "note": "Tatehana runs Sundays from sunrise to about 8:30. 2027 dates not out. Lunch by Kabushima at Hako Shokudo (11:00 to 16:00, sea urchin bowls). If the weather turns, the Korekawa Jomon Museum has the praying dogu, a National Treasure (¥250, last entry 16:30, closed Mondays)."
+     "note": "Walk to Hon-Hachinohe Station for the 09:37 Hachinohe Line train to Same (09:50). Kabushima first, then on to Tanesashi along the coast trail on foot, by the 12:05 Umineko-go bus from Kabushima Kaihin Koen (12:31) or by the 12:46 train from Same (12:57). Lunch at Hako Shokudo by the Tanesashi lawn (last order 15:15), then the lawn. Back by a city bus at 15:19 from Minamihama (Hon-Hachinohe 16:41), the Umineko-go bus or the 18:08 train. Compared with the other version you give up: the Tatehana Sunday market.",
+     "extras": [],
+     "more": "Tatehana runs Sundays from sunrise to about 8:30. 2027 dates not out. Lunch at Hako Shokudo by the Tanesashi lawn (11:00 to 16:00, last order 15:15, sea urchin bowls). If the weather turns, the Korekawa Jomon Museum has the praying dogu, a National Treasure (¥250, last entry 16:30, closed Mondays).",
+     "warn": {
+      "left": [
+       "hachinohe-tatehana"
+      ],
+      "adds": [
+       "hachinohe-tatehana"
+      ],
+      "early": "5:45"
+     },
+     "version": {
+      "label": "9:00 version",
+      "start": "9:00",
+      "gives": [
+       "Tatehana Sunday market"
+      ]
+     },
+     "alt": {
+      "id": "hachinohe-sunday-early",
+      "label": "Early version, about 5:45 from the hotel",
+      "title": "Tatehana Sunday market, Kabushima, Tanesashi",
+      "places": [
+       "hachinohe-tatehana",
+       "hachinohe-kabushima",
+       "hachinohe-hako-shokudo",
+       "tanesashi-coast"
+      ],
+      "extras": [],
+      "leg": "day-tatehana-tanesashi",
+      "gives": [],
+      "warn": null,
+      "more": "Tatehana runs Sundays from sunrise to about 8:30. 2027 dates not out. Lunch at Hako Shokudo by the Tanesashi lawn (11:00 to 16:00, last order 15:15, sea urchin bowls). If the weather turns, the Korekawa Jomon Museum has the praying dogu, a National Treasure (¥250, last entry 16:30, closed Mondays).",
+      "note": "Leave the hotel about 5:45 for the 05:55 Isaba-go market bus from Jusannichimachi (Tatehana 06:11). The market runs from sunrise to about 9:00. Then the 09:44 train from Mutsu-Minato to Same (09:50), and the rest is the same as the 9:00 version: Kabushima, the coast to Tanesashi and lunch at Hako Shokudo by the lawn."
+     }
     },
     {
      "id": "hachinohe-town",
@@ -1207,9 +1248,24 @@
      ],
      "walk": "about 5 km",
      "pace": "full",
-     "leg": "hachinohe-morioka-ichinoseki",
-     "note": "Wanko soba by Morioka station (Azumaya Ekimae is closed Tuesdays, then the plan uses Azumaya Honten in town). Then the Shinkansen to Ichinoseki, the earlier the better, and the short local train to Hiraizumi for Chuson-ji and the Konjikido golden hall (8:30 to 17:00, tickets stop 10 min before, ¥1,000). It needs 2 to 3 h, so with Yamabiko 60 (Ichinoseki 14:48) you only see the main halls. Back to Ichinoseki, the hotel is by the station (if you pick the Matakitai house instead, ask ahead for its free pickup). If there is time before the train: the 1911 Bank of Iwate Red Brick Building, about 1.6 km from the station (10:00 to 17:00, closed Tuesdays, ¥300). For cold noodles instead of wanko soba, Shokudoen calls itself the birthplace of Morioka reimen (lunch from 11:30, closed the 1st and 3rd Tuesdays).",
-     "luggage": "Ichinoseki Station lockers (not checked)."
+     "leg": "hachinohe-morioka-ichinoseki-9",
+     "note": "Leave the hotel for the 10:17 Hayabusa from Hachinohe (Morioka 10:45). Wanko soba at Azumaya from 11:00, then the 13:08 Yamabiko to Ichinoseki (13:48). Leave the case at the hotel by the station and take the 14:42 train to Hiraizumi (14:49) for about 2 h at Chuson-ji and the Konjikido (tickets stop 16:50). Back on the 17:16 or the 18:23.",
+     "luggage": "Ichinoseki Station lockers (not checked).",
+     "extras": [
+      "hachinohe-mutsuminato"
+     ],
+     "more": "Wanko soba by Morioka station (Azumaya Ekimae is closed Tuesdays, then the plan uses Azumaya Honten in town). Chuson-ji and the Konjikido golden hall: 8:30 to 17:00, tickets stop 10 min before, ¥1,000, and it needs 2 to 3 h. The hotel is by Ichinoseki Station (if you pick the Matakitai house instead, ask ahead for its free pickup). For cold noodles instead of wanko soba, Shokudoen calls itself the birthplace of Morioka reimen (lunch from 11:30, closed the 1st and 3rd Tuesdays). If you are up early: the Mutsuminato Station morning market (Mon to Sat to 12:00), then the 09:44 train from Mutsu-Minato to Hachinohe (09:59) for the Hayabusa.",
+     "warn": {
+      "left": [
+       "hachinohe-mutsuminato"
+      ],
+      "adds": [
+       "hachinohe-mutsuminato"
+      ],
+      "early": "7:45"
+     },
+     "transferLeg": "hachinohe-morioka-ichinoseki-9",
+     "noLeave": true
     }
    },
    "days": [
@@ -1391,7 +1447,6 @@
      "places": [
       "tokyo-jinbocho",
       "tokyo-waterworks-museum",
-      "tokyo-shimbashi-ekimae",
       "tokyo-biryani-osawa",
       "tokyo-origami-kaikan",
       "tokyo-kanda-yabu",
@@ -1405,7 +1460,10 @@
       4,
       5
      ],
-     "note": "Dine-in dinner Tue to Fri. Booking opens 7 days ahead at 00:00 JST. Near Jinbocho: the Origami Kaikan paper shop and gallery in Yushima (closed Sundays and holidays) and lunch at Kanda Yabu Soba (closed Wednesdays). Watch: Bic Camera AKIBA, about 1 km on, for the Orient Flusso (RN-BB0203L in Japan, ¥30,030 on 11 Dec 2026). Show the LIVE JAPAN coupon for 7% off and the travel ID you entered Japan on, and keep the watch in your hand luggage for the tax refund at Narita."
+     "note": "Dine-in dinner Tue to Fri. Booking opens 7 days ahead at 00:00 JST. Near Jinbocho: the Origami Kaikan paper shop and gallery in Yushima (closed Sundays and holidays) and lunch at Kanda Yabu Soba (closed Wednesdays). Watch: Bic Camera AKIBA, about 1 km on, for the Orient Flusso (RN-BB0203L in Japan, ¥30,030 on 11 Dec 2026). Show the LIVE JAPAN coupon for 7% off and the travel ID you entered Japan on, and keep the watch in your hand luggage for the tax refund at Narita.",
+     "extras": [
+      "tokyo-shimbashi-ekimae"
+     ]
     },
     {
      "id": "tokyo-west",
@@ -1529,7 +1587,10 @@
      ],
      "walk": "about 5 km",
      "pace": "medium",
-     "note": "Hayabusa 106 from Ichinoseki 08:48, Sawara 13:20 (December 2026 timetable, ¥14,820). The large lockers at Sawara Station take IC cards only. The Ono River sightseeing boat runs 10:00 to 16:30 in June, adults ¥1,300, and stops in high or low water. Then about 50 min on to Choshi. Choshi's nyubai iwashi, the rich rainy-season sardines, are in season in June and July."
+     "note": "Leave the hotel for the 09:49 Hayabusa from Ichinoseki, Sawara 14:11 (changes at Tokyo and Narita). The large lockers at Sawara Station take IC cards only. The Ino Tadataka Museum (enter by about 16:00) and the canal walk, with the boat if the water allows (to 16:30). Then the 17:09 train to Choshi (18:01).",
+     "more": "The Ono River sightseeing boat runs 10:00 to 16:30 in June, adults ¥1,300, and stops in high or low water. Choshi's nyubai iwashi, the rich rainy-season sardines, are in season in June and July. With an early start, Hayabusa 106 at 08:48 reaches Sawara at 13:20.",
+     "transferLeg": "ichinoseki-choshi-rail-9",
+     "transferNote": "Hayabusa 108 at 09:49, Sawara 14:11, ¥14,820 (Yahoo! Transit, December 2026 timetable and fares, checked 12 Dec 2026). Walk Sawara with the case in a locker, then the 17:09 train to Choshi (18:01), ¥720."
     }
    },
    "days": [
@@ -1545,11 +1606,12 @@
      ],
      "walk": "about 9 km",
      "pace": "full",
-     "leg": "day-choshi",
+     "leg": "day-choshi-9",
      "avoid": [
       0
      ],
-     "note": "Yamasa tours start from 9:00 and are closed Sundays. Then ride Choshi Dentetsu out to Inubo and Tokawa. Optional sunrise at Inubosaki: about 4:29 (computed estimate). The cape is about 5 km from the hotel and the first train is likely too late (not checked), so book a taxi the night before."
+     "note": "Walk to the Yamasa tour centre for the 10:00 tour (book 3 days ahead, closed Sundays). Then the 11:17 Choshi Dentetsu from Nakanocho to Tokawa (11:37), Inubosaki lighthouse (last entry 16:30) and the Byobugaura cliffs. Trains back from Inubo at 14:37 and 15:27 (Choshi 14:53 and 15:43).",
+     "more": "Yamasa tours start from 9:00 and are closed Sundays. Then ride Choshi Dentetsu out to Inubo and Tokawa. Optional sunrise at Inubosaki: about 4:29 (computed estimate). The cape is about 5 km from the hotel and the first train is likely too late (not checked), so book a taxi the night before."
     }
    ],
    "leave": []
@@ -2121,7 +2183,7 @@
      ],
      "walk": "about 3 km",
      "pace": "medium",
-     "note": "Fri 4 Jun. The Shimokita Kotsu bus to Sai, then the boat to the Hotokegaura cliffs. Buses are few, so match the bus and boat times before you go (2027 times not out yet). Navy curry for dinner."
+     "note": "Fri 4 Jun. The Shimokita Kotsu bus to Sai, then the boat to the Hotokegaura cliffs. Buses are few, so match the bus and boat times before you go (2027 times not out yet). Navy curry for dinner. The boat leaves at 10:30 and 13:00 (Sai Tourism Association). A 9:00 start may only make the 13:00, so check the bus first."
     }
    ]
   }
