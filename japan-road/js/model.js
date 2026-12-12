@@ -289,13 +289,13 @@
    "ja": "東京",
    "region": "tokyo",
    "stay": {
-    "name": "Tokyo room for Ben and YR to choose",
-    "place": "tokyo-monzen-nakacho",
+    "name": "Tokyu Stay Monzen-nakacho",
+    "place": "tokyo-tokyustay-monzen",
     "room": "Room for two (Ben and YR, cost split 2 ways)",
-    "washer": "unknown",
-    "rateYen": null,
-    "rateStatus": "unverified",
-    "rateNote": "Rate for this night is unverified."
+    "washer": "inroom",
+    "rateYen": 7720,
+    "rateStatus": "pub2027",
+    "rateNote": "Rakuten, 13 Dec 2026: 15,440 yen for 2 in a moderate double with a washer-dryer for 31 May 2027, booked 28 days ahead. A twin with a washer-dryer was 25,020 yen. Toyoko Inn Monzen-nakacho Eitaibashi was 12,810 yen with breakfast."
    },
    "group": 2
   },
