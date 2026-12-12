@@ -369,7 +369,7 @@
         line('tolls', 'ETC tolls, your share', Math.round(tolls), 'estimate', cv.tollNote || B.car.tollNote || 'ETC tolls per car, split 3 ways to 31 May and 2 ways from 1 June.', 'Travel');
       }
     }
-    line('transfers', 'Trains and Sado car ferries, your share', rail, 'estimate', 'Ferries use a dated car fare divided by three. Solo trains use planning estimates, not researched yet.', 'Travel');
+    line('transfers', 'Trains and Sado car ferries, your share', rail, 'estimate', 'Ferries use a dated car fare divided by three.' + (r.days.some(function (x) { return x.transfer && x.transfer.mode !== 'ferry'; }) ? ' Solo trains use planning estimates, not researched yet.' : ''), 'Travel');
     line('ikawa', 'Ikawa Line, two trips', 7000, 'estimate', 'Planning estimate for two trips at the official adult fare of ¥3,500 each. Return fare rule is unverified.', 'Travel');
     var outing = 0; r.days.forEach(function (x) { x.legs.forEach(function (l) { if (l.fareYen) outing += l.fareYen; }); if (x.type === 'karuizawa') kz = 1; });
     var stopY = 0, stopN = ''; r.days.forEach(function (x) { if (x.stopover) { stopY += x.stopover.extraYen + x.stopover.lockerYen; stopN = x.stopover.costNote || stopN; } });

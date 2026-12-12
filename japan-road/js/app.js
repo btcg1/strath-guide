@@ -40,7 +40,7 @@
     return Object.assign({}, r, { days: days, stays: r.stays.filter(function (s) { return s.checkIn < SPLIT && s.block !== 'ito'; }), conflicts: r.conflicts.filter(function (c) { return c.kind === 'port'; }), laundry: laundry });
   }
   function frText(t) { return t; }
-  var FKEEP = ['car', 'fuel', 'tolls', 'transfers', 'outings', 'local', 'meals', 'fees', 'fujiq', 'laundry'];
+  var FKEEP = ['car', 'fuel', 'tolls', 'transfers', 'outings', 'local', 'meals', 'fees', 'fujiq', 'ikawa', 'laundry'];
   function fBudget() {
     var B = N.budget(route, state, { days: route.days.length }), lines = B.lines.filter(function (l) { return /^room:/.test(l.id) || FKEEP.indexOf(l.id) >= 0; }), y = 0, unk = [];
     lines.forEach(function (l) { if (l.yen == null) unk.push(l.label); else y += l.yen; });
@@ -131,7 +131,11 @@
     try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return merge(s); } catch (e) { /* fresh */ }
     return N.defaultState();
   }
-  function merge(s) { var d = N.defaultState(); Object.keys(d).forEach(function (k) { if (s[k] != null) d[k] = s[k]; }); d.budget = Object.assign(N.defaultState().budget, s.budget || {}); d.hotel = cleanHotel(s.hotel); return d; }
+  function merge(s) { var d = N.defaultState(); Object.keys(d).forEach(function (k) { if (s[k] != null) d[k] = s[k]; }); d.budget = Object.assign(N.defaultState().budget, s.budget || {}); d.hotel = cleanHotel(s.hotel); d.custom = cleanCustom(d.custom); return d; }
+  /* Shared links can carry any text, so only http and https links are kept or shown. */
+  function okUrl(u) { return /^https?:\/\//i.test(String(u || '')); }
+  function eu(u) { return okUrl(u) ? String(u).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }) : '#'; }
+  function cleanCustom(a) { return (Array.isArray(a) ? a : []).filter(function (x) { return x && typeof x === 'object'; }).map(function (x) { return x.url && !okUrl(x.url) ? Object.assign({}, x, { url: '' }) : x; }); }
   function cleanHotel(h) { var o = {}; if (h && typeof h === 'object') Object.keys(h).forEach(function (b) { if (N.hotelOk(b, h[b])) o[b] = h[b]; }); return o; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { toast('Could not save in this browser.'); } }
   function commit(fn, msg) { undo.push(JSON.stringify(state)); if (undo.length > 40) undo.shift(); fn(state); save(); render(); if (msg) toast(msg, true); }
@@ -142,7 +146,7 @@
   /* Booking.com search for a stay's dates and group, so Genius prices can be compared signed in. Not for Airbnb stays. */
   function bkLink(s, b) {
     if (!b || !b.name || /airbnb/i.test(b.name + ' ' + (b.rateNote || '').slice(0, 8))) return '';
-    var n = s.checkIn < '2027-05-31' ? 3 : 1, q = b.name.replace(/\s*\([^)]*\)/g, '').trim();
+    var n = /three/.test(b.room || '') ? 3 : /for two/.test(b.room || '') ? 2 : s.checkIn < '2027-05-31' ? 3 : 1, q = b.name.replace(/\s*\([^)]*\)/g, '').trim();
     var u = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(q) + '&checkin=' + s.checkIn + '&checkout=' + s.checkOut + '&group_adults=' + n + '&no_rooms=1&group_children=0';
     return '<br><a class="small" href="' + esc(u) + '" target="_blank" rel="noopener">Compare on Booking.com (sign in for Genius), ' + n + (n > 1 ? ' adults' : ' adult') + '</a>';
   }
@@ -343,7 +347,7 @@
           var out = p.km > 5;
           L.circleMarker([p.lat, p.lng], { radius: p.mine ? 8 : 6, color: out ? '#8A979D' : (p.mine ? '#B5541A' : '#1D4F6E'), fillColor: out ? '#D5DCDE' : (p.mine ? '#E07B1E' : '#1D4F6E'), fillOpacity: out ? 0.55 : 0.9, weight: 2 })
             .bindPopup('<b>' + esc(p.name) + '</b>' + (p.ja ? '<br><span lang="ja">' + esc(p.ja) + '</span>' : '') + (p.addr ? '<br><span class="small">' + esc(p.addr) + '</span>' : '') + '<br>' + p.km.toFixed(1) + ' km from ' + esc(cfg.c.name) + (out ? ' (outside 5 km)' : '') + (p.approx ? '<br>Pin is approximate.' : '') +
-              '<br>' + (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Open in Google Maps' + (p.area ? ' (area)' : '') + '</a>' : '') + (p.custom ? '' : ' <button class="btn quiet small" data-act="place" data-id="' + esc(p.id) + '">Details</button> <a href="' + placeHref(p.id) + '" target="_blank" rel="noopener">Full page</a>'))
+              '<br>' + (p.url ? '<a href="' + eu(p.url) + '" target="_blank" rel="noopener">Open in Google Maps' + (p.area ? ' (area)' : '') + '</a>' : '') + (p.custom ? '' : ' <button class="btn quiet small" data-act="place" data-id="' + esc(p.id) + '">Details</button> <a href="' + placeHref(p.id) + '" target="_blank" rel="noopener">Full page</a>'))
             .addTo(m);
         });
       } catch (e) { el.innerHTML = '<p class="maperr">The map could not start. Use the list below.</p>'; }
@@ -1152,7 +1156,7 @@
         var t = it.time ? '<span class="tm">' + esc(it.time) + '</span> ' : '';
         if (P[it.id]) { var cl = N.closedOn(P[it.id], x.date); return '<li class="' + (cl ? 'closed' : '') + '">' + t + '<button class="btn quiet small" data-act="place" data-id="' + it.id + '">' + esc(P[it.id].name) + (cl ? ' (closed)' : '') + '</button></li>'; }
         var c = x.custom.filter(function (cc) { return cc.id === it.id; })[0]; if (!c) return '';
-        return '<li>' + t + '<b>My place:</b> ' + esc(c.name) + (c.url ? ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener">Maps</a>' : '') + (c.note ? '<br><span class="small muted">' + esc(c.note) + '</span>' : '') + '</li>';
+        return '<li>' + t + '<b>My place:</b> ' + esc(c.name) + (c.url ? ' <a href="' + eu(c.url) + '" target="_blank" rel="noopener">Maps</a>' : '') + (c.note ? '<br><span class="small muted">' + esc(c.note) + '</span>' : '') + '</li>';
       }).join('') + '</ul></div>';
     }).join('') + '</div>';
   }
@@ -1501,7 +1505,7 @@
       var c = mineRec(id); if (!c) return '';
       var url = c.url || (c.addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.addr) : '');
       return '<div class="pdet"><div class="pd-ph mine"><span aria-hidden="true">' + esc(c.name.slice(0, 1)) + '</span></div>' + (inSheet ? '' : '<p class="eyebrow">My place</p><h4>' + esc(c.name) + '</h4>') +
-        (url ? '<p class="row"><a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">Open in Google Maps</a></p>' : '') +
+        (url ? '<p class="row"><a class="btn" href="' + eu(url) + '" target="_blank" rel="noopener">Open in Google Maps</a></p>' : '') +
         noteBox(id, true, key, c.name) + '<p class="row"><button class="btn" data-act="custom-unday" data-id="' + esc(id) + '">Take off this day</button><button class="btn quiet danger" data-act="custom-del" data-id="' + esc(id) + '">Delete it</button></p><p class="small muted">Taken off a day, it stays in My places in Discover.</p></div>';
     }
     var p = P[id], ph = R.photos[id], cl = N.closedOn(p, D);
@@ -1574,7 +1578,7 @@
     if (t && t.missing) tag('Check', 'No transfer data for ' + esc(t.label) + '. This pairing is not part of a researched route. Check the stage choices.');
     stepList.forEach(function (s) { if (s.note && /check.in|due back|counter cutoff/i.test(s.note)) { var ci = s.note.match(/check.in by (\d{1,2}:\d\d)/i); tag('Time', ci ? 'Ferry check-in closes ' + ci[1] : esc(s.note)); } });
     if (x.type === 'flight') tag('Time', '<b>Target arrival 14:00 to 14:15.</b> Counter cutoff 15:55. Backup: Skyliner from Ueno or the limousine bus.');
-    if (x.editStale) tag('Check', '<b>Your edit for this date was made for another route</b> (' + esc(x.editStale.ctx.split(':')[1].split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + D + '">Discard the old edit</button>');
+    if (x.editStale) tag('Check', '<b>Your edit for this date was made for another route</b> (' + esc((String(x.editStale.ctx || '').split(':')[1] || '').split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + D + '">Discard the old edit</button>');
     (x.closures || []).forEach(function (c) { tag('Closed', '<b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 6 draft gives Odate three nights so the railbike falls on Thursday.' : '')); });
     (x.events || []).forEach(function (e) { tag('Event', '<b>' + esc(e.ev.title) + '.</b> ' + esc(e.ev.note) + ' ' + (e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '<span class="ds-watch-status">' + st(e.ev.status) + '</span>'); });
     (x.cal || []).forEach(function (k) { tag('Holiday', k.full ? '<b>' + esc(k.c.title) + '.</b> ' + esc(k.c.body) + '<span class="ds-watch-status">' + st(k.c.status) + '</span>' : esc(k.c.short) + ' <a href="#/itinerary/days" data-act="jump" data-d="hol">More</a>'); });
@@ -1673,7 +1677,7 @@
     }
   }
   IT.nights = function () {
-    return (isF() ? '' : '<section class="panel">' + nightEditor() + '</section>') + '<section class="panel"><h3>Where you sleep</h3>' + (isF() ? '<p class="small muted">Where the three of you sleep. The rate is per person a night. The Booking.com link searches each stay for its dates and 3 adults.</p>' : '') + '<p class="small muted"' + (isF() ? ' hidden' : '') + '>Booking.com Genius level 3 gives 10 to 20% off select stays, and free breakfast or a free upgrade at some. Each stay has a link that searches Booking.com for its dates and group. Sign in, then book there only if the price beats the rate shown for the same room, meals and cancellation terms.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Stays"><table class="cmp"><thead><tr><th scope="col">Check-in</th><th scope="col">Base and stay</th><th scope="col">Room</th><th scope="col">Toilet and bath</th><th scope="col">Laundry</th><th scope="col">Rate</th></tr></thead><tbody>' +
+    return (isF() ? '' : '<section class="panel">' + nightEditor() + '</section>') + '<section class="panel"><h3>Where you sleep</h3>' + (isF() ? '<p class="small muted">Where the three of you sleep. The rate is per person a night. The Booking.com link searches each stay for its dates and the people in that room.</p>' : '') + '<p class="small muted"' + (isF() ? ' hidden' : '') + '>Booking.com Genius level 3 gives 10 to 20% off select stays, and free breakfast or a free upgrade at some. Each stay has a link that searches Booking.com for its dates and group. Sign in, then book there only if the price beats the rate shown for the same room, meals and cancellation terms.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Stays"><table class="cmp"><thead><tr><th scope="col">Check-in</th><th scope="col">Base and stay</th><th scope="col">Room</th><th scope="col">Toilet and bath</th><th scope="col">Laundry</th><th scope="col">Rate</th></tr></thead><tbody>' +
       route.stays.map(function (s) { var b = N.stayOf(s.block, state), p = b.place && P[b.place], ht = p && p.hotel || {}; return '<tr><th scope="row">' + N.fmt(s.checkIn) + '<br>' + nights(s.nights) + '</th><td><b>' + esc(N.name(s.block)) + '</b><br>' + (p ? '<button class="btn quiet small" data-act="place" data-id="' + p.id + '">' + esc(b.name) + '</button>' : esc(b.name)) + hotelSelect(s.block) + '</td><td>' + esc(b.room || ht.room || 'not chosen') + '</td><td>' + esc(b.toilet === 'shared' || ht.toilet === 'shared' ? 'Shared toilet' : (ht.toilet ? ht.toilet + ' toilet' : 'Private toilet expected, check')) + (ht.bath ? ', ' + esc(ht.bath) : '') + '</td><td>' + esc(N.stayLaundry(b)) + (b.washNote ? '<br><span class="small muted">' + esc(b.washNote) + '</span>' : '') + '</td><td>' + (b.rateYen == null ? 'unknown' : N.yen(b.rateYen)) + ' ' + st(b.rateStatus || 'unknown') + '<br><span class="small muted">' + esc(b.rateNote || '') + '</span>' + bkLink(s, b) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
   };
   /* C9: the budget by day. Day total and running S$ come first so they show on a phone without scrolling. */
@@ -1767,7 +1771,7 @@
       d.km = kmT; d.drive = minT ? Math.round(minT * 1.25 / 5) * 5 : 0; d.miss = miss; d.modes = modes;
       d.ferryTxt = ferry ? 'Car ferry ' + ferry.from + ' ' + ferry.dep + ' to ' + ferry.to + ' ' + ferry.arr + '.' : (x && x.transfer && x.transfer.mode === 'ferry' && x.transfer.label ? x.transfer.label + '.' : '');
       d.trainTxt = !d.carAM && rail.length && rail[0].dep && rail[rail.length - 1].arr ? 'Train from ' + rail[0].from + ' ' + rail[0].dep + ', at ' + rail[rail.length - 1].to + ' ' + rail[rail.length - 1].arr + ', then the car.' : '';
-      d.backTxt = !d.carPM ? 'The car goes back at ' + (d.pts.filter(function (p) { return p.kind === 'station'; }).pop() || { name: 'the station' }).name + (x && x.night ? ', then the train on to ' + N.name(x.night.block) + '.' : '.') : '';
+      d.backTxt = x && x.date === '2027-06-03' ? 'After the Hatoya drop, YR drives the car to Narita (about 197 km and 4 h 10 min) and returns it there by 13:30 on 4 June.' : !d.carPM ? 'The car goes back at ' + (d.pts.filter(function (p) { return p.kind === 'station'; }).pop() || { name: 'the station' }).name + (x && x.night ? ', then the train on to ' + N.name(x.night.block) + '.' : '.') : '';
       return d;
     });
   }
@@ -1899,7 +1903,7 @@
     if (dur.length) html += '<section class="panel dt-sec"><h3>During the trip</h3><p class="small muted">' + N.fmt(D.T0) + ' to ' + N.fmt(D.T1) + '.' + (isF() ? '' : ' Bookings for the later days open while you travel.') + '</p>' + dGroup(dur, td, nx) + '</section>';
     var rooms = D.any.filter(function (b) { return /^stay:/.test(b.id); }), other = D.any.filter(function (b) { return !/^stay:/.test(b.id); }), rDone = rooms.filter(function (b) { return b.done; }).length;
     if (D.any.length) html += '<section class="panel dt-sec"><h3>No set date</h3><p class="small muted">These have no opening date. Book them any time.</p><ul class="dt-list any">' +
-      (rooms.length ? '<li class="dt-row' + (rDone === rooms.length ? ' done' : '') + '"><div class="dt-body"><p class="dt-meta"><span class="tag k-open">Rooms</span></p><h4>Your ' + rooms.length + ' rooms, ' + N.fmt(D.T0) + ' to ' + N.fmt(D.T1) + '</h4><p class="small">' + rDone + ' of ' + rooms.length + ' ticked as booked. Book them early' + (F ? '.' : ', the Tokyo nights first, as the Singapore school holidays start on 29 May.') + '</p></div><a class="btn small" href="#/book">Open bookings</a></li>' : '') + other.map(function (b) {
+      (rooms.length ? '<li class="dt-row' + (rDone === rooms.length ? ' done' : '') + '"><div class="dt-body"><p class="dt-meta"><span class="tag k-open">Rooms</span></p><h4>Your ' + rooms.length + ' rooms, ' + N.fmt(D.T0) + ' to ' + N.fmt(route.stays.reduce(function (a, s) { return s.checkOut > a ? s.checkOut : a; }, D.T0)) + '</h4><p class="small">' + rDone + ' of ' + rooms.length + ' ticked as booked. Book them early' + (F ? '.' : ', the Tokyo nights first, as the Singapore school holidays start on 29 May.') + '</p></div><a class="btn small" href="#/book">Open bookings</a></li>' : '') + other.map(function (b) {
       return '<li class="dt-row' + (b.done ? ' done' : '') + '"><div class="dt-body"><p class="dt-meta"><span class="tag k-open">' + esc(b.kind) + '</span></p><h4>' + esc(b.title) + '</h4><p class="small">' + esc(b.when) + '</p></div><button class="btn small' + (b.done ? ' st-use' : '') + '" data-act="bk-done" data-id="' + esc(b.id) + '" data-k="dt-' + esc(b.id) + '" aria-pressed="' + b.done + '">' + (b.done ? 'Done' : 'Mark done') + '</button></li>';
     }).join('') + '</ul></section>';
     var jp = (M.calendar || []).filter(function (c) { return c.id === 'jp-none'; })[0];
@@ -1928,7 +1932,7 @@
     D.forEach(function (d) { kmT += d.km; drv += d.drive; miss += d.miss; d.hops.forEach(function (h) { if (h.k === 'ferry') fer++; }); d.pts.forEach(function (p) { if (p.kind === 'station') sta.push(p.name); }); });
     var a = D[0], z = D[D.length - 1], from = sta[0] || a.from || (a.pts[0] && (a.pts[0].name || N.name(a.pts[0].block))) || 'Narita', to = sta.length > 1 ? sta[sta.length - 1] : z.to;
     html += '<section class="panel drive-h"><p class="eyebrow">' + N.fmt(a.date) + ' to ' + N.fmt(z.date) + ' 2027</p><h2>The whole drive</h2>' +
-      '<p class="lede">One car from ' + esc(from) + ' to ' + esc(to) + (fer ? ', and the car rides ' + (fer === 2 ? 'both ferries, to Sado and back.' : fer === 1 ? 'one ferry.' : fer + ' ferries.') : '.') + ' Tap a day to see it on the map.</p>' +
+      '<p class="lede">One car from ' + esc(from) + (z.date === '2027-06-03' ? ', back to Narita Airport on 4 June after the Hatoya drop' : ' to ' + esc(to)) + (fer ? ', and the car rides ' + (fer === 2 ? 'both ferries, to Sado and back.' : fer === 1 ? 'one ferry.' : fer + ' ferries.') : '.') + ' Tap a day to see it on the map.</p>' +
       '<p class="stats"><span><b>' + Math.round(kmT).toLocaleString('en-US') + '</b> km by car</span><span><b>' + hm(drv).trim() + '</b> of driving</span>' + (fer ? '<span><b>' + fer + '</b> car ferr' + (fer === 1 ? 'y' : 'ies') + '</span>' : '') + '<span><b>' + D.length + '</b> days</span></p></section>';
     var items = D.map(function (d) {
       var ic = ['train', 'car', 'ferry'].filter(function (k) { return d.modes[k]; }).map(function (k) { return '<span class="lmt" style="--tc:' + TM[k].c + '">' + tmIcon(k) + '<span class="vh">' + TM[k].w + '</span></span>'; }).join('');
@@ -2064,7 +2068,7 @@
     return '<ul class="plain">' + state.custom.map(function (c) {
       var url = c.url || (c.addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.addr) : (c.lat && c.lng ? 'https://www.google.com/maps/search/?api=1&query=' + c.lat + ',' + c.lng : ''));
       var fits = !c.date || !c.block || route.stays.some(function (s) { return s.block === c.block && c.date >= s.checkIn && c.date <= s.checkOut; });
-      return '<li style="border-top:1px solid var(--rule);padding:8px 0"><b>' + esc(c.name) + '</b> <span class="tag">' + esc(c.type || 'note') + '</span> <span class="tag">' + esc(c.status || 'idea') + '</span>' + (c.block ? ' <span class="small muted">' + esc(N.name(c.block)) + '</span>' : '') + '<br><span class="small">' + (c.date ? 'Assigned ' + N.fmt(c.date) : 'Unassigned') + (fits ? '' : ' <span class="tag no">Date no longer fits that base</span>') + (c.cost ? ', ' + N.yen(+c.cost) + (c.costStatus === 'actual' ? ' actual' : '') : '') + (c.note ? '. ' + esc(c.note) : '') + '</span><div class="row">' + (url ? '<a class="btn small" href="' + esc(url) + '" target="_blank" rel="noopener">Open in Google Maps</a>' : '') + '<button class="btn small" data-act="custom-edit" data-id="' + esc(c.id) + '">Edit</button><button class="btn small danger" data-act="custom-del" data-id="' + esc(c.id) + '">Remove</button></div></li>';
+      return '<li style="border-top:1px solid var(--rule);padding:8px 0"><b>' + esc(c.name) + '</b> <span class="tag">' + esc(c.type || 'note') + '</span> <span class="tag">' + esc(c.status || 'idea') + '</span>' + (c.block ? ' <span class="small muted">' + esc(N.name(c.block)) + '</span>' : '') + '<br><span class="small">' + (c.date ? 'Assigned ' + N.fmt(c.date) : 'Unassigned') + (fits ? '' : ' <span class="tag no">Date no longer fits that base</span>') + (c.cost ? ', ' + N.yen(+c.cost) + (c.costStatus === 'actual' ? ' actual' : '') : '') + (c.note ? '. ' + esc(c.note) : '') + '</span><div class="row">' + (url ? '<a class="btn small" href="' + eu(url) + '" target="_blank" rel="noopener">Open in Google Maps</a>' : '') + '<button class="btn small" data-act="custom-edit" data-id="' + esc(c.id) + '">Edit</button><button class="btn small danger" data-act="custom-del" data-id="' + esc(c.id) + '">Remove</button></div></li>';
     }).join('') + '</ul>';
   }
 

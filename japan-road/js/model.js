@@ -1742,8 +1742,8 @@
      "ito-nirayama-furnaces",
      "ito-hatoya"
     ],
-    "note": "Drive 37 km, about 1 h 15 min on free roads from Mishima to Nirayama to Hatoya (OSRM plus 25 percent, 13 Dec 2026). Ben stays at Hatoya alone. Note: on the evening of 3 June, YR drives Hatoya to Narita (197 km, about 4 h 10 min, ETC toll ¥5,480), returns the car at Narita by 13:30 on 4 June and flies at 16:00. Airline and terminal unverified.",
-    "driveKm": 37,
+    "note": "Drive 37 km, about 1 h 15 min on free roads from Mishima to Nirayama to Hatoya (OSRM plus 25 percent, 13 Dec 2026). Ben stays at Hatoya alone. Note: on the evening of 3 June, YR drives Hatoya to Narita (197 km, about 4 h 10 min, ETC toll ¥5,480), returns the car at Narita by 13:30 on 4 June and flies at 16:00. Airline and terminal unverified. Fuel in the budget counts both drives, 234 km.",
+    "driveKm": 234,
     "tollYen": 5480
    }
   ],
