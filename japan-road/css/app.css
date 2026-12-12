@@ -972,3 +972,11 @@ a.pcard { text-decoration: none; color: inherit; }
 
 /* Maps keep their layers inside, so the fixed tab bar stays on top */
 .leaflet-container { z-index: 0; isolation: isolate; }
+
+/* Places without a photo of our own */
+.gphoto { color: var(--sea); border-color: #9FB0CC; background: #F3F5FA; font-weight: 600; }
+.gphoto .tmi { width: 20px; height: 20px; color: var(--sea); fill: none; stroke: currentColor; stroke-width: 1.6; }
+.gphoto::after { content: '\2197'; margin-left: 4px; font-weight: 400; }
+.nophoto { margin: 0 0 8px; }
+.pp-band { display: grid; gap: 10px; justify-items: start; }
+.pp-band small { font: 400 .8rem var(--body); color: var(--muted); letter-spacing: 0; }
