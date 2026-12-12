@@ -83,9 +83,9 @@
     "place": "mito-toyoko",
     "room": "Room shared by three",
     "washer": "coin",
-    "rateYen": null,
-    "rateStatus": "unverified",
-    "rateNote": "Rate for this night is unverified."
+    "rateYen": 6800,
+    "rateStatus": "estimate",
+    "rateNote": "Toyoko Inn Mito showed no room for 3 on Rakuten on 13 Dec 2026. Rate based on JR East Hotel Mets Mito, 20,400 yen for 3 in a twin, 19:00 check-in plan, room only, for 18 May 2027."
    },
    "group": 3
   },
@@ -308,9 +308,9 @@
     "place": "yaizu-hotel-kuretake",
     "room": "Room for two (Ben and YR, cost split 2 ways)",
     "washer": "coin",
-    "rateYen": 6500,
-    "rateStatus": "estimate",
-    "rateNote": "Based on the price for 9 to 11 June 2027."
+    "rateYen": 5400,
+    "rateStatus": "pub2027",
+    "rateNote": "Rakuten, 13 Dec 2026: 10,800 yen for 2 in a smoking double for 1 June 2027, booked 60 days ahead. A non-smoking room may cost more."
    },
    "group": 2
   },
@@ -323,9 +323,9 @@
     "place": "ito-mishima-sakuraya",
     "room": "Room for two (Ben and YR, cost split 2 ways)",
     "washer": "unknown",
-    "rateYen": null,
-    "rateStatus": "unverified",
-    "rateNote": "Rate for this night is unverified."
+    "rateYen": 5723,
+    "rateStatus": "estimate",
+    "rateNote": "About 5,723 yen each. Rakuten, 13 Dec 2026: Toyoko Inn Fujisan Mishima Eki, 11,446 yen for 2 in an economy double with breakfast, 2 June 2027. Hotel Elm Regency was 9,400 yen room only. Hotel not chosen yet."
    },
    "group": 2
   },
