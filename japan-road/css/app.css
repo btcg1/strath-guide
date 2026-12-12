@@ -1004,3 +1004,9 @@ a.pcard { text-decoration: none; color: inherit; }
 .ver p { margin: 0 0 8px; }
 .more-notes { margin: 10px 0 0; }
 .more-notes summary { cursor: pointer; min-height: 40px; color: var(--sea); font-weight: 600; }
+
+/* Extras rows with an Add button, day titles back to 2 lines but wider */
+.xlist .prow { display: flex; align-items: center; gap: 8px; }
+.xlist .prow .prb { flex: 1; min-width: 0; }
+.xlist .prow > .btn { flex: none; }
+.dct { -webkit-line-clamp: 2; max-width: min(38ch, calc(100% - 48px)); }

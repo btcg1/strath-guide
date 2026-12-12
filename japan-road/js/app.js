@@ -1481,7 +1481,8 @@
     /* See */
     var se = x.edited ? slotsHtml(x) + plList(mySee, x, true, 'see') : listWithDetail(x, 'see', see, mySee);
     se += qadd(x, 'see');
-    if ((x.extras || []).length) se += '<h4 class="jh">If you have time</h4><p class="small muted">Not in the 9:00 plan above. Add one if the day runs ahead or you start earlier.</p>' + plList(x.extras, x, false, 'see');
+    if ((x.extras || []).length) se += '<h4 class="jh">If you have time</h4><p class="small muted">Not in the 9:00 plan above. Add one if the day runs ahead or you start earlier.</p><ul class="prows xlist" aria-label="If you have time">' +
+      x.extras.map(function (id, n) { return prow(id, x, false, 'see', n).replace(/<\/li>$/, '<button class="btn small" data-act="v-add" data-d="' + D + '" data-id="' + esc(id) + '">Add to this day</button></li>'); }).join('') + '</ul>';
     se += '<p class="row"><button class="btn" data-act="ed-open" data-d="' + D + '" data-k="edo-' + D + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button>' + (x.edited ? ' <span class="tag short">Edited by you</span>' : '') + '</p>';
     var nSee = see.length + mySee.length;
     add('see', x.edited ? 'Your plan' : nSee + ' place' + (nSee === 1 ? '' : 's'), se);
@@ -1491,12 +1492,17 @@
     add('eat', food.length ? P[food[0]].name.replace(/\s*\(.*$/, '') : myFood.length ? 'Your picks' : lk ? 'Chains nearby' : 'Add a stop', (x.edited ? plList(myFood, x, true, 'eat') : listWithDetail(x, 'eat', food, myFood)) + lk + qadd(x, 'eat'));
 
     /* Walk */
-    var wr = walkRoutes(places), wb = routeHtml(x);
+    var wr = walkRoutes(places), wb = '';
     if (x.plan.note) wb += noteList(x.plan.note);
-    if (x.plan.warn && (x.plan.warn.left || []).length) wb += '<p class="flag warn small"><b>Starting at 9:00 leaves out:</b> ' + x.plan.warn.left.filter(function (id) { return P[id]; }).map(function (id) { return esc(P[id].name); }).join(', ') + '.' +
-      ((x.plan.warn.adds || []).length ? ' Leave at ' + esc(x.plan.warn.early || '8:00') + ' and you can add ' + x.plan.warn.adds.filter(function (id) { return P[id]; }).map(function (id) { return esc(P[id].name); }).join(' and ') + '.' : ' They are under If you have time.') + '</p>';
+    if (x.plan.warn && (x.plan.warn.left || []).length) {
+      var wl = x.plan.warn.left.filter(function (id) { return P[id]; }), wa = (x.plan.warn.adds || []).filter(function (id) { return P[id]; }), ew = String(x.plan.warn.early || '8:00').replace(/^0/, '');
+      var nm2 = function (ids) { var n = ids.map(function (id) { return esc(P[id].name.replace(/\s*\(.*$/, '')); }); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n.join(''); };
+      var allIn = wa.length === wl.length && wa.every(function (id) { return wl.indexOf(id) >= 0; });
+      wb = '<p class="flag warn small"><b>Starting at 9:00 leaves out ' + nm2(wl) + '.</b> ' + (wa.length ? (allIn ? 'Leave at ' + ew + ' to fit ' + (wl.length > 1 ? 'them' : 'it') + ' in.' : 'Leave at ' + ew + ' to add ' + nm2(wa) + '.') : 'They are under If you have time in See.') + '</p>' + wb;
+    }
+    wb += routeHtml(x);
     if (x.plan.more) wb += '<details class="more-notes"><summary>Background notes</summary>' + noteList(x.plan.more, 'small') + '</details>';
-    wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ' (judgement)</span>' : '') + '</p>';
+    wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ', estimated</span>' : '') + '</p>';
     if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn jbtn ext" href="' + esc(r.url) + '" target="_blank" rel="noopener" style="--tc:' + TM.walk.c + '">' + tmIcon('walk') + '<span>Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</span></a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Each walking link covers stops that are close together.</p>';
     add('walk', x.plan.walk ? (x.date <= SPLIT ? 'Car day, walk ' : 'Walk ') + x.plan.walk.replace(/^about /, '') : (PACE[x.plan.pace] || 'Plan'), wb);
 

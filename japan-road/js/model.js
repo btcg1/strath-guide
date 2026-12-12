@@ -920,14 +920,14 @@
      "more": "Last morning with your friends. The Kamegaoka Jomon site, where the goggle-eyed dogu was found (outdoors only on Mondays), and Takayama Inari, then shijimi clam ramen at Lake Jusan if you want an early lunch (it opens at 10:00 and is a short way north), then the long wooden bridge at Tsuruta. Car back at Shin-Aomori by about 13:30. With two hours before your train, the Sannai-Maruyama Jomon site is a short taxi ride from Shin-Aomori. Friends: Hayabusa 14:17 to Tokyo 17:32, or 13:16 to Narita Airport 17:54 if the car is back by about 12:45 (skip the ramen). You: Limited Express Tsugaru 44 at 16:03, Odate 17:09 (December 2026 timetable). Torimeshi near the station for dinner.",
      "version": {
       "label": "9:00 version",
-      "start": "09:00",
+      "start": "9:00",
       "gives": [
        "Takayama Inari Shrine"
       ]
      },
      "alt": {
       "id": "odate-from-juniko-early",
-      "label": "Early version, 08:00",
+      "label": "Early version, 8:00",
       "title": "Tsuru no Maihashi, Takayama Inari, car back, train to Odate",
       "places": [
        "tsugaru-tsuru-no-maihashi",
@@ -943,7 +943,7 @@
       "gives": [
        "Kamegaoka Jomon site"
       ],
-      "start": "08:00"
+      "start": "8:00"
      }
     },
     "mutsu": {
@@ -1061,14 +1061,14 @@
      "more": "Kamegaoka and Takayama Inari, shijimi ramen at Lake Jusan if you want it, the Tsuruta bridge. Car back at Shin-Aomori by about 13:30, then the local train 14:53 to Hirosaki 15:41 (December 2026 timetable). An evening walk past the Maekawa buildings (city hall and civic hall) after check-in.",
      "version": {
       "label": "9:00 version",
-      "start": "09:00",
+      "start": "9:00",
       "gives": [
        "Takayama Inari Shrine"
       ]
      },
      "alt": {
       "id": "hirosaki-from-juniko-early",
-      "label": "Early version, 08:00",
+      "label": "Early version, 8:00",
       "title": "Tsuru no Maihashi, Takayama Inari, car back, train to Hirosaki",
       "places": [
        "tsugaru-tsuru-no-maihashi",
@@ -1085,7 +1085,7 @@
       "gives": [
        "Kamegaoka Jomon site"
       ],
-      "start": "08:00"
+      "start": "8:00"
      }
     },
     "mutsu": {
@@ -1583,7 +1583,7 @@
     ],
     "walk": "about 2 km",
     "pace": "gentle",
-    "note": "Rough timing, leaving at 14:45 (car from the station): Zao Fox Village about 15:20, Katta-mine Shrine Satomiya about 17:22. Back about 17:42.",
+    "note": "Rough timing, leaving at 14:45 (car from the station): Zao Fox Village about 15:20, Katta-mine Shrine Satomiya about 17:22. At tonight's hotel about 17:42.",
     "luggage": "Everything rides in the car until Shin-Aomori.",
     "extras": [
      "zao-yajiro-kokeshi",
@@ -1606,7 +1606,7 @@
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Rough timing, leaving at 9:00: Takimidai Observatory about 9:18, Okama Crater about 10:02, lunch at Yonezawa Gyu DINING Bekoya about 12:22, Former Yonezawa Higher Technical School Main Building about 13:29, Onogawa Onsen about 14:36. Back about 15:48.",
+    "note": "Rough timing, leaving at 9:00: Takimidai Observatory about 9:18, Okama Crater about 10:02, lunch at Yonezawa Gyu DINING Bekoya about 12:22, Former Yonezawa Higher Technical School Main Building about 13:29, Onogawa Onsen about 14:36. At tonight's hotel about 15:48.",
     "extras": [
      "zao-dairy-center",
      "yonezawa-uriwari-sekitei",
@@ -1637,7 +1637,7 @@
      ],
      "walk": "about 2 km",
      "pace": "gentle",
-     "note": "Rough timing, leaving at 14:45 (car from the station): Uesugi Shrine and Former Uesugi Earl Residence about 14:53, Uesugi Family Mausoleum about 15:59, Onogawa Onsen about 17:00. Back about 18:12.",
+     "note": "Rough timing, leaving at 14:45 (car from the station): Uesugi Shrine and Former Uesugi Earl Residence about 14:53, Uesugi Family Mausoleum about 15:59, Onogawa Onsen about 17:00. At tonight's hotel about 18:12.",
      "luggage": "Everything rides in the car until Shin-Aomori.",
      "extras": [],
      "more": "Land 08:55. Skyliner 20 at 11:39 and Tsubasa 139 from Ueno, Yonezawa 15:09 (December 2026 timetable, platforms in Move). Car from the station office, a short look at Uesugi Shrine and the Uesugi mausoleum nearby (¥500, open to 17:00), then a bath at Onogawa."
@@ -1656,7 +1656,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Rough timing, leaving at 9:00: Jododaira and Azuma-Kofuji Crater about 10:17, Goshikinuma Ponds about 12:47, Ouchijuku Thatched Post Town about 14:41, Yunokami Onsen and Thatched Station about 16:32. Back about 16:44.",
+    "note": "Rough timing, leaving at 9:00: Jododaira and Azuma-Kofuji Crater about 10:17, Goshikinuma Ponds about 12:47, Ouchijuku Thatched Post Town about 14:41, Yunokami Onsen and Thatched Station about 16:32. At tonight's hotel about 16:44.",
     "extras": [
      "yunokami-tsubakuro-valley",
      "yunokami-jurokukyo-sluice",
@@ -1690,7 +1690,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Rough timing, leaving at 9:00: lunch at Nadai Ki-soba Yoshiya about 11:48, Kiyotsu Gorge Tunnel about 13:01, Gamou rice terraces about 14:40, Hoshitoge Rice Terraces about 15:20, Matsunoyama Onsen about 16:32. Back about 17:36.",
+    "note": "Rough timing, leaving at 9:00: lunch at Nadai Ki-soba Yoshiya about 11:48, Kiyotsu Gorge Tunnel about 13:01, Gamou rice terraces about 14:40, Hoshitoge Rice Terraces about 15:20, Matsunoyama Onsen about 16:32. At tonight's hotel about 17:36.",
     "extras": [
      "yunokami-to-no-hetsuri",
      "matsunoyama-kyororo",
@@ -1723,7 +1723,7 @@
      ],
      "walk": "about 5 km",
      "pace": "full",
-     "note": "Rough timing, leaving at 9:00: To-no-Hetsuri Cliffs about 9:26, lunch at Nadai Ki-soba Yoshiya about 12:30, Kiyotsu Gorge Tunnel about 13:43, Gamou rice terraces about 15:22, Hoshitoge Rice Terraces about 16:02. Back about 17:08.",
+     "note": "Rough timing, leaving at 9:00: To-no-Hetsuri Cliffs about 9:26, lunch at Nadai Ki-soba Yoshiya about 12:30, Kiyotsu Gorge Tunnel about 13:43, Gamou rice terraces about 15:22, Hoshitoge Rice Terraces about 16:02. At tonight's hotel about 17:08.",
      "extras": [
       "matsunoyama-kyororo",
       "matsunoyama-bijinbayashi",
@@ -1754,7 +1754,7 @@
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "A slow morning and a bath at the inn, then about 55 min to Naoetsu Port for the 14:00 car ferry (finish check-in by 13:30). Ogi at 16:40, then up the east coast to the house. Back about 17:22. Compared with the other version you give up: Shukunegi village, Ogiya third floor restaurant, Rikiya Kanko tarai-bune (Ogi port), Sado National Ogi Folk Museum, Tatakokan taiko centre.",
+    "note": "A slow morning and a bath at the inn, then about 55 min to Naoetsu Port for the 14:00 car ferry (finish check-in by 13:30). Ogi at 16:40, then up the east coast to the house. At tonight's base about 17:22. Compared with the other version you give up: Shukunegi village, Ogiya third floor restaurant, Rikiya Kanko tarai-bune (Ogi port), Sado National Ogi Folk Museum, Tatakokan taiko centre.",
     "extras": [
      "sado-tarai-rikiya",
      "ogi-ogiya-burikatsu",
@@ -1777,7 +1777,7 @@
     },
     "alt": {
      "id": "sado-arrive-early",
-     "label": "Early version, about 05:45 from the inn",
+     "label": "Early version, about 5:45 from the inn",
      "title": "Early car ferry to Ogi, Shukunegi, tub boats and taiko",
      "places": [
       "naoetsu-port",
@@ -1791,10 +1791,10 @@
      "extras": [
       "ryotsu-iwakubi-tanada"
      ],
-     "note": "Leave the inn about 05:45, about 55 min to Naoetsu Port for the 07:10 car ferry (finish check-in by 06:40). Ogi at 09:50. Then Shukunegi village, Ogiya third floor restaurant, Rikiya Kanko tarai-bune, Sado National Ogi Folk Museum, Tatakokan taiko centre. Back about 17:24. Nothing is left out compared with the other version.",
+     "note": "Leave the inn about 05:45, about 55 min to Naoetsu Port for the 07:10 car ferry (finish check-in by 06:40). Ogi at 09:50. Then Shukunegi village, Ogiya third floor restaurant, Rikiya Kanko tarai-bune, Sado National Ogi Folk Museum, Tatakokan taiko centre. At tonight's base about 17:24. Nothing is left out compared with the other version.",
      "more": "Tub boats, then buri katsu don at Ogiya by the port (restaurant 11:00 to 14:00, closed Wednesdays, a limited number each day), the Shukunegi lanes and the folk museum, then the 13:30 taiko session at Tatakokan near Ogi (60 min, ¥3,000 each, closed Mondays, book ahead), then up the east coast past the Iwakubi rice terraces to the house, about 1 h 40 min (about 55 min direct). First wash tonight. For another Sado day, by the west road through Mano: gold panning at the Nishimikawa Gold Park, and Obata Shuzo (Manotsuru) in Mano, open every day 9:00 to 16:00 with tasting for whoever is not driving.",
      "gives": [],
-     "start": "about 05:45 from the inn"
+     "start": "about 5:45 from the inn"
     },
     "transferLeg": "matsunoyama-sado-ferry-1400",
     "transferNote": "About 55 min to Naoetsu port, then the 14:00 car ferry to Ogi, 16:40 (Sado Kisen 2027 timetable, season 25 Mar to 23 Nov 2027). Your third of ¥29,830: car under 5 m with driver ¥22,090 plus 2 adults at ¥3,870 (fare table from 1 Oct 2026, fuel adjustment included and reviewed every 3 months). Online booking opens 2 months ahead at 00:00: 22 Mar 2027 for a 22 May sailing, 21 Mar for 21 May."
@@ -1813,7 +1813,7 @@
      ],
      "walk": "about 6 km",
      "pace": "full",
-     "note": "Rough timing, leaving at 9:00: Sado Gold Mine about 9:42, lunch at Kominka Shokudo Mochidaya about 12:01, Kirarium Sado about 13:05, Kyomachi-dori about 13:57, Aikawa Folk Museum about 15:02, Kitazawa Flotation Plant ruins about 19:00. Back about 20:27.",
+     "note": "Rough timing, leaving at 9:00: Sado Gold Mine about 9:42, lunch at Kominka Shokudo Mochidaya about 12:01, Kirarium Sado about 13:05, Kyomachi-dori about 13:57, Aikawa Folk Museum about 15:02, Kitazawa Flotation Plant ruins about 19:00. Back at the base about 20:27.",
      "extras": [
       "sado-bugyosho"
      ],
@@ -1830,7 +1830,7 @@
      ],
      "walk": "about 5 km",
      "pace": "medium",
-     "note": "Rough timing, leaving at 9:00: Senkaku Bay Ageshima Yuen about 9:56, lunch at Minshuku Senkakuwan dining room about 11:30, Iwayaguchi Sea Caves about 13:29, Futatsugame about 15:06. Back about 17:46.",
+     "note": "Rough timing, leaving at 9:00: Senkaku Bay Ageshima Yuen about 9:56, lunch at Minshuku Senkakuwan dining room about 11:30, Iwayaguchi Sea Caves about 13:29, Futatsugame about 15:06. Back at the base about 17:46.",
      "extras": [
       "ryotsu-event-onogame-kanzo"
      ],
@@ -1847,7 +1847,7 @@
      ],
      "walk": "about 4 km",
      "pace": "gentle",
-     "note": "Rough timing, leaving at 9:00: Toki Forest Park about 9:20, Seisuiji Temple about 10:24, Himesaki Lighthouse exterior about 11:44, Lake Kamo oyster rafts and Ryotsu port streets about 13:06. Back about 14:28.",
+     "note": "Rough timing, leaving at 9:00: Toki Forest Park about 9:20, Seisuiji Temple about 10:24, Himesaki Lighthouse exterior about 11:44, Lake Kamo oyster rafts and Ryotsu port streets about 13:06. Back at the base about 14:28.",
      "extras": [],
      "more": "Toki Forest Park and the cedar stair at Seisuiji temple nearby, the oyster rafts on Lake Kamo, then the Himesaki lighthouse. Early night before the 05:30 ferry."
     }
@@ -1870,7 +1870,7 @@
     ],
     "walk": "about 5 km",
     "pace": "full",
-    "note": "Leave the house about 08:20, about 25 min to Ryotsu Port for the 09:15 car ferry (finish check-in by 08:45). Niigata 11:45. Then Sennen Salmon Kikkawa, Tsuruoka Tenjin Festival, Yunohama Onsen Shimo-ku Public Bath and Beachfront. Back about 19:10. Compared with the other version you give up: Sasagawa-nagare Sightseeing Boat, Chukasoba-dokoro Kotohira-so.",
+    "note": "Leave the house about 08:20, about 25 min to Ryotsu Port for the 09:15 car ferry (finish check-in by 08:45). Niigata 11:45. Then Sennen Salmon Kikkawa, Tsuruoka Tenjin Festival, Yunohama Onsen Shimo-ku Public Bath and Beachfront. At tonight's base about 19:10. Compared with the other version you give up: Sasagawa-nagare Sightseeing Boat, Chukasoba-dokoro Kotohira-so.",
     "extras": [
      "yunohama-sasagawa-boat",
      "yunohama-kotohiraso",
@@ -1880,7 +1880,7 @@
     "more": "",
     "version": {
      "label": "9:00 version",
-     "start": "about 08:20 from the house",
+     "start": "about 8:20 from the house",
      "gives": [
       "Sasagawa-nagare Sightseeing Boat",
       "Chukasoba-dokoro Kotohira-so"
@@ -1888,7 +1888,7 @@
     },
     "alt": {
      "id": "yunohama-arrive-early",
-     "label": "Early version, about 04:35 from the house",
+     "label": "Early version, about 4:35 from the house",
      "title": "The 05:30 ferry, Murakami, the Sasagawa coast, the Tenjin Matsuri",
      "places": [
       "sado-ryotsu-port",
@@ -1902,10 +1902,10 @@
       "tsuruoka-chidokan",
       "tsuruoka-shonai-zakko"
      ],
-     "note": "Leave the house about 04:35 for the 05:30 car ferry (finish check-in by 05:00). Niigata 08:00. Then Sasagawa-nagare Sightseeing Boat, Sennen Salmon Kikkawa, Chukasoba-dokoro Kotohira-so, Tsuruoka Tenjin Festival, Yunohama Onsen Shimo-ku Public Bath and Beachfront. Back about 18:29. Nothing is left out compared with the other version.",
+     "note": "Leave the house about 04:35 for the 05:30 car ferry (finish check-in by 05:00). Niigata 08:00. Then Sasagawa-nagare Sightseeing Boat, Sennen Salmon Kikkawa, Chukasoba-dokoro Kotohira-so, Tsuruoka Tenjin Festival, Yunohama Onsen Shimo-ku Public Bath and Beachfront. At tonight's base about 18:29. Nothing is left out compared with the other version.",
      "more": "Ryotsu 05:30, Niigata 08:00 (May 2026 timetable). In Murakami, the hanging salted salmon at Kikkawa (opens 9:00). The Sasagawa-nagare coast north of Murakami comes next: a short boat if the sea is calm, then Kotohira-so ramen for lunch (11:00 to 14:00, only from 1 Oct to 31 May, closed Thursdays). It is popular, so go straight there after the boat. Tsuruoka for the Bakemono parade from 14:00 (2026 programme). The old domain school Chidokan is free and closes at 16:30. Stay in town for dinner at Shonai Zakko (from 17:00, call to check its closed day), 16 min from the inn. Night bath by the sea at Yunohama. Tenjin Matsuri parking: the centre around Tsuruoka Park is closed to cars, so park at the Marica car park at JR Tsuruoka Station (2 hours free, then ¥100 per 30 min, ¥1,000 a day at most) and walk about 30 min or take a city bus. Also in Murakami: the free Nagomigura hall of the Taiyo sake brewery (weekdays 9:00 to 12:00 and 13:00 to 16:00). In season: mosojiru, the Tsuruoka bamboo shoot soup, peaks in mid May.",
      "gives": [],
-     "start": "about 04:35 from the house"
+     "start": "about 4:35 from the house"
     },
     "transferLeg": "sado-yunohama-ferry-0915",
     "transferNote": "Car ferry Ryotsu 09:15 to Niigata 11:45 (Sado Kisen 2027 timetable), then about 3 h to Tsuruoka. Your third of ¥27,730 (car under 5 m with driver ¥20,470 plus 2 adults at ¥3,630, fare table from 1 Oct 2026, fuel adjustment included) and of the Niigata-Chuo to Asahi-Mahoroba toll (¥1,450 on weekdays)."
@@ -1924,7 +1924,7 @@
     ],
     "walk": "about 4 km",
     "pace": "full",
-    "note": "Rough timing, leaving at 9:00: Kamo Aquarium about 9:16, Sankyo Warehouses about 11:49, lunch at Wontonmen no Mangetsu Sakata Honten about 12:55, Jurokurakan-iwa about 14:10, Mototaki Fukuryusui about 15:17. Back about 17:47.",
+    "note": "Rough timing, leaving at 9:00: Kamo Aquarium about 9:16, Sankyo Warehouses about 11:49, lunch at Wontonmen no Mangetsu Sakata Honten about 12:55, Jurokurakan-iwa about 14:10, Mototaki Fukuryusui about 15:17. At tonight's hotel about 17:47.",
     "extras": [
      "yuza-omonoimi-fukura",
      "sakata-maruike-sama",
@@ -1947,7 +1947,7 @@
     ],
     "walk": "about 6 km",
     "pace": "full",
-    "note": "Rough timing, leaving at 9:00: Hijiori Onsen about 9:16, Hijiori Caldera about 10:06, Innai Silver Mine Ijinkan Museum about 12:04, lunch at Sato Yosuke Sohonten about 13:30, Oyasukyo Daifunto about 14:54. Back about 17:30.",
+    "note": "Rough timing, leaving at 9:00: Hijiori Onsen about 9:16, Hijiori Caldera about 10:06, Innai Silver Mine Ijinkan Museum about 12:04, lunch at Sato Yosuke Sohonten about 13:30, Oyasukyo Daifunto about 14:54. At tonight's hotel about 17:30.",
     "extras": [
      "nyuto-hachimitsuya",
      "tsurunoyu"
@@ -1968,7 +1968,7 @@
     ],
     "walk": "about 5 km",
     "pace": "medium",
-    "note": "Rough timing, leaving at 9:00: Tamagawa Onsen and Natural Rock Bathing Trail about 10:00, Fujishichi Onsen Saiun-so about 11:43, lunch at LAMP Hachimantai about 13:19, Hachimantai Dragon Eye and Aspite Line about 14:52, Kuroyachi wetlands about 16:28. Back about 17:31.",
+    "note": "Rough timing, leaving at 9:00: Tamagawa Onsen and Natural Rock Bathing Trail about 10:00, Fujishichi Onsen Saiun-so about 11:43, lunch at LAMP Hachimantai about 13:19, Hachimantai Dragon Eye and Aspite Line about 14:52, Kuroyachi wetlands about 16:28. At tonight's hotel about 17:31.",
     "extras": [
      "hachimantai-onuma"
     ],
@@ -1990,7 +1990,7 @@
     ],
     "walk": "about 7 km",
     "pace": "full",
-    "note": "Rough timing, leaving at 9:00: Matsuo Mine Ruins and Matsuo Mining Museum about 9:07, Oyu Stone Circles about 12:00, Hakka Pass Observatory about 13:22, lunch at Towadaya Shokudo about 14:06, Kankodai viewpoint about 14:58, Towada Shrine and Otome-no-Zo about 15:21, Oirase Gorge Stream Walk about 16:48. Back about 18:14.",
+    "note": "Rough timing, leaving at 9:00: Matsuo Mine Ruins and Matsuo Mining Museum about 9:07, Oyu Stone Circles about 12:00, Hakka Pass Observatory about 13:22, lunch at Towadaya Shokudo about 14:06, Kankodai viewpoint about 14:58, Towada Shrine and Otome-no-Zo about 15:21, Oirase Gorge Stream Walk about 16:48. At tonight's hotel about 18:14.",
     "extras": [
      "oirase-kiritaya-kazuno"
     ],
@@ -2009,7 +2009,7 @@
      ],
      "walk": "about 5 km",
      "pace": "full",
-     "note": "Rough timing, leaving at 9:00: Odate-Kosaka Railway Railbike about 11:00, Hakka Pass Observatory about 13:22, lunch at Towadaya Shokudo about 14:06, Kankodai viewpoint about 14:58, Towada Shrine and Otome-no-Zo about 15:21, Oirase Gorge Stream Walk about 16:48. Back about 18:14.",
+     "note": "Rough timing, leaving at 9:00: Odate-Kosaka Railway Railbike about 11:00, Hakka Pass Observatory about 13:22, lunch at Towadaya Shokudo about 14:06, Kankodai viewpoint about 14:58, Towada Shrine and Otome-no-Zo about 15:21, Oirase Gorge Stream Walk about 16:48. At tonight's hotel about 18:14.",
      "extras": [
       "kosaka-korakukan"
      ],
@@ -2029,7 +2029,7 @@
      ],
      "walk": "about 6 km",
      "pace": "full",
-     "note": "Rough timing, leaving at 9:00: Tamagawa Onsen and Natural Rock Bathing Trail about 10:00, Hakka Pass Observatory about 12:23, Kankodai viewpoint about 13:06, lunch at Towadaya Shokudo about 13:28, Towada Shrine and Otome-no-Zo about 14:29, Oirase Gorge Stream Walk about 15:56. Back about 17:22.",
+     "note": "Rough timing, leaving at 9:00: Tamagawa Onsen and Natural Rock Bathing Trail about 10:00, Hakka Pass Observatory about 12:23, Kankodai viewpoint about 13:06, lunch at Towadaya Shokudo about 13:28, Towada Shrine and Otome-no-Zo about 14:29, Oirase Gorge Stream Walk about 15:56. At tonight's hotel about 17:22.",
      "extras": [
       "hachimantai-onuma",
       "hachimantai-dragon-eye"
@@ -2059,7 +2059,7 @@
     ],
     "walk": "about 5 km",
     "pace": "medium",
-    "note": "Rough timing, leaving at 9:00: Iwakiyama Shrine about 10:46, Tsugaru Iwaki Skyline about 11:53, lunch at Shichiri Nagahama Kikuya Shoten about 13:34, Senjojiki Coast about 14:25, Juniko Twelve Lakes and Aoike Pond about 16:00. Back about 17:19.",
+    "note": "Rough timing, leaving at 9:00: Iwakiyama Shrine about 10:46, Tsugaru Iwaki Skyline about 11:53, lunch at Shichiri Nagahama Kikuya Shoten about 13:34, Senjojiki Coast about 14:25, Juniko Twelve Lakes and Aoike Pond about 16:00. At tonight's hotel about 17:19.",
     "extras": [
      "juniko-kitakanegasawa-ginkgo",
      "juniko-takumiya"
@@ -2079,7 +2079,7 @@
     ],
     "walk": "about 4 km",
     "pace": "medium",
-    "note": "Rough timing, leaving at 9:00: JMSDF Ominato Hokuyo-kan Naval Museum about 10:57, lunch at Ekimae Shokudo about 11:59, Mount Osore Bodaiji Temple about 13:09, Mount Kamafuse Observatory about 15:37. Back about 16:49.",
+    "note": "Rough timing, leaving at 9:00: JMSDF Ominato Hokuyo-kan Naval Museum about 10:57, lunch at Ekimae Shokudo about 11:59, Mount Osore Bodaiji Temple about 13:09, Mount Kamafuse Observatory about 15:37. At tonight's hotel about 16:49.",
     "extras": [],
     "more": "An early Oirase walk if you missed it, then north to Mutsu. Osorezan, the volcanic temple at the end of the world (it opens on 1 May). The small Ominato navy museum opens on weekends only, so Sat 29 May works. Kamafuseyama for the view at dusk, then navy curry by Shimokita station."
    },
@@ -2095,7 +2095,7 @@
      ],
      "walk": "about 4 km",
      "pace": "full",
-     "note": "Rough timing, leaving at 9:00: Yagen Valley and Okuyagen Kappa-no-Yu about 9:41, Hotokegaura Cliffs about 11:44, lunch at Cape Oma and Uokui no Omanzoku about 14:03, Shimofuro Onsen Kaikyo-no-Yu and Oma Railway Arch Bridge Memorial Road about 15:34. Back about 17:31.",
+     "note": "Rough timing, leaving at 9:00: Yagen Valley and Okuyagen Kappa-no-Yu about 9:41, Hotokegaura Cliffs about 11:44, lunch at Cape Oma and Uokui no Omanzoku about 14:03, Shimofuro Onsen Kaikyo-no-Yu and Oma Railway Arch Bridge Memorial Road about 15:34. Back at the base about 17:31.",
      "extras": [],
      "more": "Sun 30 May. Down the west coast to Sai for the boat to the white Hotokegaura cliffs (boats cancel in rough seas, check the times on the card). North to Oma, the top of Honshu, for tuna at lunch. Back along the Tsugaru Strait with a bath at Shimofuro or the kappa bath in Yagen valley. A long day of driving."
     }
