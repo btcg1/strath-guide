@@ -1322,6 +1322,7 @@
       r.stops.forEach(function (s, i) { mk[i] = L.marker(pts[i], { title: s.p.name, icon: L.divIcon({ className: 'rpin', html: '<span>' + s.n + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] }) }); mk[i]._n = s.n; mk[i].bindPopup('<b>' + s.n + '. ' + esc(s.p.name) + '</b>' + (s.p.ja ? '<br><span lang="ja">' + esc(s.p.ja) + '</span>' : '') + '<br><a href="' + esc(N.mapsUrl(s.p)) + '" target="_blank" rel="noopener">Open in Google Maps</a> · <a href="' + placeHref(s.id) + '" target="_blank" rel="noopener">Full page</a>').addTo(m); });
       var ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; });
       var focus = pts; if (ti >= 0) { var pb = pts.slice(0, ti + 1), pa = pts.slice(ti + 1); focus = pa.length >= pb.length ? pa : pb; if (focus.length < 2) focus = pts; }
+      if (focus === pts) focus = mainGroup(pts);
       var fit = function (q) { m.fitBounds(L.latLngBounds(q).pad(0.15), { maxZoom: 15, paddingTopLeft: [24, 56], paddingBottomRight: [24, 24] }); };
       m.on('zoomend', function () { spreadPins(m, mk); });
       if (focus !== pts) {
@@ -1335,6 +1336,12 @@
     } catch (e) { el.innerHTML = '<p class="maperr">The map could not start. The list above has the order and directions.</p>'; }
   }
   /* Pins closer than a pin's width are fanned out in a small ring so every number shows. The true spot stays the anchor. */
+  /* The biggest set of stops within 15 km of one stop. Used when it holds most of the day and a few stops lie far off. */
+  function mainGroup(pts) {
+    var best = pts;
+    pts.forEach(function (p) { var g = pts.filter(function (q) { return N.km(p[0], p[1], q[0], q[1]) <= 15; }); if (g.length > (best === pts ? 0 : best.length)) best = g; });
+    return best.length >= 3 && best.length < pts.length && best.length >= pts.length * 0.5 ? best : pts;
+  }
   function spreadPins(m, mk) {
     var pts = mk.map(function (x) { return m.latLngToLayerPoint(x.getLatLng()); }), grp = pts.map(function (_, i) { return i; });
     var root = function (i) { while (grp[i] !== i) i = grp[i] = grp[grp[i]]; return i; };
@@ -1343,7 +1350,7 @@
     Object.keys(groups).forEach(function (k) {
       var gr = groups[k], many = gr.length > 1, cx = 0, cy = 0;
       gr.forEach(function (i) { cx += pts[i].x; cy += pts[i].y; }); cx /= gr.length; cy /= gr.length;
-      var rr = many ? Math.max(22, 9 * gr.length) : 0;
+      var rr = many ? Math.min(30, 14 + 4 * gr.length) : 0;
       gr.forEach(function (i, n) {
         var a = 2 * Math.PI * n / gr.length - Math.PI / 2, dx = many ? Math.round(cx + rr * Math.cos(a) - pts[i].x) : 0, dy = many ? Math.round(cy + rr * Math.sin(a) - pts[i].y) : 0;
         var sz = mk[i]._cls === 'npin' ? 26 : 30, hf = sz / 2;
@@ -1459,6 +1466,11 @@
       (stay ? '<dt>Toilet</dt><dd>' + (stay.toilet === 'shared' ? 'Shared' : 'Private') + '</dd>' : '') +
       (w && w.wash ? '<dt>Laundry</dt><dd><b>Tonight:</b> ' + esc(N.facLabel(w.f)) + (w.ownPlan ? ' (your own plan, no laundry known here)' : '') + '</dd>' : '') + '</dl>';
     if (x.plan.luggage) sb += '<p class="small"><b>Luggage:</b> ' + esc(x.plan.luggage) + '</p>';
+    var vb = x.plan.isAlt ? x.plan.base : (x.plan.alt ? x.plan : null);
+    if (vb && vb.alt) {
+      var on = !!x.plan.isAlt, ver = function (cur, label, title, gives, t) { return '<div class="ver' + (cur ? ' cur' : '') + '"><p><b>' + esc(label) + '</b>' + (cur ? ' <span class="tag inroute">In the plan</span>' : '') + '<br>' + esc(title) + '</p><p class="small">' + (gives && gives.length ? 'Gives up: ' + gives.map(esc).join(', ') + '.' : 'Leaves nothing out.') + '</p>' + (cur ? '' : '<button class="btn small primary" data-act="pin" data-d="' + D + '" data-t="' + esc(t) + '">Use this version</button>') + '</div>'; };
+      sb += '<h4>Two versions of this day</h4><div class="vers">' + ver(!on, (vb.version && vb.version.label) || '9:00 version', vb.title, vb.version && vb.version.gives, '') + ver(on, vb.alt.label, vb.alt.title, vb.alt.gives, vb.alt.id) + '</div>';
+    }
     if (x.stay && (x.type === 'full' || x.type === 'tokyo' || x.type === 'karuizawa')) {
       var pl = M.plans[x.stay.block], others = (pl && pl.days || []).filter(function (tp) { return !x.plan || tp.id !== x.plan.id; });
       if (others.length) sb += '<h4>Other plans for this day</h4><div class="row">' + others.map(function (tp) { return '<button class="btn small" data-act="pin" data-d="' + D + '" data-t="' + tp.id + '">' + esc(tp.title) + '</button>'; }).join('') + '</div>' + (state.dayPlan && state.dayPlan[D] ? '<p><button class="btn small quiet" data-act="pin" data-d="' + D + '" data-t="">Let the planner choose again</button></p>' : '');
@@ -1469,6 +1481,7 @@
     /* See */
     var se = x.edited ? slotsHtml(x) + plList(mySee, x, true, 'see') : listWithDetail(x, 'see', see, mySee);
     se += qadd(x, 'see');
+    if ((x.extras || []).length) se += '<h4 class="jh">If you have time</h4><p class="small muted">Not in the 9:00 plan above. Add one if the day runs ahead or you start earlier.</p>' + plList(x.extras, x, false, 'see');
     se += '<p class="row"><button class="btn" data-act="ed-open" data-d="' + D + '" data-k="edo-' + D + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button>' + (x.edited ? ' <span class="tag short">Edited by you</span>' : '') + '</p>';
     var nSee = see.length + mySee.length;
     add('see', x.edited ? 'Your plan' : nSee + ' place' + (nSee === 1 ? '' : 's'), se);
@@ -1480,6 +1493,9 @@
     /* Walk */
     var wr = walkRoutes(places), wb = routeHtml(x);
     if (x.plan.note) wb += noteList(x.plan.note);
+    if (x.plan.warn && (x.plan.warn.left || []).length) wb += '<p class="flag warn small"><b>Starting at 9:00 leaves out:</b> ' + x.plan.warn.left.filter(function (id) { return P[id]; }).map(function (id) { return esc(P[id].name); }).join(', ') + '.' +
+      ((x.plan.warn.adds || []).length ? ' Leave at ' + esc(x.plan.warn.early || '8:00') + ' and you can add ' + x.plan.warn.adds.filter(function (id) { return P[id]; }).map(function (id) { return esc(P[id].name); }).join(' and ') + '.' : ' They are under If you have time.') + '</p>';
+    if (x.plan.more) wb += '<details class="more-notes"><summary>Background notes</summary>' + noteList(x.plan.more, 'small') + '</details>';
     wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ' (judgement)</span>' : '') + '</p>';
     if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn jbtn ext" href="' + esc(r.url) + '" target="_blank" rel="noopener" style="--tc:' + TM.walk.c + '">' + tmIcon('walk') + '<span>Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</span></a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Each walking link covers stops that are close together.</p>';
     add('walk', x.plan.walk ? (x.date <= SPLIT ? 'Car day, walk ' : 'Walk ') + x.plan.walk.replace(/^about /, '') : (PACE[x.plan.pace] || 'Plan'), wb);

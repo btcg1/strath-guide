@@ -186,6 +186,9 @@
         day.title = i === 0 ? 'Arrival day' : 'Transfer day';
         day.transfer = transferFor(i === 0 ? 'narita' : x.prev.block, st.block);
         day.plan = (pl.arriveOpt && pl.arriveOpt[st.opt]) || (pl.arriveFrom && pl.arriveFrom[i === 0 ? 'narita' : x.prev.block]) || pl.arrive || { title: 'Arrive in ' + name(st.block), places: [] };
+        /* two versions of a travel day: the 9:00 plan, or the early one when it is pinned for this date */
+        if (day.plan.alt && state.dayPlan && state.dayPlan[dt] === day.plan.alt.id) { var base = day.plan; day.plan = Object.assign({}, base, base.alt, { isAlt: true, base: base, transferLeg: null, transferNote: null, alt: null }); }
+        if (day.plan.transferLeg && LEG[day.plan.transferLeg] && day.transfer && !day.transfer.missing) day.transfer = Object.assign({}, day.transfer, { leg: LEG[day.plan.transferLeg], estNote: day.plan.transferNote || day.transfer.estNote });
         var gwo = STAGE.s2 ? chosen(state, 's2').opt : {}, so = gwo.stopover && st.block === 'takada' && M.stopovers ? M.stopovers[gwo.stopover] : null;
         if (so) { day.stopover = so; day.plan = Object.assign({}, day.plan, { title: so.title + ', then Takada gangi and Sekaikan', places: so.places.concat(day.plan.places || []), pace: 'full', walk: 'about 8 km' }); }
         if (x.prev && M.plans[x.prev.block] && M.plans[x.prev.block].leave) day.leave = M.plans[x.prev.block].leave.map(function (l) { return Object.assign({ from: x.prev.block }, l); });
@@ -219,6 +222,7 @@
         ids = items.filter(function (it) { return P[it.id]; }).map(function (it) { return it.id; });
       }
       day.places = ids.filter(function (id) { return P[id]; });
+      day.extras = ((day.plan && day.plan.extras) || []).map(function (id) { return pickAlt(id, dt); }).filter(function (id, k, a) { return P[id] && day.places.indexOf(id) < 0 && a.indexOf(id) === k; });
       day.places.forEach(function (id) { var c = closedOn(P[id], dt); if (c) day.closures.push({ id: id, text: P[id].name + ': ' + c }); });
       var prevNight = null, pdt = add(dt, -1);
       r.stays.forEach(function (st) { if (st.checkIn <= pdt && pdt < st.checkOut) prevNight = st; });

@@ -995,3 +995,12 @@ a.pcard { text-decoration: none; color: inherit; }
 /* The station sign band ends are links to the stage before and after */
 .eki .band a { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 44px; color: inherit; text-decoration: none; font-weight: 600; }
 .eki .band a:hover, .eki .band a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Two versions of a travel day, background notes */
+.vers { display: grid; gap: 10px; margin: 0 0 12px; }
+@media (min-width: 760px) { .vers { grid-template-columns: 1fr 1fr; } }
+.ver { padding: 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); }
+.ver.cur { border-color: var(--ok); box-shadow: inset 3px 0 0 var(--ok); }
+.ver p { margin: 0 0 8px; }
+.more-notes { margin: 10px 0 0; }
+.more-notes summary { cursor: pointer; min-height: 40px; color: var(--sea); font-weight: 600; }
