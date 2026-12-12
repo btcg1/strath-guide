@@ -66,7 +66,7 @@ details.est > summary::before, details.tools > summary::before, details.dmenu > 
 @keyframes popIn { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
 
 /* Tabs: labelled bottom bar on a phone, sidebar on a desktop. The current tab gets a full tone and a bold label. */
-.tabs { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; background: var(--card); border-top: 1px solid var(--rule); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+.tabs { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; background: var(--card); border-top: 1px solid var(--rule); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
 .tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; border-radius: 8px; color: var(--muted); text-decoration: none; font: 500 .78rem var(--body); letter-spacing: .02em; transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 120ms var(--ease); }
 .tabs a .ti { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tabs a:active { transform: scale(.97); }
@@ -830,7 +830,7 @@ ol.glance a::after { content: '\203A'; position: absolute; right: 6px; top: 50%;
 .rhop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-left: 15px; padding: 8px 0 8px 26px; border-left: 3px solid var(--tc); color: var(--tc); }
 .rhop .rl { font-weight: 600; font-size: .9rem; }
 .rhop .ra { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .86rem; }
-.rmap { height: 320px; margin: 6px 0 8px; border-radius: 10px; border: 1px solid var(--rule); }
+.rmap { height: 360px; margin: 6px 0 8px; border-radius: 10px; border: 1px solid var(--rule); }
 .rpin span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #1E1C19; color: #fff; font: 600 .9rem var(--body); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
 .rlegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 4px; font-size: .84rem; }
 .rlegend > span { display: inline-flex; align-items: center; gap: 6px; }
@@ -838,7 +838,7 @@ ol.glance a::after { content: '\203A'; position: absolute; right: 6px; top: 50%;
 .rlegend .sw.dash { border-top-style: dotted; }
 /* Stop number on the See and Eat rows */
 .pord { position: absolute; left: 4px; top: 4px; z-index: 1; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 99px; background: #1E1C19; color: #fff; font: 600 .76rem var(--body); box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
-@media (max-width: 520px) { .jcard { padding: 14px 14px 16px; } .jsteps > li { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; } .jsteps > li::before { left: 62px; } .rmap { height: 260px; } }
+@media (max-width: 520px) { .jcard { padding: 14px 14px 16px; } .jsteps > li { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; } .jsteps > li::before { left: 62px; } .rmap { height: 320px; } }
 
 /* QA round 12 Dec: links that look like links, the main choice stands out, calmer focus on headings, trip line key */
 .jbtn, .dpc .walks .btn.jbtn { color: var(--sea); border-color: #9FB0CC; background: #F3F5FA; font-weight: 600; }
@@ -1057,11 +1057,13 @@ a.pcard { text-decoration: none; color: inherit; }
 .ropt .oeye { margin-right: 8px; }
 .rn.o { width: 26px; height: 26px; margin: 0 3px; background: #fff; color: var(--ink); border: 2px dashed var(--ink); font-size: .9rem; }
 .rlow { margin: 0 0 10px; }
-.rpin.opt span { width: 26px; height: 26px; background: #fff; color: var(--ink); border: 2px dashed #1E1C19; font-size: .95rem; }
+.rpin.opt span { width: 22px; height: 22px; background: #fff; color: var(--ink); border: 2px dashed #1E1C19; font-size: .95rem; }
 .rpin.opt.low span { opacity: .75; }
 .hpin span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: #fff; border: 2px solid #1E1C19; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
 .hpin svg { width: 16px; height: 16px; fill: none; stroke: #1E1C19; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.rlegend .hsw { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
+.rlegend .hsw { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; box-sizing: border-box; }
+.rlegend .hsw svg { width: 11px; height: 11px; fill: none; stroke: #1E1C19; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rlegend .ssw { display: inline-block; width: 12px; height: 12px; background: #fff; border: 3px solid var(--ink); border-radius: 2px; box-sizing: border-box; }
 .rlegend .osw { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 2px dashed var(--ink); border-radius: 50%; font: 600 .7rem var(--body); font-style: normal; }
 .dkn.off { background: #fff; border: 2px solid var(--ink); box-sizing: border-box; }
 .hpin.start span { border-style: dashed; box-shadow: none; opacity: .9; }
@@ -1069,6 +1071,53 @@ a.pcard { text-decoration: none; color: inherit; }
 .prow.opt .prb { grid-template-columns: 56px minmax(0, 1fr) 18px; min-height: 60px; gap: 10px; }
 .prow.opt .pth { width: 56px; height: 42px; font-size: 1.1rem; }
 .prow.opt:not(.closed) .pnm small { display: none; }
-.prow.opt .pnm b { -webkit-line-clamp: 1; }
+.prow.opt .pnm b { -webkit-line-clamp: 2; }
 .prow.opt { flex-wrap: nowrap; flex-direction: row; }
 .prow.opt .prb { width: auto; }
+.ropt .oeye { display: block; margin: 0 0 1px; }
+.prow.opt > .btn, .ropt > .btn { border-radius: 4px; }
+.rlegend .sw.str { border-top-style: dashed; }
+
+/* Important dates (12 Dec 2026) */
+.dt-head h2 { margin: 2px 0 6px; }
+.dt-sum { margin: 6px 0; }
+.dt-sec h3 { margin-bottom: 2px; }
+.dt-mon { margin: 18px 0 6px; font: 600 .78rem/1.4 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+.dt-list { list-style: none; margin: 0; padding: 0; }
+.dt-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.dt-row:last-child { border-bottom: 0; }
+.dt-date { flex: 0 0 48px; text-align: center; border: 1px solid var(--rule); border-radius: var(--r); background: #fff; padding: 4px 0 5px; line-height: 1.1; }
+.dt-date b { display: block; font: 600 1.35rem/1.1 var(--display); color: var(--ink); }
+.dt-date b.m { font-size: 1.05rem; }
+.dt-date span { display: block; font: 500 .7rem/1.3 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.dt-body { flex: 1 1 auto; min-width: 0; }
+.dt-body h4 { margin: 2px 0 4px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.dt-body p.small { margin: 0 0 4px; overflow-wrap: anywhere; }
+.dt-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; }
+.dt-rel { font: 500 .78rem/1.6 var(--body); color: var(--muted); }
+.dt-links { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.dt-row > .btn { flex: 0 0 auto; border-radius: 4px; }
+.dt-row.done { opacity: .62; }
+.dt-row.done h4 { text-decoration: line-through; text-decoration-thickness: 1px; }
+.dt-row.next .dt-date { border-color: var(--shu); box-shadow: inset 0 0 0 1px var(--shu); }
+.dt-list.any .dt-row { padding: 10px 0; }
+.tag.k-open { color: var(--sea); }
+.tag.k-dead { color: var(--problem); }
+.tag.k-watch { color: var(--warn); }
+.tag.k-trip { color: var(--ok); }
+.tag.k-ev { color: #4A3570; }
+.tag.k-next { color: #fff; background: var(--shu); padding: 0 6px; border-radius: 3px; }
+@media (max-width: 520px) {
+  .dt-row { flex-wrap: wrap; gap: 10px; }
+  .dt-body { flex-basis: calc(100% - 60px); }
+  .dt-row > .btn { margin-left: 58px; }
+}
+
+/* Day map pins: a centred plus for optional stops, smaller pins when the map is zoomed far out (12 Dec 2026) */
+.rpin.opt svg { width: 12px; height: 12px; fill: none; stroke: #1E1C19; stroke-width: 2; stroke-linecap: round; }
+.rpin.sm span { width: 24px; height: 24px; font-size: .78rem; }
+.hpin.sm span { width: 21px; height: 21px; border-radius: 5px; }
+.hpin.sm svg { width: 13px; height: 13px; }
+.dsta.sm span { width: 11px; height: 11px; border-width: 2.5px; }
+.rpin.opt.sm span { width: 18px; height: 18px; }
+.rpin.opt.sm svg { width: 10px; height: 10px; }

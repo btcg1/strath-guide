@@ -105,7 +105,7 @@
     html += '<section class="panel"><h3>Day 1: meet at Narita</h3><p>Ben lands at ' + esc(M.trip.out.arr || '') + '. ' + esc(at && at.estNote ? at.estNote : '') + '</p></section>';
     html += '<section class="panel">' + homeHtml() + '</section>';
     html += '<section class="panel"><h3>What to book</h3>' + (todo.length ? '<ul class="plain next-bk">' + todo.slice(0, 4).map(function (b) { return '<li><span class="tag">' + esc(b.kind) + '</span> <b>' + esc(b.title) + '</b><br><span class="small muted">' + esc(b.when) + '</span></li>'; }).join('') + '</ul>' : '<p>All booked.</p>') +
-      '<div class="row"><a class="btn primary" href="#/book">All bookings</a><a class="btn quiet" href="#/book/stays">Where you sleep</a><a class="btn quiet" href="#/book/tickets">Cheaper tickets</a></div></section>';
+      '<div class="row"><a class="btn primary" href="#/book">All bookings</a><a class="btn quiet" href="#/dates">Important dates</a><a class="btn quiet" href="#/book/stays">Where you sleep</a><a class="btn quiet" href="#/book/tickets">Cheaper tickets</a></div></section>';
     html += '<section class="panel"><h3>Good to know</h3><ul class="plain also"><li>This page shows Ben\'s plan from the link he sent. Ask him for a new link when the route changes.</li><li>Ticks, prices and notes you type stay on this phone only.</li><li><a href="#/discover">Explore places</a>: every sight, meal and bath on the way.</li></ul></section>';
     return '<h2 class="vh">YR and JZ\'s plan</h2>' + html;
   }
@@ -262,8 +262,8 @@
 
   /* ---------- look: hero crossfade, kanji font subset, ink filter ---------- */
   var heroT = null, heroPaused = false, jumpTo = null;
-  var CTX = { start: 'Start here', route: 'Step 1: choose your route', options: 'All choices on one page', itinerary: 'Step 2: check each day', book: 'Step 3: book and budget', drive: 'The whole drive', discover: 'Explore places', research: 'Research and sources', place: 'Place', vote: 'Vote together' };
-  var TABOF = { start: 'start', route: 'route', options: 'route', itinerary: 'itinerary', book: 'book', drive: 'drive', discover: 'discover', research: 'discover', place: 'discover', vote: 'discover' };
+  var CTX = { start: 'Start here', route: 'Step 1: choose your route', options: 'All choices on one page', itinerary: 'Step 2: check each day', book: 'Step 3: book and budget', drive: 'The whole drive', dates: 'Important dates', discover: 'Explore places', research: 'Research and sources', place: 'Place', vote: 'Vote together' };
+  var TABOF = { start: 'start', route: 'route', options: 'route', itinerary: 'itinerary', book: 'book', drive: 'drive', dates: 'dates', discover: 'discover', research: 'discover', place: 'discover', vote: 'discover' };
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function wide() { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : false; }
   /* On wide screens the station sign hangs off the photo. A long sign is taller, so lift the title above it. */
@@ -1083,7 +1083,7 @@
     var todo = g.bk.filter(function (b) { return !b.done; }).sort(function (a, b) { return (a.date || '9999') < (b.date || '9999') ? -1 : (a.date || '9999') > (b.date || '9999') ? 1 : 0; });
     html += '<section class="panel gstep' + (g.bkDone === g.bk.length ? ' done' : '') + '"><div class="step-h"><span class="num">3</span><div><h3>Book</h3><p class="small muted">' + g.bkDone + ' of ' + g.bk.length + ' bookings ticked. Rooms, car, ferries, tables and tickets, with when each one opens.</p></div></div>' +
       (todo.length ? '<ul class="plain next-bk">' + todo.slice(0, 4).map(function (b) { return '<li><span class="tag">' + esc(b.kind) + '</span> <b>' + esc(b.title) + '</b><br><span class="small muted">' + esc(b.when) + '</span></li>'; }).join('') + '</ul>' : '<p>All booked.</p>') +
-      '<div class="row"><a class="btn primary" href="#/book">Open bookings</a><a class="btn quiet" href="#/book/stays">Rooms and Booking.com prices</a><a class="btn quiet" href="#/book/tickets">Cheaper tickets</a></div></section>';
+      '<div class="row"><a class="btn primary" href="#/book">Open bookings</a><a class="btn quiet" href="#/dates">Important dates</a><a class="btn quiet" href="#/book/stays">Rooms and Booking.com prices</a><a class="btn quiet" href="#/book/tickets">Cheaper tickets</a></div></section>';
     html += voteStart();
     html += sharePanel();
     html += '<section class="panel"><h3>Also here</h3><ul class="plain also"><li><a href="#/discover">Explore places</a>: every researched sight, meal and bath, with what is already on your days.</li><li><a href="#/research">Research and sources</a>: the notes and every page the research used.</li><li><a href="#/book/export">Export</a>: the whole plan as one Markdown file.</li></ul><p class="small muted">Everything you change saves in this browser only.</p></section>';
@@ -1351,16 +1351,19 @@
   }
   function routeHtml(x) {
     var r = dayRoute(x); if (!r.stops.length) return '';
-    var used = {}; r.hops.forEach(function (hp) { used[hp.k + (hp.tr ? ':tr' : '')] = 1; });
-    if (r.dp) r.dp.hops.forEach(function (hp) { used[hp.k + (hp.k === 'ferry' || hp.k === 'train' ? ':tr' : '')] = 1; });
-    var opts = optStops(x); r.opts = opts;
+    var used = {}, wk = 0;
+    if (r.dp) { r.dp.hops.forEach(function (hp) { if (hp.k === 'walk') wk += hp.km; else used[hp.k + (hp.k === 'ferry' || hp.k === 'train' ? ':tr' : '')] = 1; }); if (wk >= 0.25) used.walk = 1; }
+    else r.hops.forEach(function (hp) { used[hp.k + (hp.tr ? ':tr' : '')] = 1; });
+    var opts = optStops(x), defer = []; r.opts = opts;
     var oli = function (o) { return '<li class="ropt"><span class="rn o" aria-hidden="true">+</span><span class="rs"><span><span class="oeye">Optional</span><button class="rlink rname" data-act="place" data-id="' + esc(o.id) + '">' + esc(P[o.id].name) + '</button></span><small>' + esc(o.text) + '</small></span><button class="btn small" data-act="v-add" data-d="' + x.date + '" data-id="' + esc(o.id) + '">Add</button></li>'; }, good = opts.filter(function (o) { return !o.low; }), low = opts.filter(function (o) { return o.low; });
     var idx = mapCfgs.push({ route: r }) - 1, h = '<h4 class="jh">Order of the day</h4><ol class="rtl">';
     r.stops.forEach(function (s, i) {
       if (i) { var hp = r.hops[i - 1]; h += '<li class="rhop" style="--tc:' + TM[hp.k].c + '">' + tmIcon(hp.k) + '<span class="rl">' + esc(hp.lab) + '</span><span class="ra">' + (hp.tr ? '<button class="rlink" data-act="step" data-d="' + x.date + '" data-t="move">Train and ferry steps in Move</button>' : '') + '<a class="rlink" href="' + esc(hp.url) + '" target="_blank" rel="noopener">Directions in Google Maps</a></span></li>'; }
       if (!i) good.filter(function (o) { return o.after < 1; }).forEach(function (o) { h += oli(o); });
+      if (i) { defer.forEach(function (o) { h += oli(o); }); defer = []; }
       h += '<li class="rstop"><span class="rn">' + s.n + '</span><span class="rs"><button class="rlink rname" data-act="place" data-id="' + esc(s.id) + '">' + esc(s.p.name) + '</button><small>' + esc(s.p.town || '') + (isFood(s.id) ? ' · food' : '') + '</small></span></li>';
-      good.filter(function (o) { return o.after === s.n || (i === r.stops.length - 1 && o.after > s.n); }).forEach(function (o) { h += oli(o); });
+      var nh = r.hops[i], here = good.filter(function (o) { return o.after === s.n || (i === r.stops.length - 1 && o.after > s.n); });
+      if (nh && nh.tr) defer = here; else { here.forEach(function (o) { h += oli(o); }); defer = []; }
     });
     h += '</ol>';
     if (low.length) h += '<p class="small rlow"><b>Low priority:</b> ' + low.map(function (o) { return '<button class="rlink" data-act="place" data-id="' + esc(o.id) + '">' + esc(P[o.id].name) + '</button> (' + esc(o.text.split('.')[0].replace(/^Adds/, 'adds')) + ')'; }).join(', ') + '.</p>';
@@ -1370,7 +1373,7 @@
         for (var a0 = 0; a0 < cs.length - 1; a0 += 10) parts.push(cs.slice(a0, Math.min(cs.length, a0 + 11)));  /* Google takes up to 9 stops between start and end */
         h += '<p class="row">' + parts.map(function (pc) { var mid = pc.slice(1, -1); return '<a class="btn jbtn ext" style="--tc:' + TM.car.c + '" href="' + esc('https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + q(pc[0]) + '&destination=' + q(pc[pc.length - 1]) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(q).join('|')) : '')) + '" target="_blank" rel="noopener">' + tmIcon('car') + '<span>Drive stops ' + pc[0].n + ' to ' + pc[pc.length - 1].n + ' in Google Maps, in this order</span></a>'; }).join('') + '</p>'; }
     }
-    if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (u) { var k = u.split(':')[0], lg = /:tr$/.test(u); return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : lg ? ' long' : '') + '"></i>' + TM[k].w + (lg ? ', long journey' : '') + '</span>'; }).join('') + (r.dp ? '<span><i class="hsw"></i>Your bed' + (r.dp.pts[0].kind === 'bed' && r.dp.pts[r.dp.pts.length - 1].kind === 'bed' && N.km(r.dp.pts[0].lat, r.dp.pts[0].lng, r.dp.pts[r.dp.pts.length - 1].lat, r.dp.pts[r.dp.pts.length - 1].lng) > 0.05 ? ' (dashed: last night)' : '') + '</span>' : '') + (opts.length ? '<span><i class="osw">+</i>Optional stop</span>' : '') + '</p><p class="small muted">Numbers follow the order above. ' + (r.hops.some(function (hp) { return hp.g; }) || r.dp ? 'Drives and walks follow the real roads and paths (OpenStreetMap routing, driving times plus 25 percent). Trains, buses and ferries are drawn straight.' : 'Lines on the map are straight, not the real road or track.') + ' Tap Directions for live times.</p>';
+    if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (u) { var k = u.split(':')[0], lg = /:tr$/.test(u); return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : lg ? ' long' : k !== 'car' ? ' str' : '') + '"></i>' + TM[k].w + (lg ? ', long journey' : k !== 'car' && k !== 'walk' ? ' or bus, drawn straight' : '') + '</span>'; }).join('') + (r.dp && r.dp.pts.some(function (q) { return q.kind === 'station'; }) ? '<span><i class="ssw"></i>' + (r.dp.carAM ? 'Station where the car goes back' : 'Station where you pick up the car') + '</span>' : '') + (r.dp ? '<span><i class="hsw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/></svg></i>Your bed' + (r.dp.pts[0].kind === 'bed' && r.dp.pts[r.dp.pts.length - 1].kind === 'bed' && N.km(r.dp.pts[0].lat, r.dp.pts[0].lng, r.dp.pts[r.dp.pts.length - 1].lat, r.dp.pts[r.dp.pts.length - 1].lng) > 0.05 ? ' (dashed: last night)' : '') + '</span>' : '') + (opts.length ? '<span><i class="osw">+</i>Optional stop</span>' : '') + '</p><p class="small muted">Numbers follow the order above. ' + (r.hops.some(function (hp) { return hp.g; }) || r.dp ? 'Drives and walks follow the real roads and paths (OpenStreetMap routing, driving times plus 25 percent). Trains, buses and ferries are drawn straight.' : 'Lines on the map are straight, not the real road or track.') + ' Tap Directions for live times.</p>';
     return h;
   }
   function mountRoute(el) {
@@ -1383,7 +1386,7 @@
       var pts = r.stops.map(function (s) { return [s.p.lat, s.p.lng]; });
       var dp = r.dp;
       if (dp) dp.hops.forEach(function (h) { var k = h.k, g = geoOf(h.a, h.b, k), lg = k === 'ferry' || k === 'train'; L.polyline(g ? decodeLine(g.g) : [[h.a.lat, h.a.lng], [h.b.lat, h.b.lng]], { color: TM[k].c, weight: lg ? 3 : 5, opacity: 0.9, dashArray: k === 'walk' ? '2 9' : lg ? '10 8' : null }).addTo(m); });
-      else r.hops.forEach(function (hp, i) { L.polyline(hp.g ? decodeLine(hp.g.g) : [pts[i], pts[i + 1]], { color: TM[hp.k].c, weight: hp.tr ? 3 : 5, opacity: 0.9, dashArray: hp.k === 'walk' ? '2 9' : hp.tr ? '10 8' : null }).addTo(m); });
+      else r.hops.forEach(function (hp, i) { var sl = !hp.tr && hp.k !== 'walk' && hp.k !== 'car'; L.polyline(hp.g ? decodeLine(hp.g.g) : [pts[i], pts[i + 1]], { color: TM[hp.k].c, weight: hp.tr ? 3 : sl ? 4 : 5, opacity: 0.9, dashArray: hp.k === 'walk' ? '2 9' : hp.tr ? '10 8' : sl ? '6 6' : null }).addTo(m); });
       var mk = [], HS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/></svg>';
       var addMk = function (ll, cls, n, sz, title, z) { var x = L.marker(ll, { title: title, zIndexOffset: z || 0, icon: L.divIcon({ className: cls, html: '<span>' + n + '</span>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] }) }); x._cls = cls; x._n = n; x._sz = sz; mk.push(x); return x.addTo(m); };
       r.stops.forEach(function (s, i) { addMk(pts[i], 'rpin', s.n, 30, s.p.name, 400).bindPopup('<b>' + s.n + '. ' + esc(s.p.name) + '</b>' + (s.p.ja ? '<br><span lang="ja">' + esc(s.p.ja) + '</span>' : '') + '<br><a href="' + esc(N.mapsUrl(s.p)) + '" target="_blank" rel="noopener">Open in Google Maps</a> · <a href="' + placeHref(s.id) + '" target="_blank" rel="noopener">Full page</a>'); });
@@ -1395,20 +1398,24 @@
           else if (p.kind === 'station') addMk([p.lat, p.lng], 'dsta', '', 14, p.name, 200).bindTooltip((dp.carAM ? 'Car back: ' : 'Car pickup: ') + p.name);
         });
       }
-      (r.opts || []).forEach(function (o) { var p = P[o.id]; addMk([p.lat, p.lng], 'rpin opt' + (o.low ? ' low' : ''), '+', 26, 'Optional: ' + p.name, 100).bindPopup('<b>Optional: ' + esc(p.name) + '</b><br>' + esc(o.text) + '<br><button class="btn small" data-act="v-add" data-d="' + r.date + '" data-id="' + esc(o.id) + '">Add to this day</button>'); });
+      var om = [], PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v7M2.5 6h7"/></svg>';
+      (r.opts || []).forEach(function (o) { var p = P[o.id], ox = L.marker([p.lat, p.lng], { title: 'Optional: ' + p.name, zIndexOffset: -100, icon: L.divIcon({ className: 'rpin opt' + (o.low ? ' low' : ''), html: '<span>' + PLUS + '</span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }); ox._cls = 'rpin opt' + (o.low ? ' low' : ''); ox._n = PLUS; ox._sz = 22; om.push(ox); ox.addTo(m).bindPopup('<b>Optional: ' + esc(p.name) + '</b><br>' + esc(o.text) + '<br><button class="btn small" data-act="v-add" data-d="' + r.date + '" data-id="' + esc(o.id) + '">Add to this day</button>'); });
       var ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; });
       var focus = pts; if (ti >= 0) { var pb = pts.slice(0, ti + 1), pa = pts.slice(ti + 1); focus = pa.length >= pb.length ? pa : pb; if (focus.length < 2) focus = pts; }
       if (focus === pts) focus = mainGroup(pts);
-      var all = dp ? pts.concat(dp.pts.map(function (p) { return [p.lat, p.lng]; })) : pts, fb = L.latLngBounds(focus).pad(0.15);
-      var fit = function (q) { m.fitBounds(L.latLngBounds(q).pad(0.15), { maxZoom: 15, paddingTopLeft: [24, 56], paddingBottomRight: [24, 24] }); };
-      m.on('zoomend', function () { spreadPins(m, mk); });
+      if (dp) { var cp = []; dp.hops.forEach(function (h) { if (h.k === 'car' || h.k === 'walk') cp.push([h.a.lat, h.a.lng], [h.b.lat, h.b.lng]); }); if (cp.length) focus = cp.concat((r.opts || []).filter(function (o) { return !o.low; }).map(function (o) { return [P[o.id].lat, P[o.id].lng]; })); }
+      var all = (dp ? pts.concat(dp.pts.map(function (p) { return [p.lat, p.lng]; })) : pts).concat((r.opts || []).map(function (o) { return [P[o.id].lat, P[o.id].lng]; })), fb = L.latLngBounds(focus).pad(0.15);
+      var fit = function (q) { m.fitBounds(L.latLngBounds(q).pad(0.06), { maxZoom: 15, paddingTopLeft: [24, 52], paddingBottomRight: [24, 34] }); };
+      var fitFocus = function () { fit(focus); var vb = m.getBounds().pad(0.25), fbb = L.latLngBounds(focus), near = all.filter(function (q) { return !fbb.contains(q) && vb.contains(q); }); if (near.length) { focus = focus.concat(near); fit(focus); } };
+      var SP = { small: true, extra: om };
+      m.on('zoomend', function () { spreadPins(m, mk, SP); });
       if (all.some(function (q) { return !fb.contains(q); })) {
         var whole = false, C = L.control({ position: 'topright' });
         C.onAdd = function () { var bt = L.DomUtil.create('button', 'rmapbtn'); bt.type = 'button'; bt.textContent = 'Show the whole day'; L.DomEvent.disableClickPropagation(bt); bt.onclick = function () { whole = !whole; bt.textContent = whole ? 'Zoom to the stops' : 'Show the whole day'; fit(whole ? all : focus); }; return bt; };
         C.addTo(m);
       }
-      fit(focus); spreadPins(m, mk);
-      requestAnimationFrame(function () { if (!el.isConnected || maps.indexOf(m) < 0) return; try { m.invalidateSize(); fit(focus); spreadPins(m, mk); } catch (e) { /* map gone */ } });
+      fitFocus(); spreadPins(m, mk, SP);
+      requestAnimationFrame(function () { if (!el.isConnected || maps.indexOf(m) < 0) return; try { m.invalidateSize(); fitFocus(); spreadPins(m, mk, SP); } catch (e) { /* map gone */ } });
       phoneDrag(m, el);
     } catch (e) { el.innerHTML = '<p class="maperr">The map could not start. The list above has the order and directions.</p>'; }
   }
@@ -1419,21 +1426,47 @@
     pts.forEach(function (p) { var g = pts.filter(function (q) { return N.km(p[0], p[1], q[0], q[1]) <= 15; }); if (g.length > (best === pts ? 0 : best.length)) best = g; });
     return best.length >= 3 && best.length < pts.length && best.length >= pts.length * 0.5 ? best : pts;
   }
-  function spreadPins(m, mk) {
-    var pts = mk.map(function (x) { return m.latLngToLayerPoint(x.getLatLng()); }), grp = pts.map(function (_, i) { return i; });
-    var root = function (i) { while (grp[i] !== i) i = grp[i] = grp[grp[i]]; return i; };
-    for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) if (pts[i].distanceTo(pts[j]) < 34) grp[root(i)] = root(j);
-    var groups = {}; pts.forEach(function (_, i) { (groups[root(i)] = groups[root(i)] || []).push(i); });
-    Object.keys(groups).forEach(function (k) {
-      var gr = groups[k], many = gr.length > 1, cx = 0, cy = 0;
-      gr.forEach(function (i) { cx += pts[i].x; cy += pts[i].y; }); cx /= gr.length; cy /= gr.length;
-      var rr = many ? Math.min(52, Math.max(14 + 4 * gr.length, Math.ceil(gr.length * 34 / (2 * Math.PI)) + 2)) : 0;
-      gr.forEach(function (i, n) {
-        var a = 2 * Math.PI * n / gr.length - Math.PI / 2, dx = many ? Math.round(cx + rr * Math.cos(a) - pts[i].x) : 0, dy = many ? Math.round(cy + rr * Math.sin(a) - pts[i].y) : 0;
-        var sz = mk[i]._sz || (mk[i]._cls === 'npin' ? 26 : 30), hf = sz / 2;
-        mk[i].setIcon(L.divIcon({ className: (mk[i]._cls || 'rpin') + (many ? ' fan' : ''), html: '<span>' + mk[i]._n + '</span>', iconSize: [sz, sz], iconAnchor: [hf - dx, hf - dy], popupAnchor: [dx, dy - hf] }));
-      });
-    });
+  function spreadPins(m, mk, o) {
+    /* Pins that touch are pushed apart a little at a time, each only as far as it must go, so the map keeps its shape and order.
+       Day maps (o.small) use smaller pins when zoomed far out. Optional pins (o.extra) move out from under the others, never the reverse. */
+    o = o || {};
+    var f = o.small && m.getZoom() <= 8 ? 0.8 : 1, sm = f < 1 ? ' sm' : '';
+    var pts = mk.map(function (x) { return m.latLngToLayerPoint(x.getLatLng()); }), pos = pts.map(function (q) { return [q.x, q.y]; });
+    var szOf = function (i) { return Math.round((mk[i]._sz || (mk[i]._cls === 'npin' ? 26 : 30)) * f); };
+    var away = function (P, Q, need, shareP, k) {
+      var dx = Q[0] - P[0], dy = Q[1] - P[1], dd = Math.hypot(dx, dy);
+      if (dd >= need) return false;
+      if (dd < 0.5) { var a = k * 2.39996; dx = Math.cos(a); dy = Math.sin(a); dd = 1; }
+      var push = need - dd + 0.5, ux = dx / dd, uy = dy / dd;
+      if (shareP) { P[0] -= ux * push / 2; P[1] -= uy * push / 2; Q[0] += ux * push / 2; Q[1] += uy * push / 2; } else { Q[0] += ux * push; Q[1] += uy * push; }
+      return true;
+    };
+    for (var it = 0; it < 60; it++) {
+      var moved = false;
+      for (var i = 0; i < pos.length; i++) for (var j = i + 1; j < pos.length; j++) if (away(pos[i], pos[j], (szOf(i) + szOf(j)) / 2 + 3, true, i * 5 + j * 3)) moved = true;
+      if (!moved) break;
+    }
+    var put = function (x, P0, P, sz) {
+      var ox = Math.round(P[0] - P0.x), oy = Math.round(P[1] - P0.y), hf = sz / 2, off = Math.abs(ox) + Math.abs(oy) > 2;
+      x.setIcon(L.divIcon({ className: (x._cls || 'rpin') + sm + (off ? ' fan' : ''), html: '<span>' + x._n + '</span>', iconSize: [sz, sz], iconAnchor: [hf - ox, hf - oy], popupAnchor: [ox, oy - hf] }));
+    };
+    mk.forEach(function (x, i) { put(x, pts[i], pos[i], szOf(i)); });
+    var ex = o.extra || [];
+    if (ex.length) {
+      var ep = ex.map(function (x) { return m.latLngToLayerPoint(x.getLatLng()); }), eq = ep.map(function (q) { return [q.x, q.y]; }), es = Math.round(22 * f);
+      for (it = 0; it < 40; it++) {
+        moved = false;
+        for (var e = 0; e < eq.length; e++) {
+          for (i = 0; i < pos.length; i++) if (away(pos[i], eq[e], (es + szOf(i)) / 2 + 2, false, e * 7 + i)) moved = true;
+          for (j = e + 1; j < eq.length; j++) if (away(eq[e], eq[j], es + 2, true, e * 3 + j)) moved = true;
+        }
+        if (!moved) break;
+      }
+      /* Still covered (a dense cluster): try spots in rings around the true place and take the first free one. */
+      var clear = function (Q, e) { return pos.every(function (P, i) { return Math.hypot(P[0] - Q[0], P[1] - Q[1]) >= (es + szOf(i)) / 2 + 2; }) && eq.every(function (P, j) { return j === e || Math.hypot(P[0] - Q[0], P[1] - Q[1]) >= es + 2; }); };
+      eq.forEach(function (Q, e) { if (clear(Q, e)) return; for (var rr = es; rr <= 90; rr += 6) for (var s = 0; s < 16; s++) { var a = s * Math.PI / 8, C = [ep[e].x + rr * Math.cos(a), ep[e].y + rr * Math.sin(a)]; if (clear(C, e)) { eq[e] = C; return; } } });
+      ex.forEach(function (x, k) { put(x, ep[k], eq[k], es); });
+    }
   }
   /* On phones a map in the page should not catch the scroll: one tap on the map unlocks dragging. */
   function phoneDrag(m, el) {
@@ -1762,6 +1795,167 @@
     var sw = { car: '<line x1="2" y1="5" x2="34" y2="5" stroke-width="4"/>', ferry: '<line x1="2" y1="5" x2="34" y2="5" stroke-width="3.5" stroke-dasharray="7 5"/>', train: '<line x1="3" y1="5" x2="33" y2="5" stroke-width="4" stroke-dasharray="0.1 7"/>' }[k];
     return '<li><svg viewBox="0 0 36 10" aria-hidden="true" style="stroke:' + TM[k].c + ';stroke-linecap:round;fill:none">' + sw + '</svg>' + txt + '</li>';
   }
+  /* ---------- important dates (12 Dec 2026) ----------
+     Every date that needs action, in order: when bookings and train seats open, the half-price sale window, free cancellation
+     deadlines and things to watch for, then the fixed points of the trip. Built from the bookings, the train legs, the events and
+     the ticket tips, so the list follows the route choices. Ticks share the booking ticks and stay in this browser. */
+  var MONS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var JRE_HUB = /^(Tokyo|Ueno|Omiya)\b/, YAMA_OK = /^(Fukushima|Shiroishi-Zao|Sendai|Furukawa|Kurikoma-Kogen|Ichinoseki|Mizusawa-Esashi|Kitakami|Shin-Hanamaki|Morioka)\b/;
+  function tipOf(t) { return TIPS.filter(function (x) { return x.t === t; })[0] || {}; }
+  function todayIso() { var x = new Date(); return new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+  /* JR sells seats from the same date one month before. When that date does not exist (31 May), sales start on the 1st. */
+  function monthBefore(isoS) {
+    var y = +isoS.slice(0, 4), m = +isoS.slice(5, 7) - 1, dd = +isoS.slice(8, 10), py = m ? y : y - 1, pm = m ? m - 1 : 11, last = new Date(Date.UTC(py, pm + 1, 0)).getUTCDate();
+    return dd > last ? isoS.slice(0, 8) + '01' : py + '-' + String(pm + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+  }
+  function halfOf(r, wkday) {
+    if (!wkday) return '';
+    var a = r.from || '', b = r.to || '', hub = JRE_HUB.test(a) || JRE_HUB.test(b), far = hub && (YAMA_OK.test(JRE_HUB.test(a) ? b : a));
+    if (/^Hayabusa/.test(r.svc) && hub && /^Shin-Aomori/.test(JRE_HUB.test(a) ? b : a)) return 'yes';
+    if (/^Yamabiko/.test(r.svc) && far) return 'yes';
+    if (/^Hayabusa/.test(r.svc) && far) return 'maybe';
+    return '';
+  }
+  function trainItem(id, bid, d, rides, extra) {
+    var sale = monthBefore(d), wkday = [1, 2, 3, 4, 5].indexOf(N.wd(d)) >= 0, jr = rides.filter(function (q) { return !q.keisei; }), lines = [], half = '', shin = jr.some(function (q) { return q.shin; });
+    var jre = jr.some(function (q) { return !q.jrc; }), jrc = jr.some(function (q) { return q.jrc; });
+    if (jr.length) lines.push((shin ? 'Seats go on sale ' + N.fmt(sale, true) + ' at 10:00 JST, one month before.' : 'Reserved seats open about one month before, so from ' + N.fmt(sale, true) + '. Check the time on Eki-net.') + (jre && shin ? ' Eki-net takes requests from ' + N.fmt(N.add(sale, -7)) + ' at 14:00 and books them when sales open, without a promise of a seat.' : '') + (jrc ? ' Book the Tokaido Shinkansen on Smart EX.' : ''));
+    jr.forEach(function (q) {
+      var h = halfOf(q, wkday), end = N.fmt(N.add(d, -28));
+      if (h === 'yes') { half = 'yes'; lines.push('Half-price watch: JR East\'s Tokudane Special 28 covers the ' + q.svc.split(' ')[0] + ' from ' + q.from.replace(/\s*\(JR\)/, '') + ' to ' + q.to.replace(/\s*\(JR\)/, '') + ' on weekdays. If it runs for this date, it sells on Eki-net from ' + N.fmt(sale) + ' at 10:00 until ' + end + ' at 23:50. The 2027 sale dates are not out yet. In 2026 it ran 14 to 27 Oct and 7 to 17 Dec.'); }
+      else if (h === 'maybe') { half = half || 'maybe'; lines.push('Half-price watch: Tokudane Special 28 covers the Yamabiko to Ichinoseki and the Hayabusa between Tokyo and Shin-Aomori. Check on Eki-net whether it also covers the ' + q.svc + ' from ' + q.from + '. Its window would be ' + N.fmt(sale) + ' 10:00 to ' + end + ' 23:50.'); }
+    });
+    (extra || []).forEach(function (l) { lines.push(l); });
+    var title = 'Train seats for ' + N.fmt(d) + ': ' + rides.map(function (q) { return q.svc + ' ' + q.from.replace(/\s*\(JR\)/, '') + ' to ' + q.to.replace(/\s*\(JR\)/, ''); }).join(', then ');
+    return { id: id, bid: bid, d: jr.length ? sale : d, t: jr.length && shin ? '10:00 JST' : '', k: 'Seats on sale', half: half, title: title, lines: lines, url: jre ? 'https://www.eki-net.com/en/jreast-train-reservation/Top/Index' : jrc ? 'https://smart-ex.jp/en/' : '', st: shin ? 'official-latest' : 'unverified', act: true, href: '#/itinerary/days/' + d, hrefT: 'The day card' };
+  }
+  function datesList() {
+    var F = isF(), T0 = M.trip.start, T1 = F ? '2027-05-31' : M.trip.end, out = [], any = [], skip = { ekinet: 1, 'f-arrive': 1, 'f-home': 1 };
+    myBookings().forEach(function (b) {
+      if (skip[b.id]) return;
+      if (!b.date) { any.push(b); return; }
+      out.push({ id: b.id, bid: b.id, d: b.date, k: b.kind === 'Luggage' ? 'Send luggage' : 'Booking opens', title: b.title, lines: [b.when, b.note], url: b.url, st: b.status, act: true });
+    });
+    /* Long trains: one row a day, dated on the seat sale. */
+    var sky = tipOf('Buy the Skyliner online'), pk = tipOf('Cheaper ways from Tokyo to Shizuoka'), usedJrc = false;
+    route.days.forEach(function (x) {
+      if (x.date > T1) return;
+      var t = x.transfer, steps = t && !t.missing && t.leg ? t.leg.steps : [], rides = [];
+      steps.forEach(function (s) {
+        if (!/shinkansen|limited-express/.test(s.mode || '')) return;
+        var svc = (s.service || '').replace(/\s+for\s+.*$/, ''), keisei = /Keisei/.test(s.operator || '') || /^Skyliner/.test(svc), jrc = /^(Kodama|Hikari|Nozomi)/.test(svc);
+        if (jrc) usedJrc = true;
+        rides.push({ svc: svc, from: s.from, to: s.to, shin: s.mode === 'shinkansen', keisei: keisei, jrc: jrc });
+      });
+      if (!rides.length) return;
+      var extra = [];
+      if (rides.some(function (q) { return q.keisei; }) && sky.b) extra.push(sky.b + ' How early it sells is not stated.');
+      if (rides.some(function (q) { return /^Kodama/.test(q.svc); }) && [1, 2, 3, 4].indexOf(N.wd(x.date)) >= 0 && pk.b && !F) extra.push(pk.b);
+      out.push(trainItem('train:' + x.date, F && x.date === T0 ? 'f-arrive' : null, x.date, rides, extra));
+    });
+    if (F) {
+      var fh = myBookings().filter(function (b) { return b.id === 'f-home'; })[0];
+      if (fh) out.push(trainItem('train:2027-05-31', 'f-home', '2027-05-31', [{ svc: 'Hayabusa', from: 'Shin-Aomori', to: 'Tokyo', shin: true }], [fh.note, 'A JR East shareholder voucher can take 40 percent off instead. See Cheaper tickets.']));
+    }
+    var smx = tipOf('Tokaido Shinkansen: no paper pickup from April 2027');
+    if (usedJrc && smx.b && !F) out.push({ id: 'smartex-qr', d: '2027-04-01', k: 'Rule change', title: 'Tokaido Shinkansen: board with a QR ticket or an IC card', lines: [smx.b], url: smx.src, st: smx.st });
+    /* Free cancellation deadlines, when the listing for a chosen room states one. */
+    route.stays.forEach(function (s0) {
+      var h = N.stayOf(s0.block, state), m = /free cancellation (?:before|until) (\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i.exec((h && h.rateNote) || '');
+      if (!m || s0.checkIn > T1) return;
+      var mi = MONS.map(function (q) { return q.slice(0, 3).toLowerCase(); }).indexOf(m[2].toLowerCase()), dd = (mi >= 9 ? '2026' : '2027') + '-' + String(mi + 1).padStart(2, '0') + '-' + String(+m[1]).padStart(2, '0');
+      out.push({ id: 'cancel:' + s0.block, d: dd, k: 'Free cancel ends', title: h.name + ', from ' + N.fmt(s0.checkIn), lines: ['The listing said free cancellation before ' + m[1] + ' ' + m[2] + ' when it was checked. Your own booking may differ, so check it.'], url: h.booking, st: h.rateStatus });
+    });
+    /* Fixed points of the trip. */
+    if (!F) {
+      var o = M.trip.out, rt = M.trip.ret;
+      out.push({ id: 'fly-out', d: o.date, t: o.dep, k: 'On the trip', title: 'Fly out: ' + o.flight + ', ' + o.from + ' to ' + o.to, lines: ['Leaves ' + o.dep + ' on ' + N.fmt(o.date) + ', which is the night of ' + N.fmt(N.add(o.date, -1)) + '. Lands ' + o.arr + '.'] });
+      out.push({ id: 'fly-home', d: rt.date, t: rt.dep, k: 'On the trip', title: 'Fly home: ' + rt.flight + ', ' + rt.from.replace(/\s*\(.*\)/, '') + ' to ' + rt.to, lines: [M.trip.airport] });
+    }
+    var cars = route.days.map(function (x) { return driveFor(x.date); }).filter(function (q) { return q; });
+    cars.forEach(function (q) {
+      var sta = q.pts.filter(function (p) { return p.kind === 'station'; })[0];
+      if (sta && q.date <= T1) out.push({ id: 'car:' + q.date, d: q.date, k: 'On the trip', title: (q.carAM ? 'Car back at ' : 'Pick up the car at ') + sta.name, lines: [q.carAM ? 'The one-way return for the Toyota car. The day card has the drive and the times.' : 'Toyota Rent a Car. The day card has the train in and the times.'], href: '#/itinerary/days/' + q.date, hrefT: 'The day card' });
+    });
+    route.days.forEach(function (x) {
+      var t = x.transfer, fs = t && !t.missing && t.leg ? t.leg.steps.filter(function (s) { return s.mode === 'ferry'; })[0] : null;
+      if (fs && x.date <= T1) out.push({ id: 'ferry-day:' + x.date, d: x.date, t: fs.dep + ' JST', k: 'On the trip', title: 'Ferry ' + fs.dep + ', ' + fs.from + ' to ' + fs.to, lines: [fs.service + '.'], href: '#/itinerary/days/' + x.date, hrefT: 'The day card' });
+    });
+    /* Events on your dates, and their programmes to watch for. */
+    (M.events || []).forEach(function (ev) {
+      var days = route.days.filter(function (x) { return x.date >= T0 && x.date <= T1 && (ev.date ? x.date === ev.date : ev.weekday != null && x.wd === ev.weekday && x.places.indexOf(ev.place) >= 0); });
+      days.forEach(function (x) {
+        var inP = x.places.indexOf(ev.place) >= 0;
+        out.push({ id: 'ev:' + ev.id + ':' + x.date, d: x.date, k: 'Event', title: ev.title, lines: [ev.note, inP ? 'It is in your plan that day.' : 'Not in your plan. ' + (ev.fix || '').replace(/\s*Explicit opt-in only\.?/, '')], st: ev.status, href: P[ev.place] ? placeHref(ev.place) : '', hrefT: 'The place page' });
+      });
+      var due = /due around (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/.exec(ev.note || '');
+      if (due && days.length) out.push({ id: 'watch:' + ev.id, m: due[2] + '-' + String(MONS.indexOf(due[1]) + 1).padStart(2, '0'), k: 'Watch', title: 'The 2027 programme for the ' + ev.title, lines: [ev.note], st: ev.status, act: true });
+    });
+    if (!F) (M.calendar || []).forEach(function (c) { if (c.level === 'warn' && c.from && c.from >= T0 && c.from <= T1) out.push({ id: 'cal:' + c.id, d: c.from, k: 'Good to know', title: c.title, lines: [c.body], st: c.status }); });
+    out.forEach(function (q) { q.key = (q.d || q.m + '-00') + ' ' + (q.t || '99:99'); if (q.act) { q.tick = q.bid || 'date:' + q.id; q.done = !!(state.bookings[q.tick] || {}).done; } });
+    out.sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : 0; });
+    return { items: out, any: any, T0: T0, T1: T1 };
+  }
+  function dRel(td, d) { var n = N.diff(td, d); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n > 1 ? 'In ' + n + ' days' : n === -1 ? 'Yesterday' : (-n) + ' days ago'; }
+  var DK = { 'Booking opens': 'open', 'Seats on sale': 'open', 'Send luggage': 'open', 'Free cancel ends': 'dead', 'Watch': 'watch', 'Rule change': 'watch', 'On the trip': 'trip', 'Event': 'ev', 'Good to know': 'watch' };
+  function dRow(q, td, nx) {
+    var f = q.d ? N.fmt(q.d).split(' ') : null, now = q.act && q.d && q.d <= td && !q.done;
+    return '<li class="dt-row' + (q.done ? ' done' : '') + (q.id === nx ? ' next' : '') + '" id="dt-' + esc(q.id.replace(/[^\w-]/g, '-')) + '">' +
+      '<div class="dt-date">' + (f ? '<b>' + f[1] + '</b><span>' + f[0] + '</span>' : '<span>About</span><b class="m">' + MONS[+q.m.slice(5, 7) - 1].slice(0, 3) + '</b>') + '</div>' +
+      '<div class="dt-body"><p class="dt-meta">' + (q.id === nx ? '<span class="tag k-next">Next</span>' : '') + '<span class="tag k-' + (DK[q.k] || 'open') + '">' + esc(q.k) + '</span>' + (q.half ? '<span class="tag k-dead">50% sale watch</span>' : '') +
+      '<span class="dt-rel">' + (q.d ? (now ? 'Open now, since ' + N.fmt(q.d) : dRel(td, q.d)) : 'Sometime in ' + MONS[+q.m.slice(5, 7) - 1]) + (q.t ? ', ' + esc(q.t) : '') + '</span></p>' +
+      '<h4>' + esc(q.title) + '</h4>' + q.lines.filter(Boolean).map(function (l) { return '<p class="small">' + esc(l) + '</p>'; }).join('') +
+      (q.url || q.href || q.st ? '<p class="small dt-links">' + (q.url ? '<a href="' + esc(q.url) + '" target="_blank" rel="noopener">Official page</a>' : '') + (q.href ? '<a href="' + esc(q.href) + '">' + esc(q.hrefT) + '</a>' : '') + st(q.st) + '</p>' : '') + '</div>' +
+      (q.tick ? '<button class="btn small' + (q.done ? ' st-use' : '') + '" data-act="bk-done" data-id="' + esc(q.tick) + '" data-k="dt-' + esc(q.tick) + '" aria-pressed="' + q.done + '">' + (q.done ? 'Done' : 'Mark done') + '</button>' : '') + '</li>';
+  }
+  function dGroup(list, td, nx) {
+    var html = '', mon = '';
+    list.forEach(function (q) {
+      var k = q.d ? q.d.slice(0, 7) : q.m;
+      if (k !== mon) { html += (mon ? '</ul>' : '') + '<h4 class="dt-mon">' + MONS[+k.slice(5, 7) - 1] + ' ' + k.slice(0, 4) + '</h4><ul class="dt-list">'; mon = k; }
+      html += dRow(q, td, nx);
+    });
+    return html + (mon ? '</ul>' : '');
+  }
+  VIEWS.dates = function () {
+    var D = datesList(), td = todayIso(), F = isF(), it = D.items;
+    var nowL = it.filter(function (q) { return q.act && q.d && q.d <= td && q.d < D.T0; });
+    var pre = it.filter(function (q) { return nowL.indexOf(q) < 0 && (q.d ? q.d < D.T0 : q.m < D.T0.slice(0, 7)); }), dur = it.filter(function (q) { return nowL.indexOf(q) < 0 && pre.indexOf(q) < 0; });
+    var nxq = it.filter(function (q) { return q.act && !q.done && (q.d ? q.d >= td : q.m >= td.slice(0, 7)); })[0], nx = nxq ? nxq.id : '';
+    var open = nowL.filter(function (q) { return !q.done; }).length;
+    var html = '<h2 class="vh">Important dates</h2><section class="panel dt-head"><p class="eyebrow">Before you fly and on the trip</p><h2>Important dates</h2>' +
+      '<p>Every date that needs you to act: when bookings and train seats open, sale windows to watch, deadlines, and the fixed points of the trip. Times are Japan time (JST). Singapore time (SGT) is 1 hour behind.</p>' +
+      (open ? '<p class="dt-sum"><b>' + open + ' booking' + (open > 1 ? 's are' : ' is') + ' open now.</b> ' + (open > 1 ? 'They are' : 'It is') + ' at the top.</p>' : '') +
+      (nxq ? '<p class="dt-sum">Next date: <b>' + (nxq.d ? N.fmt(nxq.d, true) : 'about ' + MONS[+nxq.m.slice(5, 7) - 1] + ' ' + nxq.m.slice(0, 4)) + '</b>, ' + esc(nxq.title) + ' (' + (nxq.d ? dRel(td, nxq.d).toLowerCase() : 'that month') + '). It is marked Next below.</p>' : '') +
+      '<div class="row"><button class="btn primary" data-act="dates-ics">Add them to your calendar</button><a class="btn quiet" href="#/book">All bookings</a></div>' +
+      '<p class="small muted">The calendar file (.ics) works with Google, Apple and Outlook calendars. Seat sales come with a reminder 30 minutes before. Tick a row when it is done. Ticks stay in this browser. The dates follow your route choices.</p></section>';
+    if (nowL.length) html += '<section class="panel dt-sec"><h3>Open now</h3><p class="small muted">These opened before today. Book them when you are ready.</p>' + dGroup(nowL, td, nx) + '</section>';
+    if (pre.length) html += '<section class="panel dt-sec"><h3>Before you fly</h3>' + dGroup(pre, td, nx) + '</section>';
+    if (dur.length) html += '<section class="panel dt-sec"><h3>During the trip</h3><p class="small muted">' + N.fmt(D.T0) + ' to ' + N.fmt(D.T1) + '. Bookings for the later days open while you travel.</p>' + dGroup(dur, td, nx) + '</section>';
+    var rooms = D.any.filter(function (b) { return /^stay:/.test(b.id); }), other = D.any.filter(function (b) { return !/^stay:/.test(b.id); }), rDone = rooms.filter(function (b) { return b.done; }).length;
+    if (D.any.length) html += '<section class="panel dt-sec"><h3>No set date</h3><p class="small muted">These have no opening date. Book them any time.</p><ul class="dt-list any">' +
+      (rooms.length ? '<li class="dt-row' + (rDone === rooms.length ? ' done' : '') + '"><div class="dt-body"><p class="dt-meta"><span class="tag k-open">Rooms</span></p><h4>Your ' + rooms.length + ' rooms, ' + N.fmt(D.T0) + ' to ' + N.fmt(D.T1) + '</h4><p class="small">' + rDone + ' of ' + rooms.length + ' ticked as booked. Book them early' + (F ? '.' : ', the Tokyo nights first, as the Singapore school holidays start on 29 May.') + '</p></div><a class="btn small" href="#/book">Open bookings</a></li>' : '') + other.map(function (b) {
+      return '<li class="dt-row' + (b.done ? ' done' : '') + '"><div class="dt-body"><p class="dt-meta"><span class="tag k-open">' + esc(b.kind) + '</span></p><h4>' + esc(b.title) + '</h4><p class="small">' + esc(b.when) + '</p></div><button class="btn small' + (b.done ? ' st-use' : '') + '" data-act="bk-done" data-id="' + esc(b.id) + '" data-k="dt-' + esc(b.id) + '" aria-pressed="' + b.done + '">' + (b.done ? 'Done' : 'Mark done') + '</button></li>';
+    }).join('') + '</ul></section>';
+    var jp = (M.calendar || []).filter(function (c) { return c.id === 'jp-none'; })[0];
+    if (jp) html += '<section class="panel"><h3>' + esc(jp.title) + '</h3><p class="small">' + esc(jp.body) + '</p></section>';
+    return html;
+  };
+  function datesIcs() {
+    var D = datesList(), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    var ie = function (s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); };
+    var fold = function (l) { var o = '', n = 0; for (var i = 0; i < l.length; i++) { var c = l.charCodeAt(i), w = c < 128 ? 1 : c < 2048 ? 2 : 3; if (n + w > 72) { o += '\r\n '; n = 1; } o += l[i]; n += w; } return o; };
+    var ev = D.items.map(function (q) {
+      var d = q.d || q.m + '-01', tm = /^(\d\d):(\d\d) JST$/.exec(q.t || ''), L0 = ['BEGIN:VEVENT', 'UID:' + q.id.replace(/[^\w-]/g, '-') + '@northbound-planner', 'DTSTAMP:' + now];
+      if (tm) { var u = new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10), +tm[1] - 9, +tm[2])); L0.push('DTSTART:' + u.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), 'DURATION:PT30M'); }
+      else L0.push('DTSTART;VALUE=DATE:' + d.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + N.add(d, 1).replace(/-/g, ''));
+      L0.push('SUMMARY:' + ie((q.m ? 'This month: ' : '') + q.k + ': ' + q.title), 'DESCRIPTION:' + ie(q.lines.filter(Boolean).join('\n') + (q.url ? '\n' + q.url : '')));
+      if (tm && q.act) L0.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + ie(q.title), 'TRIGGER:-PT30M', 'END:VALARM');
+      L0.push('END:VEVENT');
+      return L0.map(fold).join('\r\n');
+    });
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Northbound//Important dates//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Japan 2027 dates'].join('\r\n') + '\r\n' + ev.join('\r\n') + '\r\nEND:VCALENDAR\r\n';
+  }
   VIEWS.drive = function () {
     var D = driveDays(), html = '<h2 class="vh">The whole drive</h2>';
     if (!D.length) return html + '<section class="panel"><p>This route has no days with the car.</p></section>';
@@ -1795,7 +1989,7 @@
       var D = driveDays(), m = L.map(el, { scrollWheelZoom: false, tap: true }); maps.push(m);
       var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
       var errs = 0; tiles.on('tileerror', function () { if (++errs === 3) el.insertAdjacentHTML('beforebegin', '<p class="flag warn small">Map tiles are not loading. The lines and the list still work.</p>'); });
-      var days = {}, all = [], beds = [], seen = {};
+      var days = {}, all = [], beds = [], seen = {}, dmk = [];
       D.forEach(function (d) {
         var lines = [], focus = [];
         d.hops.forEach(function (h) {
@@ -1812,22 +2006,24 @@
           if (p.kind === 'bed' && !seen[p.block]) { seen[p.block] = 1; beds.push({ p: p, date: d.date, car: d.carPM || p !== d.pts[d.pts.length - 1] }); }
           if (p.kind === 'station' && !seen['st:' + p.name]) {
             seen['st:' + p.name] = 1;
-            L.marker([p.lat, p.lng], { title: p.name, icon: L.divIcon({ className: 'dsta', html: '<span></span>', iconSize: [14, 14], iconAnchor: [7, 7] }) })
-              .bindTooltip((d.carAM ? 'Car back: ' : 'Car pickup: ') + p.name, { permanent: true, direction: 'auto', className: 'dtip', offset: [0, 0] }).addTo(m);
+            dmk.push(L.marker([p.lat, p.lng], { title: p.name, icon: L.divIcon({ className: 'dsta', html: '<span></span>', iconSize: [14, 14], iconAnchor: [7, 7] }) }))
+              ;
+            var sm = dmk[dmk.length - 1]; sm._cls = 'dsta'; sm._n = ''; sm._sz = 14; sm.bindTooltip((d.carAM ? 'Car back: ' : 'Car pickup: ') + p.name, { direction: 'auto', className: 'dtip' }).addTo(m);
           }
           if (/-port|port-terminal/.test(p.id || '') && !seen['pt:' + p.id]) { seen['pt:' + p.id] = 1; L.circleMarker([p.lat, p.lng], { radius: 5, color: '#fff', weight: 2, fillColor: TM.ferry.c, fillOpacity: 1 }).bindTooltip(p.name).addTo(m); }
         });
       });
       beds.forEach(function (b, i) {
         var st = route.stays.filter(function (s) { return s.block === b.p.block; })[0], n = i + 1;
-        L.marker([b.p.lat, b.p.lng], { title: b.p.stay || b.p.name, zIndexOffset: 500, icon: L.divIcon({ className: 'rpin dbed' + (b.car ? '' : ' off'), html: '<span>' + n + '</span>', iconSize: [28, 28], iconAnchor: [14, 14] }) })
+        var bm = L.marker([b.p.lat, b.p.lng], { title: b.p.stay || b.p.name, zIndexOffset: 500, icon: L.divIcon({ className: 'rpin dbed' + (b.car ? '' : ' off'), html: '<span>' + n + '</span>', iconSize: [28, 28], iconAnchor: [14, 14] }) }); bm._cls = 'rpin dbed' + (b.car ? '' : ' off'); bm._n = n; bm._sz = 28; dmk.push(bm); bm
           .bindPopup('<b>' + n + '. ' + esc(N.name(b.p.block)) + '</b><br>' + esc(b.p.stay || b.p.name) + (st ? '<br>' + N.fmt(st.checkIn) + ', ' + nights(st.nights) : '') + (b.car ? '' : '<br>By train, after the car goes back.') + '<br><a href="#/itinerary/days/' + (st ? st.checkIn : b.date) + '">Open the day</a>').addTo(m);
       });
       var fitAll = function () { if (all.length) m.fitBounds(L.latLngBounds(all).pad(0.04)); };
+      m.on('zoomend', function () { spreadPins(m, dmk); });
       driveMap = { m: m, days: days, fitAll: fitAll, el: el };
       fitAll(); if (driveSel) selectDrive(driveSel, false, true);
       var refit = function () { if (!el.isConnected || maps.indexOf(m) < 0) return; try { m.invalidateSize(); if (driveSel) selectDrive(driveSel, false, true); else fitAll(); } catch (e) { /* map gone */ } };
-      requestAnimationFrame(refit); setTimeout(refit, 400);
+      requestAnimationFrame(refit); setTimeout(function () { refit(); spreadPins(m, dmk); }, 400);
       phoneDrag(m, el);
     } catch (e) { el.innerHTML = '<p class="maperr">The map could not start. The list has every day.</p>'; }
   }
@@ -2026,6 +2222,7 @@
       case 'goday': e.preventDefault(); location.hash = '#/itinerary/days/' + d.d; break;
       case 'drive-day': selectDrive(driveSel === d.d ? null : d.d); break;
       case 'drive-all': selectDrive(null); break;
+      case 'dates-ics': download('japan-2027-dates.ics', datesIcs(), 'text/calendar'); break;
       case 'tile': openStep(d.d, openTile[d.d] === d.t ? '' : d.t, false); break;
       case 'step': openStep(d.d, d.t, true); break;
       case 'done': { var was = !!(state.done && state.done[d.d]); justStamped = was ? null : d.d; commit(function (s) { s.done = s.done || {}; if (was) delete s.done[d.d]; else s.done[d.d] = true; }, was ? 'Day reopened.' : 'Day marked as planned.'); break; }

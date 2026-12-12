@@ -1449,8 +1449,7 @@
       "tokyo-waterworks-museum",
       "tokyo-biryani-osawa",
       "tokyo-origami-kaikan",
-      "tokyo-kanda-yabu",
-      "tokyo-bic-akiba"
+      "tokyo-kanda-yabu"
      ],
      "walk": "about 6 km",
      "pace": "medium",
@@ -1460,7 +1459,7 @@
       4,
       5
      ],
-     "note": "Dine-in dinner Tue to Fri. Booking opens 7 days ahead at 00:00 JST. Near Jinbocho: the Origami Kaikan paper shop and gallery in Yushima (closed Sundays and holidays) and lunch at Kanda Yabu Soba (closed Wednesdays). Watch: Bic Camera AKIBA, about 1 km on, for the Orient Flusso (RN-BB0203L in Japan, ¥30,030 on 11 Dec 2026). Show the LIVE JAPAN coupon for 7% off and the travel ID you entered Japan on, and keep the watch in your hand luggage for the tax refund at Narita.",
+     "note": "Dine-in dinner Tue to Fri. Booking opens 7 days ahead at 00:00 JST. Near Jinbocho: the Origami Kaikan paper shop and gallery in Yushima (closed Sundays and holidays) and lunch at Kanda Yabu Soba (closed Wednesdays).",
      "extras": [
       "tokyo-shimbashi-ekimae"
      ]
