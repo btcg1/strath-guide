@@ -353,9 +353,9 @@
     "place": "hamamatsu-station",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 9000,
+    "rateYen": 9325,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 9,325 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Route-Inn Hamamatsu Eki Higashi, 4 to 6 June, breakfast included). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -368,9 +368,9 @@
     "place": "shimoda-station",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 10000,
+    "rateYen": 6798,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 6,798 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Shimoda Kaihin Hotel, single without a view, 6 to 8 June). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -383,9 +383,9 @@
     "place": "chichibu-station",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 10000,
+    "rateYen": 9900,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 9,900 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Route-Inn Grand Chichibu, 8 to 10 June). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -394,13 +394,13 @@
    "ja": "富岡",
    "region": "south",
    "stay": {
-    "name": "Tomioka hotel to choose",
+    "name": "Takasaki hotel to choose (for Tomioka)",
     "place": "tomioka-silk-mill",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 9000,
+    "rateYen": 8250,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 8,250 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Route-Inn Takasaki Eki Nishiguchi, 10 to 12 June. The hotel is in Takasaki, not Tomioka). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -413,9 +413,9 @@
     "place": "nagoya-station",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 12000,
+    "rateYen": 12195,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 12,195 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (APA Hotel Nagoya Ekimae Kita, 5 to 7 June, room only). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -428,9 +428,9 @@
     "place": "takayama-station",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 12000,
+    "rateYen": 14800,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 14,800 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Kuretakeso Takayama Ekimae, 7 June, book 28 days ahead). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -443,9 +443,9 @@
     "place": "toyama-station",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 12000,
+    "rateYen": 7500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 7,500 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Route-Inn Toyama Ekimae, economy single, 8 to 10 June, breakfast included). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -458,9 +458,9 @@
     "place": "kanazawa-station",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 13000,
+    "rateYen": 8080,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 8,080 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Kanazawa Ekimae Hotel, 10 to 12 June, room only). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -473,9 +473,9 @@
     "place": "kobe-sannomiya",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 12000,
+    "rateYen": 11250,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 11,250 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (APA Hotel Kobe Sannomiya, 5 to 7 June, room only). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -488,9 +488,9 @@
     "place": "okayama-station",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 11000,
+    "rateYen": 7335,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 7,335 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (APA Hotel Okayama Ekimae, 7 to 9 June, room only). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
@@ -503,9 +503,9 @@
     "place": "onomichi-station",
     "room": "One adult",
     "washer": "unknown",
-    "rateYen": 11000,
+    "rateYen": 8400,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate, not researched yet."
+    "rateNote": "About 8,400 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Onomichi Kokusai Hotel, 9 to 12 June, book 60 days ahead). Hotel not chosen yet. Laundry not checked."
    },
    "group": 1
   },
