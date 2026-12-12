@@ -185,7 +185,7 @@
   function ink(block) { var b = M.blocks[block]; return b ? M.regions[b.region].ink : '#17232B'; }
   function nights(n) { return n + ' night' + (n === 1 ? '' : 's'); }
   /* Day notes read one item per line: a new line after each full stop that starts a new sentence. */
-  function noteList(t, cls) { var l = String(t).replace(/([.!?])\s+(?=[A-Z0-9¥(])/g, '$1\n').split('\n').filter(function (x) { return x.trim(); }); return l.length < 2 ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</p>' : '<ul class="plan-lines' + (cls ? ' ' + cls : '') + '">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function noteList(t, cls) { var l = String(t).replace(/([.!?])\s+(?=[A-Z0-9¥(])/g, function (all, mark, at) { return mark + '\n'; }).replace(/Yahoo!\n/g, 'Yahoo! ').split('\n').filter(function (x) { return x.trim(); }); return l.length < 2 ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</p>' : '<ul class="plan-lines' + (cls ? ' ' + cls : '') + '">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   /* first departure to last arrival of a leg, for day outings without a stated total */
   function legSpan(leg) { var s = (leg && leg.steps || []).filter(function (x) { return x.mode !== 'walk'; }); if (s.length < 2) return 0;
     var a = s[0].dep, b = s[s.length - 1].arr; if (!/^\d{1,2}:\d\d$/.test(a || '') || !/^\d{1,2}:\d\d$/.test(b || '')) return 0; var m = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }, d = m(b) - m(a); return d > 0 ? d : 0; }
@@ -236,6 +236,13 @@
   /* ---------- render loop ---------- */
   /* The header grows when it wraps on phones, so sticky offsets follow its real height. */
   function setHH() { var t = document.querySelector('.top'); if (t) document.documentElement.style.setProperty('--hh', t.offsetHeight + 'px'); return t ? t.offsetHeight : 64; }
+  function plainSheetText(root) {
+    root.querySelectorAll('.day-sheet').forEach(function (card) {
+      var walk = document.createTreeWalker(card, NodeFilter.SHOW_TEXT), nodes = [], node;
+      while ((node = walk.nextNode())) nodes.push(node);
+      nodes.forEach(function (n) { n.nodeValue = n.nodeValue.replace(/\u2014/g, ', ').replace(/\s*;\s*/g, '. '); });
+    });
+  }
   window.addEventListener('resize', setHH);
   var baseTitle = document.title;
   function render() {
@@ -250,11 +257,11 @@
     var fk = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-k');
     maps.forEach(function (m) { try { m.remove(); } catch (e) { /* gone */ } }); maps = []; mapCfgs = [];
     var v = VIEWS[h.view] || VIEWS.start;
-    var out = v(h); main.innerHTML = isF() ? frText(out) : out;
+    var out = v(h); main.innerHTML = isF() ? frText(out) : out; plainSheetText(main);
     var ctxEl = document.getElementById('ctx'), vi = h.view === 'itinerary' && (!IT[h.arg] || h.arg === 'days') ? route.days.filter(function (x) { return x.date === curDay; })[0] : null;
     if (ctxEl) ctxEl.textContent = vi ? N.fmt(curDay) + ', Day ' + (vi.i + 1) + ' of ' + route.days.length : (tab === 'book' ? CTX.book : (CTX[h.view] || CTX[tab] || CTX.start));
     if (sheet.open && sheetFn) { var sc = sheet.scrollTop; sheet.innerHTML = sheetFn(); sheet.scrollTop = sc; }
-    mountMaps(document); document.querySelectorAll('.dpanel.open .rmap').forEach(mountRoute); document.querySelectorAll('[data-pmap]').forEach(mountPlaceMap); document.querySelectorAll('[data-dmap]').forEach(mountDrive);
+    mountMaps(document); document.querySelectorAll('.day-sheet:not([hidden]) .ds-map-wrap .rmap').forEach(function (el) { if (wide() || el.closest('.ds-map-wrap').classList.contains('shown')) mountRoute(el); }); document.querySelectorAll('[data-pmap]').forEach(mountPlaceMap); document.querySelectorAll('[data-dmap]').forEach(mountDrive);
     if (h.view !== 'place') document.title = baseTitle;
     startHero(); fitHero();
     if (fk) { var el = document.querySelector('[data-k="' + fk.replace(/"/g, '') + '"]'); if (el) el.focus({ preventScroll: true }); }
@@ -1129,7 +1136,6 @@
       return '<li><a href="#/itinerary/days/' + x.date + '" class="' + (k === i ? 'cur' : '') + (state.done && state.done[x.date] ? ' done' : '') + '"' + (k === i ? ' aria-current="date"' : '') + '><span class="dd">' + N.fmt(x.date).replace(/^\w+ /, '') + '</span><span class="dk" lang="ja">' + esc(x.night ? jaName(x.night.block) : '成田') + '</span></a></li>';
     }).join('') + '</ol></div>';
     var html = '<div class="dview"><div class="dtop">' + tools + sw + '</div>' + all + '<div class="deck" data-dir="' + (quick ? 0 : dir) + '">' + route.days.map(function (x) { return dayCard(x, bk); }).join('') + '</div>' + holidayPanel() + '</div>';
-    justStamped = null;
     return html;
   };
   function holidayPanel() {
@@ -1248,23 +1254,13 @@
       return '<a href="' + esc(N.mapsUrl(b.p)) + '" target="_blank" rel="noopener">' + esc(CHAIN[b.p.chain]) + '</a> (' + esc(where) + ')';
     }).join(', ') + '. ' + (items.some(function (b) { return !CHAIN_NEAR[b.p.chain]; }) ? '<span class="muted">Chain branches from OpenStreetMap, ' + st('unverified') + ' Straight-line distances.</span>' : '') + '</p>';
   }
-  /* ---------- day planner: one big card per day, then guided steps (Stay, See, Eat, Walk, Move) ---------- */
-  var curDay = null, prevDayIdx = null, openTile = {}, justStamped = null, lastDayT = 0, firstDeck = true, selPlace = {};
+  /* ---------- day planner ---------- */
+  var curDay = null, prevDayIdx = null, lastDayT = 0, firstDeck = true, selPlace = {};
   var ICON = {
-    choose: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6"/><path d="M12 8.5v7M8.5 12h7"/>',
-    stay: '<path d="M3 19v-8h18v8M3 15h18M6 11V8.5h5V11"/>',
-    see: '<path d="M3.5 5.5c5.5 1.2 11.5 1.2 17 0M5 9h14M7.5 6.3V20M16.5 6.3V20"/>',
-    eat: '<path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0zM13 3.5l-3.5 7M18 4.5l-5.5 6"/>',
-    walk: '<path d="M4 20c4-1 3-6 7-7s4-6 9-8"/><circle cx="4" cy="20" r="1.4"/><circle cx="20" cy="5" r="1.4"/>',
-    move: '<rect x="5" y="3.5" width="14" height="13" rx="2.5"/><path d="M5 10.5h14M8.5 20.5l2-4M15.5 20.5l-2-4"/><circle cx="8.5" cy="13.5" r=".6"/><circle cx="15.5" cy="13.5" r=".6"/>',
-    note: '<path d="M12 4.5v9"/><circle cx="12" cy="18" r=".9"/><path d="M12 1.8l10 18.4H2z"/>',
     chev: '<path d="M9 5l7 7-7 7"/>',
     pen: '<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/>',
-    plus: '<path d="M12 5v14M5 12h14"/>',
-    dots: '<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>'
+    plus: '<path d="M12 5v14M5 12h14"/>'
   };
-  var STEP = { stay: 'Stay', see: 'See', eat: 'Eat', walk: 'Route', move: 'Move' };
-  var FLAGW = { choose: 'Choose route', wash: 'Wash tonight', warn: 'Check', problem: 'Closed', book: 'Book' }, RANK = { book: 1, warn: 2, problem: 3 };
   function icon(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>'; }
   function isFood(id) { var t = (P[id] && P[id].types) || []; return t.indexOf('food') >= 0 || t.indexOf('cafe') >= 0; }
   function firstPhoto(ids) { for (var i = 0; i < ids.length; i++) if (R.photos[ids[i]]) return ids[i]; return null; }
@@ -1374,11 +1370,11 @@
         var txt = a.kind === 'stop' && z.kind === 'stop' && num[a.id] && num[z.id] ? v + ' stops ' + num[a.id] + (num[z.id] - num[a.id] === 1 ? ' and ' : ' to ') + num[z.id] :
           v + ' from ' + nm(a) + (mn.length ? ' through ' + (mn.length === 1 ? 'stop ' + mn[0] : 'stops ' + mn[0] + (mn.length === 2 ? ' and ' : ' to ') + mn[mn.length - 1]) : '') + ' to ' + nm(z);
         var url = 'https://www.google.com/maps/dir/?api=1&travelmode=' + (run.car ? 'driving' : 'walking') + '&origin=' + ll(a) + '&destination=' + ll(z) + (mid.length ? '&waypoints=' + encodeURIComponent(mid.map(ll).join('|')) : '');
-        links.push('<a class="btn jbtn ext" style="--tc:' + TM[run.car ? 'car' : 'walk'].c + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + tmIcon(run.car ? 'car' : 'walk') + '<span>' + esc(txt) + (parts.length > 1 ? ' (part ' + (pi + 1) + ' of ' + parts.length + ')' : '') + (mid.length ? ', in this order' : '') + '</span></a>');
+        links.push('<div class="ds-drive-item"><a class="btn jbtn ext" href="' + esc(url) + '" target="_blank" rel="noopener">' + (runs.filter(function (q) { return q.car; }).length === 1 && parts.length === 1 ? 'Whole drive in Google Maps' : 'Drive, part ' + (links.length + 1)) + '</a><small>' + esc(txt.replace(/^Drive from /, '').replace(/^Drive /, '')) + '</small></div>');
       });
     });
     if (!links.length) return '';
-    return '<h4 class="jh">The whole drive in Google Maps</h4><p class="row">' + links.join('') + '</p><p class="small muted">Best opened in the Google Maps app, which takes up to 9 stops in one route. A phone browser keeps only 3 stops in between. Google Maps cannot chain trains, buses or ferries, so the drive splits there and those steps keep their own Directions link above.</p>';
+    return '<div class="ds-drive-buttons">' + links.join('') + '</div>';
   }
   function routeHtml(x) {
     var r = dayRoute(x); if (!r.stops.length) return '';
@@ -1399,7 +1395,7 @@
     h += '</ol>';
     if (low.length) h += '<p class="small rlow"><b>Low priority:</b> ' + low.map(function (o) { return '<button class="rlink" data-act="place" data-id="' + esc(o.id) + '">' + esc(P[o.id].name) + '</button> (' + esc(o.text.split('.')[0].replace(/^Adds/, 'adds')) + ')'; }).join(', ') + '.</p>';
     h += chainLinks(r);
-    if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (u) { var k = u.split(':')[0], lg = /:tr$/.test(u); return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : lg ? ' long' : k !== 'car' ? ' str' : '') + '"></i>' + TM[k].w + (lg ? ', long journey' : k !== 'car' && k !== 'walk' ? ' or bus, drawn straight' : '') + '</span>'; }).join('') + (r.dp && r.dp.pts.some(function (q) { return q.kind === 'station'; }) ? '<span><i class="ssw"></i>' + (r.dp.carAM ? 'Station where the car goes back' : 'Station where you pick up the car') + '</span>' : '') + (r.dp ? '<span><i class="hsw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/></svg></i>Your bed' + (r.dp.pts[0].kind === 'bed' && r.dp.pts[r.dp.pts.length - 1].kind === 'bed' && N.km(r.dp.pts[0].lat, r.dp.pts[0].lng, r.dp.pts[r.dp.pts.length - 1].lat, r.dp.pts[r.dp.pts.length - 1].lng) > 0.05 ? ' (dashed: last night)' : '') + '</span>' : '') + (opts.length ? '<span><i class="osw">+</i>Optional stop</span>' : '') + '</p><p class="small muted">Numbers follow the order above. ' + (r.hops.some(function (hp) { return hp.g; }) || r.dp ? 'Drives and walks follow the real roads and paths (OpenStreetMap routing, driving times plus 25 percent). Trains, buses and ferries are drawn straight.' : 'Lines on the map are straight, not the real road or track.') + ' Tap Directions for live times.</p>';
+    if (r.stops.length > 1) h += '<div class="map rmap" data-rmap="' + idx + '" role="region" aria-label="Map of the day in order"></div><p class="rlegend">' + Object.keys(used).map(function (u) { var k = u.split(':')[0], lg = /:tr$/.test(u); return '<span style="--tc:' + TM[k].c + '"><i class="sw' + (k === 'walk' ? ' dash' : lg ? ' long' : k !== 'car' ? ' str' : '') + '"></i>' + TM[k].w + (lg ? ', long journey' : k === 'train' ? ' or bus, drawn straight' : k === 'bus' ? ', drawn straight' : '') + '</span>'; }).join('') + (r.dp && r.dp.pts.some(function (q) { return q.kind === 'station'; }) ? '<span><i class="ssw"></i>' + (r.dp.carAM ? 'Station where the car goes back' : 'Station where you pick up the car') + '</span>' : '') + (r.dp ? '<span><i class="hsw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/></svg></i>Your bed' + (r.dp.pts[0].kind === 'bed' && r.dp.pts[r.dp.pts.length - 1].kind === 'bed' && N.km(r.dp.pts[0].lat, r.dp.pts[0].lng, r.dp.pts[r.dp.pts.length - 1].lat, r.dp.pts[r.dp.pts.length - 1].lng) > 0.05 ? ' (dashed: last night)' : '') + '</span>' : '') + (opts.length ? '<span><i class="osw">+</i>Optional stop</span>' : '') + '</p><p class="small muted">Numbers follow the order above. ' + (r.hops.some(function (hp) { return hp.g; }) || r.dp ? 'Drives and walks follow the real roads and paths (OpenStreetMap routing, driving times plus 25 percent). Trains, buses and ferries are drawn straight.' : 'Lines on the map are straight, not the real road or track.') + ' Tap Directions for live times.</p>';
     return h;
   }
   function mountRoute(el) {
@@ -1407,7 +1403,7 @@
     var cfg = mapCfgs[+el.dataset.rmap]; if (!cfg || !cfg.route) return;
     if (!window.L) { el.innerHTML = '<p class="maperr">The map library did not load. The list above has the order and directions.</p>'; return; }
     try {
-      var r = cfg.route, m = L.map(el, { scrollWheelZoom: false, tap: true }); maps.push(m); el._m = m;
+      var r = cfg.route, m = L.map(el, { scrollWheelZoom: false, tap: true, zoomAnimation: false }); maps.push(m); el._m = m;
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
       var pts = r.stops.map(function (s) { return [s.p.lat, s.p.lng]; });
       var dp = r.dp;
@@ -1427,9 +1423,7 @@
       var om = [], PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v7M2.5 6h7"/></svg>';
       (r.opts || []).forEach(function (o) { var p = P[o.id], ox = L.marker([p.lat, p.lng], { title: 'Optional: ' + p.name, zIndexOffset: -100, icon: L.divIcon({ className: 'rpin opt' + (o.low ? ' low' : ''), html: '<span>' + PLUS + '</span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }); ox._cls = 'rpin opt' + (o.low ? ' low' : ''); ox._n = PLUS; ox._sz = 22; om.push(ox); ox.addTo(m).bindPopup('<b>Optional: ' + esc(p.name) + '</b><br>' + esc(o.text) + '<br><button class="btn small" data-act="v-add" data-d="' + r.date + '" data-id="' + esc(o.id) + '">Add to this day</button>'); });
       var ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; });
-      var focus = pts; if (ti >= 0) { var pb = pts.slice(0, ti + 1), pa = pts.slice(ti + 1); focus = pa.length >= pb.length ? pa : pb; if (focus.length < 2) focus = pts; }
-      if (focus === pts) focus = mainGroup(pts);
-      if (dp) { var cp = []; dp.hops.forEach(function (h) { if (h.k === 'car' || h.k === 'walk') cp.push([h.a.lat, h.a.lng], [h.b.lat, h.b.lng]); }); if (cp.length) focus = cp.concat((r.opts || []).filter(function (o) { return !o.low; }).map(function (o) { return [P[o.id].lat, P[o.id].lng]; })); }
+      var focus = dp ? pts.concat([dp.pts[0], dp.pts[dp.pts.length - 1]].map(function (p) { return [p.lat, p.lng]; })) : pts;
       var all = (dp ? pts.concat(dp.pts.map(function (p) { return [p.lat, p.lng]; })) : pts).concat((r.opts || []).map(function (o) { return [P[o.id].lat, P[o.id].lng]; })), fb = L.latLngBounds(focus).pad(0.15);
       var fit = function (q) { m.fitBounds(L.latLngBounds(q).pad(0.06), { maxZoom: 15, paddingTopLeft: [24, 52], paddingBottomRight: [24, 34] }); };
       var fitFocus = function () { fit(focus); var vb = m.getBounds().pad(0.25), fbb = L.latLngBounds(focus), near = all.filter(function (q) { return !fbb.contains(q) && vb.contains(q); }); if (near.length) { focus = focus.concat(near); fit(focus); } };
@@ -1455,6 +1449,7 @@
     return best.length >= 3 && best.length < pts.length && best.length >= pts.length * 0.5 ? best : pts;
   }
   function spreadPins(m, mk, o) {
+    if (!m._mapPane || !m._loaded || mk.some(function (x) { return !x._map; })) return;
     /* Pins that touch are pushed apart a little at a time, each only as far as it must go, so the map keeps its shape and order.
        Day maps (o.small) use smaller pins when zoomed far out. Optional pins (o.extra) move out from under the others, never the reverse. */
     o = o || {};
@@ -1590,136 +1585,112 @@
     var k = /hotel|room|ryokan|\binn\b|minshuku|guesthouse|\bstay\b/i.test(title) ? 'stay' : /dinner|lunch|breakfast|restaurant|table|biryani|unagi|sushi|cafe|kissaten/i.test(title) ? 'eat' : /train|ferry|bus|seat|ticket|express|shinkansen|flight|pass|jetfoil|railbike/i.test(title) ? 'move' : 'see';
     return has[k] ? k : 'see';
   }
-  function dayCard(x, bk) {
-    var D = x.date, blk = x.night ? x.night.block : 'tokyo', stay = x.night ? N.stayOf(x.night.block, state) : null, cur = D === curDay;
-    var w = route.laundry.nights[x.i], t = x.transfer, kip = t && !t.missing && (x.type === 'transfer' || x.type === 'arrival');
-    var places = x.places || [], see = places.filter(function (id) { return !isFood(id); }), food = places.filter(isFood);
-    var myFood = x.custom.filter(function (c) { return c.type === 'food' || c.type === 'cafe'; }).map(function (c) { return c.id; }), mySee = x.custom.filter(function (c) { return myFood.indexOf(c.id) < 0; }).map(function (c) { return c.id; });
-    var hero = firstPhoto(see) || firstPhoto(food) || firstPhoto(x.plan.places || []), ph = hero && R.photos[hero];
-    var done = state.done && state.done[D], nextDay = route.days[x.i + 1];
-    var steps = [], W = { stay: [], see: [], eat: [], walk: [], move: [] }, F = {};
-    var add = function (k, sub, body, flag) { steps.push({ k: k, label: STEP[k], sub: sub, body: body, flag: flag || '' }); };
-
-    /* Stay, with the route choice first on the day a stage starts */
-    var st0 = stagesOn(D), sb = chooseHtml(st0);
-    if (stay) sb += '<p class="big">' + esc(stay.name) + '</p>';
-    sb += '<dl class="facts"><dt>Tonight</dt><dd>' + (x.night ? esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight ZG053 16:55' : (x.homeF ? 'Way home' : 'No bed')) + '</dd>' +
-      (stay ? '<dt>Toilet</dt><dd>' + (stay.toilet === 'shared' ? 'Shared' : 'Private') + '</dd>' : '') +
-      (w && w.wash ? '<dt>Laundry</dt><dd><b>Tonight:</b> ' + esc(N.facLabel(w.f)) + (w.ownPlan ? ' (your own plan, no laundry known here)' : '') + '</dd>' : '') + '</dl>';
-    if (x.plan.luggage) sb += '<p class="small"><b>Luggage:</b> ' + esc(x.plan.luggage) + '</p>';
-    var vb = x.plan.isAlt ? x.plan.base : (x.plan.alt ? x.plan : null);
-    if (vb && vb.alt) {
-      var on = !!x.plan.isAlt, ver = function (cur, label, title, gives, t) { return '<div class="ver' + (cur ? ' cur' : '') + '"><p><b>' + esc(label) + '</b>' + (cur ? ' <span class="tag inroute">In the plan</span>' : '') + '<br>' + esc(title) + '</p><p class="small">' + (gives && gives.length ? 'Gives up: ' + gives.map(esc).join(', ') + '.' : 'Leaves nothing out.') + '</p>' + (cur ? '' : '<button class="btn small primary" data-act="pin" data-d="' + D + '" data-t="' + esc(t) + '">Use this version</button>') + '</div>'; };
-      sb += '<h4>Two versions of this day</h4><div class="vers">' + ver(!on, (vb.version && vb.version.label) || '9:00 start', vb.title, vb.version && vb.version.gives, (x.type === 'full' || x.type === 'tokyo') && vb.id ? vb.id : '') + ver(on, vb.alt.label, vb.alt.title, vb.alt.gives, vb.alt.id) + '</div>';
-    }
-    if (x.stay && (x.type === 'full' || x.type === 'tokyo' || x.type === 'karuizawa')) {
-      var pl = M.plans[x.stay.block], others = (pl && pl.days || []).filter(function (tp) { return !x.plan || tp.id !== x.plan.id; });
-      if (others.length) sb += '<h4>Other plans for this day</h4><div class="row">' + others.map(function (tp) { return '<button class="btn small" data-act="pin" data-d="' + D + '" data-t="' + tp.id + '">' + esc(tp.title) + '</button>'; }).join('') + '</div>' + (state.dayPlan && state.dayPlan[D] ? '<p><button class="btn small quiet" data-act="pin" data-d="' + D + '" data-t="">Let the planner choose again</button></p>' : '');
-      if (x.stay.block === 'tokyo') sb += '<p><button class="btn small" data-act="karuizawa" data-d="' + D + '" data-k="kz-' + D + '" aria-pressed="' + (state.karuizawa === D) + '">' + (state.karuizawa === D ? 'Karuizawa day trip is on (tap to remove)' : 'Make this a Karuizawa day trip') + '</button></p>';
-    }
-    add('stay', st0.length ? 'Choose the route' : stay ? stay.name.replace(/^Hotel /, '') : (x.night ? N.name(x.night.block) : (x.homeF ? 'Way home' : 'No bed')), sb, st0.length ? 'choose' : (w && w.wash ? 'wash' : ''));
-
-    /* See */
-    var OS = optStops(x), oSee = OS.filter(function (o) { return !o.low && !isFood(o.id); }), oEat = OS.filter(function (o) { return !o.low && isFood(o.id); });
-    var se = x.edited ? slotsHtml(x) + plList(mySee, x, true, 'see') + (OS.length ? '<h4 class="jh">Optional stops</h4><ul class="prows" aria-label="Optional stops">' + optRows(OS, x, 'see', null) + '</ul>' : '') : listWithDetail(x, 'see', see, mySee, oSee) + lowHtml(OS.filter(function (o) { return o.low; }), x, 'see');
-    se += qadd(x, 'see');
-    se += '<p class="row"><button class="btn" data-act="ed-open" data-d="' + D + '" data-k="edo-' + D + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button>' + (x.edited ? ' <span class="tag short">Edited by you</span>' : '') + '</p>';
-    var nSee = see.length + mySee.length;
-    add('see', x.edited ? 'Your plan' : nSee + ' place' + (nSee === 1 ? '' : 's') + (oSee.length ? ' + ' + oSee.length + ' optional' : ''), se);
-
-    /* Eat */
-    var lk = lookout(x);
-    add('eat', food.length ? P[food[0]].name.replace(/\s*\(.*$/, '') : myFood.length ? 'Your picks' : lk ? 'Chains nearby' : 'Add a stop', (x.edited ? plList(myFood, x, true, 'eat') : listWithDetail(x, 'eat', food, myFood, oEat)) + lk + qadd(x, 'eat'));
-
-    /* Walk */
-    var wr = walkRoutes(places), wb = '';
-    if (x.plan.note) wb += noteList(x.plan.note);
-    if (x.plan.warn && (x.plan.warn.left || []).length) {
-      var wl = x.plan.warn.left.filter(function (id) { return P[id]; }), wa = (x.plan.warn.adds || []).filter(function (id) { return P[id]; }), ew = String(x.plan.warn.early || '8:00').replace(/^0/, '');
-      var nm2 = function (ids) { var n = ids.map(function (id) { return esc(P[id].name.replace(/\s*\(.*$/, '')); }); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n.join(''); };
-      var allIn = wa.length === wl.length && wa.every(function (id) { return wl.indexOf(id) >= 0; });
-      wb = '<p class="flag warn small"><b>Starting at 9:00 leaves out ' + nm2(wl) + '.</b> ' + (wa.length ? (allIn ? 'Leave at ' + ew + ' to fit ' + (wl.length > 1 ? 'them' : 'it') + ' in.' : 'Leave at ' + ew + ' to add ' + nm2(wa) + '.') : (wl.length > 1 ? 'They are in See as optional stops.' : 'It is in See as an optional stop.')) + (x.plan.alt ? ' The early version is under Stay.' : '') + '</p>' + wb;
-    }
-    wb += routeHtml(x);
-    if (x.plan.more) wb += '<details class="more-notes"><summary>Background notes</summary>' + noteList(x.plan.more, 'small') + '</details>';
-    wb += '<p class="meta">' + (x.plan.pace ? '<span>Pace: ' + esc(PACE[x.plan.pace] || x.plan.pace) + '</span>' : '') + (x.plan.walk ? '<span>Walking: ' + esc(x.plan.walk) + ', estimated</span>' : '') + '</p>';
-    if (wr.length) wb += '<div class="walks">' + wr.map(function (r) { return '<a class="btn jbtn ext" href="' + esc(r.url) + '" target="_blank" rel="noopener" style="--tc:' + TM.walk.c + '">' + tmIcon('walk') + '<span>Walk in Google Maps: ' + esc(r.from.replace(/\s*\(.*$/, '')) + ' to ' + esc(r.to.replace(/\s*\(.*$/, '')) + ', ' + r.n + ' stops</span></a>'; }).join('') + '</div><p class="small muted">Walking order follows the day plan. Each walking link covers stops that are close together. Open them in the Google Maps app, because a phone browser keeps only 3 stops in between.</p>';
-    add('walk', x.plan.walk ? (x.date <= SPLIT ? 'Car day, walk ' : 'Walk ') + x.plan.walk.replace(/^about /, '') : (PACE[x.plan.pace] || 'Plan'), wb);
-
-    /* Move */
-    var mv = '';
-    if (x.type === 'arrival') mv += '<p class="small">' + (isF() ? 'Ben\'s flight: ' : '') + '<b>' + esc(M.trip.out.flight) + '</b> ' + esc(M.trip.out.from) + ' ' + esc(M.trip.out.dep) + ' to ' + esc(M.trip.out.to) + ' ' + esc(M.trip.out.arr) + '.</p>';
-    if (x.type === 'flight') mv += '<p class="small"><b>' + esc(M.trip.ret.flight) + '</b> ' + esc(M.trip.ret.from) + ' ' + esc(M.trip.ret.dep) + ' to ' + esc(M.trip.ret.to) + ' ' + esc(M.trip.ret.arr) + '.</p><p class="flag info small"><b>Target arrival 14:00 to 14:15.</b> Counter cutoff 15:55. Backup: Skyliner from Ueno or the limousine bus.</p>';
-    x.leave.forEach(function (l) { mv += '<p class="small"><b>Before leaving ' + esc(N.name(l.from)) + ':</b> ' + esc(l.title) + (l.note ? '. ' + esc(l.note) : '') + '</p>'; });
-    if (t) mv += transferHtml(t, true, kip);
-    if (x.homeF) mv += homeHtml();
-    else if (x.date === SPLIT && !isF()) mv += '<details><summary>' + esc(FR) + '\'s trains home</summary><div class="in">' + homeHtml() + '</div></details>';
-    if (x.stopover) mv += '<p class="flag info small"><b>' + esc(x.stopover.title) + ' (+' + Math.round(x.stopover.extraMin / 60 * 10) / 10 + ' h, about ' + N.yen(x.stopover.extraYen + x.stopover.lockerYen) + ' more)</b> ' + st(x.stopover.status) + ' ' + esc(x.stopover.note) + ' ' + esc(x.stopover.ticket) + '</p>';
-    x.legs.filter(function (l) { return !(t && t.leg && t.leg.id === l.id); }).forEach(function (l) { mv += '<h4 class="jh">Day outing: ' + esc(l.title) + '</h4>' + legHtml(l); });
-    if (mv) add('move', t && t.min ? hm(t.min) : x.type === 'flight' ? 'Flight' : x.legs.length ? 'Outing' : 'Travel', mv, t && t.missing ? 'warn' : '');
-
-    /* Warnings sit at the top of the step they affect, in words */
-    var has = {}; steps.forEach(function (s) { has[s.k] = 1; });
-    var put = function (k, html, f) { k = has[k] ? k : 'see'; W[k].push(html); if (!F[k] || RANK[f] > RANK[F[k]]) F[k] = f; };
-    var travel = x.type === 'transfer' || x.type === 'arrival' || x.type === 'flight';
-    if (x.editStale) put('see', '<p class="flag warn"><b>Your edit for this date was made for another route</b> (' + esc(x.editStale.ctx.split(':')[1].split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + D + '">Discard the old edit</button></p>', 'warn');
-    x.closures.forEach(function (c) { put('see', '<p class="flag"><b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 6 draft gives Odate three nights so the railbike falls on Thursday.' : '') + '</p>', 'problem'); });
-    x.events.forEach(function (e) { put('see', '<p class="flag ' + (e.here ? 'ok' : 'warn') + '"><b>' + esc(e.ev.title) + '</b> ' + st(e.ev.status) + ' ' + esc(e.ev.note) + ' ' + (e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '</p>', e.here ? 'book' : 'warn'); });
-    x.cal.forEach(function (k) { put(travel ? 'move' : 'see', k.full ? '<p class="flag hol ' + k.c.level + '"><b>Holiday watch: ' + esc(k.c.title) + '</b> ' + st(k.c.status) + ' ' + esc(k.c.body) + '</p>' : '<p class="hol-short"><b>Holiday watch:</b> ' + esc(k.c.short) + ' <a href="#/itinerary/days" data-act="jump" data-d="hol">More</a></p>', 'warn'); });
-    bk.filter(function (b) { return b.date === D; }).forEach(function (b) { put(bkStep(b.title, has), '<p class="flag info"><b>Booking action:</b> ' + esc(b.title) + '. ' + esc(b.when) + '</p>', 'book'); });
-    steps.forEach(function (s) { if (s.flag !== 'choose' && F[s.k] && (F[s.k] !== 'book' || !s.flag)) s.flag = F[s.k]; });
-
-    /* Step row and one panel per step */
-    var keys = steps.map(function (s) { return s.k; }), open = keys.indexOf(openTile[D]) >= 0 ? openTile[D] : '', oi = keys.indexOf(open);
-    var nextBtn = done ? (nextDay ? '<a class="btn primary" href="#/itinerary/days/' + nextDay.date + '">Next day</a>' : '<a class="btn primary" href="#/book/budget">See the budget</a>') : '<button class="btn primary" data-act="done" data-d="' + D + '">Mark this day planned</button>';
-    var stepsHtml = '<div class="steps" role="group" aria-label="Plan this day in ' + steps.length + ' steps" style="--n:' + steps.length + ';--si:' + Math.max(oi, 0) + '"' + (open ? ' data-open' : '') + '>' + steps.map(function (s, i) {
-      return '<button class="step t-' + s.k + (s.flag ? ' f-' + s.flag : '') + '" style="--i:' + i + '" data-act="tile" data-d="' + D + '" data-t="' + s.k + '" aria-expanded="' + (open === s.k) + '" aria-controls="p-' + D + '-' + s.k + '">' + icon(s.k) + '<span class="sl">' + s.label + '</span><span class="ss">' + esc(s.sub) + '</span>' + (s.flag ? '<span class="sf">' + FLAGW[s.flag] + '</span>' : '') + '</button>';
-    }).join('') + '<span class="si" aria-hidden="true"></span></div>';
-    var panels = steps.map(function (s, i) {
-      var pv = steps[i - 1], nx = steps[i + 1];
-      return '<section class="dpanel' + (open === s.k ? ' open' : '') + '" id="p-' + D + '-' + s.k + '" aria-label="' + s.label + '"><div class="dpi"><div class="dpc">' +
-        '<p class="shd"><span class="sn">' + (i + 1) + ' of ' + steps.length + '</span><b>' + s.label + '</b><span class="ssum">' + esc(s.sub) + '</span></p>' + W[s.k].join('') + s.body +
-        '<div class="snav">' + (pv ? '<button class="btn" data-act="step" data-d="' + D + '" data-t="' + pv.k + '">Back</button>' : '<button class="btn" data-act="tile" data-d="' + D + '" data-t="' + s.k + '">Close</button>') +
-        (nx ? '<button class="btn primary" data-act="step" data-d="' + D + '" data-t="' + nx.k + '">Continue to ' + nx.label + '</button>' : nextBtn) + '</div></div></div></section>';
-    }).join('');
-    var dn = (state.dayNote || {})[D] || '';
-    var foot = '<div class="dc-foot"><details class="dmenu"><summary class="btn">' + icon('dots') + '<span>Day options</span>' + (dn ? '<span class="ndot" aria-hidden="true"></span><span class="vh">, has a note</span>' : '') + '</summary><div class="dmenu-in">' +
-      '<label class="f" for="dn-' + D + '">My note for this day</label><textarea id="dn-' + D + '" rows="3" data-bind="daynote" data-d="' + D + '" placeholder="Anything for this day, saved in this browser">' + esc(dn) + '</textarea>' +
-      (done ? '<button class="btn" data-act="done" data-d="' + D + '">Mark as not planned</button>' : '') + '</div></details>' + nextBtn + '</div>';
-
-    var ends = t ? (t.key || '').split('>') : [];
-    var h = '<article class="day dcard type-' + x.type + '" id="d-' + D + '" style="--c:' + colour(blk) + '"' + (open ? ' data-open' : '') + (cur ? '' : ' hidden') + '>';
-    h += '<div class="dc-side">' + stepsHtml + foot + '</div>';
-    h += '<div class="dc-ph' + (ph ? '' : ' nophoto') + '" data-swipe>' + (ph ? pimg(ph, { big: true, sizes: '(min-width: 900px) 700px, 100vw', eager: cur }) : '') +
-      '<p class="tate" lang="ja" aria-hidden="true">' + esc(x.night ? jaName(x.night.block) : '成田') + '</p>' +
-      '<time class="dc-date" datetime="' + D + '"><span class="dd">' + +D.slice(8) + '</span><span class="mm">' + N.fmt(D).split(' ')[2] + '</span><span class="ww">' + N.fmt(D).split(' ')[0] + '</span></time>' +
-      (done ? '<span class="dc-planned' + (justStamped === D ? ' new' : '') + '">Planned</span>' : '') +
-      (justStamped === D ? '<span class="done-stamp" aria-hidden="true"><span lang="ja">済</span></span>' : '') +
-      '<div class="dc-tx"><h3><button class="dct" data-act="dtitle" aria-expanded="false">' + esc(x.plan.title) + '</button></h3><p class="dc-more">' + esc(x.title) + '</p>' +
-      '<p class="dc-sub"><span class="base">' + (x.night ? 'Night: ' + esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight home' : (x.homeF ? 'Way home' : 'No bed')) + '</span></p></div>' +
-      (ph ? '<p class="dc-credit">Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></p>' : '') + '</div>';
-    if (kip) h += '<div class="kippu slim"><div class="tkt"><p class="fromto"><span class="from"><b lang="ja">' + esc(jaName(ends[0])) + '</b><small>' + esc(N.name(ends[0])) + '</small></span><span class="arw" aria-hidden="true"></span><span class="vh"> to </span><span class="to"><b lang="ja">' + esc(jaName(ends[1])) + '</b><small>' + esc(N.name(ends[1])) + '</small></span></p>' +
-      '<p class="fare"><span>' + esc(MODE[t.mode] || 'Travel') + ', about ' + hm(t.min) + '</span><span class="yen">' + tCost(t) + '</span>' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</p></div></div>';
-    h += '<div class="dc-panels">' + panels + '</div>';
-    return h + '</article>';
+  function daySheetRow(kind, time, qualifier, name, sub, extra, number) {
+    return '<li class="ds-row ds-' + kind + '"><span class="ds-time">' + (time ? esc(time) + (qualifier ? '<small>' + qualifier + '</small>' : '') : '') + '</span><div class="ds-body"' + (number ? ' data-n="' + number + '"' : '') + '><div class="ds-name">' + name + '</div>' + (sub ? '<div class="ds-sub">' + sub + '</div>' : '') + (extra || '') + '</div></li>';
   }
-  /* Open one step, close the rest. The marker slides to it, and the page brings the step into view. */
+  function daySheetStep(s) {
+    var k = tmKind(s.mode), time = /^\d{1,2}:\d\d$/.test(s.dep || '') ? s.dep : '';
+    var walk = k === 'walk', name = walk ? 'Walk ' + (s.walkMin ? esc(s.walkMin) + ' min, ' : '') + esc(s.from || '') + (s.to ? ' to ' + esc(s.to) : '') : tmBadge(s.mode, s.service || null);
+    if (s.from && s.to) name = '<span class="ds-hop-line"><span>' + name + '</span><a class="ds-directions" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(s.from) + '&destination=' + encodeURIComponent(s.to) + '&travelmode=' + gmMode(k) + '" target="_blank" rel="noopener">Directions</a></span>';
+    var sub = (walk ? '' : '<span class="ds-stations">' + esc(s.from || '') + (s.to ? ' to ' + esc(s.to) : '') + '</span>') + (s.dep && !time ? 'Runs ' + esc(s.dep) + '. ' : '') + (s.arr ? 'Arrive ' + esc(s.arr) + '. ' : '') + (s.platform ? 'Platform ' + esc(s.platform) + '. ' : '') + (s.depPlatform ? 'Leave from platform ' + esc(s.depPlatform) + '. ' : '') + (s.arrPlatform ? 'Arrive at platform ' + esc(s.arrPlatform) + '. ' : '') + (s.note && !(walk && /walk between the two stations/i.test(s.note)) ? esc(s.note) : '');
+    var more = (s.frequent ? '<p>Trains run ' + esc(s.frequent) + '.</p>' : '') + (s.operator || s.startsHere ? '<p class="ds-service-meta">' + (s.operator ? esc(s.operator) + '.' : '') + (s.startsHere ? (s.operator ? ' ' : '') + 'The train starts at this station.' : '') + '</p>' : '') + (s.fareYen ? '<p>Fare: ' + N.yen(s.fareYen) + (s['class'] ? ', ' + esc(s['class']) : '') + '</p>' : '') + (s.reserve ? '<p>Book: ' + esc(s.reserve) + '</p>' : '') + (s.pay ? '<p>Pay: ' + esc(s.pay) + '</p>' : '') + (s.book && N.SRC[s.book] ? '<a class="ds-book-link" href="' + esc(N.SRC[s.book].url) + '" target="_blank" rel="noopener">' + esc(s.bookLabel || N.SRC[s.book].title) + '</a>' : '');
+    return daySheetRow('hop ' + k, time, '', name, sub, more);
+  }
+  function daySheet(x, bk) {
+    var D = x.date, plan = x.plan || {}, places = x.places || [], t = x.transfer, prev = route.days[x.i - 1];
+    var stay = x.night ? N.stayOf(x.night.block, state) : null, prior = prev && prev.night ? N.stayOf(prev.night.block, state) : null;
+    var r = dayRoute(x), dp = r.dp, phid = firstPhoto(places) || firstPhoto(plan.places || []), ph = phid && R.photos[phid];
+    var done = state.done && state.done[D], nextDay = route.days[x.i + 1], opts = optStops(x), st0 = stagesOn(D), watch = [];
+    var tag = function (word, body) { watch.push('<p><span class="ds-tag ds-tag-' + word.toLowerCase() + '">' + word + '</span><span>' + body + '</span></p>'); };
+    var stepList = t && t.leg ? t.leg.steps : [], seenLeg = t && t.leg && t.leg.id;
+    var otherLegs = (x.legs || []).filter(function (l) { return l.id !== seenLeg; });
+    if (t && t.missing) tag('Check', 'No transfer data for ' + esc(t.label) + '. This pairing is not part of a researched route. Check the stage choices.');
+    stepList.forEach(function (s) { if (s.note && /check.in|due back|counter cutoff/i.test(s.note)) { var ci = s.note.match(/check.in by (\d{1,2}:\d\d)/i); tag('Time', ci ? 'Ferry check-in closes ' + ci[1] : esc(s.note)); } });
+    if (plan.carBackAt) tag('Time', 'Car back at Shin-Aomori about ' + esc(plan.carBackAt) + ' (due by 13:30).');
+    if (x.type === 'flight') tag('Time', '<b>Target arrival 14:00 to 14:15.</b> Counter cutoff 15:55. Backup: Skyliner from Ueno or the limousine bus.');
+    if (x.editStale) tag('Check', '<b>Your edit for this date was made for another route</b> (' + esc(x.editStale.ctx.split(':')[1].split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + D + '">Discard the old edit</button>');
+    (x.closures || []).forEach(function (c) { tag('Closed', '<b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 6 draft gives Odate three nights so the railbike falls on Thursday.' : '')); });
+    (x.events || []).forEach(function (e) { tag('Event', '<b>' + esc(e.ev.title) + '.</b> ' + esc(e.ev.note) + ' ' + (e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '<span class="ds-watch-status">' + st(e.ev.status) + '</span>'); });
+    (x.cal || []).forEach(function (k) { tag('Holiday', k.full ? '<b>' + esc(k.c.title) + '.</b> ' + esc(k.c.body) + '<span class="ds-watch-status">' + st(k.c.status) + '</span>' : esc(k.c.short) + ' <a href="#/itinerary/days" data-act="jump" data-d="hol">More</a>'); });
+    (bk || []).filter(function (b) { return b.date === D; }).forEach(function (b) { tag('Book', '<b>Booking action:</b> ' + esc(b.title) + '. ' + esc(b.when)); });
+    (bk || []).filter(function (b) { return (b.id === 'car' && x.type === 'arrival') || (b.id === 'tatakokan' && places.indexOf('sado-tatakokan') >= 0) || (b.id.indexOf('ferry:') === 0 && (b.title.indexOf(N.fmt(D)) >= 0 || b.id === 'ferry:ogi' && D === '2027-05-22')); }).forEach(function (b) { tag('Book', '<b>' + esc(b.title) + '.</b> ' + esc(b.when)); });
+    if (plan.warn && (plan.warn.left || []).length) {
+      var wl = plan.warn.left.filter(function (id) { return P[id]; }), wa = (plan.warn.adds || []).filter(function (id) { return P[id]; }), ew = String(plan.warn.early || '8:00').replace(/^0/, '');
+      var names = function (ids) { var z = ids.map(function (id) { return esc(P[id].name.replace(/\s*\(.*$/, '')); }); return z.length > 1 ? z.slice(0, -1).join(', ') + ' and ' + z[z.length - 1] : z.join(''); };
+      var allIn = wa.length === wl.length && wa.every(function (id) { return wl.indexOf(id) >= 0; });
+      tag('Check', '<b>Starting at 9:00 leaves out ' + names(wl) + '.</b> ' + (wa.length ? allIn ? 'Leave at ' + ew + ' to fit ' + (wl.length > 1 ? 'them' : 'it') + ' in.' : 'Leave at ' + ew + ' to add ' + names(wa) + '.' : wl.length > 1 ? 'They are optional stops below.' : 'It is an optional stop below.') + (plan.alt ? ' The early version is under Decisions.' : ''));
+    }
+    var vb = plan.isAlt ? plan.base : (plan.alt ? plan : null), decisions = '';
+    if (vb && vb.alt) {
+      var on = !!plan.isAlt, ver = function (v, active, id, other) { var ferry = String(v.title || '').match(/\d{1,2}:\d\d ferry/), start = v.startAt || '', label = ferry ? ferry[0] : start ? v.label || v.title : v.title, added = (v.places || []).filter(function (p) { return (other.places || []).indexOf(p) < 0; }), sub = (active ? 'In the plan' : 'Other version') + (start ? ', leave ' + start : '') + (added.length ? ', adds ' + added.length + ' stop' + (added.length === 1 ? '' : 's') : ''); return '<button class="ds-version' + (active ? ' on' : '') + '" data-act="pin" data-d="' + D + '" data-t="' + esc(id || '') + '" aria-pressed="' + active + '"><b>' + esc(label) + '</b><small>' + esc(sub) + '</small></button>'; };
+      decisions += '<h4>Pick this day\'s version</h4><div class="ds-versions">' + ver(vb, !on, vb.id, vb.alt) + ver(vb.alt, on, vb.alt.id, vb) + '</div>';
+      var gives = (plan.isAlt ? plan.gives : plan.version && plan.version.gives) || [];
+      decisions += '<p class="small muted">' + (gives.length ? 'This version gives up: ' + gives.map(esc).join(', ') + '.' : 'This version leaves nothing out.') + '</p>';
+    }
+    if (st0.length) decisions += st0.map(function (s) { var c = N.chosen(state, s.id); return '<div class="ds-choice">Stage ' + s.n + ' route: <b>' + esc(c.opt.label) + '</b><details><summary class="btn small">Change route</summary>' + chooseHtml([s]) + '</details></div>'; }).join('');
+    var from = prior ? prior.name : x.type === 'arrival' ? M.trip.out.to : (t && t.key ? N.name(t.key.split('>')[0]) : 'Start');
+    var to = stay ? stay.name : x.homeF ? 'Narita Airport' : x.type === 'flight' ? M.trip.ret.to : 'No bed';
+    var journey = from === to ? 'Day out from <b>' + esc(from) + '</b>' : '<b>' + esc(from) + '</b> to <b>' + esc(to) + '</b>';
+    var header = '<div class="ds-photo' + (ph ? '' : ' nophoto') + '" data-swipe>' + (ph ? pimg(ph, { big: true, sizes: '(min-width: 900px) 900px, 100vw', eager: D === curDay }) : '') + '<span class="ds-ja" lang="ja">' + esc(x.night ? jaName(x.night.block) : '') + '</span>' + (done ? '<span class="ds-planned">Planned</span>' : '') + (ph ? '<small>Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></small>' : '') + '</div>' +
+      '<header class="ds-head"><p class="ds-date">' + esc(N.fmt(D)) + '</p><h3>' + esc(plan.title || x.title) + '</h3><p>' + journey + '</p><div class="ds-chips">' + (t && t.min ? '<span>Travel about ' + hm(t.min).trim() + '</span>' : '') + (t && !t.missing ? '<span>' + tCost(t) + ' ' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</span>' : '') + (plan.pace ? '<span>Pace: ' + esc(plan.pace) + '</span>' : '') + (plan.walk ? '<span>Walk ' + esc(plan.walk) + ', estimated</span>' : '') + '</div></header>';
+    var routeMarkup = routeHtml(x), mapAt = routeMarkup.indexOf('<div class="map rmap"'), mapHtml = mapAt >= 0 ? routeMarkup.slice(mapAt) : '';
+    var links = chainLinks(r), walks = walkRoutes(places), walkLinks = walks.map(function (q, i) { return '<div class="ds-drive-item"><a class="btn jbtn ext" href="' + esc(q.url) + '" target="_blank" rel="noopener">' + (walks.length === 1 ? 'Walk in Google Maps' : 'Walk, part ' + (i + 1)) + '</a><small>' + esc(q.from) + ' to ' + esc(q.to) + '</small></div>'; }).join(''), tools = '<div class="ds-tools">' + (links || '') + (walkLinks ? '<div class="ds-drive-buttons ds-walk-buttons">' + walkLinks + '</div>' : '') + (mapHtml ? '<button class="btn ds-showmap" data-act="show-map" data-d="' + D + '">Show map</button>' : '') + (links || walkLinks ? '<p class="small muted">Opens best in the Google Maps app, which takes up to 9 stops. Trains, buses and ferries have their own Directions links in the timeline.</p>' : '') + '</div>';
+    var optionalAt = function (n) { return [false, true].map(function (low) { var group = opts.filter(function (o) { return !!o.low === low && o.after === n; }); if (!group.length) return ''; var id = places[n - 1], next = dp && dp.hops.filter(function (h) { return h.a.id === id; })[0], kind = next ? next.k : r.hops[n - 1] && r.hops[n - 1].k, where = kind === 'car' ? 'on this drive' : kind === 'walk' ? 'on this walk' : 'near here'; return '<li class="ds-options ds-options-' + esc(kind || 'near') + '"><span></span><details><summary>' + group.length + (low ? ' low priority' : '') + ' optional stop' + (group.length === 1 ? '' : 's') + ' ' + where + '</summary><ul class="prows">' + optRows(group, x, 'see', null) + '</ul></details></li>'; }).join(''); };
+    var stop = function (id, n) { var p = P[id], when = plan.times && plan.times[id], ryotsu = id === 'sado-ryotsu-port' && D === '2027-05-25'; return daySheetRow('stop', ryotsu ? '08:45' : when, ryotsu ? 'by' : when ? 'about' : '', '<button data-act="place" data-id="' + esc(id) + '">' + esc(p.name) + '</button>', (ryotsu ? 'Finish check-in by 08:45. ' : '') + esc(p.town || '') + (isFood(id) ? ' &middot; food' : ''), '', n); };
+    var hop = function (hp) { var g = geoOf(hp.a, hp.b, hp.k), km = hp.km, min = g ? (hp.k === 'car' ? m5(g.min * 1.25) : g.min) : null; var amount = km == null ? '' : km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(1) + ' km'; var name = (hp.k === 'car' ? 'Drive' : hp.k === 'walk' ? 'Walk' : TM[hp.k] ? TM[hp.k].w : 'Travel') + (amount ? ' ' + amount : '') + (min ? ', about ' + hm(min).trim() : ''); return daySheetRow('hop ' + hp.k, '', '', '<span class="ds-hop-line">' + esc(name) + '<a class="ds-directions" href="' + esc(dirUrl(hp.a, hp.b, gmMode(hp.k))) + '" target="_blank" rel="noopener">Directions</a></span>', ''); };
+    var timedStep = function (s) { return /^\d{1,2}:\d\d$/.test(s.dep || ''); };
+    var stepAt = function (s) { var dest = String(s.to || '').toLowerCase(), dep = String(s.dep || '').match(/^(\d{1,2}):(\d\d)$/); if (D === SPLIT) return places.length; if (D === '2027-06-01') { if (/korakukan-mae/i.test(s.from || '') || dep && +dep[1] >= 16) return places.length; if (/kosaka/i.test(dest) || dep && (+dep[1] * 60 + +dep[2]) >= 12 * 60 + 22) return 1; return 0; } if (dep && plan.times) { var at = +dep[1] * 60 + +dep[2], found = places.findIndex(function (id) { var v = String(plan.times[id] || '').match(/^(\d{1,2}):(\d\d)$/); return v && +v[1] * 60 + +v[2] >= at; }); if (found >= 0) return found; if (Object.keys(plan.times).length) return places.length; } if (/hirosaki/.test(dest)) return Math.max(0, places.findIndex(function (id) { return /^hirosaki-/.test(id); })); if (/aomori/.test(dest) && !/shin-aomori/.test(dest)) return Math.max(0, places.findIndex(function (id) { return /^aomori-/.test(id); })); if (/hachinohe/.test(dest)) return Math.max(0, places.findIndex(function (id) { return /^hachinohe-/.test(id); })); if (/shiroishi|yonezawa|fukushima/.test(dest)) return Math.max(0, places.findIndex(function (id) { return id !== 'narita-t1'; })); if (/odate/.test(dest) && /higashi-odate/i.test(s.from || '')) return 0; if (/odate/.test(dest)) return places.length; return 0; };
+    var byStop = {}, usedSteps = {}, omittedSteps = [];
+    stepList.concat(otherLegs.reduce(function (a, l) { return a.concat(l.steps || []); }, [])).forEach(function (s) { var key = [s.dep, s.from, s.to].join('|'); if (usedSteps[key]) return; usedSteps[key] = 1; if (D === '2027-06-05' && tmKind(s.mode) === 'walk' && /Hakkoda Maru|Wa Rasse/i.test((s.from || '') + ' ' + (s.to || '') + ' ' + (s.note || ''))) { omittedSteps.push(s); return; } var at = stepAt(s); if (at < 0) at = 0; (byStop[at] = byStop[at] || []).push(s); });
+    var bedSub = stay ? (stay.toilet === 'shared' ? 'Shared toilet' : 'Private toilet') + ', ' + esc(N.stayLaundry(stay)).replace(/^no laundry$/i, 'no laundry') : '';
+    var timeline = '<ol class="ds-timeline">';
+    if (x.type === 'arrival') timeline += daySheetRow('hop plane ds-first-flight', M.trip.out.dep, '', '<b>' + esc(M.trip.out.flight) + '</b> ' + esc(M.trip.out.from) + ' to ' + esc(M.trip.out.to) + ' ' + esc(M.trip.out.arr), isF() ? 'Ben\'s flight.' : '');
+    else timeline += daySheetRow('start', plan.startAt, plan.startAt ? 'about' : '', esc(prior ? 'Leave ' + prior.name : 'Start ' + from), prior ? esc(N.name(prev.night.block)) : '');
+    timeline += optionalAt(0);
+    if (dp) {
+      var sn = 0, carShown = false;
+      dp.pts.forEach(function (pt, i) {
+        if (i && dp.hops[i - 1]) { var hp = dp.hops[i - 1]; if (hp.k === 'ferry') { var fs = stepList.filter(function (s) { return tmKind(s.mode) === 'ferry'; })[0]; timeline += fs ? daySheetStep(Object.assign({}, fs, { note: '' })) : hop(hp); if (fs) usedSteps[[fs.dep, fs.from, fs.to].join('|')] = 2; } else if (hp.k === 'bus') timeline += daySheetRow('hop bus', '', '', '<span class="ds-hop-line">Taxi or bus ' + (pt.kind === 'station' ? 'back to Shin-Aomori' : 'to ' + esc(pt.name)) + '<a class="ds-directions" href="' + esc(dirUrl(hp.a, hp.b, 'transit')) + '" target="_blank" rel="noopener">Directions</a></span>', ''); else if (hp.k === 'train' && stepList.length || x.type === 'arrival' && pt.kind === 'stop') { /* The researched rail steps appear below. */ } else timeline += hop(hp); }
+        if (pt.kind === 'stop' && pt.id && places.indexOf(pt.id) >= 0) { var ix = places.indexOf(pt.id); (byStop[ix] || []).forEach(function (s) { if (usedSteps[[s.dep, s.from, s.to].join('|')] !== 2 && tmKind(s.mode) !== 'ferry' && !(dp && tmKind(s.mode) === 'car')) timeline += daySheetStep(s); }); if (x.type === 'arrival' && ix > 0 && hp) timeline += hop(hp); timeline += stop(pt.id, r.stops.filter(function (s) { return s.id === pt.id; })[0].n); timeline += optionalAt(ix + 1); }
+        else if (pt.kind === 'stop' && pt.id === 'niigata-port-terminal') { var arrFerry = stepList.filter(function (s) { return tmKind(s.mode) === 'ferry'; })[0]; timeline += daySheetRow('arrival', arrFerry && arrFerry.arr, '', esc(pt.name), 'Arrive by car ferry'); }
+        else if (pt.kind === 'station' && plan.carBackAt) { timeline += carShown ? daySheetRow('arrival', '', '', esc(pt.name), '') : daySheetRow('arrival', plan.carBackAt, 'about', 'Car back at ' + esc(pt.name), 'Due by 13:30'); carShown = true; if ((plan.afterCar || []).indexOf('hirosaki-city-hall') >= 0) (byStop[places.length] || []).forEach(function (s) { timeline += daySheetStep(s); usedSteps[[s.dep, s.from, s.to].join('|')] = 2; }); }
+        else if (pt.kind === 'station' && x.type === 'arrival') { (byStop[1] || []).forEach(function (s) { timeline += daySheetStep(s); usedSteps[[s.dep, s.from, s.to].join('|')] = 2; }); timeline += daySheetRow('arrival', '', '', 'Pick up the car at Shiroishi-Zao (Toyota Rent a Car)', ''); }
+        else if (pt.kind !== 'bed' && pt.kind !== 'stop' && pt.kind !== 'station' && pt.kind !== 'airport') { timeline += daySheetRow('arrival', '', '', esc(pt.name), ''); if (x.type === 'arrival') (byStop[0] || []).forEach(function (s) { timeline += daySheetStep(s); }); }
+        if (pt.kind === 'airport' && x.type === 'arrival') { timeline += stop(pt.id, r.stops.filter(function (s) { return s.id === pt.id; })[0].n); (byStop[0] || []).forEach(function (s) { timeline += daySheetStep(s); }); }
+      });
+      (byStop[places.length] || []).forEach(function (s) { if (usedSteps[[s.dep, s.from, s.to].join('|')] !== 2) timeline += daySheetStep(s); });
+    } else {
+      places.forEach(function (id, i) { (byStop[i] || []).forEach(function (s) { timeline += daySheetStep(s); }); if (i && r.hops[i - 1]) { var hp = r.hops[i - 1]; if (!(hp.tr && stepList.length) && !(D === '2027-06-05' && stepList.length && /in a straight line/.test(hp.lab))) timeline += daySheetRow('hop ' + hp.k, '', '', '<span class="ds-hop-line">' + esc(hp.lab) + '<a class="ds-directions" href="' + esc(hp.url) + '" target="_blank" rel="noopener">Directions</a></span>', ''); } timeline += stop(id, i + 1) + optionalAt(i + 1); });
+      (byStop[places.length] || []).forEach(function (s) { timeline += daySheetStep(s); });
+    }
+    (x.custom || []).forEach(function (c) { timeline += daySheetRow('stop', '', '', esc(c.name), 'My place', ''); });
+    if (x.homeF) { var hr = HOME.filter(function (v) { return v.rec; })[0], change = hr.mid.replace(/ \d{1,2}:\d\d$/, ''), next = hr.then.match(/^(.*?) from (.*?) (\d{1,2}:\d\d),? ?(.*)$/); timeline += daySheetRow('hop train', hr.dep, '', tmBadge('shinkansen', hr.hy), '<span class="ds-stations">Shin-Aomori to ' + esc(change) + '</span>Arrive ' + esc(hr.mid.slice(change.length).trim()), '<a class="ds-directions" href="https://www.google.com/maps/dir/?api=1&origin=Shin-Aomori&destination=Ueno&travelmode=transit" target="_blank" rel="noopener">Directions</a>') + (next ? daySheetRow('hop train', next[3], '', tmBadge('rail', next[1]), '<span class="ds-stations">' + esc(next[2]) + ' to Narita Airport Terminal 2 and 3</span>' + esc(next[4]), '<a class="ds-directions" href="https://www.google.com/maps/dir/?api=1&origin=Keisei-Ueno&destination=Narita%20Airport&travelmode=transit" target="_blank" rel="noopener">Directions</a>') : '') + daySheetRow('arrival', hr.arr, '', 'Narita Airport Terminal 2 and 3', 'Other trains and fares below.'); }
+    else if (x.type === 'flight') timeline += daySheetRow('hop plane', M.trip.ret.dep, '', '<b>' + esc(M.trip.ret.flight) + '</b> ' + esc(M.trip.ret.from) + ' to ' + esc(M.trip.ret.to), 'Arrive ' + esc(M.trip.ret.arr));
+    else if (stay) timeline += daySheetRow('bed', plan.endAt, plan.endAt ? 'about' : '', esc(stay.name), bedSub);
+    timeline += '</ol>';
+    var transfer = t ? transferHtml(t, true, false).replace(/<h4 class="jh">Step by step<\/h4><ol class="jsteps">[\s\S]*?<\/ol>/, '') : '';
+    if (omittedSteps.length) transfer += '<p class="small">' + omittedSteps.map(function (s) { return esc(s.note || 'Walk from ' + s.from + ' to ' + s.to); }).join(' ') + '</p>';
+    otherLegs.forEach(function (l) { transfer += '<h4>Day outing: ' + esc(l.title) + '</h4>' + legHtml(l).replace(/<h4 class="jh">Step by step<\/h4><ol class="jsteps">[\s\S]*?<\/ol>/, ''); });
+    var wash = route.laundry.nights[x.i], tonight = '<dl class="facts"><dt>Tonight</dt><dd>' + (stay ? esc(N.name(x.night.block)) : x.type === 'flight' ? 'Flight ZG053 16:55' : x.homeF ? 'Way home' : 'No bed') + '</dd>' + (stay ? '<dt>Stay</dt><dd>' + esc(stay.name) + '</dd><dt>Toilet</dt><dd>' + (stay.toilet === 'shared' ? 'Shared' : 'Private') + '</dd>' : '') + (wash && wash.wash ? '<dt>Laundry</dt><dd>' + esc(N.facLabel(wash.f)) + (wash.ownPlan ? ' (your own plan, no laundry known here)' : '') + '</dd>' : '') + '</dl>' + (plan.luggage ? '<p><b>Luggage:</b> ' + esc(plan.luggage) + '</p>' : '');
+    var notes = (x.title && x.title !== plan.title ? '<p>' + esc(x.title) + '</p>' : '') + (plan.note ? noteList(plan.note) : '') + (plan.more ? noteList(plan.more, 'small') : '') + lookout(x) + '<p class="meta">' + (plan.pace ? '<span>Pace: ' + esc(PACE[plan.pace] || plan.pace) + '</span>' : '') + (plan.walk ? '<span>Walking: ' + esc(plan.walk) + ', estimated</span>' : '') + '</p>' + (x.leave || []).map(function (l) { return '<p><b>Before leaving ' + esc(N.name(l.from)) + ':</b> ' + esc(l.title) + (l.note ? '. ' + esc(l.note) : '') + '</p>'; }).join('') + (x.stopover ? '<p><b>' + esc(x.stopover.title) + ' (+' + Math.round(x.stopover.extraMin / 60 * 10) / 10 + ' h, about ' + N.yen(x.stopover.extraYen + x.stopover.lockerYen) + ' more)</b> ' + st(x.stopover.status) + ' ' + esc(x.stopover.note) + ' ' + esc(x.stopover.ticket) + '</p>' : '');
+    var pl = x.stay && M.plans[x.stay.block], others = pl && pl.days ? pl.days.filter(function (tp) { return tp.id !== plan.id; }) : [];
+    var customIds = (x.custom || []).map(function (c) { return c.id; });
+    var changes = (x.edited ? slotsHtml(x) : '') + (customIds.length ? '<h4>My places on this day</h4>' + plList(customIds, x, true, 'see') : '') + qadd(x, 'see') + qadd(x, 'eat') + '<p><button class="btn" data-act="ed-open" data-d="' + D + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button></p>' + (others.length ? '<h4>Other plans for this day</h4>' + others.map(function (tp) { return '<button class="btn small" data-act="pin" data-d="' + D + '" data-t="' + esc(tp.id) + '">' + esc(tp.title) + '</button>'; }).join('') : '') + (state.dayPlan && state.dayPlan[D] ? '<p><button class="btn small" data-act="pin" data-d="' + D + '" data-t="">Let the planner choose again</button></p>' : '') + (x.stay && x.stay.block === 'tokyo' ? '<button class="btn small" data-act="karuizawa" data-d="' + D + '">' + (state.karuizawa === D ? 'Karuizawa day trip is on (tap to remove)' : 'Make this a Karuizawa day trip') + '</button>' : '');
+    var dn = (state.dayNote || {})[D] || '', options = '<label class="f" for="dn-' + D + '">My note for this day</label><textarea id="dn-' + D + '" rows="3" data-bind="daynote" data-d="' + D + '">' + esc(dn) + '</textarea>' + (done ? '<button class="btn" data-act="done" data-d="' + D + '">Mark as not planned</button>' : '');
+    var fold = function (id, title, body, preview) { return '<details class="ds-fold" id="ds-' + D + '-' + id + '"><summary><span>' + title + '</span><small>' + preview + '</small></summary><div class="ds-in">' + body + '</div></details>'; };
+    var foot = done ? nextDay ? '<a class="btn primary" href="#/itinerary/days/' + nextDay.date + '">Next day</a>' : '<a class="btn primary" href="#/book/budget">See the budget</a>' : '<button class="btn primary" data-act="done" data-d="' + D + '">Mark this day planned</button>';
+    return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + tools + '<div class="ds-main"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline"><h4>The day in order</h4>' + timeline + '</section><section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapHtml + '</section></div>' + (transfer ? fold('move', 'Ferry, train and fare details', transfer + (x.homeF ? homeHtml() : D === SPLIT && !isF() ? '<details><summary>' + esc(FR) + '\'s trains home</summary>' + homeHtml() + '</details>' : ''), 'fare, backups, sources') : x.homeF ? fold('move', 'Ferry, train and fare details', homeHtml(), 'fare, backups, sources') : '') + fold('tonight', 'Tonight', tonight, 'bed, laundry') + fold('notes', 'Background notes', notes, 'plan, walks') + fold('change', 'Add or change', changes, 'edit this day') + fold('options', 'Day options', options, 'note, status') + '<div class="ds-footer">' + foot + '</div></article>';
+  }
+  function dayCard(x, bk) { return daySheet(x, bk); }
   function openStep(D, on, scroll) {
-    openTile[D] = on;
-    var card = document.getElementById('d-' + D); if (!card) return;
-    var row = card.querySelector('.steps'), idx = -1;
-    card.querySelectorAll('.step').forEach(function (x, i) { x.setAttribute('aria-expanded', String(x.dataset.t === on)); if (x.dataset.t === on) idx = i; });
-    if (row) { if (idx >= 0) row.style.setProperty('--si', idx); row.toggleAttribute('data-open', !!on); }
-    card.toggleAttribute('data-open', !!on);
-    card.querySelectorAll('.dpanel').forEach(function (x) { x.classList.toggle('open', x.id === 'p-' + D + '-' + on); });
-    var rmp = on && card.querySelector('#p-' + D + '-' + on + ' .rmap'); if (rmp) requestAnimationFrame(function () { mountRoute(rmp); });
-    if (!on) return;
-    var hd = card.querySelector('#p-' + D + '-' + on + ' .shd'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); }
-    requestAnimationFrame(function () {
-      var big = wide(), tgt = big ? card : row; if (!tgt) return;
-      var top = tgt.getBoundingClientRect().top + window.scrollY - setHH() - (big ? 12 : 0);
-      if (scroll || (big ? top < window.scrollY : true)) window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
-    });
+    var sheetCard = document.getElementById('d-' + D);
+    if (sheetCard) {
+      var target = { stay: 'tonight', see: 'timeline', eat: 'timeline', walk: 'map', move: 'move' }[on] || 'timeline';
+      var section = document.getElementById('ds-' + D + '-' + target);
+      if (section && section.tagName === 'DETAILS') section.open = true;
+      if (section && target === 'map') { section.classList.add('shown'); var mp = section.querySelector('.rmap'); if (mp) requestAnimationFrame(function () { mountRoute(mp); }); }
+      if (section && scroll) section.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    }
   }
   IT.nights = function () {
     return (isF() ? '' : '<section class="panel">' + nightEditor() + '</section>') + '<section class="panel"><h3>Where you sleep</h3>' + (isF() ? '<p class="small muted">Where the three of you sleep. The rate is per person a night. The Booking.com link searches each stay for its dates and 3 adults.</p>' : '') + '<p class="small muted"' + (isF() ? ' hidden' : '') + '>Booking.com Genius level 3 gives 10 to 20% off select stays, and free breakfast or a free upgrade at some. Each stay has a link that searches Booking.com for its dates and group. Sign in, then book there only if the price beats the rate shown for the same room, meals and cancellation terms.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Stays"><table class="cmp"><thead><tr><th scope="col">Check-in</th><th scope="col">Base and stay</th><th scope="col">Room</th><th scope="col">Toilet and bath</th><th scope="col">Laundry</th><th scope="col">Rate</th></tr></thead><tbody>' +
@@ -2259,11 +2230,10 @@
       case 'drive-day': selectDrive(driveSel === d.d ? null : d.d); break;
       case 'drive-all': selectDrive(null); break;
       case 'dates-ics': download('japan-2027-dates.ics', datesIcs(), 'text/calendar'); break;
-      case 'tile': openStep(d.d, openTile[d.d] === d.t ? '' : d.t, false); break;
       case 'step': openStep(d.d, d.t, true); break;
-      case 'done': { var was = !!(state.done && state.done[d.d]); justStamped = was ? null : d.d; commit(function (s) { s.done = s.done || {}; if (was) delete s.done[d.d]; else s.done[d.d] = true; }, was ? 'Day reopened.' : 'Day marked as planned.'); break; }
+      case 'show-map': { var mapSection = document.getElementById('ds-' + d.d + '-map'); if (mapSection) { mapSection.classList.toggle('shown'); b.textContent = mapSection.classList.contains('shown') ? 'Hide map' : 'Show map'; var mapEl = mapSection.querySelector('.rmap'); if (mapEl && mapSection.classList.contains('shown')) requestAnimationFrame(function () { mountRoute(mapEl); mapSection.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }); } break; }
+      case 'done': { var was = !!(state.done && state.done[d.d]); commit(function (s) { s.done = s.done || {}; if (was) delete s.done[d.d]; else s.done[d.d] = true; }, was ? 'Day reopened.' : 'Day marked as planned.'); break; }
       case 'jump': e.preventDefault(); var el = document.getElementById('d-' + d.d); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView(); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } break;
-      case 'dtitle': { var tx = b.closest('.dc-tx'); if (tx) b.setAttribute('aria-expanded', String(tx.classList.toggle('full'))); break; }
       case 'alldays': { var ad = document.getElementById('alldays'); if (ad) { ad.hidden = !ad.hidden; b.setAttribute('aria-expanded', String(!ad.hidden)); } break; }
       case 'qopen': {
         var qf = document.getElementById(b.getAttribute('aria-controls')); if (!qf) break;
@@ -2278,7 +2248,6 @@
         if (pa) {
           selPlace[pkey] = (mine ? 'm:' : '') + d.id;
           pa.innerHTML = placeDetail(d.id, mine, d.d, d.t);
-          var pp = b.closest('.dpanel'); if (pp) pp.querySelectorAll('.prb').forEach(function (x) { x.classList.toggle('sel', x === b); if (x === b) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
           break;
         }
         var pnm = mine ? (mineRec(d.id) || {}).name : P[d.id].name, pja = !mine && P[d.id].ja ? '<span lang="ja">' + esc(P[d.id].ja) + '</span>' : (mine ? 'My place' : '');
@@ -2363,7 +2332,7 @@
   window.addEventListener('hashchange', function () { var h = hashParts(); if (sheet.open) closeSheet(); render(); if (h.view !== 'itinerary' || !/^#d-/.test(location.hash)) window.scrollTo(0, 0); main.focus({ preventScroll: true }); });
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); doUndo(); } });
 
-  var MENUS = 'details.est[open], details.tools[open], details.dmenu[open]';
+  var MENUS = 'details.est[open], details.tools[open]';
   document.addEventListener('click', function (e) { document.querySelectorAll(MENUS).forEach(function (dd) { if (!dd.contains(e.target)) dd.open = false; }); });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; document.querySelectorAll(MENUS).forEach(function (dd) { dd.open = false; var su = dd.querySelector('summary'); if (su) su.focus(); }); });
   if (window.matchMedia) { var mqW = window.matchMedia('(min-width: 900px)'); if (mqW.addEventListener) mqW.addEventListener('change', function () { render(); }); }

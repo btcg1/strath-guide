@@ -524,13 +524,22 @@
         if (stops.length && stops[0].id === 'narita-t1') seq.push({ p: pt(stops.shift(), 'airport') });
         seq.push({ p: station(last && last.to), how: 'train' });
       }
-      stops.forEach(function (p, k) {
+      var afterCar = !carPM && x.plan && x.plan.afterCar || [];
+      var carStops = stops.filter(function (p) { return afterCar.indexOf(p.id) < 0; });
+      var laterStops = stops.filter(function (p) { return afterCar.indexOf(p.id) >= 0; });
+      carStops.forEach(function (p, k) {
         seq.push({ p: pt(p) });
-        var pair = FERRY[p.id], nx = stops[k + 1];
-        if (ferryDay && pair && P[pair] && (!nx || nx.id !== pair) && (k === 0 || stops[k - 1].id !== pair)) seq.push({ p: pt(P[pair]) });
+        var pair = FERRY[p.id], nx = carStops[k + 1];
+        if (ferryDay && pair && P[pair] && (!nx || nx.id !== pair) && (k === 0 || carStops[k - 1].id !== pair)) seq.push({ p: pt(P[pair]) });
       });
       if (carPM) seq.push({ p: bed(tn) });
-      else { seq.push({ p: station(pins.carReturn) }); if (tn) seq.push({ p: bed(tn), how: 'train' }); }
+      else {
+        var ret = station(pins.carReturn);
+        seq.push({ p: ret });
+        laterStops.forEach(function (p, k) { seq.push({ p: pt(p), how: p.id === 'tsugaru-sannai-maruyama' ? 'bus' : k ? 'walk' : 'train' }); });
+        if (laterStops.some(function (p) { return p.id === 'tsugaru-sannai-maruyama'; })) seq.push({ p: ret, how: 'bus' });
+        if (tn) seq.push({ p: bed(tn), how: 'train' });
+      }
       var pts = [], hops = [];
       seq.forEach(function (q) {
         if (!q.p) return;
