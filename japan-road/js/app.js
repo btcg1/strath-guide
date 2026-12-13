@@ -37,7 +37,7 @@
         });
         o[k] = pl;
       } else if (k === 'custom') {
-        o[k] = (state.custom || []).map(function (c) { var x = Object.assign({}, c); delete x.note; return x; });
+        o[k] = (state.custom || []).map(function (c) { var x = {}; ['id', 'name', 'type', 'block', 'date', 'addr', 'url', 'lat', 'lng'].forEach(function (f) { if (c[f] !== undefined) x[f] = c[f]; }); return x; });
       } else o[k] = state[k];
     });
     return pageUrl() + '?for=friends&plan=' + b64e(JSON.stringify(o)) + '#/start';
@@ -61,7 +61,7 @@
       });
       return Object.assign({}, x, { night: null, places: dropHatoya(x.places), plan: pl });
     });
-    var L = r.laundry, ln = L.nights.filter(function (n) { return n.date < SPLIT; }), lw = L.washes.filter(function (w) { return w.date < SPLIT; }), lg = L.gaps.filter(function (g) { return g.from < SPLIT; });
+    var L = r.laundry, ln = L.nights.filter(function (n) { return n.date < SPLIT; }), lw = L.washes.filter(function (w) { return w.date < SPLIT; }), lg = L.gaps.filter(function (g) { return g.from < SPLIT; }).map(function (g) { return g.to <= SPLIT ? g : Object.assign({}, g, { to: SPLIT, days: N.diff(g.from, SPLIT) }); });
     var laundry = Object.assign({}, L, { nights: ln, washes: lw, gaps: lg, longest: lg.reduce(function (a, g) { return Math.max(a, g.days); }, 0), coinCount: lw.filter(function (w) { return w.f === 'coin'; }).length });
     return Object.assign({}, r, { days: days, stays: r.stays.filter(function (s) { return s.checkIn < SPLIT && s.block !== 'ito' && s.block !== 'ito-base'; }), conflicts: r.conflicts.filter(function (c) { return c.kind === 'port'; }), laundry: laundry });
   }

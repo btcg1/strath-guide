@@ -114,7 +114,7 @@
     if (!leg) R.legs.forEach(function (l) { if (!leg && l.pair === key) leg = l; });
     if (!t && !leg) return { key: key, label: name(from) + ' to ' + name(to), missing: true };
     t = t || {};
-    var min = t.legPlusYen && t.min ? t.min : (leg && leg.totalMin ? leg.totalMin : t.min), yenV = t.firm && leg && leg.fareYen ? leg.fareYen + (t.legPlusYen || 0) : (t.yen != null ? t.yen : leg && leg.fareYen);
+    var min = t.legPlusYen && t.min ? t.min : (leg && leg.totalMin ? leg.totalMin : t.min), yenV = t.mode === 'ferry' && t.yen != null ? t.yen : t.firm && leg && leg.fareYen ? leg.fareYen + (t.legPlusYen || 0) : (t.yen != null ? t.yen : leg && leg.fareYen);
     return { key: key, label: t.label || (name(from) + ' to ' + name(to)), customLabel: !!t.label, mode: t.mode || (leg && leg.steps[0].mode), min: min, yen: yenV, jr: !!t.jr, leg: leg,
       status: t.firm ? (t.status || (leg ? leg.status : 'judgement')) : 'judgement', estNote: t.note || '', firm: !!t.firm };
   }
@@ -330,7 +330,7 @@
 
   /* C7 part 2 (5 Dec 2026): Benny's hotel pick per base (state.hotel[block] = place id) replaces the draft stay
      everywhere the stay is read: laundry rule, budget, bookings, export and day cards. */
-  var WASH = { 'in-room washer-dryer': 'inroom', 'in-room washer': 'inroom', 'coin laundry': 'coin', 'free shared washer': 'coin', 'none': 'none' };
+  var WASH = { 'in-room washer-dryer': 'inroom', 'in-room washer': 'inroom', inroom: 'inroom', 'coin laundry': 'coin', coin: 'coin', 'free shared washer': 'coin', none: 'none' };
   function hotelOk(block, id) {
     var p = typeof id === 'string' && P[id];
     return !!(p && p.hotel && !p.hotel.notForTrip && M.blocks[block] && (p.block === block || (p.alsoBlocks || []).indexOf(block) >= 0));
@@ -560,7 +560,7 @@
     });
     out.push({ id: 'ikawa', kind: 'Activity', title: 'Ikawa Line tourist train, 2 June', when: 'Booking opens 90 days ahead, about 4 March 2027.', date: '2027-03-04', note: '¥3,500 per adult per trip. Book Senzu to Okuoikojo and the return. The return fare rule is unverified.', status: 'official-latest', url: 'https://daitetsu.jp/abt' });
     var fq = r.days.filter(function (x) { return x.places.indexOf('fujiq-highland') >= 0; })[0];
-    if (fq) out.push({ id: 'fujiq', kind: 'Activity', title: 'Fuji-Q Highland One Day Pass and opening hours, ' + fmt(fq.date), when: 'Check once the May 2027 schedule is published (schedules are out only to March 2027).', note: 'Entry is free, rides need tickets or a pass. Adult One Day Pass is ¥6,000 to ¥7,900 by date, sold online and at the park. Check 31 May 2027 opening hours and closed days before buying.', status: 'official-latest', url: 'https://www.fujiq.jp/en/ticket/index.html' });
+    if (fq) out.push({ id: 'fujiq', kind: 'Activity', title: 'Fuji-Q Highland One Day Pass and opening hours, ' + fmt(fq.date), when: 'Check once the May 2027 schedule is published (schedules are out only to March 2027).', note: 'Entry is free, rides need tickets or a pass. Adult One Day Pass is ¥6,000 to ¥7,900 by date, sold online and at the park. Check ' + fmt(fq.date) + ' 2027 opening hours and closed days before buying.', status: 'official-latest', url: 'https://www.fujiq.jp/en/ticket/index.html' });
     var tko = r.days.filter(function (x) { return x.places.indexOf('sado-tatakokan') >= 0; })[0];
     if (tko) out.push({ id: 'tatakokan', kind: 'Activity', title: 'Tatakokan taiko session, ' + fmt(tko.date), when: 'Book when you book the ferry. The lead time is not stated.', date: addMonths(tko.date, -2), note: 'Sessions at 11:00 and 13:30, 60 min, ¥3,000 a person. Closed Mondays.', status: 'official-latest' });
     var bir = r.days.filter(function (x) { return x.plan && x.plan.id === 'tokyo-biryani'; })[0];
