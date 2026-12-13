@@ -1935,10 +1935,11 @@
      "morioka-azumaya-ekimae",
      "hachimantai-shin-tamagawa"
     ],
-    "note": "Genbikei Gorge flying dango and Chusonji, Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, aim to finish by 12:45), then up to Shin-Tamagawa Onsen for a 1,000 yen day-use pH 1.1 bath (last entry 14:30, closes 15:00, saving ~15,000 yen/person overnight and keeping onsen stays to 3) before sleeping at Hotel Route-Inn Odate Eki Minami (~258 km, ~4 h 25 m, ETC toll ¥2,200, coin laundry). Matsuo Mine is optional on the Hachimantai pass.",
+    "note": "Genbikei Gorge flying dango and Chusonji, Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, aim to finish by 12:45, or swap for optional Marukan Restaurant in Hanamaki right on the way, open Sat 11:00 to 18:30, ~1,300 to 1,700 yen/pp), then up to Shin-Tamagawa Onsen for a 1,000 yen day-use pH 1.1 bath (last entry 14:30, closes 15:00, saving ~15,000 yen/person overnight and keeping onsen stays to 3) before sleeping at Hotel Route-Inn Odate Eki Minami (~258 km, ~4 h 25 m, ETC toll ¥2,200, coin laundry). Marukan Restaurant and Matsuo Mine sit in optional.",
     "driveKm": 258,
     "tollYen": 2200,
     "extras": [
+     "osawa-marukan-shokudo",
      "oshu-gyusho-ogata",
      "hachimantai-matsuo-mine",
      "hachimantai-dragon-eye",
@@ -2205,10 +2206,11 @@
      "morioka-azumaya-ekimae",
      "hachimantai-shin-tamagawa"
     ],
-    "note": "Genbikei Gorge flying dango and Chusonji, Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, aim to finish by 12:45), then up to Shin-Tamagawa Onsen for a 1,000 yen day-use pH 1.1 bath (last entry 14:30, closes 15:00, saving ~15,000 yen/person overnight and keeping onsen stays to 3) before sleeping at Hotel Route-Inn Odate Eki Minami (~258 km, ~4 h 25 m, ETC toll ¥2,200, coin laundry). Matsuo Mine is optional on the Hachimantai pass.",
+    "note": "Genbikei Gorge flying dango and Chusonji, Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, aim to finish by 12:45, or swap for optional Marukan Restaurant in Hanamaki right on the way, open Sat 11:00 to 18:30, ~1,300 to 1,700 yen/pp), then up to Shin-Tamagawa Onsen for a 1,000 yen day-use pH 1.1 bath (last entry 14:30, closes 15:00, saving ~15,000 yen/person overnight and keeping onsen stays to 3) before sleeping at Hotel Route-Inn Odate Eki Minami (~258 km, ~4 h 25 m, ETC toll ¥2,200, coin laundry). Marukan Restaurant and Matsuo Mine sit in optional.",
     "driveKm": 258,
     "tollYen": 2200,
     "extras": [
+     "osawa-marukan-shokudo",
      "oshu-gyusho-ogata",
      "hachimantai-matsuo-mine",
      "hachimantai-dragon-eye",
@@ -2678,7 +2680,7 @@
      "morioka-azumaya-ekimae",
      "hachimantai-matsuo-mine"
     ],
-    "note": "From Toyoko Inn Ichinoseki Ekimae, Genbikei flying dango, Chusonji, Maesawa Beef (Ogata), Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert) and Matsuo Mine before sleeping in Hachinohe for tomorrow dawn market (~248 km, ~4 h 25 m, ETC toll ¥3,200).",
+    "note": "From Toyoko Inn Ichinoseki Ekimae, Genbikei flying dango, Chusonji, Maesawa Beef (Ogata), Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, or swap for optional Marukan Restaurant in Hanamaki, open Sat 11:00 to 18:30) and Matsuo Mine before sleeping in Hachinohe for tomorrow dawn market (~248 km, ~4 h 25 m, ETC toll ¥3,200).",
     "driveKm": 248,
     "tollYen": 3200,
     "extras": [
@@ -3056,7 +3058,7 @@
      "oshu-gyusho-ogata",
      "zao-togatta-onsen"
     ],
-    "note": "Sun 30 May: Tatehana Wharf Morning Market (free lot), Morioka Wanko Soba 100-bowl cert (Azumaya), Maesawa Beef (Ogata) and Zao Togatta Onsen (~341 km).",
+    "note": "Sun 30 May: Tatehana Wharf Morning Market (free lot), Morioka Wanko Soba 100-bowl cert (Azumaya, or swap for optional Marukan Restaurant in Hanamaki, open Sun 11:00 to 18:30), Maesawa Beef (Ogata) and Zao Togatta Onsen (~341 km).",
     "driveKm": 341,
     "tollYen": 3800,
     "extras": [
