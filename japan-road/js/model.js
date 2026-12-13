@@ -79,13 +79,13 @@
    "ja": "水戸",
    "region": "south",
    "stay": {
-    "name": "Toyoko Inn Mito Ekiminami-guchi",
-    "place": "mito-toyoko",
+    "name": "JR East Hotel Mets Mito",
+    "place": "mito-hotel-mets",
     "room": "Room shared by three",
     "washer": "coin",
     "rateYen": 6800,
-    "rateStatus": "estimate",
-    "rateNote": "Toyoko Inn Mito showed no room for 3 on Rakuten on 13 Dec 2026. Rate based on JR East Hotel Mets Mito, 20,400 yen for 3 in a twin, 19:00 check-in plan, room only, for 18 May 2027. Hotel Mets lists a paid coin laundry on Rakuten."
+    "rateStatus": "pub2027",
+    "rateNote": "Rakuten, 13 Dec 2026: JR East Hotel Mets Mito, 20,400 yen for 3 in a twin (6,800 yen each), 19:00 check-in plan, room only, 18 May 2027. Paid coin laundry listed on Rakuten. Toyoko Inn Mito showed no room for 3 on Rakuten that day."
    },
    "group": 3
   },
