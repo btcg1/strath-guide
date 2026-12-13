@@ -1039,7 +1039,7 @@ a.pcard { text-decoration: none; color: inherit; }
   .day-sheet .ds-tools > .small { grid-column: 1 / -1; }
 }
 .day-sheet .ds-timeline { list-style: none; margin: 0; padding: 0; }
-.day-sheet .ds-row { display: grid; grid-template-columns: 49px minmax(0, 1fr); gap: 15px; }
+.day-sheet .ds-row { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; }
 .day-sheet .ds-time { text-align: right; padding-top: 9px; font-size: .79rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .day-sheet .ds-time small { display: block; color: var(--muted); font-size: .68rem; font-weight: 400; }
 .day-sheet .ds-body { position: relative; border-left: 2px solid var(--rule); padding: 8px 0 8px 17px; min-height: 38px; }
@@ -1073,7 +1073,7 @@ a.pcard { text-decoration: none; color: inherit; }
 .day-sheet .ds-hop .ds-body { border-left-color: var(--sea); }
 .day-sheet .ds-hop.ferry .ds-body { border-left-color: #127C86; }
 .day-sheet .ds-hop.walk .ds-body { border-left-style: dashed; }
-.day-sheet .ds-options { display: grid; grid-template-columns: 49px minmax(0, 1fr); gap: 15px; }
+.day-sheet .ds-options { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; }
 .day-sheet .ds-options details { border-left: 2px solid var(--rule); padding: 7px 0 7px 17px; font-size: .84rem; }
 .day-sheet .ds-options-car details { border-left-color: var(--sea); }
 .day-sheet .ds-options-walk details { border-left-color: var(--sea); border-left-style: dashed; }
@@ -1174,3 +1174,96 @@ a.pcard { text-decoration: none; color: inherit; }
 .sync-pill.is-offline { background: #FFF5DC; border-color: #D8A94B; color: #7C4D00; }
 .sync-form { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
 .sync-form input { flex: 1 1 200px; min-width: 0; padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--r); font: inherit; background: #FFFFFF; color: var(--ink); }
+
+/* Dynamic day schedule bar, what-if timers, 7pm limit meter and parking labels */
+.day-sheet .ds-sched { margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); display: grid; gap: 8px; }
+.day-sheet .ds-sched-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.day-sheet .ds-start-ctl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .82rem; font-weight: 600; color: var(--ink); }
+.day-sheet .ds-start-ctl .ds-sl { margin-right: 2px; color: var(--muted); }
+.day-sheet .ds-tbtn, .day-sheet .ds-dbtn { min-height: 28px; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 99px; background: var(--paper); color: var(--ink); font: 600 .74rem/1.2 var(--body); cursor: pointer; }
+.day-sheet .ds-tbtn:hover, .day-sheet .ds-dbtn:hover { border-color: var(--sea); color: var(--sea); }
+.day-sheet .ds-treset { color: var(--muted); }
+.day-sheet .ds-start-in { min-height: 30px; padding: 2px 6px; border: 1px solid var(--rule); border-radius: 6px; background: #FFFFFF; color: var(--ink); font: 600 .82rem/1.2 var(--body); font-variant-numeric: tabular-nums; max-width: 100%; }
+.day-sheet .ds-buf-sel { min-height: 30px; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 99px; background: var(--paper); color: var(--ink); font: 600 .76rem/1.2 var(--body); max-width: 100%; box-sizing: border-box; cursor: pointer; }
+.day-sheet .ds-start-ro, .day-sheet .ds-buf-ro { font-size: .82rem; color: var(--ink); }
+.day-sheet .ds-buf-ro { padding: 2px 8px; border-radius: 99px; border: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-size: .74rem; font-weight: 600; }
+.day-sheet .ds-sched-sum { font-size: .82rem; color: var(--ink); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.day-sheet .ds-all-hint { display: block; margin-top: 2px; font-size: .76rem; color: var(--muted); }
+.day-sheet .ds-meter-row { display: grid; gap: 4px; }
+.day-sheet .ds-meter { position: relative; height: 6px; border-radius: 99px; background: #E9E2D4; overflow: hidden; }
+.day-sheet .ds-meter i { display: block; height: 100%; border-radius: 99px; background: #1F6B48; transition: width .2s var(--ease); }
+.day-sheet .ds-meter i.tight { background: #C27A19; }
+.day-sheet .ds-meter i.over { background: #B42318; }
+.day-sheet .ds-limit { font-size: .76rem; font-weight: 600; color: #1F6B48; }
+.day-sheet .ds-limit.tight { color: #8A5300; }
+.day-sheet .ds-limit.over { color: #B42318; }
+.day-sheet .ds-ferry-warn { margin: 2px 0 0; padding: 5px 8px; border-radius: 6px; background: #FEF2F2; border: 1px solid #F0B4B4; color: #9F2424; font-size: .78rem; font-weight: 600; }
+.day-sheet .ds-trow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-top: 5px; font-size: .76rem; font-variant-numeric: tabular-nums; }
+.day-sheet .ds-dur-ctl { display: inline-flex; align-items: center; gap: 4px; padding: 1px 4px; border-radius: 99px; background: #FFFFFF; border: 1px solid var(--rule); }
+.day-sheet .ds-dur-ctl span, .day-sheet .ds-dur-ro { font-weight: 600; color: var(--ink); padding: 0 3px; }
+.day-sheet .ds-tbuf { color: var(--muted); font-size: .74rem; }
+.day-sheet .ds-tflag { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 99px; font-size: .72rem; font-weight: 600; }
+.day-sheet .ds-tflag.over { background: #FEF2F2; border: 1px solid #E5A4A4; color: #9F2424; }
+.day-sheet .ds-tflag.warn { background: #FFF5DC; border: 1px solid #D8A94B; color: #7C4D00; }
+.day-sheet .ds-tflag.exempt { background: #EEF4FA; border: 1px solid #B5CBE2; color: #1F4E78; }
+.day-sheet .ds-over7 .ds-time { color: #B42318; }
+.day-sheet .ds-over7 .ds-body { background: #FFF8F8; border-color: #E5A4A4; border-left-color: #B42318; }
+.day-sheet .ds-over7 .ds-body::before { background: #B42318; }
+.day-sheet .ds-whatif { margin-top: 5px; padding: 4px 8px; border-radius: 6px; border: 1px dashed #B5C4DC; background: #F4F7FC; color: #244066; font-size: .76rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.day-sheet .ds-whatif.over { border-color: #DF9E9E; background: #FEF2F2; color: #9F2424; }
+.ds-park, .opark { display: inline-flex; align-items: center; margin-left: 4px; padding: 1px 7px; border-radius: 99px; font-size: .71rem; font-weight: 600; line-height: 1.4; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); vertical-align: baseline; }
+.opark { margin-left: 0; }
+.ds-pk-free { background: #E9F6EE; border-color: #A7D4B8; color: #1D6342; }
+.ds-pk-paid { background: #FFF6E3; border-color: #DEC07D; color: #754A00; }
+.ds-pk-warn { background: #FDEEEC; border-color: #E2A8A1; color: #8F2B1D; }
+.ds-pk-none { background: #EEF3FA; border-color: #C2D0E4; color: #2F4F75; }
+.ds-pk-unk { background: #F3EFE7; border-color: #CFC5B5; color: #675F56; }
+.ometa { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 3px; }
+.otime { display: inline-block; padding: 1px 7px; border-radius: 6px; border: 1px dashed #B5C4DC; background: #F4F7FC; color: #244066; font-size: .72rem; font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.otime.over { border-color: #DF9E9E; background: #FEF2F2; color: #9F2424; }
+
+/* 6-category color system */
+.cat-activity, .ds-cat-activity { --cat-c: #6D28D9; --cat-bg: #F4EFFE; --cat-bd: #CBB6FA; }
+.cat-shop, .ds-cat-shop { --cat-c: #0E7490; --cat-bg: #E8F7FA; --cat-bd: #9BD6E4; }
+.cat-sight_quick, .ds-cat-sight_quick { --cat-c: #0284C7; --cat-bg: #EAF5FD; --cat-bd: #9FD2F2; }
+.cat-sight_deep, .ds-cat-sight_deep { --cat-c: #4D6B1A; --cat-bg: #EFF6E4; --cat-bd: #B8CF92; }
+.cat-meal, .ds-cat-meal { --cat-c: #C2410C; --cat-bg: #FFF1E8; --cat-bd: #F4BEA0; }
+.cat-snack, .ds-cat-snack { --cat-c: #BE185D; --cat-bg: #FDECF3; --cat-bd: #F2B0CC; }
+.cat-pill { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 99px; font-size: .71rem; font-weight: 600; line-height: 1.4; border: 1px solid var(--cat-bd, var(--rule)); background: var(--cat-bg, var(--paper)); color: var(--cat-c, var(--ink)); vertical-align: baseline; }
+.ds-cat-key { display: flex; flex-wrap: wrap; gap: 4px 10px; padding-top: 4px; border-top: 1px dashed var(--rule); font-size: .73rem; color: var(--muted); }
+.ds-cat-key span { display: inline-flex; align-items: center; gap: 4px; }
+.ck-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.day-sheet .ds-stop[class*="ds-cat-"] .ds-body::before { background: var(--cat-c); }
+.day-sheet .ds-stop[class*="ds-cat-"]:not(.ds-st-skip):not(.ds-over7) .ds-body { border-left: 4px solid var(--cat-c); }
+.rpin.cat-activity span { background: #6D28D9; }
+.rpin.cat-shop span { background: #0E7490; }
+.rpin.cat-sight_quick span { background: #0284C7; }
+.rpin.cat-sight_deep span { background: #4D6B1A; }
+.rpin.cat-meal span { background: #C2410C; }
+.rpin.cat-snack span { background: #BE185D; }
+
+/* Hotel breakfast and dinner meal badges + Interactive daily meals card */
+.hm-pill { display: inline-flex; align-items: center; margin-top: 3px; padding: 1px 8px; border-radius: 99px; font-size: .71rem; font-weight: 600; line-height: 1.4; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.hm-both { background: #E9F6EE; border-color: #9CCBAE; color: #1D6342; }
+.hm-bf { background: #EAF5FD; border-color: #A5D1F0; color: #165B8C; }
+.hm-none { background: #F5F1E9; border-color: #D2C7B5; color: #675F56; }
+.day-sheet .ds-meals { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); display: grid; gap: 10px; }
+.day-sheet .ds-meal-bf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: 8px; border-bottom: 1px dashed var(--rule); font-size: .82rem; }
+.day-sheet .ds-meal-grid { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .day-sheet .ds-meal-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.day-sheet .ds-meal-slot { display: grid; gap: 6px; align-content: start; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); min-width: 0; }
+.day-sheet .ds-meal-slot h5 { margin: 0; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.day-sheet .ds-meal-sel { width: 100%; max-width: 100%; box-sizing: border-box; min-height: 36px; padding: 4px 8px; border: 1px solid var(--rule); border-radius: 6px; background: #FFFFFF; color: var(--ink); font: 600 .82rem/1.3 var(--body); }
+.day-sheet .ds-meal-picked { display: grid; gap: 4px; font-size: .82rem; }
+.day-sheet .ds-meal-picked .link-btn { font-weight: 600; }
+.day-sheet .ds-meal-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.day-sheet .ds-meal-on { font-size: .72rem; font-weight: 600; color: #1F6B48; }
+.day-sheet .ds-meal-add { min-height: 26px; padding: 2px 8px; font-size: .72rem; border-radius: 99px; }
+.day-sheet .ds-meal-more summary { cursor: pointer; font-size: .78rem; font-weight: 600; color: var(--sea); }
+.day-sheet .ds-meal-cards { display: grid; gap: 6px; margin-top: 6px; }
+.day-sheet .ds-meal-card { padding: 7px 8px; border: 1px solid var(--rule); border-radius: 6px; background: #FFFFFF; display: grid; gap: 4px; }
+.day-sheet .ds-meal-card.on { border-color: var(--sea); background: #F4F7FC; }
+.day-sheet .ds-mc-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: .8rem; }
+.day-sheet .ds-mc-s { margin: 0; font-size: .73rem; }
+.day-sheet .ds-mc-a { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.day-sheet .ds-mc-a .btn { min-height: 26px; padding: 2px 8px; font-size: .72rem; }

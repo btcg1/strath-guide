@@ -34,7 +34,7 @@
   var SLOTS = [['morning', 'Morning'], ['lunch', 'Lunch'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['any', 'Any time']];
   function defaultState() {
     return { v: 1, choice: {}, status: {}, nights: {}, places: {}, custom: [], notes: {}, dayPlan: {}, karuizawa: null,
-      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: { car: { done: true } }, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, stopStatus: {}, hotel: {}, friendNote: '', votes: {}, voter: '' };
+      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: { car: { done: true } }, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, stopStatus: {}, dayStart: {}, stopDur: {}, paceBuf: 'generous', dayMeals: {}, hotel: {}, friendNote: '', votes: {}, voter: '' };
   }
 
   function option(stage, id) { for (var i = 0; i < stage.options.length; i++) if (stage.options[i].id === id) return stage.options[i]; return null; }
