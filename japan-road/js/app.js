@@ -19,7 +19,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } }
-  var syncState = { status: 'idle', rev: +(lsGet(SYNC_REV_STORAGE) || 0), updatedAt: '', err: '', lastPull: 0 }, syncPushT = null;
+  var syncState = { status: 'idle', rev: +(lsGet(SYNC_REV_STORAGE) || 0), updatedAt: '', err: '', lastPull: 0 }, syncPushT = null, syncDirty = false, syncInFlight = false, syncSeq = 0;
   function syncUrl() { return window.__NB_SYNC_URL || (location.protocol === 'file:' ? '' : SYNC_URL); }
   function getSyncKey() { return lsGet(SYNC_KEY_STORAGE) || ''; }
   function setSyncKey(v) { if (v) lsSet(SYNC_KEY_STORAGE, v); else lsDel(SYNC_KEY_STORAGE); }
@@ -103,10 +103,12 @@
   function pullCloud(force) {
     var u = syncUrl();
     if (!u || typeof fetch !== 'function') return Promise.resolve(false);
+    if (!force && (syncDirty || syncInFlight)) return Promise.resolve(false);
     return fetch(u + '/plan', { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function (cloud) {
+      if (!force && (syncDirty || syncInFlight)) return false;
       syncState.lastPull = Date.now();
       syncState.updatedAt = (cloud && cloud.updatedAt) || syncState.updatedAt;
       syncState.err = '';
@@ -123,18 +125,22 @@
       return false;
     });
   }
-  function pushCloud(manual) {
+  function pushCloud(manual, keepalive) {
     var u = syncUrl(), key = getSyncKey();
     if (isF() || !u || typeof fetch !== 'function') return Promise.resolve(false);
-    if (!key) { syncState.status = 'local'; refreshSyncPills(); return Promise.resolve(false); }
+    if (!key) { syncDirty = false; syncState.status = 'local'; refreshSyncPills(); return Promise.resolve(false); }
+    var reqSeq = syncSeq;
+    syncInFlight = true;
     syncState.status = 'syncing';
     syncState.err = '';
     refreshSyncPills();
     return fetch(u + '/plan', {
       method: 'PUT',
+      keepalive: !!keepalive,
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({ data: sharePayload() })
     }).then(function (res) {
+      syncInFlight = false;
       if (res.status === 401) {
         syncState.status = 'auth';
         syncState.err = 'Sync key was rejected. Check your key.';
@@ -146,14 +152,21 @@
       return res.json().then(function (out) {
         syncState.rev = out.rev || syncState.rev;
         syncState.updatedAt = out.updatedAt || new Date().toISOString();
-        syncState.status = 'synced';
-        syncState.err = '';
         lsSet(SYNC_REV_STORAGE, String(syncState.rev));
-        refreshSyncPills();
-        if (manual) { render(); toast('Synced online.'); }
+        if (reqSeq === syncSeq) {
+          syncDirty = false;
+          syncState.status = 'synced';
+          syncState.err = '';
+          refreshSyncPills();
+          if (manual) { render(); toast('Synced online.'); }
+        } else {
+          refreshSyncPills();
+          pushCloud(false, false);
+        }
         return true;
       });
     }).catch(function () {
+      syncInFlight = false;
       syncState.status = 'offline';
       syncState.err = 'Offline. Saved in this browser.';
       refreshSyncPills();
@@ -163,8 +176,17 @@
   }
   function scheduleCloudPush() {
     if (isF() || !syncUrl() || !getSyncKey()) return;
+    syncDirty = true;
+    syncSeq++;
     clearTimeout(syncPushT);
-    syncPushT = setTimeout(function () { pushCloud(false); }, 450);
+    syncPushT = setTimeout(function () { pushCloud(false, false); }, 450);
+  }
+  function flushCloudPush() {
+    if (isF() || !syncUrl() || !getSyncKey()) return;
+    if (!syncDirty && !syncPushT) return;
+    clearTimeout(syncPushT);
+    syncPushT = null;
+    pushCloud(false, true);
   }
   function syncBadgeHtml() {
     if (!syncUrl()) return '';
@@ -256,7 +278,7 @@
     html += '<section class="panel"><h3>Day 1: meet at Narita</h3><p>Ben lands at ' + esc(M.trip.out.arr || '') + '. ' + esc(at && at.estNote ? at.estNote : '') + '</p></section>';
     html += '<section class="panel"><h3>What to book</h3>' + (todo.length ? '<ul class="plain next-bk">' + todo.slice(0, 4).map(function (b) { return '<li><span class="tag">' + esc(b.kind) + '</span> <b>' + esc(b.title) + '</b><br><span class="small muted">' + esc(b.when) + '</span></li>'; }).join('') + '</ul>' : '<p>All booked.</p>') +
       '<div class="row"><a class="btn primary" href="#/book">All bookings</a><a class="btn quiet" href="#/dates">Important dates</a><a class="btn quiet" href="#/book/stays">Where you sleep</a><a class="btn quiet" href="#/book/tickets">Cheaper tickets</a></div></section>';
-    html += '<section class="panel"><h3>Good to know</h3><ul class="plain also"><li>This page shows Ben\'s plan from the link he sent. Ask him for a new link when the route changes.</li><li>Ticks, prices and notes you type stay on this phone only.</li><li><a href="#/discover">Explore places</a>: every sight, meal and bath on the way.</li></ul></section>';
+    html += '<section class="panel"><h3>Good to know</h3><ul class="plain also"><li>' + (syncUrl() ? 'This page pulls Ben\'s live plan automatically when opened. Reload or switch back to see his latest updates.' : 'This page shows Ben\'s plan from the link he sent. Ask him for a new link when the route changes.') + '</li><li>Ticks, prices and notes you type stay on this phone only.</li><li><a href="#/discover">Explore places</a>: every sight, meal and bath on the way.</li></ul></section>';
     return '<h2 class="vh">YR and JZ\'s plan</h2>' + html;
   }
   function fBudgetView() {
@@ -302,7 +324,7 @@
     if (!syncUrl()) return '';
     var key = getSyncKey(), badge = syncBadgeHtml();
     var body = key
-      ? '<p class="small">Connected on this browser. Every route, hotel and stop confirmation syncs automatically across your devices and YR and JZ\'s read-only view.</p>' +
+      ? '<p class="small">Connected on this browser. Every route, hotel, stop confirmation, leaving time, stay duration, meal choice and category syncs automatically across your devices and YR and JZ\'s read-only view.</p>' +
         (syncState.err ? '<p class="flag small">' + esc(syncState.err) + '</p>' : '') +
         (syncState.updatedAt ? '<p class="small muted">Last synced: ' + esc(syncState.updatedAt.slice(0, 16).replace('T', ' ')) + ' UTC (rev ' + syncState.rev + ')</p>' : '') +
         '<div class="row"><button class="btn primary" data-act="sync-now">Sync now</button><button class="btn quiet" data-act="sync-off">Disconnect</button></div>'
@@ -357,7 +379,7 @@
     return '<br><span class="bk-links">' + parts.join(' · ') + '</span>';
   }
   function st(code) { return code ? '<span class="st st-' + esc(code) + '">' + esc(N.STATUS_LABEL[code] || code) + '</span>' : ''; }
-  function colour(block) { var b = M.blocks[block]; return b ? M.regions[b.region].colour : '#CBD3D1'; }
+  function colour(block) { var b = M.blocks[block]; return b && M.regions[b.region] ? M.regions[b.region].colour : '#CBD3D1'; }
   function ink(block) { var b = M.blocks[block]; return b ? M.regions[b.region].ink : '#17232B'; }
   function nights(n) { return n + ' night' + (n === 1 ? '' : 's'); }
   /* Day notes read one item per line: a new line after each full stop that starts a new sentence. */
@@ -551,9 +573,14 @@
   }
 
   /* ---------- maps ---------- */
+  var DISC_EXTRA_BLOCKS = { hitachi: 'Hitachi', hachimantai: 'Hachimantai', towada: 'Towada', oga: 'Oga Peninsula', mutsu: 'Mutsu & Shimokita', takada: 'Takada & Joetsu', murakami: 'Murakami', yurihonjo: 'Yurihonjo', shinjo: 'Shinjo', owani: 'Owani', osawa: 'Osawa Onsen', tsurunoyu: 'Tsurunoyu (Nyuto)', sado: 'Sado (general)' };
+  function discBlockName(b) { return M.blocks[b] ? N.name(b) : (DISC_EXTRA_BLOCKS[b] || b); }
   function centresFor(blocks) {
     var c = R.centres.filter(function (x) { return blocks.indexOf(x.block) >= 0; });
-    return c.length ? c : R.centres.filter(function (x) { return x.block === 'tokyo'; }).slice(0, 1);
+    if (c.length) return c;
+    var pts = R.places.filter(function (p) { return p.lat != null && (blocks.indexOf(p.block) >= 0 || (p.alsoBlocks || []).some(function (b) { return blocks.indexOf(b) >= 0; })); });
+    if (pts.length) return [{ block: blocks[0], name: discBlockName(blocks[0]), lat: pts[0].lat, lng: pts[0].lng }];
+    return R.centres.filter(function (x) { return x.block === 'tokyo'; }).slice(0, 1);
   }
   function mapBox(key, blocks, title) {
     var cs = centresFor(blocks), ci = Math.min(state.centre[key] || 0, cs.length - 1), c = cs[ci];
@@ -763,12 +790,18 @@
   }
   function placeActions(id) {
     if (isF()) return '';
-    var s = state.places[id] || {}, p = P[id], blocks = [p.block].concat(p.alsoBlocks || []), dates = [];
-    route.stays.forEach(function (st) { if (blocks.indexOf(st.block) >= 0) for (var k = 0; k <= st.nights; k++) { var d = N.add(st.checkIn, k); if (dates.indexOf(d) < 0 && d <= M.trip.end) dates.push(d); } });
-    if (s.date && dates.indexOf(s.date) < 0) dates.unshift(s.date);
+    var s = state.places[id] || {}, p = P[id], blocks = [p.block].concat(p.alsoBlocks || []), matchDates = [];
+    route.stays.forEach(function (st) { if (blocks.indexOf(st.block) >= 0) for (var k = 0; k <= st.nights; k++) { var d = N.add(st.checkIn, k); if (matchDates.indexOf(d) < 0 && d <= M.trip.end) matchDates.push(d); } });
+    var allDates = (route.days || []).map(function (x) { return x.date; });
+    var otherDates = allDates.filter(function (d) { return matchDates.indexOf(d) < 0; });
+    if (s.date && matchDates.indexOf(s.date) < 0 && otherDates.indexOf(s.date) < 0) matchDates.unshift(s.date);
+    var optHtml = function (list) { return list.map(function (d) { return '<option value="' + d + '"' + (s.date === d ? ' selected' : '') + '>' + N.fmt(d) + '</option>'; }).join(''); };
     return '<div class="row" role="group" aria-label="My status for ' + esc(p.name) + '">' +
       ['pick', 'short', 'no'].map(function (v) { return '<button class="btn small ' + (v === 'no' ? 'st-no' : v === 'pick' ? 'st-use' : '') + '" data-act="pstatus" data-id="' + esc(id) + '" data-v="' + v + '" data-k="p' + v + '-' + esc(id) + '" aria-pressed="' + (s.st === v) + '">' + { pick: 'Pick', short: 'Shortlist', no: 'Not interested' }[v] + '</button>'; }).join('') +
-      '<label class="vh" for="d-' + esc(id) + '">Day for ' + esc(p.name) + '</label><select id="d-' + esc(id) + '" data-bind="pdate" data-id="' + esc(id) + '" data-k="pd-' + esc(id) + '"><option value="">' + ((N.placeState(id, route, state).scheduled || []).length ? 'Day: as planned' : 'Unassigned') + '</option>' + dates.map(function (d) { return '<option value="' + d + '"' + (s.date === d ? ' selected' : '') + '>' + N.fmt(d) + (dates.indexOf(d) >= 0 && !route.days.some(function (x) { return x.date === d; }) ? '' : '') + '</option>'; }).join('') + '</select></div>';
+      '<label class="vh" for="d-' + esc(id) + '">Day for ' + esc(p.name) + '</label><select id="d-' + esc(id) + '" data-bind="pdate" data-id="' + esc(id) + '" data-k="pd-' + esc(id) + '"><option value="">' + ((N.placeState(id, route, state).scheduled || []).length ? 'Day: as planned' : 'Assign to day...') + '</option>' +
+      (matchDates.length ? '<optgroup label="Matching trip days">' + optHtml(matchDates) + '</optgroup>' : '') +
+      (otherDates.length ? '<optgroup label="All other trip days">' + optHtml(otherDates) + '</optgroup>' : '') +
+      '</select></div>';
   }
   /* Places as photo cards with room to breathe: photo, name, town and why it is worth it. The first few show, the rest open on a tap. */
   function pcard(id) {
@@ -850,6 +883,69 @@
     if (!pk) return '';
     return '<span class="' + (compact ? 'opark' : 'ds-park') + ' ' + pk.cls + '" title="' + esc(pk.detail) + '">P: ' + esc(pk.short) + '</span>';
   }
+  var TYPE_LABEL = {
+    architecture: 'Architecture',
+    walk: 'Walk & Town',
+    photo: 'Photo spot',
+    nature: 'Nature & Gorge',
+    transport: 'Transport & Hub',
+    rail: 'Rail & Trains',
+    museum: 'Museum',
+    industry: 'Industry & Heritage',
+    stay: 'Stay / Inn',
+    food: 'Local Food',
+    festival: 'Festival',
+    bath: 'Onsen & Bath',
+    boat: 'Boat & Ferry',
+    market: 'Market',
+    weather: 'Weather / Scenic',
+    viewpoint: 'Viewpoint',
+    cars: 'Cars & Motor',
+    cafe: 'Cafe & Kissaten'
+  };
+  var PREF_KANJI_MAP = { '北海道': 'Hokkaido', '青森県': 'Aomori', '岩手県': 'Iwate', '宮城県': 'Miyagi', '秋田県': 'Akita', '山形県': 'Yamagata', '福島県': 'Fukushima', '茨城県': 'Ibaraki', '栃木県': 'Tochigi', '群馬県': 'Gunma', '埼玉県': 'Saitama', '千葉県': 'Chiba', '東京都': 'Tokyo', '神奈川県': 'Kanagawa', '新潟県': 'Niigata', '富山県': 'Toyama', '石川県': 'Ishikawa', '福井県': 'Fukui', '山梨県': 'Yamanashi', '長野県': 'Nagano', '岐阜県': 'Gifu', '静岡県': 'Shizuoka', '愛知県': 'Aichi', '兵庫県': 'Hyogo', '岡山県': 'Okayama', '広島県': 'Hiroshima', '香川県': 'Kagawa', '愛媛県': 'Ehime' };
+  var PREF_RX = /(北海道|青森県|岩手県|宮城県|秋田県|山形県|福島県|茨城県|栃木県|群馬県|埼玉県|千葉県|東京都|神奈川県|新潟県|富山県|石川県|福井県|山梨県|長野県|岐阜県|静岡県|愛知県|兵庫県|岡山県|広島県|香川県|愛媛県)/;
+  var BLOCK_PREF_FALLBACK = { yaizu: 'Shizuoka', ito: 'Shizuoka', 'ito-base': 'Shizuoka', numazu: 'Shizuoka', shimoda: 'Shizuoka', hamamatsu: 'Shizuoka', tokyo: 'Tokyo', 'shizuoka-tokyo': 'Tokyo', choshi: 'Chiba', sawara: 'Chiba', soga: 'Chiba', mito: 'Ibaraki', hitachi: 'Ibaraki', daigo: 'Ibaraki', okayama: 'Kagawa', onomichi: 'Ehime', kobe: 'Hyogo' };
+  function placePrefecture(p) {
+    if (!p) return '';
+    var m = String(p.address || '').match(PREF_RX);
+    if (m && PREF_KANJI_MAP[m[1]]) return PREF_KANJI_MAP[m[1]];
+    if (/静岡市|静岡県/.test(p.address || '') || p.id === 'yaizu-tamiya-hq' || p.id === 'ito-gakunan-train') return 'Shizuoka';
+    if (/横須賀|神奈川県/.test(p.address || '')) return 'Kanagawa';
+    if (/日立/.test(p.address || '')) return 'Ibaraki';
+    return BLOCK_PREF_FALLBACK[p.block] || '';
+  }
+  var DISC_REGIONS = [
+    { key: 'kanto', label: 'Chiba & Ibaraki', c: '#E3B505' },
+    { key: 'fukushima', label: 'Fukushima & Miyagi', c: '#D97706' },
+    { key: 'iwate', label: 'Iwate', c: '#3D4F9A' },
+    { key: 'north', label: 'Akita & Aomori', c: '#B5423A' },
+    { key: 'yamagata', label: 'Yamagata & Shonai', c: '#4F8A3C' },
+    { key: 'sado', label: 'Sado Island', c: '#B8902A' },
+    { key: 'niigata', label: 'Niigata Mainland', c: '#2E7D32' },
+    { key: 'gunma', label: 'Gunma, Nagano & Fuji', c: '#0284C7' },
+    { key: 'shizuoka', label: 'Shizuoka & Izu', c: '#E07B1E' },
+    { key: 'tokyo', label: 'Tokyo', c: '#6DA544' },
+    { key: 'setouchi', label: 'Setouchi & Chichibu (solo alt)', c: '#64748B' }
+  ];
+  var DISC_REG_MAP = {}; DISC_REGIONS.forEach(function (r) { DISC_REG_MAP[r.key] = r; });
+  var DROPPED_BLOCKS = { toyama: 1, kanazawa: 1, nagoya: 1, takayama: 1 };
+  function placeRegionGroup(p) {
+    if (!p) return DISC_REG_MAP.kanto;
+    var pref = placePrefecture(p), b = p.block || '';
+    if (DROPPED_BLOCKS[b] || /^(Toyama|Ishikawa|Aichi|Gifu)$/.test(pref)) return { key: 'archive', label: 'Dropped Regions (Chubu)', c: '#78716C' };
+    if (/^(ryotsu|ogi|aikawa|sado)$/.test(b)) return DISC_REG_MAP.sado;
+    if (pref === 'Chiba' || pref === 'Ibaraki') return DISC_REG_MAP.kanto;
+    if (pref === 'Tokyo' || pref === 'Kanagawa') return DISC_REG_MAP.tokyo;
+    if (pref === 'Fukushima' || pref === 'Miyagi' || pref === 'Tochigi') return DISC_REG_MAP.fukushima;
+    if (pref === 'Iwate') return DISC_REG_MAP.iwate;
+    if (pref === 'Akita' || pref === 'Aomori') return DISC_REG_MAP.north;
+    if (pref === 'Yamagata') return DISC_REG_MAP.yamagata;
+    if (pref === 'Niigata') return DISC_REG_MAP.niigata;
+    if (pref === 'Gunma' || pref === 'Nagano' || pref === 'Yamanashi') return DISC_REG_MAP.gunma;
+    if (pref === 'Shizuoka') return DISC_REG_MAP.shizuoka;
+    return DISC_REG_MAP.setouchi;
+  }
   var PLACE_CATS = {
     activity: { key: 'activity', label: 'Activity', short: 'Activity', c: '#6D28D9' },
     shop: { key: 'shop', label: 'Shop / Roadside', short: 'Shop / Roadside', c: '#0E7490' },
@@ -915,10 +1011,21 @@
   function placeCard(id, opts) {
     var p = P[id]; if (!p) return '';
     opts = opts || {};
-    var h = p.hotel;
-    return '<article class="place" id="pl-' + esc(id) + '">' + (opts.nophoto ? '' : photo(id)) + '<div class="bd">' + (!opts.nophoto && !R.photos[id] && !p.hotel ? '<p class="nophoto">' + gPhoto(p, 'small') + '</p>' : '') +
+    var h = p.hotel, pref = !opts.full ? placePrefecture(p) : '', regG = !opts.full ? placeRegionGroup(p) : null;
+    var hasPh = !!R.photos[id];
+    var pc = placeCategory(id, p, !!h, null);
+    var catChip = pc ? catPillHtml(pc) + ' ' : (h ? '<span class="cat-pill cat-stay">Stay / Ryokan</span> ' : '');
+    var heroHead = '';
+    if (!opts.nophoto) {
+      if (hasPh) heroHead = photo(id);
+      else {
+        var npKanji = String(p.ja || p.name || '').split(/[（(]/)[0].trim().slice(0, 6);
+        heroHead = '<div class="place-nophoto-band" style="--regc:' + esc((regG && regG.c) || '#1C2C4A') + '"><span class="npb-ja" lang="ja" aria-hidden="true">' + esc(npKanji) + '</span>' + (h ? '<span class="npb-tag">' + esc((regG && regG.label) || 'Stay') + '</span>' : gPhoto(p, 'small')) + '</div>';
+      }
+    }
+    return '<article class="place' + (hasPh ? ' has-photo' : ' no-photo') + '" id="pl-' + esc(id) + '">' + heroHead + '<div class="bd">' +
       '<h4>' + esc(p.name) + '<span class="ja" lang="ja">' + esc(p.ja) + '</span></h4>' +
-      '<p class="meta"><span>' + esc(p.town) + '</span> ' + (function () { var pc = placeCategory(id, p, !!h, null); return pc ? catPillHtml(pc) + ' ' : ''; }()) + (opts.full ? ' <span class="tag">' + esc(FIT[p.fit] || p.fit) + '</span> ' + st(p.status) + (p.isNew ? ' <span class="tag rec">New lead</span>' : '') + ' ' + p.types.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(' ') : ' <span class="tag">' + esc(p.types[0] || '') + '</span>' + (/unverified|unknown/.test(p.status) ? st(p.status) : '')) + '</p>' +
+      '<p class="meta">' + (pref ? '<span class="loc-pill">' + esc(pref) + '</span>' : '') + '<span>' + esc(p.town) + '</span> ' + catChip + (opts.full ? ' <span class="tag">' + esc(FIT[p.fit] || p.fit) + '</span> ' + st(p.status) + (p.isNew ? ' <span class="tag rec">New lead</span>' : '') + ' ' + p.types.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(' ') : ' <span class="tag">' + esc(TYPE_LABEL[p.types[0]] || p.types[0] || '') + '</span>' + (/unverified|unknown/.test(p.status) ? st(p.status) : '')) + '</p>' +
       '<p>' + esc(p.special) + '</p>' +
       '<dl class="facts">' +
       (opts.full && p.time ? '<dt>Time</dt><dd>' + esc(p.time) + '</dd>' : '') + (opts.full && p.fee ? '<dt>Fee</dt><dd>' + esc(p.fee) + '</dd>' : '') + (p.hours ? '<dt>Hours</dt><dd>' + esc(p.hours) + '</dd>' : '') +
@@ -1364,7 +1471,7 @@
     if (stage.deep) html += sadoDeep();
     var bl = blocksOf(c.opt);
     if (bl.length) html += '<div class="panel">' + mapBox('st-' + sid, bl, 'Stage map: ' + c.opt.label) + '</div>';
-    html += '<section class="panel"><label class="f" for="note-' + sid + '">My notes for this stage (kept in this browser)</label><textarea id="note-' + sid + '" data-bind="note" data-s="' + sid + '" placeholder="Anything to remember about this stage">' + esc(state.notes[sid] || '') + '</textarea></section>';
+    if (!isF()) html += '<section class="panel"><label class="f" for="note-' + sid + '">My notes for this stage (kept in this browser)</label><textarea id="note-' + sid + '" data-bind="note" data-s="' + sid + '" placeholder="Anything to remember about this stage">' + esc(state.notes[sid] || '') + '</textarea></section>';
     var i = STG().indexOf(stage), prev = STG()[i - 1], next = STG()[i + 1];
     html += '<nav class="row" aria-label="Stage navigation" style="justify-content:space-between">' + (prev ? '<a class="btn" href="#/route/' + prev.id + '">Back to ' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="btn primary" href="#/route/' + next.id + '">Continue to ' + esc(next.title) + '</a>' : '<a class="btn primary" href="#/itinerary/days">Continue to my itinerary</a>') + '</nav>';
     return html;
@@ -1390,7 +1497,7 @@
       optHighlights(o) +
       '<p class="bases">' + esc(basesText(o)) + (o.balance ? ' <span class="muted">(route rebalances)</span>' : '') + '</p><p>' + esc(o.verdict) + '</p></div></button>' +
       (R.photos[o.photo] ? '<p class="credit">Photo: <a href="' + esc(R.photos[o.photo].page) + '" target="_blank" rel="noopener">' + esc(R.photos[o.photo].author) + ', ' + esc(R.photos[o.photo].license) + '</a></p>' : '') +
-      '<div class="foot">' + (optStatus(sid, o.id) !== 'short' ? '<button class="btn small" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + o.id + '" data-k="cs-' + sid + o.id + '">Shortlist</button>' : '<button class="btn small" aria-pressed="true" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + o.id + '" data-k="cs-' + sid + o.id + '">Shortlisted</button>') + '</div></article>';
+      (isF() ? '' : '<div class="foot">' + (optStatus(sid, o.id) !== 'short' ? '<button class="btn small" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + o.id + '" data-k="cs-' + sid + o.id + '">Shortlist</button>' : '<button class="btn small" aria-pressed="true" data-act="ostatus" data-v="short" data-s="' + sid + '" data-o="' + o.id + '" data-k="cs-' + sid + o.id + '">Shortlisted</button>') + '</div>') + '</article>';
   }
   function compare(stage) {
     var c = N.chosen(state, stage.id), os = stage.options.filter(function (o) { return optStatus(stage.id, o.id) !== 'no' || c.opt.id === o.id; });
@@ -2048,7 +2155,7 @@
     var first = (x.places || [])[0] || '';
     if (first === 'hijiori-onsen-market') return 5 * 60 + 30;
     if (first === 'hachinohe-tatehana' || first === 'hachinohe-mutsuminato') return 6 * 60;
-    if (/daikanyama.*morning/i.test(first)) return 7 * 60;
+    if (first === 'tokyo-daikanyama-tsite' || /daikanyama/i.test(first)) return 6 * 60 + 30;
     if (first === 'akita-inu-no-sato') return 9 * 60 + 15;
     if (first === 'sado-kitazawa') return 8 * 60 + 30;
     var fs = (stepList || []).filter(function (s) { return tmKind(s.mode) === 'ferry' && parseClock(s.dep) != null; })[0];
@@ -2101,14 +2208,14 @@
       var oSun = parseClock(sunM[1]);
       if (oSun != null) windows.push([oSun, 1125]);
     }
-    var rg = /(\d{1,2}:\d{2})\s*(?:to|-)\s*(\d{1,2}:\d{2})/g, rm;
+    var rg = /(\d{1,2}:\d{2})\s*(?:to|-)\s*(?:about\s+|approx\.?\s+|~)?(\d{1,2}:\d{2})/g, rm;
     while ((rm = rg.exec(h)) !== null) {
       var oM = parseClock(rm[1]), cM = parseClock(rm[2]);
       if (oM != null && cM != null && cM > oM && cM <= 1439) windows.push([oM, cM]);
     }
     var singleClose = null;
     if (!windows.length) {
-      var uc = h.match(/(?:until|closes)\s*~?(\d{1,2}:\d{2})/i);
+      var uc = h.match(/(?:until|closes)\s*(?:about\s+|approx\.?\s+|~)?(\d{1,2}:\d{2})/i);
       if (uc) singleClose = parseClock(uc[1]);
     }
     var openMin = windows.length ? windows[0][0] : null;
@@ -2136,20 +2243,39 @@
     var info = parseHoursInfo(p, isoDate);
     return info ? (info.closeMin || info.lastEntryMin) : null;
   }
+  var STAY_MIN_OV = {
+    'hijiori-onsen-market': 75,
+    'sado-kitazawa': 45,
+    'sado-gold-mine': 90,
+    'sado-aikawa-detention': 40,
+    'sado-senkaku': 50,
+    'sado-benkei-rock': 25,
+    'ryotsu-iwakubi-tanada': 35,
+    'sado-shukunegi': 75,
+    'sado-tarai-yajima': 45,
+    'ichinoseki-genbikei-kakko': 45,
+    'hiraizumi-chusonji': 90,
+    'hitachi-oiwa-shrine': 75,
+    'mito-kairakuen': 60,
+    'hitachi-fukuroda-falls': 60,
+    'daigo-tsukimachi-waterfall': 40,
+    'tokyo-daikanyama-tsite': 75
+  };
   function defaultStayMin(id, p, isBed, custom) {
     if (isBed || id === 'narita-t1') return 0;
     if (/^(?:niigata-port-terminal|sado-ryotsu-port|sado-ogi-port|naoetsu-port)$/.test(id)) return 30;
     if (id === 'fujiq-highland') return 360;
+    if (STAY_MIN_OV[id]) return STAY_MIN_OV[id];
     if (id === 'tsuruoka-tenjin' || id === 'hitachi-seaside-park') return 150;
-    if (id === 'sado-gold-mine' || id === 'morioka-azumaya-ekimae' || id === 'morioka-azumaya-honten') return 90;
+    if (id === 'morioka-azumaya-ekimae' || id === 'morioka-azumaya-honten') return 90;
     if (p && p.time) {
       var raw = String(p.time).split(/plus\b|with buses|including travel|including the return/i)[0];
       var m = raw.match(/(\d+(?:\.\d+)?)\s*(?:to|-)\s*(\d+(?:\.\d+)?)\s*h/i);
-      if (m) return Math.min(360, Math.max(20, ceil5(+m[2] * 60)));
+      if (m) return Math.min(360, Math.max(20, ceil5(((+m[1] + (+m[2])) / 2) * 60)));
       m = raw.match(/(\d+)\s*min\s*(?:to|-)\s*(\d+(?:\.\d+)?)\s*h/i);
-      if (m) return Math.min(360, Math.max(20, ceil5(+m[2] * 60)));
+      if (m) return Math.min(360, Math.max(20, ceil5(((+m[1]) + (+m[2]) * 60) / 2)));
       m = raw.match(/(\d+)\s*(?:to|-)\s*(\d+)\s*min/i);
-      if (m) return Math.min(360, Math.max(20, ceil5(+m[2])));
+      if (m) return Math.min(360, Math.max(20, ceil5(((+m[1]) + (+m[2])) / 2)));
       m = raw.match(/(\d+(?:\.\d+)?)\s*h/i);
       if (m) return Math.min(360, Math.max(20, ceil5(+m[1] * 60)));
       m = raw.match(/(\d+)\s*min/i);
@@ -2208,7 +2334,7 @@
         curMin += tr.min;
         totalDriveMin += tr.min;
       }
-      var pk = it.parkMin || 0;
+      var pk = (isCarDay && tr.kind === 'walk') ? 0 : (it.parkMin || 0);
       curMin += pk;
       totalBufferMin += pk;
       var arr = curMin, dur = it.durMin, dep = arr + dur;
@@ -2395,7 +2521,14 @@
     shimoda: { lunch: ['Shimoda Port Kinmedai (splendid alfonsino) bowl', 'Izu local sashimi teishoku'], dinner: ['Shimoda station izakaya / grilled seafood'] },
     hamamatsu: { lunch: ['Hamamatsu Unagi (Kanzanji / Station)', 'Hamamatsu Gyoza (Ishinomatsu)'], dinner: ['Hamamatsu Station gyoza & Enshu izakaya'] },
     chichibu: { lunch: ['Chichibu Waraji Katsudon / Miso Butadon', 'Chichibu walnut-sauce handmade soba'], dinner: ['Seibu-Chichibu Station Matsuri-no-Yu food court'] },
-    tomioka: { lunch: ['Tomioka Silk Mill Silk Soba / Okkirikomi noodles', 'Joshu konnyaku & local bento'], dinner: ['Takasaki Station pasta or Joshu pork teishoku'] }
+    tomioka: { lunch: ['Tomioka Silk Mill Silk Soba / Okkirikomi noodles', 'Joshu konnyaku & local bento'], dinner: ['Takasaki Station pasta or Joshu pork teishoku'] },
+    '2027-06-12': { lunch: ['Ootoya Etchujima or local Monzen-nakacho cafe', 'Takasaki / train ekiben on arrival to Tokyo'], dinner: ['Monzen-nakacho Fukagawa meshi / local izakaya', 'Ootoya Etchujima'] },
+    '2027-06-13': { lunch: ['Yanaka Ginza croquettes / local soba', 'Ueno park cafe or kissaten lunch'], dinner: ['Asakusa Unatetsu (charcoal unagi and bone crackers)', 'Monzen-nakacho casual dinner'] },
+    '2027-06-14': { lunch: ['Kiyosumi-shirakawa / Tateishi local shokudo', 'Monzen-nakacho Fukagawa meshi'], dinner: ['Ootoya Etchujima', 'Kiyosumi local teishoku or ramen'] },
+    '2027-06-15': { lunch: ['Jinbocho Saboru / Milonga kissaten light lunch', 'Shimbashi Ekimae Parlor Kimuraya / Pont Neuf'], dinner: ['Biryani Osawa (1-15-12 Uchikanda, mutton biryani)', 'Kanda / Ootoya Etchujima'] },
+    '2027-06-16': { lunch: ['Koenji shotengai local teishoku / kissaten', 'Biryani Osawa (backup lunch slot)'], dinner: ['Ootoya Etchujima', 'Monzen-nakacho farewell dinner'] },
+    '2027-06-17': { lunch: ['Narita T1 airport restaurant before ZG053 check-in', 'Monzen-nakacho early lunch before Narita train'], dinner: ['In-flight / Singapore Changi arrival (ZG053 dep 16:55)'] },
+    tokyo: { lunch: ['Monzen-nakacho local teishoku or kissaten', 'Ootoya Etchujima'], dinner: ['Monzen-nakacho Fukagawa meshi / izakaya', 'Ootoya Etchujima'] }
   };
   function dayMealOptions(x, places, opts, stay, prior, isCarDay, sched) {
     var D = x.date, townBlock = (x.night && x.night.block) || '', priorBlock = (prior && prior.place && P[prior.place] && P[prior.place].block) || '';
@@ -2537,7 +2670,7 @@
     }
 
     var defLunch = (D === '2027-05-18' && lunchOpts.filter(function (o) { return o.kind === 'cur'; })[0] || lunchOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal'; })[0] || lunchOpts.filter(function (o) { return o.cat && o.cat.key === 'meal'; })[0] || lunchOpts[0] || { id: 'flex' }).id;
-    var defDinner = (dinnerOpts.filter(function (o) { return o.kind === 'hotel'; })[0] || dinnerOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal'; })[0] || dinnerOpts.filter(function (o) { return o.cat && o.cat.key === 'meal'; })[0] || dinnerOpts[0] || { id: 'flex' }).id;
+    var defDinner = (D === '2027-06-17' && dinnerOpts.filter(function (o) { return o.kind === 'cur'; })[0] || dinnerOpts.filter(function (o) { return o.kind === 'hotel'; })[0] || dinnerOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal' && o.id !== defLunch; })[0] || dinnerOpts.filter(function (o) { return o.cat && o.cat.key === 'meal' && o.id !== defLunch; })[0] || dinnerOpts.filter(function (o) { return o.id !== defLunch && o.kind !== 'flex'; })[0] || dinnerOpts[0] || { id: 'flex' }).id;
     lunchOpts.push({ id: 'flex', label: 'Flexible / pick a spot on the road', sub: 'Use Google Maps near current stop', kind: 'flex' });
     dinnerOpts.push({ id: 'flex', label: 'Flexible / eat near tonight\'s hotel', sub: 'Use Google Maps near check-in', kind: 'flex' });
     var validL = lunchOpts.some(function (o) { return o.id === saved.lunch; });
@@ -2601,7 +2734,10 @@
     var routeMarkup = routeHtml(x), mapAt = routeMarkup.indexOf('<div class="map rmap"'), mapHtml = mapAt >= 0 ? routeMarkup.slice(mapAt) : '';
     var links = chainLinks(r), walks = walkRoutes(places, r), walkLinks = walks.map(function (q, i) { return '<div class="ds-drive-item"><a class="btn jbtn ext" href="' + esc(q.url) + '" target="_blank" rel="noopener">' + (walks.length === 1 ? 'Walk in Google Maps' : 'Walk, part ' + (i + 1)) + '</a><small>' + esc(q.from) + ' to ' + esc(q.to) + '</small></div>'; }).join(''), tools = '<div class="ds-tools">' + (links || '') + (walkLinks ? '<div class="ds-drive-buttons ds-walk-buttons">' + walkLinks + '</div>' : '') + (mapHtml ? '<button class="btn ds-showmap" data-act="show-map" data-d="' + D + '">Show map</button>' : '') + (links || walkLinks ? '<p class="small muted">Opens best in the Google Maps app, which takes up to 9 stops. Trains, buses and ferries have their own Directions links in the timeline.</p>' : '') + '</div>';
     var optShown = {}, optionalAt = function (n) { optShown[n] = 1; return [false, true].map(function (low) { var group = opts.filter(function (o) { return !!o.low === low && o.after === n; }); if (!group.length) return ''; var id = places[n - 1], next = dp && dp.hops.filter(function (h) { return h.a.id === id; })[0], kind = next ? next.k : r.hops[n - 1] && r.hops[n - 1].k, where = kind === 'car' ? 'on this drive' : kind === 'walk' ? 'on this walk' : 'near here'; return '<li class="ds-options ds-options-' + esc(kind || 'near') + '"><span></span><details data-optkey="' + esc(D + ':' + n + ':' + (low ? 'low' : 'hi')) + '"><summary>' + group.length + (low ? ' low priority' : '') + ' optional stop' + (group.length === 1 ? '' : 's') + ' ' + where + '</summary><ul class="prows">' + optRows(group, x, 'see', null) + '</ul></details></li>'; }).join(''); };
-    var bedSub = stay ? (stay.toilet === 'shared' ? 'Shared toilet' : 'Private toilet') + ', ' + esc(N.stayLaundry(stay)).replace(/^no laundry$/i, 'no laundry') : '';
+    var pStayObj = stay && stay.place && P[stay.place] && P[stay.place].hotel;
+    var rawToilet = stay ? (stay.toilet || (pStayObj && pStayObj.toilet) || '') : '';
+    var toiletDisp = rawToilet === 'shared' ? 'Shared' : /^private$/i.test(rawToilet) ? 'Private' : rawToilet ? rawToilet : 'Not checked';
+    var bedSub = stay ? (toiletDisp === 'Shared' ? 'Shared toilet' : toiletDisp === 'Private' ? 'Private toilet' : 'Check toilet') + ', ' + esc(N.stayLaundry(stay)).replace(/^no laundry$/i, 'no laundry') : '';
     var isBedStop = function (id) { return !!(stay && !(x.custom && x.custom.length) && places.length && places[places.length - 1] === id && P[id] && stay.place === id && (P[id].hotel || (P[id].types || []).indexOf('stay') >= 0 || P[id].name === stay.name)); };
     var STOP_ST = [['', 'Unconfirmed'], ['confirmed', 'Confirmed'], ['maybe', 'Maybe'], ['skip', 'Skip']], STOP_LAB = { confirmed: 'Confirmed', maybe: 'Maybe', skip: 'Skip' };
     var stopKey = function (id) { return D + ':' + id; };
@@ -2777,7 +2913,7 @@
     var transfer = t ? transferHtml(t, true, false).replace(/<h4 class="jh">Step by step<\/h4><ol class="jsteps">[\s\S]*?<\/ol>/, '') : '';
     if (omittedSteps.length) transfer += '<p class="small">' + omittedSteps.map(function (s) { return esc(s.note || 'Walk from ' + s.from + ' to ' + s.to); }).join(' ') + '</p>';
     otherLegs.forEach(function (l) { transfer += '<h4>Day outing: ' + esc(l.title) + '</h4>' + legHtml(l).replace(/<h4 class="jh">Step by step<\/h4><ol class="jsteps">[\s\S]*?<\/ol>/, ''); });
-    var wash = route.laundry.nights[x.i], yrNaritaTonight = isF() && D === '2027-06-03', yrBk = yrNaritaTonight ? ((state.bookings || {}).yrnarita || {}) : null, yrRm = yrNaritaTonight ? yrNaritaRoom() : null, tonight = '<dl class="facts"><dt>Tonight</dt><dd>' + (stay ? esc(N.name(x.night.block)) : yrNaritaTonight ? 'Near Narita (YR only)' : x.type === 'flight' ? 'Flight ZG053 16:55' : 'No bed') + '</dd>' + (stay ? '<dt>Stay</dt><dd>' + (stay.place && P[stay.place] ? '<button class="link-btn" data-act="place" data-id="' + esc(stay.place) + '">' + esc(stay.name) + '</button>' : esc(stay.name)) + '</dd>' + (meals.stayMeals ? '<dt>Hotel meals</dt><dd><span class="hm-pill ' + meals.stayMeals.stayCls + '">' + esc(meals.stayMeals.stayBadge) + '</span></dd>' : '') + '<dt>Toilet</dt><dd>' + (stay.toilet === 'shared' ? 'Shared' : 'Not checked') + '</dd>' : yrNaritaTonight ? '<dt>Stay</dt><dd>Room near Narita for YR, ' + (yrBk.done ? 'booked' + (yrRm.status === 'booked' ? ' (' + N.yen(yrRm.yen) + ')' : '') : 'not booked yet') + '</dd>' : '') + (wash && wash.wash ? '<dt>Laundry</dt><dd>' + esc(N.facLabel(wash.f)) + (wash.ownPlan ? ' (your own plan, no laundry known here)' : '') + '</dd>' : '') + '</dl>' + (plan.luggage ? '<p><b>Luggage:</b> ' + esc(plan.luggage) + '</p>' : '');
+    var wash = route.laundry.nights[x.i], yrNaritaTonight = isF() && D === '2027-06-03', yrBk = yrNaritaTonight ? ((state.bookings || {}).yrnarita || {}) : null, yrRm = yrNaritaTonight ? yrNaritaRoom() : null, tonight = '<dl class="facts"><dt>Tonight</dt><dd>' + (stay ? esc(N.name(x.night.block)) : yrNaritaTonight ? 'Near Narita (YR only)' : x.type === 'flight' ? 'Flight ZG053 16:55' : 'No bed') + '</dd>' + (stay ? '<dt>Stay</dt><dd>' + (stay.place && P[stay.place] ? '<button class="link-btn" data-act="place" data-id="' + esc(stay.place) + '">' + esc(stay.name) + '</button>' : esc(stay.name)) + '</dd>' + (meals.stayMeals ? '<dt>Hotel meals</dt><dd><span class="hm-pill ' + meals.stayMeals.stayCls + '">' + esc(meals.stayMeals.stayBadge) + '</span></dd>' : '') + '<dt>Toilet</dt><dd>' + esc(toiletDisp) + '</dd>' : yrNaritaTonight ? '<dt>Stay</dt><dd>Room near Narita for YR, ' + (yrBk.done ? 'booked' + (yrRm.status === 'booked' ? ' (' + N.yen(yrRm.yen) + ')' : '') : 'not booked yet') + '</dd>' : '') + (wash && wash.wash ? '<dt>Laundry</dt><dd>' + esc(N.facLabel(wash.f)) + (wash.ownPlan ? ' (your own plan, no laundry known here)' : '') + '</dd>' : '') + '</dl>' + (plan.luggage ? '<p><b>Luggage:</b> ' + esc(plan.luggage) + '</p>' : '');
     var notes = (x.title && x.title !== plan.title ? '<p>' + esc(x.title) + '</p>' : '') + (plan.note ? noteList(plan.note) : '') + (plan.more ? noteList(plan.more, 'small') : '') + lookout(x) + '<p class="meta">' + (plan.pace ? '<span>Pace: ' + esc(PACE[plan.pace] || plan.pace) + '</span>' : '') + (plan.walk ? '<span>Walking: ' + esc(plan.walk) + ', estimated</span>' : '') + '</p>' + (x.leave || []).map(function (l) { return '<p><b>Before leaving ' + esc(N.name(l.from)) + ':</b> ' + esc(l.title) + (l.note ? '. ' + esc(l.note) : '') + '</p>'; }).join('') + (x.stopover ? '<p><b>' + esc(x.stopover.title) + ' (+' + Math.round(x.stopover.extraMin / 60 * 10) / 10 + ' h, about ' + N.yen(x.stopover.extraYen + x.stopover.lockerYen) + ' more)</b> ' + st(x.stopover.status) + ' ' + esc(x.stopover.note) + ' ' + esc(x.stopover.ticket) + '</p>' : '');
     var pl = x.stay && M.plans[x.stay.block], others = pl && pl.days ? pl.days.filter(function (tp) { return tp.id !== plan.id; }) : [];
     var customIds = (x.custom || []).map(function (c) { return c.id; });
@@ -2943,7 +3079,7 @@
       L.gaps.filter(function (g) { return g.fix; }).map(function (g) { return '<p class="flag warn"><b>' + g.days + '-day gap</b> from ' + N.fmt(g.from) + ' to ' + N.fmt(g.to) + '. ' + esc(g.fix) + '</p>'; }).join('') + '</section>';
     h += '<section class="panel"><div class="cmp-wrap" tabindex="0" role="region" aria-label="Laundry by night"><table class="tbl"><thead><tr><th>Night</th><th>Base</th><th>Laundry</th><th>Plan</th></tr></thead><tbody>' + L.nights.map(function (n) {
       var v = state.wash[n.date] === true ? 'wash' : state.wash[n.date] === false ? 'skip' : 'auto';
-      return '<tr' + (n.wash ? ' style="background:var(--ok-bg)"' : '') + '><td>' + N.fmt(n.date) + '</td><td>' + esc(n.block ? N.name(n.block) : 'none') + '</td><td>' + esc(N.facLabel(n.f)) + (n.note ? '<br><span class="small muted">' + esc(n.note) + '</span>' : '') + '</td><td>' + (n.wash ? '<b>Wash</b>' + (n.ownPlan ? ' (your own plan)' : '') + ' ' : '') + '<label class="vh" for="w-' + n.date + '">Laundry plan for ' + N.fmt(n.date) + '</label><select id="w-' + n.date + '" data-bind="wash" data-d="' + n.date + '" data-k="w-' + n.date + '"><option value="auto"' + (v === 'auto' ? ' selected' : '') + '>Auto</option><option value="wash"' + (v === 'wash' ? ' selected' : '') + '>Wash</option><option value="skip"' + (v === 'skip' ? ' selected' : '') + '>No wash</option></select></td></tr>';
+      return '<tr' + (n.wash ? ' style="background:var(--ok-bg)"' : '') + '><td>' + N.fmt(n.date) + '</td><td>' + esc(n.block ? N.name(n.block) : 'none') + '</td><td>' + esc(N.facLabel(n.f)) + (n.note ? '<br><span class="small muted">' + esc(n.note) + '</span>' : '') + '</td><td>' + (n.wash ? '<b>Wash</b>' + (n.ownPlan ? ' (your own plan)' : '') + ' ' : '') + (isF() ? '<span class="small muted">' + esc(v === 'wash' ? 'Wash' : v === 'skip' ? 'No wash' : 'Auto') + '</span>' : '<label class="vh" for="w-' + n.date + '">Laundry plan for ' + N.fmt(n.date) + '</label><select id="w-' + n.date + '" data-bind="wash" data-d="' + n.date + '" data-k="w-' + n.date + '"><option value="auto"' + (v === 'auto' ? ' selected' : '') + '>Auto</option><option value="wash"' + (v === 'wash' ? ' selected' : '') + '>Wash</option><option value="skip"' + (v === 'skip' ? ' selected' : '') + '>No wash</option></select>') + '</td></tr>';
     }).join('') + '</tbody></table></div></section>';
     return h;
   };
@@ -3228,49 +3364,79 @@
   }
   VIEWS.discover = function (h) { return exploreNav('places') + discoverView(h); };
   var DISC_THEMES = [
-    ['', 'All'],
+    ['', 'All interests'],
     ['spring', 'Natural Springs'],
     ['manhole', 'Manhole Cards'],
     ['mole', 'Mole Stations & Rail'],
-    ['beef', 'Beef & Wanko Soba'],
     ['bath', 'Onsen & Baths'],
+    ['beef', 'Beef & Wanko Soba'],
     ['market', 'Markets & Fish'],
+    ['michi', 'Roadside Stations'],
     ['festival', 'Festivals'],
-    ['sado', 'Sado Island'],
-    ['gunma', 'Gunma']
+    ['arch', 'Architecture & Ruins']
   ];
   function matchTheme(p, th) {
     if (!th) return true;
     var blob = (p.name + ' ' + p.ja + ' ' + p.special + ' ' + (p.notes || '')).toLowerCase(), ts = p.types || [];
     if (th === 'spring') return !p.hotel && /natural spring water|\bshimizu\b|yusui|fukuryusui|maruike|ryugakubo|\boshino\b|\bjinba\b|kakitagawa|dohara|sanjin|mototaki|wakimizu|carbonated|genbeigawa|rokugo/.test(blob);
-    if (th === 'manhole') return /manhole card|マンホールカード/.test(blob);
+    if (th === 'manhole') return /^mh-/.test(p.id) || /manhole card|マンホールカード/.test(blob);
     if (th === 'mole') return ts.indexOf('rail') >= 0 || /mole station|underground|railbike|rotocco|dentetsu|ikawa|watarase|usui/.test(blob);
     if (th === 'beef') return /wanko|yonezawa beef|maesawa|wagyu|yakiniku|steak|tokiwa|ogata|wakana|azumaya/.test(blob);
     if (th === 'bath') return ts.indexOf('bath') >= 0;
     if (th === 'market') return ts.indexOf('market') >= 0 || /morning market|fish market|tatehana|uogashi|yaizu fish/.test(blob);
+    if (th === 'michi') return /^michi-/.test(p.id) || /michi-no-eki|roadside station/.test(blob);
     if (th === 'festival') return ts.indexOf('festival') >= 0;
-    if (th === 'sado') return ['ogi', 'aikawa', 'ryotsu', 'sado'].indexOf(p.block) >= 0;
-    if (th === 'gunma') return ['kiryu', 'shima', 'kusatsu', 'tomioka', 'minakami'].indexOf(p.block) >= 0;
+    if (th === 'arch') return ts.indexOf('architecture') >= 0 || ts.indexOf('industry') >= 0 || /brutalist|modernist|maekawa|ruin|flotation|mine|furnace/.test(blob);
     return true;
   }
+  function discCatKey(p) {
+    if (!p) return 'sight_deep';
+    if (p.hotel) return 'stay';
+    var cat = placeCategory(p.id, p, false, null);
+    return cat ? cat.key : 'sight_deep';
+  }
   function discoverView(h) {
-    var f = state.disc || {}, blk = h.arg || f.block || '';
+    var f = state.disc || {};
+    var loc = f.loc || '';
+    if (h.arg) loc = 'blk:' + h.arg;
+    else if (!loc && f.block) loc = 'blk:' + f.block;
+    var blk = loc.indexOf('blk:') === 0 ? loc.slice(4) : '';
+    var regF = loc.indexOf('reg:') === 0 ? loc.slice(4) : '';
+    var prefF = loc.indexOf('pref:') === 0 ? loc.slice(5) : '';
     var routeBlocks = route.stays.map(function (s) { return s.block; });
-    var q = (f.q || '').toLowerCase(), type = f.type || '', show = f.show || 'all', theme = f.theme || ''; if (isF() && (show === 'route' || show === 'out')) show = 'all';
-    var list = R.places.filter(function (p) {
+    var q = (f.q || '').toLowerCase(), type = f.type || '', show = f.show || 'all', theme = f.theme || '', cat = f.cat || '', sortBy = f.sort || 'route', photoOnly = !!f.photoOnly;
+    if (isF() && (show === 'route' || show === 'out' || show === 'archive')) show = 'all';
+
+    var friendAllowed = function (p) {
+      if (!isF()) return true;
+      var rg = placeRegionGroup(p).key;
+      if (rg === 'setouchi' || rg === 'archive') return false;
+      if (routeBlocks.indexOf(p.block) >= 0 || (p.alsoBlocks || []).some(function (b) { return routeBlocks.indexOf(b) >= 0; })) return true;
+      var pref = placePrefecture(p);
+      return /^(Chiba|Ibaraki|Fukushima|Miyagi|Iwate|Akita|Aomori|Yamagata|Niigata|Gunma|Nagano|Yamanashi|Tokyo|Shizuoka)$/.test(pref) && !/hamamatsu|shimoda|chichibu|tomioka|kiryu|shima|kusatsu|sawara|choshi|kobe|okayama|onomichi|ito$|tokyo-/.test(p.id);
+    };
+
+    var baseFilter = function (p, skipCat) {
       var s = state.places[p.id] || {}, ps;
-      if (!M.blocks[p.block] && !(p.alsoBlocks || []).some(function (b) { return M.blocks[b]; })) return false;
-      if (isF() && routeBlocks.indexOf(p.block) < 0 && !(p.alsoBlocks || []).some(function (b) { return routeBlocks.indexOf(b) >= 0; })) return false;
+      var rg = placeRegionGroup(p);
+      if (show !== 'archive' && rg.key === 'archive') return false;
+      if (show === 'archive' && rg.key !== 'archive') return false;
+      if (!friendAllowed(p)) return false;
       if (blk && p.block !== blk && (p.alsoBlocks || []).indexOf(blk) < 0) return false;
+      if (regF && rg.key !== regF) return false;
+      if (prefF && placePrefecture(p) !== prefF) return false;
+      if (!skipCat && cat && discCatKey(p) !== cat) return false;
       if (!matchTheme(p, theme)) return false;
+      if (photoOnly && !R.photos[p.id]) return false;
       if (type && p.types.indexOf(type) < 0) return false;
-      if (q && (p.name + ' ' + p.ja + ' ' + p.town + ' ' + p.special).toLowerCase().indexOf(q) < 0) return false;
-      if (show === 'all') return s.st !== 'no';
+      if (q && (p.name + ' ' + p.ja + ' ' + p.town + ' ' + placePrefecture(p) + ' ' + p.special + ' ' + (p.notes || '')).toLowerCase().indexOf(q) < 0) return false;
+      if (show === 'all' || show === 'archive') return s.st !== 'no';
       ps = N.placeState(p.id, route, state);
       if (show === 'route') return ps.inRoute && s.st !== 'no';
       if (show === 'pick') return s.st === 'pick';
       if (show === 'short') return s.st === 'short';
       if (show === 'sched') return ps.scheduled.length > 0;
+      if (show === 'unsched') return !ps.scheduled.length && s.st !== 'no';
       if (show === 'unassigned') return (s.st === 'pick' || s.st === 'short') && !s.date;
       if (show === 'closed') return ps.scheduled.some(function (d) { return N.closedOn(p, d); });
       if (show === 'out') return !ps.inRoute;
@@ -3278,20 +3444,89 @@
       if (show === 'new') return p.isNew;
       if (show === 'lookout') return !!p.chain;
       return true;
-    }).sort(function (a, b) { var ia = routeBlocks.indexOf(a.block), ib = routeBlocks.indexOf(b.block); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || 'hgdo'.indexOf(a.fit[0]) - 'hgdo'.indexOf(b.fit[0]); });
-    var allBlocks = Object.keys(M.blocks).filter(function (b) { return R.places.some(function (p) { return p.block === b; }); });
-    var nAll = isF() ? R.places.filter(function (p) { return routeBlocks.indexOf(p.block) >= 0 || (p.alsoBlocks || []).some(function (b) { return routeBlocks.indexOf(b) >= 0; }); }).length : R.places.length;
-    var html = '<h2>Discover</h2><p class="small muted">' + nAll + ' researched places' + (isF() ? ' on the road trip' : '') + ', plus your own.</p>' +
-      '<div class="theme-bar" role="group" aria-label="Theme filters">' + DISC_THEMES.map(function (t) { return '<button type="button" class="btn small' + (theme === t[0] ? ' primary' : '') + '" data-act="disc-theme" data-v="' + t[0] + '" aria-pressed="' + (theme === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="filters"><div class="wide"><label class="f" for="dq">Search</label><input id="dq" type="search" data-bind="disc-q" value="' + esc(f.q || '') + '" placeholder="Name, Japanese name or town"></div>' +
-      '<div><label class="f" for="db">Base and map</label><select id="db" data-bind="disc-block"><option value="">All bases</option><optgroup label="' + (isF() ? 'On the road trip' : 'In my route') + '">' + routeBlocks.filter(function (b, i) { return routeBlocks.indexOf(b) === i; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup>' + (isF() ? '' : '<optgroup label="Other bases">' + allBlocks.filter(function (b) { return routeBlocks.indexOf(b) < 0; }).map(function (b) { return '<option value="' + b + '"' + (blk === b ? ' selected' : '') + '>' + esc(N.name(b)) + '</option>'; }).join('') + '</optgroup>') + '</select></div>' +
-      '<div><label class="f" for="dt">Type</label><select id="dt" data-bind="disc-type"><option value="">All types</option>' + TYPES.map(function (t) { return '<option' + (type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>' +
-      '<div><label class="f" for="ds">Show</label><select id="ds" data-bind="disc-show">' + [['all', 'All not ruled out'], ['route', 'In my route'], ['pick', 'Picked'], ['short', 'Shortlisted'], ['sched', 'On a day plan'], ['unassigned', 'Picked but unassigned'], ['closed', 'Closed on its day'], ['out', 'Out of the active route'], ['no', 'Not interested'], ['new', 'New leads'], ['lookout', 'Chain lookout (udon, burgers, mentaiko)']].filter(function (o) { return !isF() || ['route', 'out'].indexOf(o[0]) < 0; }).map(function (o) { return '<option value="' + o[0] + '"' + (show === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div></div>';
-    if (blk) html += '<div class="panel">' + mapBox('disc-' + blk, [blk], 'Map: ' + N.name(blk)) + '</div>';
-    html += '<details class="panel" style="border-top:1px solid var(--rule)" ' + (state.editCustom ? 'open' : '') + '><summary>Add my own place or note</summary><div class="in" style="padding-left:0">' + customForm() + '</div></details>';
-    if (state.custom.length) html += '<section class="panel"><h3>My own places (' + state.custom.length + ')</h3>' + customList() + '</section>';
-    var dk = JSON.stringify([blk, q, type, show, theme]); if (dk !== discKey) { discKey = dk; discN = 40; }
-    html += '<p><b>' + list.length + '</b> place' + (list.length === 1 ? '' : 's') + '</p><div class="places">' + list.slice(0, discN).map(function (p) { return placeCard(p.id); }).join('') + '</div>' +
+    };
+
+    var catPool = R.places.filter(function (p) { return baseFilter(p, true); });
+    var catCounts = { '': catPool.length, activity: 0, shop: 0, sight_quick: 0, sight_deep: 0, meal: 0, snack: 0, stay: 0 };
+    catPool.forEach(function (p) { var ck = discCatKey(p); if (catCounts[ck] != null) catCounts[ck]++; });
+
+    var list = catPool.filter(function (p) { return !cat || discCatKey(p) === cat; });
+    list.sort(function (a, b) {
+      if (sortBy === 'photo') return (R.photos[b.id] ? 1 : 0) - (R.photos[a.id] ? 1 : 0) || 'hgdo'.indexOf(a.fit[0]) - 'hgdo'.indexOf(b.fit[0]) || (a.name < b.name ? -1 : 1);
+      if (sortBy === 'fit') return 'hgdo'.indexOf(a.fit[0]) - 'hgdo'.indexOf(b.fit[0]) || (R.photos[b.id] ? 1 : 0) - (R.photos[a.id] ? 1 : 0) || (a.name < b.name ? -1 : 1);
+      if (sortBy === 'name') return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+      var ia = routeBlocks.indexOf(a.block), ib = routeBlocks.indexOf(b.block);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || 'hgdo'.indexOf(a.fit[0]) - 'hgdo'.indexOf(b.fit[0]) || (R.photos[b.id] ? 1 : 0) - (R.photos[a.id] ? 1 : 0);
+    });
+
+    var visBase = R.places.filter(function (p) { return placeRegionGroup(p).key !== 'archive' && friendAllowed(p); });
+    var prefCounts = {}, regCounts = {};
+    visBase.forEach(function (p) {
+      var pr = placePrefecture(p), rg = placeRegionGroup(p);
+      if (pr) prefCounts[pr] = (prefCounts[pr] || 0) + 1;
+      if (rg) regCounts[rg.key] = (regCounts[rg.key] || 0) + 1;
+    });
+    var prefList = Object.keys(prefCounts).sort(function (a, b) { return a < b ? -1 : 1; });
+    var extraBlkMap = {};
+    visBase.forEach(function (p) { if (p.block && !DROPPED_BLOCKS[p.block]) extraBlkMap[p.block] = 1; });
+    var allBlocks = Object.keys(extraBlkMap).filter(function (b) { return M.blocks[b] || DISC_EXTRA_BLOCKS[b]; }).sort(function (a, b) { return discBlockName(a) < discBlockName(b) ? -1 : 1; });
+
+    var catDefs = [
+      ['', 'All', ''],
+      ['activity', PLACE_CATS.activity.label, PLACE_CATS.activity.c],
+      ['shop', PLACE_CATS.shop.label, PLACE_CATS.shop.c],
+      ['sight_quick', PLACE_CATS.sight_quick.label, PLACE_CATS.sight_quick.c],
+      ['sight_deep', PLACE_CATS.sight_deep.label, PLACE_CATS.sight_deep.c],
+      ['meal', PLACE_CATS.meal.label, PLACE_CATS.meal.c],
+      ['snack', PLACE_CATS.snack.label, PLACE_CATS.snack.c],
+      ['stay', 'Stays & Ryokan', '#475569']
+    ];
+    var catBarHtml = '<div class="disc-cats" role="group" aria-label="Category filter">' + catDefs.map(function (cd) {
+      var on = cat === cd[0], dot = cd[2] ? '<i class="ck-dot" style="background:' + cd[2] + '"></i>' : '';
+      return '<button type="button" class="disc-cat-btn' + (on ? ' on' : '') + (cd[0] ? ' cat-' + cd[0] : '') + '" data-act="disc-cat" data-v="' + cd[0] + '" aria-pressed="' + on + '">' + dot + '<span>' + esc(cd[1]) + '</span><b>' + catCounts[cd[0]] + '</b></button>';
+    }).join('') + '</div>';
+
+    var themeBarHtml = '<div class="theme-bar" role="group" aria-label="Interest filters">' + DISC_THEMES.map(function (t) {
+      return '<button type="button" class="btn small' + (theme === t[0] ? ' primary' : '') + '" data-act="disc-theme" data-v="' + t[0] + '" aria-pressed="' + (theme === t[0]) + '">' + t[1] + '</button>';
+    }).join('') + '<button type="button" class="btn small' + (photoOnly ? ' primary' : '') + '" data-act="disc-photo" aria-pressed="' + photoOnly + '">Photos only</button></div>';
+
+    var locSelect = '<select id="db" data-bind="disc-block">' +
+      '<option value="">All Japan locations (' + visBase.length + ')</option>' +
+      '<optgroup label="By Region">' + DISC_REGIONS.filter(function (r) { return regCounts[r.key]; }).map(function (r) { return '<option value="reg:' + r.key + '"' + (loc === 'reg:' + r.key ? ' selected' : '') + '>' + esc(r.label) + ' (' + regCounts[r.key] + ')</option>'; }).join('') + '</optgroup>' +
+      '<optgroup label="By Prefecture">' + prefList.map(function (pr) { return '<option value="pref:' + esc(pr) + '"' + (loc === 'pref:' + pr ? ' selected' : '') + '>' + esc(pr) + ' (' + prefCounts[pr] + ')</option>'; }).join('') + '</optgroup>' +
+      '<optgroup label="' + (isF() ? 'Trip Bases (shows map)' : 'Active Route Bases (shows map)') + '">' + routeBlocks.filter(function (b, i) { return routeBlocks.indexOf(b) === i; }).map(function (b) { return '<option value="blk:' + b + '"' + (loc === 'blk:' + b ? ' selected' : '') + '>' + esc(N.name(b)) + ' (map)</option>'; }).join('') + '</optgroup>' +
+      (isF() ? '' : '<optgroup label="Other Researched Areas (shows map)">' + allBlocks.filter(function (b) { return routeBlocks.indexOf(b) < 0; }).map(function (b) { return '<option value="blk:' + b + '"' + (loc === 'blk:' + b ? ' selected' : '') + '>' + esc(discBlockName(b)) + ' (map)</option>'; }).join('') + '</optgroup>') +
+      '</select>';
+
+    var activePills = [];
+    if (cat) activePills.push(['cat', (catDefs.filter(function (c) { return c[0] === cat; })[0] || ['', cat])[1]]);
+    if (loc) activePills.push(['loc', regF ? (DISC_REG_MAP[regF] ? DISC_REG_MAP[regF].label : regF) : prefF ? prefF + ' Prefecture' : discBlockName(blk)]);
+    if (theme) activePills.push(['theme', (DISC_THEMES.filter(function (t) { return t[0] === theme; })[0] || ['', theme])[1]]);
+    if (type) activePills.push(['type', TYPE_LABEL[type] || type]);
+    if (photoOnly) activePills.push(['photoOnly', 'Photos only']);
+    if (show && show !== 'all') activePills.push(['show', show]);
+    if (q) activePills.push(['q', '"' + q + '"']);
+    var activeBar = activePills.length ? '<div class="disc-active"><span class="small muted">Active:</span> ' + activePills.map(function (x) { return '<span class="tag short">' + esc(x[1]) + '</span>'; }).join(' ') + ' <button type="button" class="btn small quiet" data-act="disc-clear">Clear all filters</button></div>' : '';
+
+    var showOpts = [['all', 'All not ruled out'], ['sched', 'On a trip day'], ['unsched', 'Not on a day yet'], ['route', 'In active route bases'], ['pick', 'Picked'], ['short', 'Shortlisted'], ['unassigned', 'Picked but unassigned'], ['closed', 'Closed on its day'], ['out', 'Outside active bases'], ['new', 'New leads'], ['lookout', 'Chain lookout'], ['no', 'Not interested'], ['archive', 'Dropped regions archive']].filter(function (o) { return !isF() || ['route', 'out', 'archive'].indexOf(o[0]) < 0; });
+
+    var html = '<h2>Explore places</h2><p class="small muted">' + visBase.length + ' researched sights, springs, food stops and stays across northern Honshu, Sado, Shizuoka and Tokyo.</p>' +
+      '<div class="panel disc-panel">' + catBarHtml + themeBarHtml +
+      '<div class="filters disc-filters">' +
+      '<div class="wide"><label class="f" for="dq">Search</label><input id="dq" type="search" data-bind="disc-q" value="' + esc(f.q || '') + '" placeholder="Name, Japanese, prefecture or town"></div>' +
+      '<div><label class="f" for="db">Location</label>' + locSelect + '</div>' +
+      '<div><label class="f" for="dt">Sub-type</label><select id="dt" data-bind="disc-type"><option value="">All sub-types</option>' + TYPES.slice().sort(function (a, b) { return (TYPE_LABEL[a] || a) < (TYPE_LABEL[b] || b) ? -1 : 1; }).map(function (t) { return '<option value="' + t + '"' + (type === t ? ' selected' : '') + '>' + esc(TYPE_LABEL[t] || t) + '</option>'; }).join('') + '</select></div>' +
+      '<div><label class="f" for="ds">Status</label><select id="ds" data-bind="disc-show">' + showOpts.map(function (o) { return '<option value="' + o[0] + '"' + (show === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div><label class="f" for="dsort">Sort</label><select id="dsort" data-bind="disc-sort">' + [['route', 'Trip order'], ['photo', 'Photos first'], ['fit', 'High fit first'], ['name', 'Name A to Z']].map(function (o) { return '<option value="' + o[0] + '"' + (sortBy === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+      '</div>' + activeBar + '</div>';
+    if (blk && (M.blocks[blk] || DISC_EXTRA_BLOCKS[blk])) html += '<div class="panel">' + mapBox('disc-' + blk, [blk], 'Map: ' + discBlockName(blk)) + '</div>';
+    if (!isF()) {
+      html += '<details class="panel" style="border-top:1px solid var(--rule)" ' + (state.editCustom ? 'open' : '') + '><summary>Add my own place or note</summary><div class="in" style="padding-left:0">' + customForm() + '</div></details>';
+      if (state.custom.length) html += '<section class="panel"><h3>My own places (' + state.custom.length + ')</h3>' + customList() + '</section>';
+    }
+    var dk = JSON.stringify([loc, q, type, show, theme, cat, sortBy, photoOnly]); if (dk !== discKey) { discKey = dk; discN = 40; }
+    var withPic = list.filter(function (p) { return R.photos[p.id]; }).length;
+    html += '<p class="disc-count"><b>' + list.length + '</b> place' + (list.length === 1 ? '' : 's') + ' matching' + (list.length ? ' <span class="muted small">(' + withPic + ' with photos)</span>' : '') + '</p><div class="places">' + list.slice(0, discN).map(function (p) { return placeCard(p.id); }).join('') + '</div>' +
       (list.length > discN ? '<p class="more-row"><button class="btn" data-act="disc-more" data-k="disc-more">Show ' + Math.min(40, list.length - discN) + ' more (' + (list.length - discN) + ' left)</button></p>' : '');
     return html;
   };
@@ -3387,6 +3622,9 @@
       case 'pp-back': if (history.length > 1) { e.preventDefault(); history.back(); } break;
       case 'disc-more': var firstNew = discN; discN += 40; render(); var nc = document.querySelectorAll('#main .places > .place')[firstNew]; if (nc) { nc.setAttribute('tabindex', '-1'); nc.focus({ preventScroll: true }); } break;
       case 'disc-theme': state.disc = Object.assign({}, state.disc, { theme: state.disc && state.disc.theme === d.v ? '' : d.v }); save(); render(); break;
+      case 'disc-cat': state.disc = Object.assign({}, state.disc, { cat: state.disc && state.disc.cat === d.v ? '' : d.v }); save(); render(); break;
+      case 'disc-photo': state.disc = Object.assign({}, state.disc, { photoOnly: !(state.disc && state.disc.photoOnly) }); save(); render(); break;
+      case 'disc-clear': state.disc = {}; save(); if (location.hash.indexOf('#/discover/') === 0) location.hash = '#/discover'; else render(); break;
       case 'hotel-pick': if (isF()) break; commit(function (s) { s.hotel = s.hotel || {}; if (d.id) s.hotel[d.b] = d.id; else delete s.hotel[d.b]; }, d.id ? 'Hotel chosen for ' + N.name(d.b) + '. The laundry rule now uses it.' : 'Back to the draft stay for ' + N.name(d.b) + '.'); break;
       case 'sheet-back': if (sheetPrev) { var bf = sheetPrev; sheetPrev = null; openSheet(bf); } break;
       case 'close': closeSheet(); break;
@@ -3585,6 +3823,7 @@
     }
     if (e.target.classList && e.target.classList.contains('qadd')) {
       e.preventDefault();
+      if (isF()) return;
       var qf = e.target, qd = new FormData(qf), q = {}; qd.forEach(function (v, k) { q[k] = String(v).trim(); });
       if (!q.name) { toast('Give it a name first.'); return; }
       if (q.url && !/^https?:\/\//.test(q.url)) q.url = 'https://' + q.url;
@@ -3593,6 +3832,7 @@
     }
     if (e.target.id !== 'customform') return;
     e.preventDefault();
+    if (isF()) return;
     var fd = new FormData(e.target), o = {}; fd.forEach(function (v, k) { o[k] = String(v).trim(); });
     if (!o.name) { toast('Give it a name first.'); return; }
     if (o.url && !/^https?:\/\//.test(o.url)) o.url = 'https://' + o.url;
@@ -3619,13 +3859,15 @@
       case 'disc-q': if (live) { state.disc = Object.assign({}, state.disc, { q: t.value }); clearTimeout(typing); typing = setTimeout(function () { save(); render(); var x = document.getElementById('dq'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 350); } break;
       case 'srcq': if (live) { state.srcQ = t.value; clearTimeout(typing); typing = setTimeout(function () { save(); render(); var x = document.getElementById('sq'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 350); } break;
       case 'ed-q': if (live) { edQ = t.value; clearTimeout(edT); edT = setTimeout(function () { if (!sheet.open || !sheetFn) return; var sc = sheet.scrollTop; sheet.innerHTML = sheetFn(); sheet.scrollTop = sc; var x = document.getElementById('ed-q'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 300); } break;
+      case 'day-start': if (live) { if (/^\d{2}:\d{2}$/.test(t.value) && (!state.dayStart || state.dayStart[t.dataset.d] !== t.value)) { clearTimeout(typing); typing = setTimeout(function () { commit(function (s) { s.dayStart = s.dayStart || {}; s.dayStart[t.dataset.d] = t.value; }, 'Leave ' + t.value + ' on ' + N.fmt(t.dataset.d) + '.'); }, 450); } break; } break;
       case 'bk-memo': if (live) { var bm = state.bookings[t.dataset.id] || {}; bm.memo = t.value; state.bookings[t.dataset.id] = bm; save(); } break;
     }
     if (live) return;
     switch (bd) {
-      case 'disc-block': state.disc = Object.assign({}, state.disc, { block: t.value }); save(); if (location.hash.indexOf('#/discover/') === 0) location.hash = '#/discover' + (t.value ? '/' + t.value : ''); else render(); break;
+      case 'disc-block': state.disc = Object.assign({}, state.disc, { loc: t.value, block: t.value.indexOf('blk:') === 0 ? t.value.slice(4) : '' }); save(); if (location.hash.indexOf('#/discover/') === 0) location.hash = '#/discover'; else render(); break;
       case 'disc-type': state.disc = Object.assign({}, state.disc, { type: t.value }); save(); render(); break;
       case 'disc-show': state.disc = Object.assign({}, state.disc, { show: t.value }); save(); render(); break;
+      case 'disc-sort': state.disc = Object.assign({}, state.disc, { sort: t.value }); save(); render(); break;
       case 'pdate': if (isF()) break; commit(function (s) { var p = s.places[t.dataset.id] || { st: 'pick' }; p.date = t.value || null; if (!p.st) p.st = 'pick'; s.places[t.dataset.id] = p; }, t.value ? 'Assigned to ' + N.fmt(t.value) + '.' : 'Unassigned. It stays in your picks.'); break;
       case 'fx': if (+t.value > 0) commit(function (s) { s.budget.fx = +t.value; }); break;
       case 'flight': commit(function (s) { s.budget.flightSgd = t.value === '' ? null : +t.value; }); break;
@@ -3643,7 +3885,9 @@
       }
       case 'day-start': {
         if (isF()) break;
+        clearTimeout(typing);
         if (!/^\d{2}:\d{2}$/.test(t.value)) break;
+        if (state.dayStart && state.dayStart[t.dataset.d] === t.value) break;
         commit(function (s) { s.dayStart = s.dayStart || {}; s.dayStart[t.dataset.d] = t.value; }, 'Leave ' + t.value + ' on ' + N.fmt(t.dataset.d) + '.');
         break;
       }
@@ -3664,13 +3908,13 @@
         commit(function (s) { s.stopCat = s.stopCat || {}; s.stopCat[t.dataset.id] = t.value; }, 'Category updated to ' + PLACE_CATS[t.value].label + '.');
         break;
       }
-      case 'wash': commit(function (s) { if (t.value === 'auto') delete s.wash[t.dataset.d]; else s.wash[t.dataset.d] = t.value === 'wash'; }); break;
+      case 'wash': if (isF()) break; commit(function (s) { if (t.value === 'auto') delete s.wash[t.dataset.d]; else s.wash[t.dataset.d] = t.value === 'wash'; }); break;
       case 'bk-price': commit(function (s) { var x = s.bookings[t.dataset.id] || {}; x.price = t.value === '' ? null : +t.value; s.bookings[t.dataset.id] = x; }); break;
       case 'private': state.privateExport = t.checked; save(); render(); break;
       case 'ed-addslot': edSlot = t.value; break;
       case 'ed-all': edAll = t.checked; sheet.innerHTML = sheetFn(); break;
-      case 'ed-slot': editDay(t.dataset.d, function (ed) { var i = ed.items.findIndex(function (it) { return it.id === t.dataset.id; }); if (i < 0) return; var it = ed.items.splice(i, 1)[0]; it.slot = t.value; ed.items.push(it); sortSlot(ed.items, it.slot); }); break;
-      case 'ed-time': editDay(t.dataset.d, function (ed) { var it = ed.items.filter(function (x) { return x.id === t.dataset.id; })[0]; if (!it) return; if (t.value) it.time = t.value; else delete it.time; sortSlot(ed.items, it.slot); }); break;
+      case 'ed-slot': if (isF()) break; editDay(t.dataset.d, function (ed) { var i = ed.items.findIndex(function (it) { return it.id === t.dataset.id; }); if (i < 0) return; var it = ed.items.splice(i, 1)[0]; it.slot = t.value; ed.items.push(it); sortSlot(ed.items, it.slot); }); break;
+      case 'ed-time': if (isF()) break; editDay(t.dataset.d, function (ed) { var it = ed.items.filter(function (x) { return x.id === t.dataset.id; })[0]; if (!it) return; if (t.value) it.time = t.value; else delete it.time; sortSlot(ed.items, it.slot); }); break;
       case 'pv-port': pending.usePort = t.checked; sheet.innerHTML = previewSheet(); break;
       case 'pv-bal': pending.useBal = t.checked; sheet.innerHTML = previewSheet(); break;
       case 'import': {
@@ -3704,6 +3948,8 @@
   (function () { var q = null; try { q = new URLSearchParams(location.search).get('votes'); } catch (e) { return; } if (!q) return; try { history.replaceState(null, '', pageUrl() + location.hash); } catch (e) { /* file:// */ } readVotes(q); })();
   if (syncUrl() && !planNote) pullCloud(false);
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && syncUrl() && Date.now() - syncState.lastPull > 30000) pullCloud(false);
+    if (document.visibilityState === 'hidden') flushCloudPush();
+    else if (document.visibilityState === 'visible' && syncUrl() && !syncDirty && !syncInFlight && Date.now() - syncState.lastPull > 30000) pullCloud(false);
   });
+  window.addEventListener('pagehide', flushCloudPush);
 })();

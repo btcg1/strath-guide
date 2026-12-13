@@ -100,7 +100,8 @@
     "washer": "none",
     "rateYen": 15000,
     "rateStatus": "estimate",
-    "rateNote": "Based on the price for 18 May 2027."
+    "rateNote": "Based on the price for 18 May 2027.",
+    "halfBoard": true
    },
    "group": 3
   },
@@ -130,7 +131,8 @@
     "washer": "coin",
     "rateYen": 8500,
     "rateStatus": "estimate",
-    "rateNote": "Itoen Hotels planning estimate (~6,000 to 11,000 yen/person for 3 adults incl. dinner buffet, breakfast buffet & free-flow drinks, source 13 Dec 2026, plus 150 yen bathing tax). Free parking, B1F coin laundry."
+    "rateNote": "Itoen Hotels planning estimate (~6,000 to 11,000 yen/person for 3 adults incl. dinner buffet, breakfast buffet & free-flow drinks, source 13 Dec 2026, plus 150 yen bathing tax). Free parking, B1F coin laundry.",
+    "halfBoard": true
    },
    "group": 3
   },
@@ -310,7 +312,8 @@
     "washer": "coin",
     "rateYen": 18500,
     "rateStatus": "estimate",
-    "rateNote": "Based on the price for 27 May 2027."
+    "rateNote": "Based on the price for 27 May 2027.",
+    "halfBoard": true
    },
    "group": 3
   },
@@ -355,7 +358,8 @@
     "washer": "none",
     "rateYen": 6000,
     "rateStatus": "pub2027",
-    "rateNote": "Researched rate for 25 May 2027."
+    "rateNote": "Researched rate for 25 May 2027.",
+    "halfBoard": true
    },
    "group": 3
   },
@@ -430,7 +434,8 @@
     "washer": "none",
     "rateYen": 11000,
     "rateStatus": "estimate",
-    "rateNote": "Based on the price for 21 May 2027."
+    "rateNote": "Based on the price for 21 May 2027.",
+    "halfBoard": true
    },
    "group": 3
   },
@@ -445,7 +450,8 @@
     "washer": "none",
     "rateYen": 6867,
     "rateStatus": "estimate",
-    "rateNote": "Based on the price for 20 May 2027."
+    "rateNote": "Based on the price for 20 May 2027.",
+    "halfBoard": true
    },
    "group": 3
   },
@@ -565,7 +571,8 @@
     "washer": "unknown",
     "rateYen": 19800,
     "rateStatus": "pub2027",
-    "rateNote": "Official June 2027 solo calendar (read 13 Dec 2026): 19,800 yen available Fri 4, Sat 5, Fri 11, Sat 12, Sun 13 June 2027 (unavailable Tue 1 to Thu 3 June). Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page, coin or dryer not stated)."
+    "rateNote": "Official June 2027 solo calendar (read 13 Dec 2026): 19,800 yen available Fri 4, Sat 5, Fri 11, Sat 12, Sun 13 June 2027 (unavailable Tue 1 to Thu 3 June). Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page, coin or dryer not stated).",
+    "halfBoard": true
    },
    "group": 1
   },
@@ -595,7 +602,8 @@
     "washer": "none",
     "rateYen": 18000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~15,000 to 25,000 yen/person half-board for 3 adults, includes free pass to Ue-no-Yu communal bath). Maruya has only 7 rooms so book early. Zero Tsuruoka festival markup on 24 May, 64 min from Tsuruoka, steps from the 05:30 morning market. Cheaper alts: Miharuya (~13,500 yen) or Tabino Hotel lit Sakata (~8,000 yen/person for 2 rooms Twin + Single, 25 min north)."
+    "rateNote": "Planning estimate (~15,000 to 25,000 yen/person half-board for 3 adults, includes free pass to Ue-no-Yu communal bath). Maruya has only 7 rooms so book early. Zero Tsuruoka festival markup on 24 May, 64 min from Tsuruoka, steps from the 05:30 morning market. Cheaper alts: Miharuya (~13,500 yen) or Tabino Hotel lit Sakata (~8,000 yen/person for 2 rooms Twin + Single, 25 min north).",
+    "halfBoard": true
    },
    "group": 3
   },
@@ -625,7 +633,8 @@
     "washer": "coin",
     "rateYen": 9500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (8,000 to 15,000 yen solo, source 13 Dec 2026). Onsen, 70 free spaces and coin laundry."
+    "rateNote": "Planning estimate (8,000 to 15,000 yen solo, source 13 Dec 2026). Onsen, 70 free spaces and coin laundry.",
+    "halfBoard": true
    },
    "group": 1
   },
@@ -722,7 +731,7 @@
   "choshi": {
    "name": "Choshi peninsula",
    "ja": "銚子",
-   "region": "choshi",
+   "region": "chiba",
    "stay": {
     "name": "Hotel Sunrise Choshi",
     "place": "choshi-sunrise",
@@ -2032,19 +2041,19 @@
     ]
    },
    {
-    "title": "Sado Full Day 2: Kitazawa, Gold Mine, Aikawa, Senkaku, Iwakubi and Shukunegi",
+    "title": "Sado Full Day 2: Senkaku, Kitazawa, Gold Mine, Iwakubi and Shukunegi",
     "places": [
-     "sado-kitazawa",
-     "sado-gold-mine",
-     "sado-aikawa-detention",
      "sado-senkaku",
      "sado-benkei-rock",
+     "sado-kitazawa",
+     "sado-aikawa-detention",
+     "sado-gold-mine",
      "ryotsu-iwakubi-tanada",
      "sado-shukunegi",
      "sado-tarai-yajima"
     ],
-    "note": "Start 08:30 at Kitazawa Flotation Ruins and Sado Gold Mine, then Old Aikawa Prison, Senkaku Bay, Benkei Scissors Rock, Iwakubi Rice Terraces, Shukunegi village and tarai-bune tubs (~125 km, in-room washer). Coffee Hiyoriyama sits in optional at Ogi.",
-    "driveKm": 125,
+    "note": "Start 08:30 along Sado west coast to Senkaku Bay, Benkei Scissors Rock, Kitazawa Flotation Ruins, Old Aikawa Prison and Sado Gold Mine, then cross to Iwakubi Rice Terraces, Shukunegi village and tarai-bune tubs (~117 km, in-room washer). Coffee Hiyoriyama sits in optional at Ogi.",
+    "driveKm": 117,
     "tollYen": 0,
     "extras": [
      "sado-coffee-hiyoriyama",
@@ -2074,16 +2083,16 @@
     ]
    },
    {
-    "title": "Doai Mole Station, Agattan Railbike, Hakoshima Spring and Karuizawa",
+    "title": "Doai Mole Station, Hakoshima Spring, Agattan Railbike and Karuizawa",
     "places": [
      "doai-ropeway-base",
      "doai-station",
-     "gunma-agattan-railbike",
      "gunma-hakoshima-spring",
+     "gunma-agattan-railbike",
      "karuizawa"
     ],
-    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then Agattan railbike, Hakoshima cedar-root spring water and sleep at Hotel Grand Vert Kyukaruizawa (reserve free parking ahead, ~180 km, ETC toll ¥1,800). Wash at Numata and tomorrow in Fujiyoshida.",
-    "driveKm": 180,
+    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then south via Hakoshima cedar-root spring water and Agattan railbike before sleeping at Hotel Grand Vert Kyukaruizawa (reserve free parking ahead, ~165 km, ETC toll ¥1,800). Wash at Numata and tomorrow in Fujiyoshida.",
+    "driveKm": 165,
     "tollYen": 1800,
     "extras": [
      "karuizawa-kumoba",
@@ -2303,19 +2312,19 @@
     ]
    },
    {
-    "title": "Sado Full Day 2: Kitazawa, Gold Mine, Aikawa, Senkaku, Iwakubi and Shukunegi",
+    "title": "Sado Full Day 2: Senkaku, Kitazawa, Gold Mine, Iwakubi and Shukunegi",
     "places": [
-     "sado-kitazawa",
-     "sado-gold-mine",
-     "sado-aikawa-detention",
      "sado-senkaku",
      "sado-benkei-rock",
+     "sado-kitazawa",
+     "sado-aikawa-detention",
+     "sado-gold-mine",
      "ryotsu-iwakubi-tanada",
      "sado-shukunegi",
      "sado-tarai-yajima"
     ],
-    "note": "Start 08:30 at Kitazawa Flotation Ruins and Sado Gold Mine, then Old Aikawa Prison, Senkaku Bay, Benkei Scissors Rock, Iwakubi Rice Terraces, Shukunegi village and tarai-bune tubs (~125 km, in-room washer). Coffee Hiyoriyama sits in optional at Ogi.",
-    "driveKm": 125,
+    "note": "Start 08:30 along Sado west coast to Senkaku Bay, Benkei Scissors Rock, Kitazawa Flotation Ruins, Old Aikawa Prison and Sado Gold Mine, then cross to Iwakubi Rice Terraces, Shukunegi village and tarai-bune tubs (~117 km, in-room washer). Coffee Hiyoriyama sits in optional at Ogi.",
+    "driveKm": 117,
     "tollYen": 0,
     "extras": [
      "sado-coffee-hiyoriyama",
@@ -2345,16 +2354,16 @@
     ]
    },
    {
-    "title": "Doai Mole Station, Agattan Railbike, Hakoshima Spring and Karuizawa",
+    "title": "Doai Mole Station, Hakoshima Spring, Agattan Railbike and Karuizawa",
     "places": [
      "doai-ropeway-base",
      "doai-station",
-     "gunma-agattan-railbike",
      "gunma-hakoshima-spring",
+     "gunma-agattan-railbike",
      "karuizawa"
     ],
-    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then Agattan railbike, Hakoshima cedar-root spring water and sleep at Hotel Grand Vert Kyukaruizawa (reserve free parking ahead, ~180 km, ETC toll ¥1,800). Wash at Numata and tomorrow in Fujiyoshida.",
-    "driveKm": 180,
+    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then south via Hakoshima cedar-root spring water and Agattan railbike before sleeping at Hotel Grand Vert Kyukaruizawa (reserve free parking ahead, ~165 km, ETC toll ¥1,800). Wash at Numata and tomorrow in Fujiyoshida.",
+    "driveKm": 165,
     "tollYen": 1800,
     "extras": [
      "karuizawa-kumoba",
@@ -2771,19 +2780,19 @@
     ]
    },
    {
-    "title": "Sado Full Day 2: Kitazawa, Gold Mine, Aikawa, Senkaku, Iwakubi and Shukunegi",
+    "title": "Sado Full Day 2: Senkaku, Kitazawa, Gold Mine, Iwakubi and Shukunegi",
     "places": [
-     "sado-kitazawa",
-     "sado-gold-mine",
-     "sado-aikawa-detention",
      "sado-senkaku",
      "sado-benkei-rock",
+     "sado-kitazawa",
+     "sado-aikawa-detention",
+     "sado-gold-mine",
      "ryotsu-iwakubi-tanada",
      "sado-shukunegi",
      "sado-tarai-yajima"
     ],
-    "note": "Start 08:30 at Kitazawa Flotation Ruins and Sado Gold Mine, then Old Aikawa Prison, Senkaku Bay, Benkei Scissors Rock, Iwakubi Rice Terraces, Shukunegi village and tarai-bune tubs (~125 km, in-room washer). Coffee Hiyoriyama sits in optional at Ogi.",
-    "driveKm": 125,
+    "note": "Start 08:30 along Sado west coast to Senkaku Bay, Benkei Scissors Rock, Kitazawa Flotation Ruins, Old Aikawa Prison and Sado Gold Mine, then cross to Iwakubi Rice Terraces, Shukunegi village and tarai-bune tubs (~117 km, in-room washer). Coffee Hiyoriyama sits in optional at Ogi.",
+    "driveKm": 117,
     "tollYen": 0,
     "extras": [
      "sado-coffee-hiyoriyama",
@@ -2813,16 +2822,16 @@
     ]
    },
    {
-    "title": "Doai Mole Station, Agattan Railbike, Hakoshima Spring and Karuizawa",
+    "title": "Doai Mole Station, Hakoshima Spring, Agattan Railbike and Karuizawa",
     "places": [
      "doai-ropeway-base",
      "doai-station",
-     "gunma-agattan-railbike",
      "gunma-hakoshima-spring",
+     "gunma-agattan-railbike",
      "karuizawa"
     ],
-    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then Agattan railbike, Hakoshima cedar-root spring water and sleep at Hotel Grand Vert Kyukaruizawa (reserve free parking ahead, ~180 km, ETC toll ¥1,800). Wash at Numata and tomorrow in Fujiyoshida.",
-    "driveKm": 180,
+    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then south via Hakoshima cedar-root spring water and Agattan railbike before sleeping at Hotel Grand Vert Kyukaruizawa (reserve free parking ahead, ~165 km, ETC toll ¥1,800). Wash at Numata and tomorrow in Fujiyoshida.",
+    "driveKm": 165,
     "tollYen": 1800,
     "extras": [
      "karuizawa-kumoba",

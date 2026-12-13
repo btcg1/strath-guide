@@ -569,7 +569,13 @@
     var base = M.blocks[block].stay, id = state && state.hotel && state.hotel[block], p = hotelOk(block, id) ? P[id] : null;
     if (!p || !p.hotel) {
       var bp = base.place && P[base.place];
-      return bp && bp.hotel && bp.hotel.laundryService === 'yes' && !base.service ? Object.assign({}, base, { service: true, serviceNote: bp.hotel.laundryServiceNote || '' }) : base;
+      var extra = {};
+      if (bp && bp.hotel) {
+        if (bp.hotel.laundryService === 'yes' && !base.service) { extra.service = true; extra.serviceNote = bp.hotel.laundryServiceNote || ''; }
+        if (!base.toilet && bp.hotel.toilet) extra.toilet = bp.hotel.toilet;
+        if (base.halfBoard == null && bp.hotel.halfBoard != null) extra.halfBoard = !!bp.hotel.halfBoard;
+      }
+      return Object.keys(extra).length ? Object.assign({}, base, extra) : base;
     }
     var h = p.hotel, own = h.rateYen != null;
     return { place: p.id, name: p.name, room: h.room || '', toilet: h.toilet, washer: WASH[h.washer] || 'unknown',
@@ -976,6 +982,14 @@
       }
       x.leave.forEach(function (l) { line('- Before leaving ' + name(l.from) + ': ' + l.title + (l.note ? '. ' + l.note : '')); });
       line('- Plan: ' + x.plan.title + (x.plan.note ? '. ' + x.plan.note : ''));
+      if (state.dayStart && state.dayStart[x.date]) line('- Leave time: ' + state.dayStart[x.date] + '.');
+      var dmEntry = state.dayMeals && state.dayMeals[x.date];
+      if (dmEntry && (dmEntry.lunch || dmEntry.dinner)) {
+        var mlTxt = [];
+        if (dmEntry.lunch) { var lp = P[dmEntry.lunch]; mlTxt.push('Lunch: ' + (lp ? lp.name : String(dmEntry.lunch).replace(/^cur:[ld]:\d+:/, ''))); }
+        if (dmEntry.dinner) { var dp2 = P[dmEntry.dinner]; mlTxt.push('Dinner: ' + (dp2 ? dp2.name : String(dmEntry.dinner).replace(/^cur:[ld]:\d+:/, ''))); }
+        if (mlTxt.length) line('- Meals: ' + mlTxt.join(', ') + '.');
+      }
       if (x.plan.luggage) line('- Luggage: ' + x.plan.luggage);
       function placeLine(id, pre) { var p = P[id]; line(pre + p.name + (p.ja ? ' (' + p.ja + ')' : '') + '.' + (p.address ? ' ' + p.address + '.' : '') + ' Maps: ' + mapsUrl(p) + (p.mapsKind === 'area' ? ' (area overview)' : '')); }
       function customLine(c, pre) { line(pre + 'My place: ' + c.name + (c.url ? ' ' + c.url : '') + (priv && c.note ? '. Note: ' + c.note : '')); }
