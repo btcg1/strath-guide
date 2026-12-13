@@ -170,8 +170,8 @@ ul.ticks li { margin: 2px 0; }
 .hero-tx .eyebrow { color: #FFE3D6; }
 .hero-tx h2 { font: 500 clamp(2.2rem, 9.5vw, 4.4rem)/.98 var(--display); letter-spacing: -.025em; margin: 0 0 8px; color: #FFFDF8; text-shadow: 0 1px 22px rgba(14, 20, 34, .5); }
 .hero-tx .hero-dates { margin: 0; font-size: .95rem; color: #F1EBDF; }
-.tate { position: absolute; z-index: 2; top: 16px; right: 12px; margin: 0; writing-mode: vertical-rl; font: 800 var(--tate-size, clamp(2.4rem, 11vw, 4.6rem))/1.12 var(--mincho); letter-spacing: .12em; color: #FFFDF8; text-shadow: 0 2px 18px rgba(0, 0, 0, .45); max-height: calc(100% - 32px); }
-.tate.n3 { --tate-size: clamp(1.9rem, 8vw, 3.4rem); } .tate.n4 { --tate-size: clamp(1.6rem, 6.6vw, 2.9rem); }
+.tate { position: absolute; z-index: 2; top: 16px; right: 12px; margin: 0; writing-mode: vertical-rl; font: 800 var(--tate-size, clamp(2.4rem, 11vw, 4.6rem))/1.12 var(--mincho); letter-spacing: .12em; color: #FFFDF8; text-shadow: 0 2px 18px rgba(0, 0, 0, .45); max-height: calc(100% - 32px); max-width: 24%; overflow: hidden; text-align: start; }
+.tate.n3 { --tate-size: clamp(1.9rem, 8vw, 3.4rem); } .tate.n4 { --tate-size: clamp(1.6rem, 6.6vw, 2.9rem); } .tate.n5, .tate.n6 { --tate-size: clamp(1.3rem, 5vw, 2.2rem); }
 .eki { position: relative; z-index: 3; background: #FFFDF8; color: var(--ink); border-top: 1px solid var(--rule); }
 .eki .nm { display: grid; justify-items: center; padding: 14px 16px 8px; }
 .eki .kanji { font: 800 clamp(2rem, 8.6vw, 2.9rem)/1.05 var(--mincho); letter-spacing: .14em; }
@@ -1095,3 +1095,13 @@ a.pcard { text-decoration: none; color: inherit; }
   .day-sheet .ds-date, .day-sheet .ds-head h3 { display: block; clear: both; }
   .day-sheet .ds-chips { display: flex; clear: both; }
 }
+
+/* Visual polish 13 Dec: tabular figures, calmer table headers, Google Maps place embed */
+.gd, .tbl th, .tbl td, table.cmp td, table.cmp th, .stats b, .summary, .ds-chips, .dt-date b { font-variant-numeric: tabular-nums; }
+.panel { box-shadow: 0 1px 2px rgba(30, 28, 25, .04); }
+.tbl th { font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--rule); }
+.tbl tbody tr:nth-child(even) { background: rgba(233, 225, 209, .24); }
+.gmap-embed { margin-top: 10px; }
+.gmap-frame { margin: 8px 0 4px; border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; background: var(--paper); }
+.gmap-frame iframe { display: block; width: 100%; height: 320px; border: 0; }
+@media (max-width: 520px) { .gmap-frame iframe { height: 260px; } }

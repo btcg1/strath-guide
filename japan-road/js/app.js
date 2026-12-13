@@ -352,6 +352,14 @@
         return '<li class="' + (p.km > 5 ? 'out' : '') + '"><span>' + (p.custom ? '<b>Mine:</b> ' + esc(p.name) : '<button class="btn quiet small" data-act="place" data-id="' + esc(p.id) + '">' + esc(p.name) + '</button>') + (p.approx ? ' <span class="st st-unverified">pin approximate</span>' : '') + (p.url ? ' <a href="' + esc(p.url) + '" target="_blank" rel="noopener">Maps</a>' : '') + '</span><span class="km">' + p.km.toFixed(1) + ' km ' + (p.km <= 5 ? 'inside' : 'outside') + '</span></li>';
       }).join('') + '</ul></details></section>';
   }
+  function addTiles(m, el, warnMsg) {
+    var tl = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
+    if (warnMsg) {
+      var errs = 0;
+      tl.on('tileerror', function () { if (++errs === 3) el.insertAdjacentHTML('beforebegin', '<p class="flag warn small">' + warnMsg + '</p>'); });
+    }
+    return tl;
+  }
   function mountMaps(root) {
     root.querySelectorAll('[data-mapi]').forEach(function (el) {
       var cfg = mapCfgs[+el.dataset.mapi]; if (!cfg) return;
@@ -359,8 +367,7 @@
       try {
         var m = L.map(el, { scrollWheelZoom: false, tap: true }); maps.push(m);
         m.fitBounds(L.latLng(cfg.c.lat, cfg.c.lng).toBounds(10000), { padding: [8, 8] });
-        var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
-        var errs = 0; tiles.on('tileerror', function () { if (++errs === 3) el.insertAdjacentHTML('beforebegin', '<p class="flag warn small">Map tiles are not loading. Pins still show, and the list below works.</p>'); });
+        addTiles(m, el, 'Map tiles are not loading. Pins still show, and the list below works.');
         var circ = L.circle([cfg.c.lat, cfg.c.lng], { radius: 5000, color: '#1D4F6E', weight: 2, fillOpacity: 0.05 }).addTo(m);
         L.circleMarker([cfg.c.lat, cfg.c.lng], { radius: 5, color: '#17232B', fillColor: '#fff', fillOpacity: 1, weight: 3 }).bindTooltip('Centre: ' + esc(cfg.c.name)).addTo(m);
         cfg.pins.forEach(function (p) {
@@ -390,7 +397,7 @@
     if (first) { prev = all[all.indexOf(first) - 1]; next = all[all.indexOf(last) + 1]; }
     else { var before = all.filter(function (s) { return +s.stage.slice(1) < stage.n; }), after = all.filter(function (s) { return +s.stage.slice(1) > stage.n; }); prev = before[before.length - 1]; next = after[0]; }
     var reg = M.regions[stage.region], ids = heroPhotos(stage);
-    var bases = ss.length ? ss.map(function (s) { return jaName(s.block); }) : [stage.ja.split('・')[0]];
+    var bases = ss.length && ss.length <= 4 ? ss.map(function (s) { return jaName(s.block); }) : stage.ja.split('・').slice(0, 2);
     var dates = first ? N.fmt(first.checkIn) + ' to ' + N.fmt(last.checkOut) + ', ' + nights(ss.reduce(function (a, s) { return a + s.nights; }, 0)) : 'No nights in this stage';
     var h = '<section class="hero' + (ids.length ? '' : ' nophoto') + '" aria-labelledby="hero-h" style="--line:' + reg.colour + ';--line-ink:' + reg.ink + '">' +
       '<div class="hero-ph">' + ids.map(function (id, i) { var ph = R.photos[id]; return pimg(ph, { big: true, sizes: '(min-width: 900px) 1060px, 100vw', eager: i === 0, cls: i === 0 ? 'on' : '', extra: ' data-cap="' + esc(ph.caption) + '" data-by="' + esc(ph.author + ', ' + ph.license) + '" data-page="' + esc(ph.page) + '"' }); }).join('') +
@@ -769,7 +776,8 @@
         (!isF() && opts.length ? '<h3>Route options that pass here</h3><ul class="pp-opts">' + opts.map(function (x) { var c = N.chosen(state, x.sid); return '<li><button class="rlink" data-act="opt" data-s="' + esc(x.sid) + '" data-o="' + esc(x.o.id) + '">Stage ' + esc(x.stage.n) + ': ' + esc(x.o.label) + '</button>' + (c.opt.id === x.o.id ? ' <span class="tag inroute">In your route</span>' : '') + '</li>'; }).join('') + '</ul>' : '') +
         '<h3>On your plan</h3><p class="where">' + placeWhere(id) + '</p>' + placeActions(id) + placeVotes(id) + '</section>' +
       (p.lat != null ? '<section class="pp-sec"><h2>Map</h2><div class="map pmap" data-pmap="' + idx + '" role="region" aria-label="Map of ' + esc(p.name) + ' and places nearby"></div>' +
-        '<p class="small muted">' + (/approx/i.test(p.coordSource || '') ? 'The pin is approximate. ' : '') + 'The star is this place. Numbered pins match the Nearby cards below. Tap a pin for its page.</p></section>' : '') +
+        '<p class="small muted">' + (/approx/i.test(p.coordSource || '') ? 'The pin is approximate. ' : '') + 'The star is this place. Numbered pins match the Nearby cards below. Tap a pin for its page.</p>' +
+        '<details class="gmap-embed"><summary>Open interactive Google Maps view</summary><div class="gmap-frame"><iframe title="Google Maps view of ' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + encodeURIComponent(p.lat + ',' + p.lng) + '&amp;z=15&amp;output=embed"></iframe></div></details></section>' : '') +
       (near.length ? '<section class="pp-sec"><h2>Nearby</h2><ul class="pcards pp-near">' + near.map(function (x, ni) { var q = P[x.id], qp = R.photos[x.id]; return '<li><a class="pcard" href="' + placeHref(x.id) + '"><span class="pcimg"><span class="pord">' + (ni + 1) + '</span>' + (qp ? pimg(qp, { sizes: '(min-width: 760px) 240px, 50vw', alt: '' }) : '<span aria-hidden="true" lang="ja">' + esc((q.ja || q.name).slice(0, 1)) + '</span>') + '</span><span class="pcb"><b>' + esc(q.name) + '</b><small>' + x.km.toFixed(1) + ' km away' + (q.types && q.types[0] ? ' · ' + esc(q.types[0]) : '') + '</small></span></a></li>'; }).join('') + '</ul></section>' : '') +
       '<section class="pp-sec"><h2>Sources</h2><ul class="small ticks">' + srcLinks(p.sources) + '</ul></section></article>';
     document.title = p.name + ' | Northbound road trip';
@@ -969,7 +977,7 @@
     if (!window.L) { el.innerHTML = '<p class="maperr">The map library did not load. Use Open in Google Maps above.</p>'; return; }
     try {
       var p = P[cfg.place], m = L.map(el, { scrollWheelZoom: false, tap: true }); maps.push(m);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
+      addTiles(m, el);
       var pts = [[p.lat, p.lng]];
       var mk = [];
       cfg.near.forEach(function (nid, i) { var q = P[nid]; pts.push([q.lat, q.lng]); mk.push(L.marker([q.lat, q.lng], { title: q.name, icon: L.divIcon({ className: 'npin', html: '<span>' + (i + 1) + '</span>', iconSize: [26, 26], iconAnchor: [13, 13] }) })); mk[mk.length - 1]._n = i + 1; mk[mk.length - 1]._cls = 'npin'; mk[mk.length - 1].bindPopup('<b>' + esc(q.name) + '</b><br><a href="' + placeHref(nid) + '">Full page</a> · <a href="' + esc(N.mapsUrl(q)) + '" target="_blank" rel="noopener">Google Maps</a>').addTo(m); });
@@ -1427,7 +1435,7 @@
     if (!window.L) { el.innerHTML = '<p class="maperr">The map library did not load. The list above has the order and directions.</p>'; return; }
     try {
       var r = cfg.route, m = L.map(el, { scrollWheelZoom: false, tap: true, zoomAnimation: false }); maps.push(m); el._m = m;
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
+      addTiles(m, el);
       var pts = r.stops.map(function (s) { return [s.p.lat, s.p.lng]; });
       var dp = r.dp;
       if (dp) dp.hops.forEach(function (h) { var k = h.k, g = geoOf(h.a, h.b, k), lg = k === 'ferry' || k === 'train'; L.polyline(g ? decodeLine(g.g) : [[h.a.lat, h.a.lng], [h.b.lat, h.b.lng]], { color: TM[k].c, weight: lg ? 3 : 5, opacity: 0.9, dashArray: k === 'walk' ? '2 9' : lg ? '10 8' : null }).addTo(m); });
@@ -2009,8 +2017,7 @@
     if (!window.L) { el.innerHTML = '<p class="maperr">The map library did not load. The list has every day.</p>'; return; }
     try {
       var D = driveDays(), m = L.map(el, { scrollWheelZoom: false, tap: true }); maps.push(m);
-      var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
-      var errs = 0; tiles.on('tileerror', function () { if (++errs === 3) el.insertAdjacentHTML('beforebegin', '<p class="flag warn small">Map tiles are not loading. The lines and the list still work.</p>'); });
+      addTiles(m, el, 'Map tiles are not loading. The lines and the list still work.');
       var days = {}, all = [], beds = [], seen = {}, dmk = [];
       D.forEach(function (d) {
         var lines = [], focus = [];
