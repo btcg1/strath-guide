@@ -1052,7 +1052,7 @@ a.pcard { text-decoration: none; color: inherit; }
 .day-sheet .ds-row:last-child .ds-body { border-left-color: transparent; }
 .day-sheet .ds-row:last-child .ds-body::after { content: ''; position: absolute; top: 0; left: -2px; height: 20px; border-left: 2px solid var(--rule); }
 .day-sheet .ds-stop .ds-name button[data-act="place"]::after, .day-sheet .ds-bed .ds-name button[data-act="place"]::after, .day-sheet .ds-start .ds-name button[data-act="place"]::after { content: '\203a'; margin-left: 8px; color: var(--sea); font-size: 1.3em; }
-.day-sheet .ds-stop-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.day-sheet .ds-stop-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; }
 .day-sheet .ds-rm { flex: 0 0 auto; font-size: .74rem; padding: 3px 9px; min-height: 28px; border: 1px solid var(--rule); border-radius: 99px; color: var(--muted); }
 .day-sheet .ds-rm:hover { border-color: var(--shu); color: var(--shu); }
 .link-btn { padding: 0; border: 0; background: none; color: var(--sea); font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
@@ -1139,3 +1139,28 @@ a.pcard { text-decoration: none; color: inherit; }
 .theme-bar .btn.small { min-height: 38px; padding: 4px 12px; border-radius: 99px; font-size: .82rem; }
 .bk-links { display: inline-flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 4px; }
 @media (max-width: 639px) { .theme-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; } .theme-bar .btn.small { flex: none; } }
+
+/* Stop confirmation status control and visual stored cues */
+.day-sheet .ds-tl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.day-sheet .ds-tl-head h4 { margin: 0; }
+.day-sheet .ds-prog { font-size: .75rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-variant-numeric: tabular-nums; }
+.day-sheet .ds-prog.some { background: #EEF6F1; border-color: #9CCBAE; color: #1F6B48; }
+.day-sheet .ds-prog.all { background: #1F6B48; border-color: #1F6B48; color: #FFFFFF; }
+.day-sheet .ds-stop-acts { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }
+.day-sheet .ds-status { appearance: auto; min-height: 30px; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 600 .75rem/1.2 var(--body); cursor: pointer; max-width: 132px; transition: border-color .16s var(--ease), background-color .16s var(--ease), color .16s var(--ease); }
+.day-sheet .ds-status.ds-st-sel-confirmed { background: #1F6B48; border-color: #1F6B48; color: #FFFFFF; }
+.day-sheet .ds-status.ds-st-sel-confirmed option { background: #FFFFFF; color: #1E1C19; }
+.day-sheet .ds-status.ds-st-sel-maybe { background: #FFF5DC; border-color: #D8A94B; color: #7C4D00; }
+.day-sheet .ds-status.ds-st-sel-skip { background: #F4EFEA; border-color: #C7BBAE; color: #6E655D; }
+.day-sheet .ds-st-badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 99px; font-size: .72rem; font-weight: 600; white-space: nowrap; }
+.day-sheet .ds-st-b-confirmed { background: #E9F6EE; border: 1px solid #9CCBAE; color: #1F6B48; }
+.day-sheet .ds-st-b-maybe { background: #FFF5DC; border: 1px solid #D8A94B; color: #7C4D00; }
+.day-sheet .ds-st-b-skip { background: #F4EFEA; border: 1px solid #C7BBAE; color: #6E655D; }
+.day-sheet .ds-st-confirmed .ds-body { background: #F3FAF6; border-color: #9CCBAE; border-left-color: #1F6B48; }
+.day-sheet .ds-st-confirmed .ds-body::before { background: #1F6B48; }
+.day-sheet .ds-st-maybe .ds-body { background: #FFFBF0; border-color: #E2C478; border-left-color: #B7791F; }
+.day-sheet .ds-st-skip .ds-body { opacity: .68; background: #F7F4EF; }
+.day-sheet .ds-st-skip .ds-name button[data-act="place"] { text-decoration: line-through; }
+.day-sheet .ds-saved-cue { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: #1F6B48; color: #FFFFFF; font-size: .7rem; font-weight: 600; animation: dsFadeIn .18s ease-out; }
+.day-sheet .ds-stored-tag { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 6px; border-radius: 99px; background: #E9F6EE; color: #1F6B48; font-size: .7rem; font-weight: 600; }
+@keyframes dsFadeIn { from { opacity: 0; transform: translateY(-1px); } to { opacity: 1; transform: translateY(0); } }

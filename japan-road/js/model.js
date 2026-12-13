@@ -81,11 +81,11 @@
    "stay": {
     "name": "JR East Hotel Mets Mito",
     "place": "mito-hotel-mets",
-    "room": "Room shared by three",
+    "room": "Two rooms: non-smoking Twin + Single (3 separate beds)",
     "washer": "coin",
-    "rateYen": 6800,
-    "rateStatus": "pub2027",
-    "rateNote": "Rakuten, 13 Dec 2026: JR East Hotel Mets Mito, 20,400 yen for 3 in a twin (6,800 yen each), 19:00 check-in plan, room only, 18 May 2027. Confirm 3-adult occupancy on the twin plan when booking (two rooms would run ~8,000 yen/person). Paid coin laundry listed on site."
+    "rateYen": 8000,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (~7,500 to 9,000 yen/person for 2 rooms: 1 non-smoking Twin + 1 Single, 3 separate beds, zero bed sharing, paid coin laundry on site). Earlier 20,400 yen Rakuten quote was a 2-bed twin. 1-room alt with 3 permanent Simmons beds: Mito Plaza Hotel (42 m2, free parking)."
    },
    "group": 3
   },
@@ -126,7 +126,7 @@
    "stay": {
     "name": "Hotel Okukujikan (Itoen Hotels)",
     "place": "daigo-okukujikan",
-    "room": "Room shared by three",
+    "room": "Japanese tatami room (3 separate futons)",
     "washer": "coin",
     "rateYen": 8500,
     "rateStatus": "estimate",
@@ -141,11 +141,11 @@
    "stay": {
     "name": "Aizuwakamatsu Washington Hotel",
     "place": "aizu-hotel-washington",
-    "room": "Room shared by three",
+    "room": "Living-attached Triple (33 m2, 3 permanent beds)",
     "washer": "none",
     "rateYen": 7500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~6,500 to 10,000 yen each for 3 in a true 3-bed Triple room, 210 free flat spaces, laundry service only so wash at Daigo and Odate)."
+    "rateNote": "Planning estimate (~6,500 to 10,000 yen each for 3 in a 33 m2 Living-attached Triple with 3 permanent beds, separate living sofa and separate bath/toilet, 210 free flat spaces). Wash at Daigo and Ichinoseki."
    },
    "group": 3
   },
@@ -169,13 +169,13 @@
    "ja": "一関",
    "region": "north",
    "stay": {
-    "name": "Bellino Hotel Ichinoseki",
-    "place": "ichinoseki-hotel-bellino",
-    "room": "Room shared by three",
-    "washer": "none",
-    "rateYen": 8000,
+    "name": "Toyoko Inn Ichinoseki Ekimae",
+    "place": "ichinoseki-toyoko",
+    "room": "Two rooms: non-smoking Twin + Single (3 separate beds)",
+    "washer": "coin",
+    "rateYen": 7500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~7,000 to 11,000 yen each for 3 in a true Triple room, 100 free flat parking spaces, laundry service only so wash in Odate tomorrow)."
+    "rateNote": "Planning estimate (~7,000 to 8,500 yen/person for 2 rooms: 1 non-smoking Twin + 1 Single, 3 separate full beds, zero sofa bed, free breakfast, coin laundry on site). Avoids Bellino Triple sofa bed (or book 2 rooms at Bellino for ~8,500 yen/person with 100 free spaces)."
    },
    "group": 3
   },
@@ -186,11 +186,11 @@
    "stay": {
     "name": "Hotel Crown Palais Shuhoku",
     "place": "odate-crown-palais",
-    "room": "Room shared by three",
+    "room": "Two rooms: non-smoking Twin + Single (3 separate beds)",
     "washer": "coin",
-    "rateYen": 7000,
+    "rateYen": 7800,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~5,500 to 8,500 yen each for 3 adults in a true 3-bed Triple room, on-site coin laundry, 300 yen parking). 4 min drive from Akita Inu no Sato so Sunday 09:30 Akita dog visit is easy."
+    "rateNote": "Planning estimate (~7,000 to 8,500 yen/person for 2 rooms: 1 non-smoking Twin + 1 Single, 3 separate full beds, zero sofa/extra bed, on-site coin laundry, 300 yen parking). 4 min drive from Akita Inu no Sato. Whole-house alt: Moikka! Hayashi (4 beds, in-unit washer-dryer)."
    },
    "group": 3
   },
@@ -201,11 +201,11 @@
    "stay": {
     "name": "Tabino Hotel lit Sakata",
     "place": "sakata-tabino",
-    "room": "Room shared by three",
+    "room": "Two rooms: non-smoking Twin + Single (3 separate beds)",
     "washer": "inroom",
-    "rateYen": 7000,
+    "rateYen": 8000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (5,500 to 8,500 yen each for 3 adults, opens Feb 2027, top-floor natural bath, washer rooms). Cheaper pre-festival alternative 25 min north of Tsuruoka with zero festival markup."
+    "rateNote": "Planning estimate (~7,500 to 9,000 yen/person for 2 rooms: 1 non-smoking Twin + 1 Single, 3 separate beds, zero sofa bed, opens Feb 2027, top-floor natural bath, washer rooms). Cheaper pre-festival alternative 25 min north of Tsuruoka with zero festival markup."
    },
    "group": 3
   },
@@ -291,7 +291,7 @@
    "stay": {
     "name": "Koganezaki Furofushi Onsen",
     "place": "juniko-furofushi",
-    "room": "Room shared by three",
+    "room": "Japanese tatami room (3 separate futons)",
     "washer": "unknown",
     "rateYen": 13750,
     "rateStatus": "estimate",
@@ -364,13 +364,13 @@
    "ja": "新潟",
    "region": "niigata",
    "stay": {
-    "name": "Juraku Stay Niigata",
-    "place": "niigata-juraku-stay",
-    "room": "Room shared by three",
-    "washer": "inroom",
-    "rateYen": 7500,
+    "name": "Toyoko Inn Niigata Ekimae",
+    "place": "niigata-hotel-toyoko-ekimae",
+    "room": "Two rooms: non-smoking Twin + Single (3 separate beds)",
+    "washer": "coin",
+    "rateYen": 8000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (7,500 yen each for 3). Audited Niigata city hotel listing in-room washer, near the Sado ferry terminal."
+    "rateNote": "Planning estimate (~7,500 to 9,000 yen/person for 2 rooms: 1 non-smoking Twin + 1 Single, 3 separate full beds, zero bed sharing, free breakfast, coin laundry on site, 8 min drive to Sado ferry). Free-washer alt: Dormy Inn Niigata (2 rooms)."
    },
    "group": 3
   },
@@ -381,7 +381,7 @@
    "stay": {
     "name": "Airbnb house near Ryotsu",
     "place": "sado-air-29744614",
-    "room": "Room shared by three",
+    "room": "Whole house (2 bedrooms, 5 beds, in-room washer)",
     "washer": "inroom",
     "rateYen": 9694,
     "rateStatus": "estimate",
@@ -396,7 +396,7 @@
    "stay": {
     "name": "Portside House Mame",
     "place": "ogi-hotel-portside-mame",
-    "room": "Room shared by three",
+    "room": "Whole house (separate beds/futons for up to 5, washer-dryer)",
     "washer": "inroom",
     "rateYen": 8000,
     "rateStatus": "estimate",
@@ -456,11 +456,11 @@
    "stay": {
     "name": "Hotel Route-Inn Numata",
     "place": "minakami-routeinn-numata",
-    "room": "Room shared by three",
+    "room": "Two rooms: non-smoking Twin + Single (3 separate beds)",
     "washer": "coin",
-    "rateYen": 6800,
+    "rateYen": 8800,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (6,000 to 8,000 yen each for 3 adults, 148 free flat parking spaces, 6 washers and 8 dryers, free breakfast buffet). Non-onsen city hotel 25 min south of Doai Station so total trip natural onsen stays remain capped at 3."
+    "rateNote": "Planning estimate (~8,300 to 9,500 yen/person for 2 rooms: 1 non-smoking Twin + 1 Single, 3 separate full beds, 2 bathrooms, free breakfast buffet, 148 free flat parking spaces, 6 washers and 8 dryers). Avoids the Deluxe Twin sofa bed. Non-onsen base 25 min south of Doai Station."
    },
    "group": 3
   },
@@ -469,13 +469,13 @@
    "ja": "軽井沢",
    "region": "niigata",
    "stay": {
-    "name": "Hotel Rosso Karuizawa",
-    "place": "karuizawa-hotel-rosso",
-    "room": "Room shared by three",
-    "washer": "coin",
-    "rateYen": 8500,
+    "name": "Hotel Grand Vert Kyukaruizawa",
+    "place": "karuizawa-grand-vert",
+    "room": "New Wing Deluxe Triple (40 m2, 3 permanent Simmons semi-double beds)",
+    "washer": "none",
+    "rateYen": 11000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (6,000 to 12,000 yen each for 3 in a superior twin with extra bed, source 13 Dec 2026). Free parking (1 car/room), coin washer."
+    "rateNote": "Planning estimate (~9,000 to 14,000 yen/person for 3 adults in 40 m2 New Wing Deluxe Triple with 3 permanent Simmons semi-double beds, zero sofa bed, free parking with advance car booking). Wash at Numata (28 May) and Fujiyoshida (30 May). Coin-laundry alt: Hotel Rosso Karuizawa (2 rooms Twin + Single)."
    },
    "group": 3
   },
@@ -484,13 +484,13 @@
    "ja": "河口湖",
    "region": "shizuoka",
    "stay": {
-    "name": "Family Lodge Hatagoya Fujiyoshida",
-    "place": "kawaguchiko-hatagoya",
-    "room": "Room shared by three",
+    "name": "Fujisan Station Hotel",
+    "place": "kawaguchiko-fujisan-station",
+    "room": "Non-smoking Triple (3 permanent Simmons single beds)",
     "washer": "coin",
-    "rateYen": 6500,
-    "rateStatus": "pub2027",
-    "rateNote": "Published 2027 rate from 1 Feb 2027: 10,800 to 26,400 yen/room (3,600 to 8,800 yen each for 3 in 2 queen beds, official site 13 Dec 2026). Free parking, coin laundry."
+    "rateYen": 9500,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (~8,000 to 11,500 yen/person for 3 adults in a Non-smoking Triple with 3 permanent Simmons single beds, zero bed sharing, zero sofa bed, free breakfast buffet, 35 free flat parking spaces, coin laundry on site, 10 min from Fuji-Q). Whole-villa alt: Rakuten STAY Fuji Kawaguchiko Station (~11,000 yen/person)."
    },
    "group": 3
   },
@@ -591,11 +591,11 @@
    "stay": {
     "name": "Maruya Ryokan, Hijiori Onsen",
     "place": "hijiori-maruya-ryokan",
-    "room": "Room shared by three",
+    "room": "Japanese tatami room (3 separate futons)",
     "washer": "none",
     "rateYen": 18000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~15,000 to 25,000 yen/person half-board for 3 adults, includes free pass to Ue-no-Yu communal bath). Maruya has only 7 rooms so book early. Zero Tsuruoka festival markup on 24 May, 64 min from Tsuruoka, steps from the 05:30 morning market. Cheaper alts: Miharuya (~13,500 yen) or Tabino Hotel lit Sakata (~7,000 yen, 25 min north)."
+    "rateNote": "Planning estimate (~15,000 to 25,000 yen/person half-board for 3 adults, includes free pass to Ue-no-Yu communal bath). Maruya has only 7 rooms so book early. Zero Tsuruoka festival markup on 24 May, 64 min from Tsuruoka, steps from the 05:30 morning market. Cheaper alts: Miharuya (~13,500 yen) or Tabino Hotel lit Sakata (~8,000 yen/person for 2 rooms Twin + Single, 25 min north)."
    },
    "group": 3
   },
@@ -1915,7 +1915,7 @@
      "aizu-sazaedo",
      "zao-okama"
     ],
-    "note": "Morning loop inside Aizu (all within 10 min): Tsuruga-jo Castle, Showa Nostalgia Museum (opens 10:00, 200 yen) and wooden spiral Sazaedo. Check Zao webcam before crossing to Zao Okama Crater and sleeping at Bellino Hotel Ichinoseki (~285 km via Ban-etsu and Tohoku Expwy, ~5 h 10 m, ETC toll ¥3,400). Goshikinuma and Lake Shirakawa Submerged Forest (water drops late May) are optional swaps to avoid water repetition.",
+    "note": "Morning loop inside Aizu (all within 10 min): Tsuruga-jo Castle, Showa Nostalgia Museum (opens 10:00, 200 yen) and wooden spiral Sazaedo. Check Zao webcam before crossing to Zao Okama Crater and sleeping at Toyoko Inn Ichinoseki Ekimae (~285 km via Ban-etsu and Tohoku Expwy, ~5 h 10 m, ETC toll ¥3,400, coin laundry). Goshikinuma and Lake Shirakawa Submerged Forest (water drops late May) are optional swaps to avoid water repetition.",
     "driveKm": 285,
     "tollYen": 3400,
     "extras": [
@@ -1976,7 +1976,7 @@
      "tsuchizaki-selion",
      "hijiori-mototaki"
     ],
-    "note": "Coast drive south via Akita Port Tower Selion (1970s udon machine and Manhole Card) and Mototaki Fushime Spring into Hijiori caldera valley (Maruya Ryokan, only 7 rooms so book early, includes free pass to Ue-no-Yu, zero Tsuruoka festival markup, 64 min east of Tsuruoka, ~263 km, ~4 h 45 m, ETC toll ¥1,800). Chokai Sanjin no Mizu Spring sits in optional. Cheaper compromise (~7,000 yen/person): Tabino Hotel lit Sakata (25 min north of Tsuruoka).",
+    "note": "Coast drive south via Akita Port Tower Selion (1970s udon machine and Manhole Card) and Mototaki Fushime Spring into Hijiori caldera valley (Maruya Ryokan, only 7 rooms so book early, includes free pass to Ue-no-Yu, zero Tsuruoka festival markup, 64 min east of Tsuruoka, ~263 km, ~4 h 45 m, ETC toll ¥1,800). Chokai Sanjin no Mizu Spring sits in optional. Cheaper compromise (~8,000 yen/person for 2 rooms): Tabino Hotel lit Sakata (25 min north of Tsuruoka).",
     "driveKm": 263,
     "tollYen": 1800,
     "extras": [
@@ -1991,13 +1991,14 @@
     ]
    },
    {
-    "title": "Hijiori 05:30 Market, Sankyo and Tsuruoka Tenjin Matsuri to Niigata",
+    "title": "Hijiori 05:30 Market, Sankyo, Tsuruoka Festival and Ootoya Niigata",
     "places": [
      "hijiori-onsen-market",
      "sakata-sankyo",
-     "tsuruoka-tenjin"
+     "tsuruoka-tenjin",
+     "niigata-ootoya-meike"
     ],
-    "note": "05:30 Hijiori Morning Market, Sankyo Warehouses in Sakata and Tsuruoka Tenjin Matsuri parade (2026 programme started at 14:00, 2027 schedule due April 2027, city centre roads close so use outlying lots). Drive ~2 h south after the parade to Juraku Stay Niigata (~226 km, ~3 h 40 m, ETC toll ¥1,450, in-room washer). Ponshukan Bakudan Onigiri (closes 18:00) sits in optional for pre-18:00 arrival or tomorrow morning.",
+    "note": "05:30 Hijiori Morning Market, Sankyo Warehouses in Sakata and Tsuruoka Tenjin Matsuri parade (2026 programme started at 14:00, 2027 schedule due April 2027, city centre roads close so use outlying lots). Drive ~2 h south after the parade for dinner at Ootoya Niigata Meike (free lot off the expressway, last order 22:00) before Toyoko Inn Niigata Ekimae (~226 km, ~3 h 40 m, ETC toll ¥1,450, coin laundry). Ponshukan Bakudan Onigiri (closes 18:00) sits in optional for tomorrow morning.",
     "driveKm": 226,
     "tollYen": 1450,
     "extras": [
@@ -2080,7 +2081,7 @@
      "gunma-hakoshima-spring",
      "karuizawa"
     ],
-    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then Agattan railbike, Hakoshima cedar-root spring water and sleep in Karuizawa (~180 km, ETC toll ¥1,800, coin laundry).",
+    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then Agattan railbike, Hakoshima cedar-root spring water and sleep at Hotel Grand Vert Kyukaruizawa (reserve free parking ahead, ~180 km, ETC toll ¥1,800). Wash at Numata and tomorrow in Fujiyoshida.",
     "driveKm": 180,
     "tollYen": 1800,
     "extras": [
@@ -2095,7 +2096,7 @@
     "places": [
      "fujiq-highland"
     ],
-    "note": "Direct drive from Karuizawa to Fuji-Q Highland (~163 km, ~2 h 50 m, ETC toll ¥2,400) for ~10:30 park arrival and a full day without a 6-hour round trip, sleeping at Hatagoya Fujiyoshida (coin laundry). Kumoba Pond sits in optional, while Oshino Hakkai moves to tomorrow morning.",
+    "note": "Direct drive from Karuizawa to Fuji-Q Highland (~163 km, ~2 h 50 m, ETC toll ¥2,400) for ~10:30 park arrival and a full day without a 6-hour round trip, sleeping 10 min away at Fujisan Station Hotel (3 Simmons beds, free parking, coin laundry). Kumoba Pond sits in optional, while Oshino Hakkai moves to tomorrow morning.",
     "driveKm": 163,
     "tollYen": 2400,
     "extras": [
@@ -2184,7 +2185,7 @@
      "aizu-sazaedo",
      "zao-okama"
     ],
-    "note": "Morning loop inside Aizu (all within 10 min): Tsuruga-jo Castle, Showa Nostalgia Museum (opens 10:00, 200 yen) and wooden spiral Sazaedo. Check Zao webcam before crossing to Zao Okama Crater and sleeping at Bellino Hotel Ichinoseki (~285 km via Ban-etsu and Tohoku Expwy, ~5 h 10 m, ETC toll ¥3,400). Goshikinuma and Lake Shirakawa Submerged Forest (water drops late May) are optional swaps to avoid water repetition.",
+    "note": "Morning loop inside Aizu (all within 10 min): Tsuruga-jo Castle, Showa Nostalgia Museum (opens 10:00, 200 yen) and wooden spiral Sazaedo. Check Zao webcam before crossing to Zao Okama Crater and sleeping at Toyoko Inn Ichinoseki Ekimae (~285 km via Ban-etsu and Tohoku Expwy, ~5 h 10 m, ETC toll ¥3,400, coin laundry). Goshikinuma and Lake Shirakawa Submerged Forest (water drops late May) are optional swaps to avoid water repetition.",
     "driveKm": 285,
     "tollYen": 3400,
     "extras": [
@@ -2245,7 +2246,7 @@
      "tsuchizaki-selion",
      "hijiori-mototaki"
     ],
-    "note": "Coast drive south via Akita Port Tower Selion (1970s udon machine and Manhole Card) and Mototaki Fushime Spring into Hijiori caldera valley (Maruya Ryokan, only 7 rooms so book early, includes free pass to Ue-no-Yu, zero Tsuruoka festival markup, 64 min east of Tsuruoka, ~263 km, ~4 h 45 m, ETC toll ¥1,800). Chokai Sanjin no Mizu Spring sits in optional. Cheaper compromise (~7,000 yen/person): Tabino Hotel lit Sakata (25 min north of Tsuruoka).",
+    "note": "Coast drive south via Akita Port Tower Selion (1970s udon machine and Manhole Card) and Mototaki Fushime Spring into Hijiori caldera valley (Maruya Ryokan, only 7 rooms so book early, includes free pass to Ue-no-Yu, zero Tsuruoka festival markup, 64 min east of Tsuruoka, ~263 km, ~4 h 45 m, ETC toll ¥1,800). Chokai Sanjin no Mizu Spring sits in optional. Cheaper compromise (~8,000 yen/person for 2 rooms): Tabino Hotel lit Sakata (25 min north of Tsuruoka).",
     "driveKm": 263,
     "tollYen": 1800,
     "extras": [
@@ -2260,13 +2261,14 @@
     ]
    },
    {
-    "title": "Hijiori 05:30 Market, Sankyo and Tsuruoka Tenjin Matsuri to Niigata",
+    "title": "Hijiori 05:30 Market, Sankyo, Tsuruoka Festival and Ootoya Niigata",
     "places": [
      "hijiori-onsen-market",
      "sakata-sankyo",
-     "tsuruoka-tenjin"
+     "tsuruoka-tenjin",
+     "niigata-ootoya-meike"
     ],
-    "note": "05:30 Hijiori Morning Market, Sankyo Warehouses in Sakata and Tsuruoka Tenjin Matsuri parade (2026 programme started at 14:00, 2027 schedule due April 2027, city centre roads close so use outlying lots). Drive ~2 h south after the parade to Juraku Stay Niigata (~226 km, ~3 h 40 m, ETC toll ¥1,450, in-room washer). Ponshukan Bakudan Onigiri (closes 18:00) sits in optional for pre-18:00 arrival or tomorrow morning.",
+    "note": "05:30 Hijiori Morning Market, Sankyo Warehouses in Sakata and Tsuruoka Tenjin Matsuri parade (2026 programme started at 14:00, 2027 schedule due April 2027, city centre roads close so use outlying lots). Drive ~2 h south after the parade for dinner at Ootoya Niigata Meike (free lot off the expressway, last order 22:00) before Toyoko Inn Niigata Ekimae (~226 km, ~3 h 40 m, ETC toll ¥1,450, coin laundry). Ponshukan Bakudan Onigiri (closes 18:00) sits in optional for tomorrow morning.",
     "driveKm": 226,
     "tollYen": 1450,
     "extras": [
@@ -2349,7 +2351,7 @@
      "gunma-hakoshima-spring",
      "karuizawa"
     ],
-    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then Agattan railbike, Hakoshima cedar-root spring water and sleep in Karuizawa (~180 km, ETC toll ¥1,800, coin laundry).",
+    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then Agattan railbike, Hakoshima cedar-root spring water and sleep at Hotel Grand Vert Kyukaruizawa (reserve free parking ahead, ~180 km, ETC toll ¥1,800). Wash at Numata and tomorrow in Fujiyoshida.",
     "driveKm": 180,
     "tollYen": 1800,
     "extras": [
@@ -2655,7 +2657,7 @@
      "aizu-sazaedo",
      "zao-okama"
     ],
-    "note": "Morning loop inside Aizu (all within 10 min): Tsuruga-jo Castle, Showa Nostalgia Museum (opens 10:00, 200 yen) and wooden spiral Sazaedo. Check Zao webcam before crossing to Zao Okama Crater and sleeping at Bellino Hotel Ichinoseki (~285 km via Ban-etsu and Tohoku Expwy, ~5 h 10 m, ETC toll ¥3,400). Goshikinuma and Lake Shirakawa Submerged Forest (water drops late May) are optional swaps to avoid water repetition.",
+    "note": "Morning loop inside Aizu (all within 10 min): Tsuruga-jo Castle, Showa Nostalgia Museum (opens 10:00, 200 yen) and wooden spiral Sazaedo. Check Zao webcam before crossing to Zao Okama Crater and sleeping at Toyoko Inn Ichinoseki Ekimae (~285 km via Ban-etsu and Tohoku Expwy, ~5 h 10 m, ETC toll ¥3,400, coin laundry). Goshikinuma and Lake Shirakawa Submerged Forest (water drops late May) are optional swaps to avoid water repetition.",
     "driveKm": 285,
     "tollYen": 3400,
     "extras": [
@@ -2676,7 +2678,7 @@
      "morioka-azumaya-ekimae",
      "hachimantai-matsuo-mine"
     ],
-    "note": "From Bellino Hotel Ichinoseki, Genbikei flying dango, Chusonji, Maesawa Beef (Ogata), Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert) and Matsuo Mine before sleeping in Hachinohe for tomorrow dawn market (~248 km, ~4 h 25 m, ETC toll ¥3,200).",
+    "note": "From Toyoko Inn Ichinoseki Ekimae, Genbikei flying dango, Chusonji, Maesawa Beef (Ogata), Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert) and Matsuo Mine before sleeping in Hachinohe for tomorrow dawn market (~248 km, ~4 h 25 m, ETC toll ¥3,200).",
     "driveKm": 248,
     "tollYen": 3200,
     "extras": [
@@ -2713,7 +2715,7 @@
      "tsuchizaki-selion",
      "hijiori-mototaki"
     ],
-    "note": "Coast drive south via Akita Port Tower Selion (1970s udon machine and Manhole Card) and Mototaki Fushime Spring into Hijiori caldera valley (Maruya Ryokan, only 7 rooms so book early, includes free pass to Ue-no-Yu, zero Tsuruoka festival markup, 64 min east of Tsuruoka, ~263 km, ~4 h 45 m, ETC toll ¥1,800). Chokai Sanjin no Mizu Spring sits in optional. Cheaper compromise (~7,000 yen/person): Tabino Hotel lit Sakata (25 min north of Tsuruoka).",
+    "note": "Coast drive south via Akita Port Tower Selion (1970s udon machine and Manhole Card) and Mototaki Fushime Spring into Hijiori caldera valley (Maruya Ryokan, only 7 rooms so book early, includes free pass to Ue-no-Yu, zero Tsuruoka festival markup, 64 min east of Tsuruoka, ~263 km, ~4 h 45 m, ETC toll ¥1,800). Chokai Sanjin no Mizu Spring sits in optional. Cheaper compromise (~8,000 yen/person for 2 rooms): Tabino Hotel lit Sakata (25 min north of Tsuruoka).",
     "driveKm": 263,
     "tollYen": 1800,
     "extras": [
@@ -2727,13 +2729,14 @@
     ]
    },
    {
-    "title": "Hijiori 05:30 Market, Sankyo and Tsuruoka Tenjin Matsuri to Niigata",
+    "title": "Hijiori 05:30 Market, Sankyo, Tsuruoka Festival and Ootoya Niigata",
     "places": [
      "hijiori-onsen-market",
      "sakata-sankyo",
-     "tsuruoka-tenjin"
+     "tsuruoka-tenjin",
+     "niigata-ootoya-meike"
     ],
-    "note": "05:30 Hijiori Morning Market, Sankyo Warehouses in Sakata and Tsuruoka Tenjin Matsuri parade (2026 programme started at 14:00, 2027 schedule due April 2027, city centre roads close so use outlying lots). Drive ~2 h south after the parade to Juraku Stay Niigata (~226 km, ~3 h 40 m, ETC toll ¥1,450, in-room washer). Ponshukan Bakudan Onigiri (closes 18:00) sits in optional for pre-18:00 arrival or tomorrow morning.",
+    "note": "05:30 Hijiori Morning Market, Sankyo Warehouses in Sakata and Tsuruoka Tenjin Matsuri parade (2026 programme started at 14:00, 2027 schedule due April 2027, city centre roads close so use outlying lots). Drive ~2 h south after the parade for dinner at Ootoya Niigata Meike (free lot off the expressway, last order 22:00) before Toyoko Inn Niigata Ekimae (~226 km, ~3 h 40 m, ETC toll ¥1,450, coin laundry). Ponshukan Bakudan Onigiri (closes 18:00) sits in optional for tomorrow morning.",
     "driveKm": 226,
     "tollYen": 1450,
     "extras": [
@@ -2816,7 +2819,7 @@
      "gunma-hakoshima-spring",
      "karuizawa"
     ],
-    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then Agattan railbike, Hakoshima cedar-root spring water and sleep in Karuizawa (~180 km, ETC toll ¥1,800, coin laundry).",
+    "note": "Drive 25 min north from Numata to Tanigawadake Ropeway base (500 yen lot) and walk 1.5 km to Doai Mole Station, then Agattan railbike, Hakoshima cedar-root spring water and sleep at Hotel Grand Vert Kyukaruizawa (reserve free parking ahead, ~180 km, ETC toll ¥1,800). Wash at Numata and tomorrow in Fujiyoshida.",
     "driveKm": 180,
     "tollYen": 1800,
     "extras": [
@@ -2831,7 +2834,7 @@
     "places": [
      "fujiq-highland"
     ],
-    "note": "Direct drive from Karuizawa to Fuji-Q Highland (~163 km, ~2 h 50 m, ETC toll ¥2,400) for ~10:30 park arrival and a full day without a 6-hour round trip, sleeping at Hatagoya Fujiyoshida (coin laundry). Kumoba Pond sits in optional, while Oshino Hakkai moves to tomorrow morning.",
+    "note": "Direct drive from Karuizawa to Fuji-Q Highland (~163 km, ~2 h 50 m, ETC toll ¥2,400) for ~10:30 park arrival and a full day without a 6-hour round trip, sleeping 10 min away at Fujisan Station Hotel (3 Simmons beds, free parking, coin laundry). Kumoba Pond sits in optional, while Oshino Hakkai moves to tomorrow morning.",
     "driveKm": 163,
     "tollYen": 2400,
     "extras": [
@@ -2859,7 +2862,7 @@
      "narita-toho-shrine",
      "sawara-ono-canal"
     ],
-    "note": "Land 08:55, pick up car 13:30. Visit Toho Shrine beside Narita Runway B first (carry photo ID and driving licences for police checks), then stop by Sawara canal town, then drive west to Family Lodge Hatagoya Fujiyoshida (about 230 km) so Fuji-Q starts fresh on 19 May.",
+    "note": "Land 08:55, pick up car 13:30. Visit Toho Shrine beside Narita Runway B first (carry photo ID and driving licences for police checks), then stop by Sawara canal town, then drive west to Fujisan Station Hotel (about 230 km) so Fuji-Q starts fresh on 19 May.",
     "driveKm": 230,
     "tollYen": 4900,
     "extras": [
@@ -3117,6 +3120,7 @@
     "tollYen": 2520,
     "extras": [
      "yaizu-shimada-horaibashi",
+     "shizuoka-ootoya-kakitagawa",
      "fujieda-rairaitei",
      "shizuoka-foret-chameikan",
      "kawane-yume-tsuribashi"

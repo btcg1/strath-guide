@@ -34,7 +34,7 @@
   var SLOTS = [['morning', 'Morning'], ['lunch', 'Lunch'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['any', 'Any time']];
   function defaultState() {
     return { v: 1, choice: {}, status: {}, nights: {}, places: {}, custom: [], notes: {}, dayPlan: {}, karuizawa: null,
-      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: { car: { done: true } }, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, hotel: {}, friendNote: '', votes: {}, voter: '' };
+      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: { car: { done: true } }, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, stopStatus: {}, hotel: {}, friendNote: '', votes: {}, voter: '' };
   }
 
   function option(stage, id) { for (var i = 0; i < stage.options.length; i++) if (stage.options[i].id === id) return stage.options[i]; return null; }
@@ -589,9 +589,13 @@
     return out;
   }
 
+  function mapsQuery(p) {
+    var q = p.mapsQuery && !/^\s*-?\d+\.\d+\s*,\s*-?\d+\.\d+\s*$/.test(p.mapsQuery) ? p.mapsQuery : '';
+    return q || ((p.ja || p.name || '') + (p.address && !/area only|not checked/i.test(p.address) ? ' ' + p.address : '')).trim() || (p.lat + ',' + p.lng);
+  }
   function mapsUrl(p) {
     if (p.mapsKind === 'coords') return 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
-    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.mapsQuery || (p.ja + ' ' + (p.address || '')));
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapsQuery(p));
   }
   function km(a, b, c, e) { var r = Math.PI / 180, x = (e - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return 6371 * Math.hypot(x, y); }
 
@@ -809,6 +813,6 @@
 
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
     add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
-    buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, km: km, placeState: placeState, preview: preview,
+    buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, mapsQuery: mapsQuery, km: km, placeState: placeState, preview: preview,
     exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayLaundry: stayLaundry, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey, bestInsertIndex: bestInsertIndex };
 })();

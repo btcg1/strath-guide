@@ -13,7 +13,7 @@
      Ben sees the whole trip. YR and JZ see the shared loop and Shizuoka days and their own share of the costs.
      Ben's link carries his route choices only. Notes, booking ticks and budget figures never leave his browser. */
   var SPLIT = '2027-06-04', FR = 'YR and JZ', WHOKEY = 'nb-road-who';
-  var SHARE_KEYS = ['choice', 'status', 'nights', 'places', 'custom', 'dayPlan', 'karuizawa', 'hotel', 'wash', 'dayEdit', 'friendNote'];
+  var SHARE_KEYS = ['choice', 'status', 'nights', 'places', 'custom', 'dayPlan', 'karuizawa', 'hotel', 'wash', 'dayEdit', 'stopStatus', 'friendNote'];
   var WHO = (function () {
     var f = null; try { f = new URLSearchParams(location.search).get('for'); } catch (e) { /* old browser */ }
     if (f === 'friends' || f === 'ben') { try { localStorage.setItem(WHOKEY, f); } catch (e) { /* private mode */ } return f; }
@@ -811,7 +811,7 @@
         '<h3>On your plan</h3><p class="where">' + placeWhere(id) + '</p>' + placeActions(id) + placeVotes(id) + '</section>' +
       (p.lat != null ? '<section class="pp-sec"><h2>Map</h2><div class="map pmap" data-pmap="' + idx + '" role="region" aria-label="Map of ' + esc(p.name) + ' and places nearby"></div>' +
         '<p class="small muted">' + (/approx/i.test(p.coordSource || '') ? 'The pin is approximate. ' : '') + 'The star is this place. Numbered pins match the Nearby cards below. Tap a pin for its page.</p>' +
-        '<details class="gmap-embed"><summary>Open interactive Google Maps view</summary><div class="gmap-frame"><iframe title="Google Maps view of ' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + encodeURIComponent(p.lat + ',' + p.lng) + '&amp;z=15&amp;output=embed"></iframe></div></details></section>' : '') +
+        '<details class="gmap-embed"><summary>Open interactive Google Maps view</summary><div class="gmap-frame"><iframe title="Google Maps view of ' + esc(p.name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + encodeURIComponent(N.mapsQuery(p)) + '&amp;z=15&amp;output=embed"></iframe></div></details></section>' : '') +
       (near.length ? '<section class="pp-sec"><h2>Nearby</h2><ul class="pcards pp-near">' + near.map(function (x, ni) { var q = P[x.id], qp = R.photos[x.id]; return '<li><a class="pcard" href="' + placeHref(x.id) + '"><span class="pcimg"><span class="pord">' + (ni + 1) + '</span>' + (qp ? pimg(qp, { sizes: '(min-width: 760px) 240px, 50vw', alt: '' }) : '<span aria-hidden="true" lang="ja">' + esc((q.ja || q.name).slice(0, 1)) + '</span>') + '</span><span class="pcb"><b>' + esc(q.name) + '</b><small>' + x.km.toFixed(1) + ' km away' + (q.types && q.types[0] ? ' · ' + esc(q.types[0]) : '') + '</small></span></a></li>'; }).join('') + '</ul></section>' : '') +
       '<section class="pp-sec"><h2>Sources</h2><ul class="small ticks">' + srcLinks(p.sources) + '</ul></section></article>';
     document.title = p.name + ' | Northbound road trip';
@@ -1322,7 +1322,7 @@
     }).join(', ') + '. ' + (items.some(function (b) { return !CHAIN_NEAR[b.p.chain]; }) ? '<span class="muted">Chain branches from OpenStreetMap, ' + st('unverified') + ' Straight-line distances.</span>' : '') + '</p>';
   }
   /* ---------- day planner ---------- */
-  var curDay = null, prevDayIdx = null, lastDayT = 0, firstDeck = true, selPlace = {};
+  var curDay = null, prevDayIdx = null, lastDayT = 0, firstDeck = true, selPlace = {}, lastSavedStop = '', lastSavedT = null;
   var ICON = {
     chev: '<path d="M9 5l7 7-7 7"/>',
     pen: '<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/>',
@@ -1728,7 +1728,22 @@
     var optShown = {}, optionalAt = function (n) { optShown[n] = 1; return [false, true].map(function (low) { var group = opts.filter(function (o) { return !!o.low === low && o.after === n; }); if (!group.length) return ''; var id = places[n - 1], next = dp && dp.hops.filter(function (h) { return h.a.id === id; })[0], kind = next ? next.k : r.hops[n - 1] && r.hops[n - 1].k, where = kind === 'car' ? 'on this drive' : kind === 'walk' ? 'on this walk' : 'near here'; return '<li class="ds-options ds-options-' + esc(kind || 'near') + '"><span></span><details><summary>' + group.length + (low ? ' low priority' : '') + ' optional stop' + (group.length === 1 ? '' : 's') + ' ' + where + '</summary><ul class="prows">' + optRows(group, x, 'see', null) + '</ul></details></li>'; }).join(''); };
     var bedSub = stay ? (stay.toilet === 'shared' ? 'Shared toilet' : 'Private toilet') + ', ' + esc(N.stayLaundry(stay)).replace(/^no laundry$/i, 'no laundry') : '';
     var isBedStop = function (id) { return !!(stay && !(x.custom && x.custom.length) && places.length && places[places.length - 1] === id && P[id] && stay.place === id && (P[id].hotel || (P[id].types || []).indexOf('stay') >= 0 || P[id].name === stay.name)); };
-    var stop = function (id, n) { var p = P[id], when = plan.times && plan.times[id], sub = esc(p.town || '') + (isFood(id) ? ' &middot; food' : ''); if (isBedStop(id)) sub += (sub ? ' &middot; ' : '') + 'Tonight\'s stay' + (bedSub ? ', ' + bedSub : ''); var isAdded = !isF() && (x.added || []).indexOf(id) >= 0; var nmBtn = '<button data-act="place" data-id="' + esc(id) + '">' + esc(p.name) + '</button>'; var nmHtml = isAdded ? '<span class="ds-stop-line">' + nmBtn + '<button class="btn small ds-rm" data-act="v-unadd" data-d="' + D + '" data-id="' + esc(id) + '" aria-label="Remove ' + esc(p.name) + '">Remove</button></span>' : nmBtn; return daySheetRow('stop', when, when ? 'about' : '', nmHtml, sub, '', n); };
+    var STOP_ST = [['', 'Unconfirmed'], ['confirmed', 'Confirmed'], ['maybe', 'Maybe'], ['skip', 'Skip']], STOP_LAB = { confirmed: 'Confirmed', maybe: 'Maybe', skip: 'Skip' };
+    var stopKey = function (id) { return D + ':' + id; };
+    var stopVal = function (id) { return (state.stopStatus && state.stopStatus[stopKey(id)]) || ''; };
+    var stopCtrl = function (id, label) {
+      var v = stopVal(id);
+      if (isF()) return v ? '<span class="ds-st-badge ds-st-b-' + v + '">' + (v === 'confirmed' ? '\u2713 ' : '') + esc(STOP_LAB[v] || v) + '</span>' : '';
+      return '<select class="ds-status ds-st-sel-' + (v || 'none') + '" data-bind="stop-status" data-d="' + esc(D) + '" data-id="' + esc(id) + '" aria-label="Route status for ' + esc(label) + '">' + STOP_ST.map(function (o) { return '<option value="' + o[0] + '"' + (v === o[0] ? ' selected' : '') + '>' + (o[0] === 'confirmed' ? '\u2713 ' : '') + o[1] + '</option>'; }).join('') + '</select>';
+    };
+    var stopCue = function (id) {
+      var v = stopVal(id);
+      if (lastSavedStop === stopKey(id)) return ' <span class="ds-saved-cue" role="status">\u2713 Saved</span>';
+      if (v === 'confirmed') return ' <span class="ds-stored-tag">\u2713 Stored</span>';
+      return '';
+    };
+    var confDone = 0, confTot = 0, countConf = function (id) { confTot++; if (stopVal(id) === 'confirmed') confDone++; };
+    var stop = function (id, n) { var p = P[id], when = plan.times && plan.times[id], sub = esc(p.town || '') + (isFood(id) ? ' \u00b7 food' : ''); if (isBedStop(id)) sub += (sub ? ' \u00b7 ' : '') + 'Tonight\'s stay' + (bedSub ? ', ' + bedSub : ''); countConf(id); var sv = stopVal(id); sub += stopCue(id); var isAdded = !isF() && (x.added || []).indexOf(id) >= 0; var nmBtn = '<button data-act="place" data-id="' + esc(id) + '">' + esc(p.name) + '</button>'; var acts = stopCtrl(id, p.name) + (isAdded ? '<button class="btn small ds-rm" data-act="v-unadd" data-d="' + D + '" data-id="' + esc(id) + '" aria-label="Remove ' + esc(p.name) + '">Remove</button>' : ''); var nmHtml = acts ? '<span class="ds-stop-line">' + nmBtn + '<span class="ds-stop-acts">' + acts + '</span></span>' : nmBtn; return daySheetRow('stop' + (sv ? ' ds-st-' + sv : ''), when, when ? 'about' : '', nmHtml, sub, '', n); };
     var hop = function (hp) { var g = geoOf(hp.a, hp.b, hp.k), km = g && g.km != null ? g.km : hp.km, min = g ? (hp.k === 'car' ? m5(g.min * 1.25) : g.min) : null; var amount = km == null ? '' : km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(1) + ' km'; var name = (hp.k === 'car' ? 'Drive' : hp.k === 'walk' ? 'Walk' : TM[hp.k] ? TM[hp.k].w : 'Travel') + (amount ? ' ' + amount : '') + (min ? ', about ' + hm(min).trim() : ''); return daySheetRow('hop ' + hp.k, '', '', '<span class="ds-hop-line">' + esc(name) + '<a class="ds-directions" href="' + esc(dirUrl(hp.a, hp.b, gmMode(hp.k))) + '" target="_blank" rel="noopener">Directions</a></span>', ''); };
     var timedStep = function (s) { return /^\d{1,2}:\d\d$/.test(s.dep || ''); };
     var stepAt = function (s) { var dep = String(s.dep || '').match(/^(\d{1,2}):(\d\d)$/); if (dep && plan.times) { var at = +dep[1] * 60 + +dep[2], found = places.findIndex(function (id) { var v = String(plan.times[id] || '').match(/^(\d{1,2}):(\d\d)$/); return v && +v[1] * 60 + +v[2] >= at; }); if (found >= 0) return found; } return 0; };
@@ -1771,9 +1786,14 @@
       places.forEach(function (id, i) { (byStop[i] || []).forEach(function (s) { timeline += daySheetStep(s); }); if (i && r.hops[i - 1]) { var hp = r.hops[i - 1]; if (!(hp.tr && stepList.length) && !(D === '2027-06-05' && stepList.length && /in a straight line/.test(hp.lab))) timeline += daySheetRow('hop ' + hp.k, '', '', '<span class="ds-hop-line">' + esc(hp.lab) + '<a class="ds-directions" href="' + esc(hp.url) + '" target="_blank" rel="noopener">Directions</a></span>', ''); } timeline += stop(id, i + 1) + optionalAt(i + 1); lastStopId = id; });
       (byStop[places.length] || []).forEach(function (s) { timeline += daySheetStep(s); });
     }
-    (x.custom || []).forEach(function (c) { timeline += daySheetRow('stop', '', '', esc(c.name), 'My place', ''); });
+    (x.custom || []).forEach(function (c) { countConf(c.id); var cv = stopVal(c.id), cCtrl = stopCtrl(c.id, c.name), cName = cCtrl ? '<span class="ds-stop-line"><span>' + esc(c.name) + '</span><span class="ds-stop-acts">' + cCtrl + '</span></span>' : esc(c.name); timeline += daySheetRow('stop' + (cv ? ' ds-st-' + cv : ''), '', '', cName, 'My place' + stopCue(c.id), ''); });
     if (x.type === 'flight') timeline += daySheetRow('hop plane', M.trip.ret.dep, '', '<b>' + esc(M.trip.ret.flight) + '</b> ' + esc(M.trip.ret.from) + ' to ' + esc(M.trip.ret.to), 'Arrive ' + esc(M.trip.ret.arr));
-    else if (stay && !isBedStop(lastStopId)) timeline += daySheetRow('bed', plan.endAt, plan.endAt ? 'about' : '', stay.place && P[stay.place] ? '<button data-act="place" data-id="' + esc(stay.place) + '">' + esc(stay.name) + '</button>' : esc(stay.name), bedSub);
+    else if (stay && !isBedStop(lastStopId)) {
+      var bid = stay.place || ('stay:' + x.night.block); countConf(bid); var bv = stopVal(bid), bCtrl = stopCtrl(bid, stay.name);
+      var bMain = stay.place && P[stay.place] ? '<button data-act="place" data-id="' + esc(stay.place) + '">' + esc(stay.name) + '</button>' : esc(stay.name);
+      var bName = bCtrl ? '<span class="ds-stop-line">' + bMain + '<span class="ds-stop-acts">' + bCtrl + '</span></span>' : bMain;
+      timeline += daySheetRow('bed' + (bv ? ' ds-st-' + bv : ''), plan.endAt, plan.endAt ? 'about' : '', bName, bedSub + stopCue(bid));
+    }
     Object.keys(opts.reduce(function (m, o) { if (!optShown[o.after]) m[o.after] = 1; return m; }, {})).forEach(function (n) { timeline += optionalAt(+n); });
     timeline += '</ol>';
     var transfer = t ? transferHtml(t, true, false).replace(/<h4 class="jh">Step by step<\/h4><ol class="jsteps">[\s\S]*?<\/ol>/, '') : '';
@@ -1787,7 +1807,8 @@
     var dn = (state.dayNote || {})[D] || '', options = '<label class="f" for="dn-' + D + '">My note for this day</label><textarea id="dn-' + D + '" rows="3" data-bind="daynote" data-d="' + D + '">' + esc(dn) + '</textarea>' + (done ? '<button class="btn" data-act="done" data-d="' + D + '">Mark as not planned</button>' : '');
     var fold = function (id, title, body, preview) { return '<details class="ds-fold" id="ds-' + D + '-' + id + '"><summary><span>' + title + '</span><small>' + preview + '</small></summary><div class="ds-in">' + body + '</div></details>'; };
     var foot = done || isF() ? nextDay ? '<a class="btn primary" href="#/itinerary/days/' + nextDay.date + '">Next day</a>' : '<a class="btn primary" href="#/book/budget">See the budget</a>' : '<button class="btn primary" data-act="done" data-d="' + D + '">Mark this day planned</button>';
-    return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + tools + '<div class="ds-main"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline"><h4>The day in order</h4>' + timeline + '</section><section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapHtml + '</section></div>' + (transfer ? fold('move', 'Ferry, train and fare details', transfer, 'fare, backups, sources') : '') + fold('tonight', 'Tonight', tonight, 'bed, laundry') + fold('notes', 'Background notes', notes, 'plan, walks') + (isF() ? '' : fold('change', 'Add or change', changes, 'edit this day') + fold('options', 'Day options', options, 'note, status')) + '<div class="ds-footer">' + foot + '</div></article>';
+    var tlHead = '<div class="ds-tl-head"><h4>The day in order</h4>' + (confTot > 0 ? '<span class="ds-prog' + (confDone === confTot ? ' all' : confDone > 0 ? ' some' : '') + '">' + confDone + ' / ' + confTot + ' confirmed</span>' : '') + '</div>';
+    return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + tools + '<div class="ds-main"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline">' + tlHead + timeline + '</section><section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapHtml + '</section></div>' + (transfer ? fold('move', 'Ferry, train and fare details', transfer, 'fare, backups, sources') : '') + fold('tonight', 'Tonight', tonight, 'bed, laundry') + fold('notes', 'Background notes', notes, 'plan, walks') + (isF() ? '' : fold('change', 'Add or change', changes, 'edit this day') + fold('options', 'Day options', options, 'note, status')) + '<div class="ds-footer">' + foot + '</div></article>';
   }
   function dayCard(x, bk) { return daySheet(x, bk); }
   function openStep(D, on, scroll) {
@@ -2438,6 +2459,16 @@
       case 'flight': commit(function (s) { s.budget.flightSgd = t.value === '' ? null : +t.value; }); break;
       case 'actual': commit(function (s) { if (t.value === '') delete s.budget.actual[t.dataset.id]; else s.budget.actual[t.dataset.id] = +t.value; }); break;
       case 'hotel': if (isF()) break; commit(function (s) { s.hotel = s.hotel || {}; if (t.value) s.hotel[t.dataset.b] = t.value; else delete s.hotel[t.dataset.b]; }, t.value ? 'Hotel chosen for ' + N.name(t.dataset.b) + '. The laundry rule now uses it.' : 'Back to the draft stay for ' + N.name(t.dataset.b) + '.'); break;
+      case 'stop-status': {
+        if (isF()) break;
+        var sk = t.dataset.d + ':' + t.dataset.id, nv = t.value, stopLabels = { confirmed: 'Confirmed', maybe: 'Maybe', skip: 'Skip' };
+        var pObj = P[t.dataset.id] || mineRec(t.dataset.id), pNm = (pObj && pObj.name) || 'Stop';
+        lastSavedStop = sk;
+        clearTimeout(lastSavedT);
+        lastSavedT = setTimeout(function () { if (lastSavedStop === sk) { lastSavedStop = ''; document.querySelectorAll('.ds-saved-cue').forEach(function (el) { el.remove(); }); } }, 2800);
+        commit(function (s) { s.stopStatus = s.stopStatus || {}; if (nv) s.stopStatus[sk] = nv; else delete s.stopStatus[sk]; }, nv ? 'Saved: ' + pNm + ' marked ' + (stopLabels[nv] || nv) + '.' : 'Cleared status for ' + pNm + '.');
+        break;
+      }
       case 'wash': commit(function (s) { if (t.value === 'auto') delete s.wash[t.dataset.d]; else s.wash[t.dataset.d] = t.value === 'wash'; }); break;
       case 'bk-price': commit(function (s) { var x = s.bookings[t.dataset.id] || {}; x.price = t.value === '' ? null : +t.value; s.bookings[t.dataset.id] = x; }); break;
       case 'private': state.privateExport = t.checked; save(); render(); break;
