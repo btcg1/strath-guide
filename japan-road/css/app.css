@@ -1051,9 +1051,13 @@ a.pcard { text-decoration: none; color: inherit; }
 .day-sheet .ds-first-flight .ds-body::before { content: ''; position: absolute; z-index: 2; top: 13px; left: -8px; width: 14px; height: 14px; border: 2px solid var(--card); box-sizing: border-box; border-radius: 50%; background: var(--ink); }
 .day-sheet .ds-row:last-child .ds-body { border-left-color: transparent; }
 .day-sheet .ds-row:last-child .ds-body::after { content: ''; position: absolute; top: 0; left: -2px; height: 20px; border-left: 2px solid var(--rule); }
-.day-sheet .ds-stop .ds-name button::after { content: '\203a'; margin-left: 8px; color: var(--sea); font-size: 1.3em; }
+.day-sheet .ds-stop .ds-name button[data-act="place"]::after, .day-sheet .ds-bed .ds-name button[data-act="place"]::after, .day-sheet .ds-start .ds-name button[data-act="place"]::after { content: '\203a'; margin-left: 8px; color: var(--sea); font-size: 1.3em; }
+.day-sheet .ds-stop-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.day-sheet .ds-rm { flex: 0 0 auto; font-size: .74rem; padding: 3px 9px; min-height: 28px; border: 1px solid var(--rule); border-radius: 99px; color: var(--muted); }
+.day-sheet .ds-rm:hover { border-color: var(--shu); color: var(--shu); }
+.link-btn { padding: 0; border: 0; background: none; color: var(--sea); font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
 .day-sheet .ds-name { font-size: .92rem; font-weight: 600; }
-.day-sheet .ds-name button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.day-sheet .ds-name button[data-act="place"] { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .day-sheet .ds-name .tm { display: inline-flex; vertical-align: middle; }
 .day-sheet .ds-sub { font-size: .79rem; color: var(--muted); }
 .day-sheet .ds-stations { display: block; color: var(--ink); }
