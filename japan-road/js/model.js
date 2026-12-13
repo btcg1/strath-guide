@@ -104,6 +104,21 @@
    },
    "group": 3
   },
+  "fukushima": {
+   "name": "Fukushima City",
+   "ja": "福島",
+   "region": "south",
+   "stay": {
+    "name": "Hotel Route-Inn Grand Fukushima Ekimae Higashiguchi",
+    "place": "fukushima-routeinn-grand",
+    "room": "Room shared by three",
+    "washer": "coin",
+    "rateYen": 7000,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (5,500 to 8,500 yen each for 3 adults, source 13 Dec 2026). Saves ~8,000 yen/person vs Togatta ryokan, ~1 h 30 m to Okama next morning, public bath and coin laundry on site."
+   },
+   "group": 3
+  },
   "ichinoseki": {
    "name": "Ichinoseki",
    "ja": "一関",
@@ -724,7 +739,7 @@
        1
       ],
       [
-       "zao",
+       "fukushima",
        1
       ],
       [
@@ -793,7 +808,7 @@
        1
       ],
       [
-       "yonezawa",
+       "fukushima",
        1
       ],
       [
@@ -931,7 +946,7 @@
        1
       ],
       [
-       "zao",
+       "fukushima",
        1
       ],
       [
@@ -1000,7 +1015,7 @@
        1
       ],
       [
-       "zao",
+       "fukushima",
        1
       ],
       [
@@ -1301,6 +1316,13 @@
   "zao": {
    "arrive": {
     "title": "Arrive in Togatta Onsen, Zao",
+    "places": []
+   },
+   "days": []
+  },
+  "fukushima": {
+   "arrive": {
+    "title": "Arrive in Fukushima City",
     "places": []
    },
    "days": []
@@ -1716,51 +1738,58 @@
  "daily": {
   "bdoai": [
    {
-    "title": "Toho Shrine, Sawara and drive to Mito",
+    "title": "Toho Shrine, Sawara, Melon-no-Mori and Kamiiso-no-Torii",
     "places": [
      "narita-t1",
      "narita-toho-shrine",
-     "sawara-ono-canal"
+     "sawara-ono-canal",
+     "hokota-melon-no-mori",
+     "oarai-isosaki"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car dead-end pull-off, carry passports for routine police checks), then stop by Sawara canal town before driving straight to JR East Hotel Mets Mito. Drive about 105 km, planning estimate. ETC toll ¥3,020 for the car (less via Route 51).",
-    "driveKm": 105,
-    "tollYen": 3020,
+    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car roadside pull-off, carry photo ID and driving licences for routine police checks), then Little Edo Sawara boat tour (10:00 to 16:00), Forest Park Melon-no-Mori in Hokota (open 09:00 to 18:00, last melon-picking check-in 17:00, book ahead), and sunset Kamiiso-no-Torii before JR East Hotel Mets Mito. Drive about 98 km (~2 h 30 m with buffer). ETC toll ¥2,000 planning estimate.",
+    "driveKm": 98,
+    "tollYen": 2000,
     "extras": [
-     "sawara-mitsubishikan",
-     "sawara-dashi-kaikan",
-     "mito-art-tower",
+     "kashima-jingu",
+     "mito-art-tower"
+    ]
+   },
+   {
+    "title": "Mito, Hitachi coast, Oiwa Shrine and Fukushima",
+    "places": [
      "mito-kairakuen",
+     "hitachi-hoshiimo-shrine",
+     "hitachi-sakatsura-shrine",
      "hitachi-seaside-park",
-     "kashima-jingu"
-    ]
-   },
-   {
-    "title": "Shiroishi Castle and Togatta",
-    "places": [
-     "zao-shiroishi-castle",
-     "zao-togatta-onsen"
+     "hitachi-station",
+     "hitachi-oiwa-shrine"
     ],
-    "note": "Drive 255 km, planning estimate. ETC toll ¥5,660 for the car.",
-    "driveKm": 255,
-    "tollYen": 5660,
+    "note": "Kairakuen morning walk, then Hoshiimo Shrine (30 free spaces right by golden torii), Sakatsura Isosaki Shrine (700 m away), optional Hitachi Seaside Park (note: Nemophila mostly past peak on 19 May, Shirley poppies and roses bloom instead, skip to save 1.5 to 2 h), Sea Birds Cafe at Hitachi Station (07:00 to 22:00, station coin parking), and Oiwa Shrine (30 to 45 min grounds, summit trail closes ~15:00), then drive north to Fukushima City (~217 km total, ~5 h driving). Skips Togatta ryokan to save ~8,000 yen/person. Coin laundry night.",
+    "driveKm": 217,
+    "tollYen": 3600,
     "extras": [
-     "zao-kokeshi-museum",
-     "zao-katta-mine-satomiya",
-     "yonezawa-beef-bekoya",
-     "yonezawa-beef-tokiwa",
-     "fukushima-onogawa-spring"
+     "nakaminato-market",
+     "hitachi-nikko-kinenkan",
+     "hitachi-origin-park",
+     "hitachi-ryujin-bridge",
+     "hitachi-fukuroda-falls",
+     "hitachi-izura-rokkakudo",
+     "hitachi-hananuki-gorge",
+     "fukushima-abukuma-cave"
     ]
    },
    {
-    "title": "Zao Fox Village and Okama",
+    "title": "Zao Okama Crater and drive to Ichinoseki",
     "places": [
-     "zao-fox-village",
      "zao-okama"
     ],
-    "note": "Drive 168 km, planning estimate. ETC toll ¥3,290 for the car. Check the 2027 mountain road opening.",
-    "driveKm": 168,
+    "note": "Leave Fukushima City in the morning (78 km, ~1 h 30 m to Okama summit lot). Zao High Line opens 08:00 (¥600 toll, free 350-car summit parking, check live mountain webcam for fog before driving up), then drive north to Ichinoseki (148 km, ~2 h 40 m). Total drive 226 km (~4 h 10 m). ETC toll ¥3,290.",
+    "driveKm": 226,
     "tollYen": 3290,
     "extras": [
+     "zao-shiroishi-castle",
+     "zao-fox-village",
+     "zao-shichikashuku-dam",
      "ichinoseki-genbikei-kakko",
      "ichinoseki-numata-residence",
      "oshu-gyusho-ogata"
@@ -1960,51 +1989,58 @@
   ],
   "b": [
    {
-    "title": "Toho Shrine, Sawara and drive to Mito",
+    "title": "Toho Shrine, Sawara, Melon-no-Mori and Kamiiso-no-Torii",
     "places": [
      "narita-t1",
      "narita-toho-shrine",
-     "sawara-ono-canal"
+     "sawara-ono-canal",
+     "hokota-melon-no-mori",
+     "oarai-isosaki"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car dead-end pull-off, carry passports for routine police checks), then stop by Sawara canal town before driving straight to JR East Hotel Mets Mito. Drive about 105 km, planning estimate. ETC toll ¥3,020 for the car (less via Route 51).",
-    "driveKm": 105,
-    "tollYen": 3020,
+    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car roadside pull-off, carry photo ID and driving licences for routine police checks), then Little Edo Sawara boat tour (10:00 to 16:00), Forest Park Melon-no-Mori in Hokota (open 09:00 to 18:00, last melon-picking check-in 17:00, book ahead), and sunset Kamiiso-no-Torii before JR East Hotel Mets Mito. Drive about 98 km (~2 h 30 m with buffer). ETC toll ¥2,000 planning estimate.",
+    "driveKm": 98,
+    "tollYen": 2000,
     "extras": [
-     "sawara-mitsubishikan",
-     "sawara-dashi-kaikan",
-     "mito-art-tower",
+     "kashima-jingu",
+     "mito-art-tower"
+    ]
+   },
+   {
+    "title": "Mito, Hitachi coast, Oiwa Shrine and Fukushima",
+    "places": [
      "mito-kairakuen",
+     "hitachi-hoshiimo-shrine",
+     "hitachi-sakatsura-shrine",
      "hitachi-seaside-park",
-     "kashima-jingu"
-    ]
-   },
-   {
-    "title": "Shiroishi Castle and Togatta",
-    "places": [
-     "zao-shiroishi-castle",
-     "zao-togatta-onsen"
+     "hitachi-station",
+     "hitachi-oiwa-shrine"
     ],
-    "note": "Drive 255 km, planning estimate. ETC toll ¥5,660 for the car.",
-    "driveKm": 255,
-    "tollYen": 5660,
+    "note": "Kairakuen morning walk, then Hoshiimo Shrine (30 free spaces right by golden torii), Sakatsura Isosaki Shrine (700 m away), optional Hitachi Seaside Park (note: Nemophila mostly past peak on 19 May, Shirley poppies and roses bloom instead, skip to save 1.5 to 2 h), Sea Birds Cafe at Hitachi Station (07:00 to 22:00, station coin parking), and Oiwa Shrine (30 to 45 min grounds, summit trail closes ~15:00), then drive north to Fukushima City (~217 km total, ~5 h driving). Skips Togatta ryokan to save ~8,000 yen/person. Coin laundry night.",
+    "driveKm": 217,
+    "tollYen": 3600,
     "extras": [
-     "zao-kokeshi-museum",
-     "zao-katta-mine-satomiya",
-     "yonezawa-beef-bekoya",
-     "yonezawa-beef-tokiwa",
-     "fukushima-onogawa-spring"
+     "nakaminato-market",
+     "hitachi-nikko-kinenkan",
+     "hitachi-origin-park",
+     "hitachi-ryujin-bridge",
+     "hitachi-fukuroda-falls",
+     "hitachi-izura-rokkakudo",
+     "hitachi-hananuki-gorge",
+     "fukushima-abukuma-cave"
     ]
    },
    {
-    "title": "Zao Fox Village and Okama",
+    "title": "Zao Okama Crater and drive to Ichinoseki",
     "places": [
-     "zao-fox-village",
      "zao-okama"
     ],
-    "note": "Drive 168 km, planning estimate. ETC toll ¥3,290 for the car. Check the 2027 mountain road opening.",
-    "driveKm": 168,
+    "note": "Leave Fukushima City in the morning (78 km, ~1 h 30 m to Okama summit lot). Zao High Line opens 08:00 (¥600 toll, free 350-car summit parking, check live mountain webcam for fog before driving up), then drive north to Ichinoseki (148 km, ~2 h 40 m). Total drive 226 km (~4 h 10 m). ETC toll ¥3,290.",
+    "driveKm": 226,
     "tollYen": 3290,
     "extras": [
+     "zao-shiroishi-castle",
+     "zao-fox-village",
+     "zao-shichikashuku-dam",
      "ichinoseki-genbikei-kakko",
      "ichinoseki-numata-residence",
      "oshu-gyusho-ogata"
@@ -2190,52 +2226,57 @@
   ],
   "a": [
    {
-    "title": "Toho Shrine, Sawara and drive to Mito",
+    "title": "Toho Shrine, Sawara, Melon-no-Mori and Kamiiso-no-Torii",
     "places": [
      "narita-t1",
      "narita-toho-shrine",
-     "sawara-ono-canal"
+     "sawara-ono-canal",
+     "hokota-melon-no-mori",
+     "oarai-isosaki"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car dead-end pull-off, carry passports for routine police checks), then stop by Sawara canal town before driving straight to JR East Hotel Mets Mito. Drive about 105 km, planning estimate. ETC toll ¥3,020 for the car (less via Route 51).",
-    "driveKm": 105,
-    "tollYen": 3020,
+    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car roadside pull-off, carry photo ID and driving licences for routine police checks), then Little Edo Sawara boat tour (10:00 to 16:00), Forest Park Melon-no-Mori in Hokota (open 09:00 to 18:00, last melon-picking check-in 17:00, book ahead), and sunset Kamiiso-no-Torii before JR East Hotel Mets Mito. Drive about 98 km (~2 h 30 m with buffer). ETC toll ¥2,000 planning estimate.",
+    "driveKm": 98,
+    "tollYen": 2000,
     "extras": [
-     "sawara-mitsubishikan",
-     "sawara-dashi-kaikan",
-     "mito-art-tower",
+     "kashima-jingu",
+     "mito-art-tower"
+    ]
+   },
+   {
+    "title": "Mito, Hitachi coast, Oiwa Shrine and Fukushima",
+    "places": [
      "mito-kairakuen",
+     "hitachi-hoshiimo-shrine",
+     "hitachi-sakatsura-shrine",
      "hitachi-seaside-park",
-     "kashima-jingu"
-    ]
-   },
-   {
-    "title": "Shiroishi Castle and Togatta",
-    "places": [
-     "zao-shiroishi-castle",
-     "zao-togatta-onsen"
+     "hitachi-station",
+     "hitachi-oiwa-shrine"
     ],
-    "note": "Drive 255 km, planning estimate. ETC toll ¥5,660 for the car.",
-    "driveKm": 255,
-    "tollYen": 5660,
+    "note": "Kairakuen morning walk, then Hoshiimo Shrine (30 free spaces right by golden torii), Sakatsura Isosaki Shrine (700 m away), optional Hitachi Seaside Park (note: Nemophila mostly past peak on 19 May, Shirley poppies and roses bloom instead, skip to save 1.5 to 2 h), Sea Birds Cafe at Hitachi Station (07:00 to 22:00, station coin parking), and Oiwa Shrine (30 to 45 min grounds, summit trail closes ~15:00), then drive north to Fukushima City (~217 km total, ~5 h driving). Skips Togatta ryokan to save ~8,000 yen/person. Coin laundry night.",
+    "driveKm": 217,
+    "tollYen": 3600,
     "extras": [
-     "zao-kokeshi-museum",
-     "zao-katta-mine-satomiya",
-     "yonezawa-beef-bekoya",
-     "yonezawa-beef-tokiwa",
-     "fukushima-onogawa-spring"
+     "nakaminato-market",
+     "hitachi-nikko-kinenkan",
+     "hitachi-origin-park",
+     "hitachi-ryujin-bridge",
+     "hitachi-fukuroda-falls",
+     "hitachi-izura-rokkakudo",
+     "hitachi-hananuki-gorge",
+     "fukushima-abukuma-cave"
     ]
    },
    {
-    "title": "Fox Village, Okama and Ouchijuku",
+    "title": "Okama Crater and Ouchijuku",
     "places": [
-     "zao-fox-village",
      "zao-okama",
      "yunokami-ouchijuku"
     ],
-    "note": "Drive 168 km, planning estimate.",
-    "driveKm": 168,
-    "tollYen": 0,
+    "note": "Morning Zao Okama Crater from Fukushima (78 km, ~1 h 30 m), then south via Aizu highway to Ouchijuku and Yunokami Onsen (~122 km). Drive ~200 km total, planning estimate.",
+    "driveKm": 200,
+    "tollYen": 1200,
     "extras": [
+     "zao-fox-village",
      "yunokami-to-no-hetsuri"
     ]
    },
@@ -2392,35 +2433,44 @@
   ],
   "grand": [
    {
-    "title": "Toho Shrine, Sawara and drive to Mito",
+    "title": "Toho Shrine, Sawara, Melon-no-Mori and Kamiiso-no-Torii",
     "places": [
      "narita-t1",
      "narita-toho-shrine",
-     "sawara-ono-canal"
+     "sawara-ono-canal",
+     "hokota-melon-no-mori",
+     "oarai-isosaki"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car dead-end pull-off, carry passports for routine police checks), then stop by Sawara canal town before driving straight to JR East Hotel Mets Mito. Drive about 105 km, planning estimate. ETC toll ¥3,020 for the car (less via Route 51).",
-    "driveKm": 105,
-    "tollYen": 3020,
+    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car roadside pull-off, carry photo ID and driving licences for routine police checks), then Little Edo Sawara boat tour (10:00 to 16:00), Forest Park Melon-no-Mori in Hokota (open 09:00 to 18:00, last melon-picking check-in 17:00, book ahead), and sunset Kamiiso-no-Torii before JR East Hotel Mets Mito. Drive about 98 km (~2 h 30 m with buffer). ETC toll ¥2,000 planning estimate.",
+    "driveKm": 98,
+    "tollYen": 2000,
     "extras": [
-     "sawara-mitsubishikan",
-     "mito-art-tower",
-     "mito-kairakuen",
-     "hitachi-seaside-park",
-     "kashima-jingu"
+     "kashima-jingu",
+     "mito-art-tower"
     ]
    },
    {
-    "title": "Yonezawa Beef and Shirakawa Submerged Forest",
+    "title": "Mito, Hitachi coast, Oiwa Shrine and Fukushima",
     "places": [
-     "yonezawa-beef-tokiwa",
-     "yonezawa-shirakawa-dam",
-     "fukushima-onogawa-spring"
+     "mito-kairakuen",
+     "hitachi-hoshiimo-shrine",
+     "hitachi-sakatsura-shrine",
+     "hitachi-seaside-park",
+     "hitachi-station",
+     "hitachi-oiwa-shrine"
     ],
-    "note": "Head inland via Yonezawa Beef Tokiwa (founded 1894, sukiyaki/yakiniku/steak), Lake Shirakawa submerged forest and Onogawa spring water, sleeping in Yonezawa city.",
-    "driveKm": 235,
-    "tollYen": 3400,
+    "note": "Kairakuen morning walk, then Hoshiimo Shrine (30 free spaces right by golden torii), Sakatsura Isosaki Shrine (700 m away), optional Hitachi Seaside Park (note: Nemophila mostly past peak on 19 May, Shirley poppies and roses bloom instead, skip to save 1.5 to 2 h), Sea Birds Cafe at Hitachi Station (07:00 to 22:00, station coin parking), and Oiwa Shrine (30 to 45 min grounds, summit trail closes ~15:00), then drive north to Fukushima City (~217 km total, ~5 h driving). Skips Togatta ryokan to save ~8,000 yen/person. Coin laundry night.",
+    "driveKm": 217,
+    "tollYen": 3600,
     "extras": [
-     "yonezawa-beef-bekoya"
+     "nakaminato-market",
+     "hitachi-nikko-kinenkan",
+     "hitachi-origin-park",
+     "hitachi-ryujin-bridge",
+     "hitachi-fukuroda-falls",
+     "hitachi-izura-rokkakudo",
+     "hitachi-hananuki-gorge",
+     "fukushima-abukuma-cave"
     ]
    },
    {
@@ -2431,10 +2481,13 @@
      "morioka-azumaya-ekimae",
      "morioka-daiji-shimizu"
     ],
-    "note": "Morning Okama crater, Maesawa wagyu at Gyusho Ogata, Azumaya Morioka for the 100-bowl Wanko Soba certificate (4,500 yen) and Daiji Shimizu Edo spring wells. Coin laundry.",
-    "driveKm": 265,
-    "tollYen": 3600,
+    "note": "Morning Okama crater (78 km, ~1 h 30 m from Fukushima), Maesawa wagyu at Gyusho Ogata, Azumaya Morioka for the 100-bowl Wanko Soba certificate (4,500 yen) and Daiji Shimizu Edo spring wells. Drive ~295 km. Coin laundry.",
+    "driveKm": 295,
+    "tollYen": 4200,
     "extras": [
+     "yonezawa-beef-tokiwa",
+     "zao-shiroishi-castle",
+     "zao-fox-village",
      "ichinoseki-genbikei-kakko",
      "osawa-marukan-shokudo",
      "morioka-wakana"
@@ -2635,7 +2688,7 @@
      "narita-toho-shrine",
      "sawara-ono-canal"
     ],
-    "note": "Land 08:55, pick up car 13:30. Visit Toho Shrine beside Narita Runway B first (carry passports for police checks), then stop by Sawara canal town, then drive west to Family Lodge Hatagoya Fujiyoshida (about 230 km) so Fuji-Q starts fresh on 19 May.",
+    "note": "Land 08:55, pick up car 13:30. Visit Toho Shrine beside Narita Runway B first (carry photo ID and driving licences for police checks), then stop by Sawara canal town, then drive west to Family Lodge Hatagoya Fujiyoshida (about 230 km) so Fuji-Q starts fresh on 19 May.",
     "driveKm": 230,
     "tollYen": 4900,
     "extras": [
@@ -3262,14 +3315,14 @@
    "status": "dated",
    "note": "Car ferry Ryotsu to Niigata. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
   },
-  "mito>zao": {
+  "mito>fukushima": {
    "mode": "car",
    "yen": 0,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "zao>ichinoseki": {
+  "fukushima>ichinoseki": {
    "mode": "car",
    "yen": 0,
    "firm": false,
@@ -3493,14 +3546,7 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "mito>yonezawa": {
-   "mode": "car",
-   "yen": 0,
-   "firm": false,
-   "status": "estimate",
-   "note": "Planning estimate, not researched yet."
-  },
-  "yonezawa>morioka": {
+  "fukushima>morioka": {
    "mode": "car",
    "yen": 0,
    "firm": false,
@@ -3647,7 +3693,7 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "zao>yunokami": {
+  "fukushima>yunokami": {
    "mode": "car",
    "yen": 0,
    "firm": false,
