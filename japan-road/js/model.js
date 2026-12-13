@@ -139,13 +139,13 @@
    "ja": "会津若松",
    "region": "south",
    "stay": {
-    "name": "Aizuwakamatsu Washington Hotel",
-    "place": "aizu-hotel-washington",
-    "room": "Living-attached Triple (33 m2, 3 permanent beds)",
-    "washer": "none",
-    "rateYen": 7500,
+    "name": "Hotel Route-Inn Aizuwakamatsu",
+    "place": "aizu-hotel-routeinn",
+    "room": "Two rooms: non-smoking Twin + Single (3 separate beds)",
+    "washer": "coin",
+    "rateYen": 8000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~6,500 to 10,000 yen each for 3 in a 33 m2 Living-attached Triple with 3 permanent beds, separate living sofa and separate bath/toilet, 210 free flat spaces). Wash at Daigo and Ichinoseki."
+    "rateNote": "Planning estimate (~7,500 to 9,000 yen/person for 2 rooms: 1 non-smoking Twin + 1 Single, 3 separate full beds, 2 bathrooms, free breakfast buffet, free flat parking, coin laundry on site). Replaces Aizuwakamatsu Washington Hotel (permanently closed)."
    },
    "group": 3
   },
@@ -184,13 +184,13 @@
    "ja": "大館",
    "region": "north",
    "stay": {
-    "name": "Hotel Crown Palais Shuhoku",
-    "place": "odate-crown-palais",
+    "name": "Hotel Route-Inn Odate Eki Minami",
+    "place": "odate-hotel-routeinn-ekiminami",
     "room": "Two rooms: non-smoking Twin + Single (3 separate beds)",
     "washer": "coin",
-    "rateYen": 7800,
+    "rateYen": 8000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~7,000 to 8,500 yen/person for 2 rooms: 1 non-smoking Twin + 1 Single, 3 separate full beds, zero sofa/extra bed, on-site coin laundry, 300 yen parking). 4 min drive from Akita Inu no Sato. Whole-house alt: Moikka! Hayashi (4 beds, in-unit washer-dryer)."
+    "rateNote": "Planning estimate (~7,500 to 9,000 yen/person for 2 rooms: 1 non-smoking Twin + 1 Single, 3 separate full beds, 2 bathrooms, free breakfast buffet, 95 free flat parking spaces, paid coin laundry). 2 min drive from Akita Inu no Sato. Replaces Hotel Crown Palais Shuhoku (temporarily closed since 2020). Whole-house alt: Moikka! Hayashi (4 beds)."
    },
    "group": 3
   },
@@ -1898,7 +1898,7 @@
      "yunokami-to-no-hetsuri",
      "yunokami-ouchijuku"
     ],
-    "note": "Tsukimachi Waterfall (walk behind falls, Momijien closed Wed so open Thu 20 May), Nasu CHEESE GARDEN (09:00 to 18:00), Nasu Buggy Park (10:00 to 16:30, closed Wed so open Thu, weather permitting) and Minamigaoka Dairy (free entry/parking), then To-no-Hetsuri and Ouchijuku (closes ~16:00) into Aizuwakamatsu Washington Hotel (~161 km, ~4 h 05 m). Tsuruga-jo and Showa Nostalgia sit cleanly on tomorrow morning so nothing rushes before 17:00 closing.",
+    "note": "Tsukimachi Waterfall (walk behind falls, Momijien closed Wed so open Thu 20 May), Nasu CHEESE GARDEN (09:00 to 18:00), Nasu Buggy Park (10:00 to 16:30, closed Wed so open Thu, weather permitting) and Minamigaoka Dairy (free entry/parking), then To-no-Hetsuri and Ouchijuku (closes ~16:00) into Hotel Route-Inn Aizuwakamatsu (~161 km, ~4 h 05 m). Tsuruga-jo and Showa Nostalgia sit cleanly on tomorrow morning so nothing rushes before 17:00 closing.",
     "driveKm": 161,
     "tollYen": 0,
     "extras": [
@@ -1935,7 +1935,7 @@
      "morioka-azumaya-ekimae",
      "hachimantai-shin-tamagawa"
     ],
-    "note": "Genbikei Gorge flying dango and Chusonji, Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, aim to finish by 12:45), then up to Shin-Tamagawa Onsen for a 1,000 yen day-use pH 1.1 bath (last entry 14:30, closes 15:00, saving ~15,000 yen/person overnight and keeping onsen stays to 3) before sleeping at Hotel Crown Palais Shuhoku in Odate (~258 km, ~4 h 25 m, ETC toll ¥2,200, coin laundry). Matsuo Mine is optional on the Hachimantai pass.",
+    "note": "Genbikei Gorge flying dango and Chusonji, Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, aim to finish by 12:45), then up to Shin-Tamagawa Onsen for a 1,000 yen day-use pH 1.1 bath (last entry 14:30, closes 15:00, saving ~15,000 yen/person overnight and keeping onsen stays to 3) before sleeping at Hotel Route-Inn Odate Eki Minami (~258 km, ~4 h 25 m, ETC toll ¥2,200, coin laundry). Matsuo Mine is optional on the Hachimantai pass.",
     "driveKm": 258,
     "tollYen": 2200,
     "extras": [
@@ -2168,7 +2168,7 @@
      "yunokami-to-no-hetsuri",
      "yunokami-ouchijuku"
     ],
-    "note": "Tsukimachi Waterfall (walk behind falls, Momijien closed Wed so open Thu 20 May), Nasu CHEESE GARDEN (09:00 to 18:00), Nasu Buggy Park (10:00 to 16:30, closed Wed so open Thu, weather permitting) and Minamigaoka Dairy (free entry/parking), then To-no-Hetsuri and Ouchijuku (closes ~16:00) into Aizuwakamatsu Washington Hotel (~161 km, ~4 h 05 m). Tsuruga-jo and Showa Nostalgia sit cleanly on tomorrow morning so nothing rushes before 17:00 closing.",
+    "note": "Tsukimachi Waterfall (walk behind falls, Momijien closed Wed so open Thu 20 May), Nasu CHEESE GARDEN (09:00 to 18:00), Nasu Buggy Park (10:00 to 16:30, closed Wed so open Thu, weather permitting) and Minamigaoka Dairy (free entry/parking), then To-no-Hetsuri and Ouchijuku (closes ~16:00) into Hotel Route-Inn Aizuwakamatsu (~161 km, ~4 h 05 m). Tsuruga-jo and Showa Nostalgia sit cleanly on tomorrow morning so nothing rushes before 17:00 closing.",
     "driveKm": 161,
     "tollYen": 0,
     "extras": [
@@ -2205,7 +2205,7 @@
      "morioka-azumaya-ekimae",
      "hachimantai-shin-tamagawa"
     ],
-    "note": "Genbikei Gorge flying dango and Chusonji, Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, aim to finish by 12:45), then up to Shin-Tamagawa Onsen for a 1,000 yen day-use pH 1.1 bath (last entry 14:30, closes 15:00, saving ~15,000 yen/person overnight and keeping onsen stays to 3) before sleeping at Hotel Crown Palais Shuhoku in Odate (~258 km, ~4 h 25 m, ETC toll ¥2,200, coin laundry). Matsuo Mine is optional on the Hachimantai pass.",
+    "note": "Genbikei Gorge flying dango and Chusonji, Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, aim to finish by 12:45), then up to Shin-Tamagawa Onsen for a 1,000 yen day-use pH 1.1 bath (last entry 14:30, closes 15:00, saving ~15,000 yen/person overnight and keeping onsen stays to 3) before sleeping at Hotel Route-Inn Odate Eki Minami (~258 km, ~4 h 25 m, ETC toll ¥2,200, coin laundry). Matsuo Mine is optional on the Hachimantai pass.",
     "driveKm": 258,
     "tollYen": 2200,
     "extras": [
@@ -2640,7 +2640,7 @@
      "yunokami-to-no-hetsuri",
      "yunokami-ouchijuku"
     ],
-    "note": "Tsukimachi Waterfall (walk behind falls, Momijien closed Wed so open Thu 20 May), Nasu CHEESE GARDEN (09:00 to 18:00), Nasu Buggy Park (10:00 to 16:30, closed Wed so open Thu, weather permitting) and Minamigaoka Dairy (free entry/parking), then To-no-Hetsuri and Ouchijuku (closes ~16:00) into Aizuwakamatsu Washington Hotel (~161 km, ~4 h 05 m). Tsuruga-jo and Showa Nostalgia sit cleanly on tomorrow morning so nothing rushes before 17:00 closing.",
+    "note": "Tsukimachi Waterfall (walk behind falls, Momijien closed Wed so open Thu 20 May), Nasu CHEESE GARDEN (09:00 to 18:00), Nasu Buggy Park (10:00 to 16:30, closed Wed so open Thu, weather permitting) and Minamigaoka Dairy (free entry/parking), then To-no-Hetsuri and Ouchijuku (closes ~16:00) into Hotel Route-Inn Aizuwakamatsu (~161 km, ~4 h 05 m). Tsuruga-jo and Showa Nostalgia sit cleanly on tomorrow morning so nothing rushes before 17:00 closing.",
     "driveKm": 161,
     "tollYen": 0,
     "extras": [
