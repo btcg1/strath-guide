@@ -46,7 +46,7 @@
     });
     var L = r.laundry, ln = L.nights.filter(function (n) { return n.date < SPLIT; }), lw = L.washes.filter(function (w) { return w.date < SPLIT; }), lg = L.gaps.filter(function (g) { return g.from < SPLIT; });
     var laundry = Object.assign({}, L, { nights: ln, washes: lw, gaps: lg, longest: lg.reduce(function (a, g) { return Math.max(a, g.days); }, 0), coinCount: lw.filter(function (w) { return w.f === 'coin'; }).length });
-    return Object.assign({}, r, { days: days, stays: r.stays.filter(function (s) { return s.checkIn < SPLIT && s.block !== 'ito'; }), conflicts: r.conflicts.filter(function (c) { return c.kind === 'port'; }), laundry: laundry });
+    return Object.assign({}, r, { days: days, stays: r.stays.filter(function (s) { return s.checkIn < SPLIT && s.block !== 'ito' && s.block !== 'ito-base'; }), conflicts: r.conflicts.filter(function (c) { return c.kind === 'port'; }), laundry: laundry });
   }
   function frText(t) { return t; }
   var FKEEP = ['car', 'fuel', 'tolls', 'transfers', 'outings', 'local', 'meals', 'fees', 'fujiq', 'ikawa', 'laundry'];
@@ -70,7 +70,7 @@
   function myBookings() {
     var bk = N.bookings(route, state);
     if (isF() && route.days.some(function (x) { return x.date === '2027-06-03'; })) { var yn = state.bookings.yrnarita || {}; bk = bk.concat([{ id: 'yrnarita', kind: 'Room', title: 'Room near Narita for YR', when: N.fmt('2027-06-03') + ' for 1 night', note: 'Only YR needs this. Rakuten, 13 Dec 2026: Toyoko Inn Narita Airport Honkan 7,450 yen, Hotel R9 The Yard Narita Airport West 7,700 yen. Not booked.', status: 'estimate', done: !!yn.done, price: yn.price, memo: yn.memo || '' }]); }
-    return isF() ? bk.filter(function (b) { return /^(stay:|car$|ferry:|tatakokan$|kiyotsu$|ikawa$|fujiq$|yrnarita$)/.test(b.id) && (!/^stay:/.test(b.id) || !/^(stay:hamamatsu|stay:shimoda|stay:chichibu|stay:tomioka|stay:nagoya|stay:takayama|stay:toyama|stay:kanazawa|stay:kobe|stay:okayama|stay:onomichi|stay:tokyo)$/.test(b.id)); }) : bk;
+    return isF() ? bk.filter(function (b) { return /^(stay:|car$|ferry:|tatakokan$|kiyotsu$|ikawa$|fujiq$|yrnarita$)/.test(b.id) && (!/^stay:/.test(b.id) || !/^(stay:ito|stay:ito-base|stay:hamamatsu|stay:shimoda|stay:chichibu|stay:tomioka|stay:nagoya|stay:takayama|stay:toyama|stay:kanazawa|stay:kobe|stay:okayama|stay:onomichi|stay:tokyo)$/.test(b.id)); }) : bk;
   }
   function voteStart() {
     var vo = groupOptions();
@@ -116,17 +116,15 @@
     return h;
   }
 
-  /* Cheaper tickets (11 Dec 2026). Only figures checked on the cited page that day. who: all, ben or friends. */
+  /* Cheaper tickets and road savings (13 Dec 2026). Only figures checked on the cited page. who: all, ben or friends. */
   var PRESS = 'https://www.jreast.co.jp/press/2026/20260807_ho02.pdf';
   var TIPS = [
+    { who: 'all', when: 'Weekend drives (22, 23, 29, 30 May)', t: 'NEXCO ETC 30% holiday discount on regional expressways', b: 'NEXCO regional expressways continue a 30% weekend and national holiday ETC discount for ordinary passenger cars outside peak blackout periods (May 2027 is outside Golden Week). Ask Niconico for an ETC card. Note: from 4 Feb 2027 the late-night 30% discount only credits via ETC Mileage Service registration, so a rental ETC card will not earn the late-night discount.', s: 'About 30% off weekend rural expressway legs', src: 'https://www.driveplaza.com/', sn: 'NEXCO Drive Plaza', st: 'official-latest' },
     { who: 'all', when: 'The Sado crossings', t: 'Sado ferries: the Sadomaru Club discount', b: 'Sado\'s free Sadomaru Club gives a ferry discount only when you stay at a partner inn on Sado (marked with a star) and book the round trip through the club, from 2 months before. Tours and ferry and hotel packages do not count. The Airbnb house is probably not a partner (judgement), so this helps only if you switch to a partner inn.', s: 'Check the club fares before you book', src: 'https://sadomaru.sado-dmo.com/', sn: 'Sadomaru Club', st: 'official-latest' },
+    { who: 'all', when: 'Every driving day', t: 'Michi-no-Eki roadside stations and Toyoko Inn Club', b: 'Michi-no-Eki roadside stations offer free rest parking and affordable local lunches (avoiding pricey tourist traps). For hotel stays on the road and solo legs, compare direct Toyoko Inn Club rates against Booking.com Genius Level 3 before locking rooms in.', s: 'Free parking and local-price meals', src: 'https://www.michi-no-eki.jp/', sn: 'Michi-no-Eki official portal', st: 'official-latest' },
     { who: 'all', when: 'Every long train', t: 'Book a month ahead', b: 'Shinkansen seats go on sale one month before the train at 10:00 JST. Eki-net also takes requests from 14:00 one week before that and books them when sales open, without a promise of a seat.', s: 'Better seats, and the sale fares when they run', src: PRESS, sn: 'JR East press release, 7 Aug 2026', st: 'official-latest' },
-    { who: 'ben', when: 'Hirosaki days', t: 'Tsugaru Free Pass', b: '¥2,620 for 2 days on JR lines around Tsugaru, the Konan Railway, the Tsugaru Railway and some Konan buses. Sold all year, also as a phone ticket. Worth it if you ride the Konan or Tsugaru Railway on both days (judgement).', s: 'Depends on your rides', src: 'https://konantetsudo.jp/2016/10/01/ticket008/', sn: 'Konan Railway: Tsugaru Free Pass', st: 'official-latest' },
-    { who: 'ben', when: 'Sat 5 Jun', t: 'Aoimori pass from Aomori to Hachinohe', b: 'The Aoimori Tourist Pass for foreign visitors costs ¥2,270 for a day on the whole Aoimori line. Show your passport. It is sold every day except 1 to 7 Aug. The One-Day Pass at the same price works on weekends. The normal fare from Aomori to Hachinohe is ¥2,700.', s: '¥430', src: 'https://aoimorirailway.com/archives/otoku-ticket/1dp', sn: 'Aoimori Railway: One-Day Pass', st: 'official-latest' },
-    { who: 'ben', when: 'Sun 6 Jun', t: 'Hachinohe bus day pass on your Suica', b: 'City and Nanbu buses in Hachinohe for ¥800 a day, every day. The wider area pass is ¥1,500. It is loaded onto a Suica or PASMO.', s: 'Pays off after 3 or 4 rides (judgement)', src: 'https://www.city.hachinohe.aomori.jp/section/bus/teikiken_kaisuken_jyousyaken.html', sn: 'Hachinohe City Bus: day passes', st: 'official-latest' },
-    { who: 'ben', when: 'Wed 9 Jun', t: 'Cheaper ways from Tokyo to Shizuoka', b: 'Platt Kodama from JR Tokai Tours: a Kodama seat from Tokyo to Shizuoka with a drink for ¥5,500, Monday to Thursday (price as of 1 Sep 2026). The Shizutetsu highway bus from Shinjuku is ¥2,800 with the advance fare and ¥3,300 normally, but slower. Both mean splitting your Ichinoseki to Yaizu ticket (¥18,780) at Tokyo, so compare before you buy.', s: 'Compare first', src: 'https://travel.jr-central.co.jp/plan/en/', sn: 'JR Tokai Tours', src2: 'https://www.justline.co.jp/express/transit/shizuoka_shinjuku.html', sn2: 'Shizutetsu Justline: Shizuoka to Shinjuku', st: 'official-latest' },
-    { who: 'ben', when: 'Wed 9 Jun', t: 'Tokaido Shinkansen: no paper pickup from April 2027', b: 'Smart EX stops paper ticket pickup on 31 Mar 2027. From 1 Apr 2027 you board with a QR ticket or an IC card.', s: 'No saving. Avoids a problem at the gate', src: 'https://smart-ex.jp/en/topics/detail/?id=897', sn: 'Smart EX notice', st: 'official-latest' },
-    { who: 'ben', when: 'Tokyo days', t: 'Tokyo Subway Ticket', b: '¥1,000 for 24 hours, ¥1,500 for 48 hours and ¥2,000 for 72 hours on all Tokyo Metro and Toei subway lines. JR lines are not included.', s: 'Worth it on days with 4 or more subway rides (judgement)', src: 'https://www.tokyometro.jp/en/ticket/travel/index.html', sn: 'Tokyo Metro: Tokyo Subway Ticket', st: 'official-latest' }
+    { who: 'ben', when: 'Solo Shinkansen days', t: 'Tokaido Shinkansen: no paper pickup from April 2027', b: 'Smart EX stops paper ticket pickup on 31 Mar 2027. From 1 Apr 2027 you board with a QR ticket or an IC card.', s: 'No saving. Avoids a problem at the gate', src: 'https://smart-ex.jp/en/topics/detail/?id=897', sn: 'Smart EX notice', st: 'official-latest' },
+    { who: 'ben', when: 'Tokyo days (12 to 17 June)', t: 'Tokyo Subway Ticket', b: '¥1,000 for 24 hours, ¥1,500 for 48 hours and ¥2,000 for 72 hours on all Tokyo Metro and Toei subway lines. JR lines are not included.', s: 'Worth it on days with 4 or more subway rides (judgement)', src: 'https://www.tokyometro.jp/en/ticket/travel/index.html', sn: 'Tokyo Metro: Tokyo Subway Ticket', st: 'official-latest' }
   ];
   function ticketsView() {
     var list = TIPS.filter(function (x) { return isF() ? x.who !== 'ben' : true; }), h = '';
@@ -1289,19 +1287,40 @@
      travel, or far from every stop on a train day, makes it low priority. */
   function optStops(x) {
     var ids = (x.places || []).filter(function (id) { return P[id] && P[id].lat != null; }), d = driveFor(x.date), out = [];
-    function cost(a, b) { var km = N.km(a.lat, a.lng, b.lat, b.lng); if (km < 0.05) return { min: 0, k: 'walk' }; var k = km <= 1.2 ? 'walk' : 'car', g = geoOf(a, b, k); return g ? { min: k === 'car' ? g.min * 1.25 : g.min, k: k } : k === 'walk' ? { min: km * 1.3 / 4.5 * 60, k: k } : null; }
+    function carCost(a, b) {
+      var km = N.km(a.lat, a.lng, b.lat, b.lng);
+      if (km < 0.05) return { min: 0, k: 'car' };
+      var g = geoOf(a, b, 'car');
+      if (g) return { min: g.min * 1.25, k: 'car' };
+      if (km <= 1.5) return { min: Math.max(1, km * 1.3 / 25 * 60), k: 'car' };
+      return null;
+    }
     (x.extras || []).forEach(function (id) {
       var e = P[id]; if (!e || e.lat == null) return;
       var o = { id: id, after: 0, add: null, mode: 'off', km: null, low: false };
       if (d) {
         d.hops.forEach(function (h, i) {
-          if (h.k !== 'car' && h.k !== 'walk') return;
-          var c1 = cost(h.a, e), c2 = cost(e, h.b), c0 = cost(h.a, h.b); if (!c1 || !c2 || !c0) return;
+          if (h.k !== 'car') return;
+          var c1 = carCost(h.a, e), c2 = carCost(e, h.b), c0 = carCost(h.a, h.b); if (!c1 || !c2 || !c0) return;
           var add = c1.min + c2.min - c0.min;
-          if (o.add == null || add < o.add) { o.add = Math.max(0, add); o.mode = c1.k === 'walk' && c2.k === 'walk' ? 'walk' : 'car'; o.hop = i; }
+          if (o.add == null || add < o.add) { o.add = Math.max(0, add); o.mode = 'car'; o.hop = i; }
         });
-        if (o.add == null) { var sd = null; d.hops.forEach(function (h, i) { if (h.k !== 'car' && h.k !== 'walk') return; var s = N.km(h.a.lat, h.a.lng, e.lat, e.lng) + N.km(e.lat, e.lng, h.b.lat, h.b.lng) - h.km; if (sd == null || s < sd) { sd = s; o.hop = i; } }); o.km = sd; }
+        if (o.add == null) {
+          var sd = null;
+          d.hops.forEach(function (h, i) {
+            if (h.k !== 'car') return;
+            var s = N.km(h.a.lat, h.a.lng, e.lat, e.lng) + N.km(e.lat, e.lng, h.b.lat, h.b.lng) - h.km;
+            if (sd == null || s < sd) { sd = s; o.hop = i; }
+          });
+          o.km = sd;
+        }
         if (o.hop != null) for (var j = o.hop; j >= 0; j--) { var pa = d.hops[j].a, at = pa.id ? ids.indexOf(pa.id) : -1; if (at >= 0) { o.after = at + 1; break; } }
+        if (o.add == null && o.km == null && ids.length) {
+          var nr = null; ids.forEach(function (sid, i) { var km = N.km(P[sid].lat, P[sid].lng, e.lat, e.lng); if (!nr || km < nr.km) nr = { i: i, km: km }; });
+          o.after = nr.i + 1; o.km = nr.km;
+          var cOut = carCost(P[ids[nr.i]], e), cBack = carCost(e, P[ids[nr.i]]);
+          if (cOut && cBack) { o.add = cOut.min + cBack.min; o.mode = 'car'; }
+        }
       } else if (ids.length) {
         var near = null; ids.forEach(function (sid, i) { var km = N.km(P[sid].lat, P[sid].lng, e.lat, e.lng); if (!near || km < near.km) near = { i: i, km: km }; });
         o.after = near.i + 1; o.km = near.km;

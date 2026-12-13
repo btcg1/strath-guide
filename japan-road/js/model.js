@@ -119,6 +119,51 @@
    },
    "group": 3
   },
+  "morioka": {
+   "name": "Morioka",
+   "ja": "盛岡",
+   "region": "north",
+   "stay": {
+    "name": "Toyoko Inn Morioka Eki Minamiguchi Ekimae",
+    "place": "morioka-hotel-toyoko-ekimae",
+    "room": "Room shared by three",
+    "washer": "coin",
+    "rateYen": 7000,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (7,000 yen each for 3). Audited Toyoko Inn with paid coin laundry near Morioka Station."
+   },
+   "group": 3
+  },
+  "tsugaru": {
+   "name": "Aomori City",
+   "ja": "青森",
+   "region": "north",
+   "stay": {
+    "name": "Aomori city hotel near station (to choose)",
+    "place": "aomori-hotel-toyoko",
+    "room": "Room shared by three",
+    "washer": "coin",
+    "rateYen": 7000,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (7,000 yen each for 3). City base near Aomori Station and ASPAM harbour."
+   },
+   "group": 3
+  },
+  "hachinohe": {
+   "name": "Hachinohe",
+   "ja": "八戸",
+   "region": "north",
+   "stay": {
+    "name": "Daiwa Roynet Hotel Hachinohe",
+    "place": "hachinohe-daiwa",
+    "room": "Room shared by three",
+    "washer": "coin",
+    "rateYen": 9500,
+    "rateStatus": "estimate",
+    "rateNote": "Audited hotel rate estimate (9,500 yen). Lists coin laundry. Convenient for the Sunday Tatehana Wharf Morning Market."
+   },
+   "group": 3
+  },
   "oirase": {
    "name": "Towada and Oirase",
    "ja": "奥入瀬",
@@ -179,6 +224,36 @@
    },
    "group": 3
   },
+  "akita": {
+   "name": "Akita City",
+   "ja": "秋田",
+   "region": "north",
+   "stay": {
+    "name": "Tabino Hotel lit Akita Ekimae",
+    "place": "akita-tabino",
+    "room": "Room shared by three",
+    "washer": "inroom",
+    "rateYen": 7500,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (7,500 yen each for 3). Audited Akita city hotel listing in-room washer."
+   },
+   "group": 3
+  },
+  "tsuruoka": {
+   "name": "Tsuruoka",
+   "ja": "鶴岡",
+   "region": "shonai",
+   "stay": {
+    "name": "Tokyo Dai-ichi Hotel Tsuruoka",
+    "place": "tsuruoka-hotel-tokyodaiichi",
+    "room": "Room shared by three",
+    "washer": "coin",
+    "rateYen": 7500,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (7,500 yen each for 3). Audited Tsuruoka hotel listing free shared washer."
+   },
+   "group": 3
+  },
   "yunohama": {
    "name": "Tsuruoka festival and Yunohama",
    "ja": "湯野浜温泉",
@@ -191,6 +266,21 @@
     "rateYen": 6000,
     "rateStatus": "pub2027",
     "rateNote": "Researched rate for 25 May 2027."
+   },
+   "group": 3
+  },
+  "niigata": {
+   "name": "Niigata City",
+   "ja": "新潟",
+   "region": "niigata",
+   "stay": {
+    "name": "Juraku Stay Niigata",
+    "place": "niigata-juraku-stay",
+    "room": "Room shared by three",
+    "washer": "inroom",
+    "rateYen": 7500,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (7,500 yen each for 3). Audited Niigata city hotel listing in-room washer, near the Sado ferry terminal."
    },
    "group": 3
   },
@@ -284,6 +374,36 @@
    },
    "group": 3
   },
+  "karuizawa": {
+   "name": "Karuizawa",
+   "ja": "軽井沢",
+   "region": "niigata",
+   "stay": {
+    "name": "Karuizawa hotel near station (to choose)",
+    "place": "karuizawa-hotel-apa",
+    "room": "Room shared by three",
+    "washer": "coin",
+    "rateYen": 8500,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (8,500 yen each for 3). Station-area base for Karuizawa and northern Gunma."
+   },
+   "group": 3
+  },
+  "kawaguchiko": {
+   "name": "Kawaguchiko and Fuji-Q",
+   "ja": "河口湖",
+   "region": "shizuoka",
+   "stay": {
+    "name": "Kawaguchiko / Fujiyoshida hotel (to choose)",
+    "place": "kawaguchiko-toyoko",
+    "room": "Room shared by three",
+    "washer": "coin",
+    "rateYen": 8000,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (8,000 yen each for 3). Base right beside Fuji-Q Highland."
+   },
+   "group": 3
+  },
   "shizuoka-tokyo": {
    "name": "Tokyo with YR",
    "ja": "東京",
@@ -329,6 +449,21 @@
    },
    "group": 2
   },
+  "ito-base": {
+   "name": "Ito town",
+   "ja": "伊東",
+   "region": "shizuoka",
+   "stay": {
+    "name": "Ito Station Hotel",
+    "place": "ito-hotel-station",
+    "room": "One adult (Ben alone)",
+    "washer": "coin",
+    "rateYen": 7500,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (7,500 yen, 1 adult). Hatoya solo plan is unavailable on Thu 3 June per the official June 2027 calendar, so YR drops Ben here on 3 June and Ben moves to Hatoya on Fri 4 June. Five shared coin washers and five dryers on site."
+   },
+   "group": 1
+  },
   "ito": {
    "name": "Ito, Hatoya",
    "ja": "伊東",
@@ -339,8 +474,8 @@
     "room": "One adult (Ben alone)",
     "washer": "unknown",
     "rateYen": 19800,
-    "rateStatus": "estimate",
-    "rateNote": "Based on the price for 11 June 2027. Laundry: the official facilities page lists a guest laundry inside the indoor hot-spring pool area (read 13 Dec 2026). It does not say if it is coin-operated or has a dryer."
+    "rateStatus": "pub2027",
+    "rateNote": "Official June 2027 solo calendar (read 13 Dec 2026): 19,800 yen available Fri 4, Sat 5, Fri 11, Sat 12, Sun 13 June 2027 (unavailable Tue 1 to Thu 3 June). Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page, coin or dryer not stated)."
    },
    "group": 1
   },
@@ -435,7 +570,7 @@
    "group": 1
   },
   "toyama": {
-   "name": "Toyama and Kurobe",
+   "name": "Toyama and Amaharashi",
    "ja": "富山",
    "region": "niigata",
    "stay": {
@@ -605,6 +740,144 @@
      "later": ""
     },
     {
+     "id": "grand",
+     "label": "Grand Loop: City bases, Hachinohe Sunday market, 2 Sado days, Wanko and beef",
+     "blocks": [
+      [
+       "mito",
+       1
+      ],
+      [
+       "zao",
+       1
+      ],
+      [
+       "morioka",
+       1
+      ],
+      [
+       "tsugaru",
+       1
+      ],
+      [
+       "hachinohe",
+       1
+      ],
+      [
+       "nyuto",
+       1
+      ],
+      [
+       "tsuruoka",
+       1
+      ],
+      [
+       "niigata",
+       1
+      ],
+      [
+       "ryotsu",
+       1
+      ],
+      [
+       "ogi",
+       1
+      ],
+      [
+       "minakami",
+       1
+      ],
+      [
+       "karuizawa",
+       1
+      ],
+      [
+       "kawaguchiko",
+       1
+      ]
+     ],
+     "photo": "sado-onogame",
+     "verdict": "Unhurried city stays (3 onsens max), Hachinohe Sunday market, Tsuruoka festival, 2 full Sado days, Wanko soba, Maesawa/Yonezawa beef, 3 mole stations, Karuizawa, unhurried Fuji-Q and Okutama.",
+     "rec": false,
+     "gains": [],
+     "loses": [],
+     "bestIf": "",
+     "cost": "See the budget. Rates for other dates are marked.",
+     "time": "",
+     "moves": 13,
+     "weak": "",
+     "later": ""
+    },
+    {
+     "id": "fujiqstart",
+     "label": "Fuji-Q first, Karuizawa, 2 Sado days and Sunday Hachinohe market",
+     "blocks": [
+      [
+       "kawaguchiko",
+       1
+      ],
+      [
+       "karuizawa",
+       1
+      ],
+      [
+       "minakami",
+       1
+      ],
+      [
+       "niigata",
+       1
+      ],
+      [
+       "ryotsu",
+       1
+      ],
+      [
+       "ogi",
+       1
+      ],
+      [
+       "tsuruoka",
+       1
+      ],
+      [
+       "akita",
+       1
+      ],
+      [
+       "nyuto",
+       1
+      ],
+      [
+       "hirosaki",
+       1
+      ],
+      [
+       "oirase",
+       1
+      ],
+      [
+       "hachinohe",
+       1
+      ],
+      [
+       "zao",
+       1
+      ]
+     ],
+     "photo": "fujiq-highland",
+     "verdict": "Fresh Fuji-Q day on 19 May, Karuizawa, 3 mole stations, 2 full Sado days, Tsuruoka festival, Hachimantai and Hachinohe Sunday market on 30 May.",
+     "rec": false,
+     "gains": [],
+     "loses": [],
+     "bestIf": "",
+     "cost": "See the budget. Rates for other dates are marked.",
+     "time": "",
+     "moves": 13,
+     "weak": "",
+     "later": ""
+    },
+    {
      "id": "b",
      "label": "Pacific first, Mito finish",
      "blocks": [
@@ -751,7 +1024,7 @@
    "options": [
     {
      "id": "main",
-     "label": "Tokyo, Yaizu, Oigawa and Hatoya",
+     "label": "Tokyo, Yaizu, Oigawa and Ito",
      "blocks": [
       [
        "shizuoka-tokyo",
@@ -766,12 +1039,12 @@
        1
       ],
       [
-       "ito",
+       "ito-base",
        1
       ]
      ],
      "photo": "yaizu-port",
-     "verdict": "YR leaves Ito on 3 June and returns the car on 4 June.",
+     "verdict": "YR drops Ben at Ito Station Hotel on 3 June (Hatoya solo starts Fri 4 June) and returns the car at Narita on 4 June.",
      "rec": true,
      "gains": [],
      "loses": [],
@@ -791,18 +1064,22 @@
    "ja": "一人旅",
    "romaji": "Solo",
    "region": "shizuoka",
-   "intro": "Eight nights from 4 to 11 June, then Tokyo.",
+   "intro": "Hatoya on Fri 4 June, then seven nights to 11 June before Tokyo.",
    "options": [
     {
      "id": "a",
      "label": "Stay close",
      "blocks": [
       [
-       "hamamatsu",
-       2
+       "ito",
+       1
       ],
       [
        "shimoda",
+       2
+      ],
+      [
+       "hamamatsu",
        2
       ],
       [
@@ -811,18 +1088,18 @@
       ],
       [
        "tomioka",
-       2
+       1
       ]
      ],
      "photo": "yaizu-suzuki-plaza",
-     "verdict": "Hamamatsu, Shimoda, Chichibu and Tomioka.",
+     "verdict": "Hatoya (4 June), Shimoda, Hamamatsu, Chichibu and Tomioka.",
      "rec": true,
      "gains": [],
      "loses": [],
      "bestIf": "",
      "cost": "See the budget. Rates for other dates are marked.",
      "time": "",
-     "moves": 4,
+     "moves": 5,
      "weak": "",
      "later": ""
     },
@@ -831,7 +1108,7 @@
      "label": "Alps and Kanazawa",
      "blocks": [
       [
-       "hamamatsu",
+       "ito",
        1
       ],
       [
@@ -852,7 +1129,7 @@
       ]
      ],
      "photo": "yaizu-yamaha-cp",
-     "verdict": "Nagoya, Kiso, Takayama, Toyama and Kanazawa.",
+     "verdict": "Hatoya (4 June), Nagoya, Kiso, Takayama, Toyama Glass Museum/Amaharashi and Kanazawa.",
      "rec": false,
      "gains": [],
      "loses": [],
@@ -868,7 +1145,7 @@
      "label": "Setouchi",
      "blocks": [
       [
-       "hamamatsu",
+       "ito",
        1
       ],
       [
@@ -885,7 +1162,7 @@
       ]
      ],
      "photo": "ito-station",
-     "verdict": "Kobe, Okayama and the Setouchi coast.",
+     "verdict": "Hatoya (4 June), Kobe, Okayama and the Setouchi coast.",
      "rec": false,
      "gains": [],
      "loses": [],
@@ -905,7 +1182,7 @@
    "ja": "東京",
    "romaji": "Tokyo",
    "region": "tokyo",
-   "intro": "Five Tokyo nights and the 17 June flight from Narita T1.",
+   "intro": "Five Tokyo nights (with Daikanyama Morning Cruise on Sun 13 June) and the 17 June flight from Narita T1.",
    "options": [
     {
      "id": "main",
@@ -917,7 +1194,7 @@
       ]
      ],
      "photo": "tokyo-monzen-nakacho",
-     "verdict": "Keep the researched Tokyo stay and sights.",
+     "verdict": "Keep the researched Tokyo stay, Morning Cruise and sights.",
      "rec": true,
      "gains": [],
      "loses": [],
@@ -953,6 +1230,27 @@
    },
    "days": []
   },
+  "morioka": {
+   "arrive": {
+    "title": "Arrive in Morioka",
+    "places": []
+   },
+   "days": []
+  },
+  "tsugaru": {
+   "arrive": {
+    "title": "Arrive in Aomori City",
+    "places": []
+   },
+   "days": []
+  },
+  "hachinohe": {
+   "arrive": {
+    "title": "Arrive in Hachinohe",
+    "places": []
+   },
+   "days": []
+  },
   "oirase": {
    "arrive": {
     "title": "Arrive in Towada and Oirase",
@@ -981,9 +1279,30 @@
    },
    "days": []
   },
+  "akita": {
+   "arrive": {
+    "title": "Arrive in Akita City",
+    "places": []
+   },
+   "days": []
+  },
+  "tsuruoka": {
+   "arrive": {
+    "title": "Arrive in Tsuruoka",
+    "places": []
+   },
+   "days": []
+  },
   "yunohama": {
    "arrive": {
     "title": "Arrive in Tsuruoka festival and Yunohama",
+    "places": []
+   },
+   "days": []
+  },
+  "niigata": {
+   "arrive": {
+    "title": "Arrive in Niigata City",
     "places": []
    },
    "days": []
@@ -1030,6 +1349,20 @@
    },
    "days": []
   },
+  "karuizawa": {
+   "arrive": {
+    "title": "Arrive in Karuizawa",
+    "places": []
+   },
+   "days": []
+  },
+  "kawaguchiko": {
+   "arrive": {
+    "title": "Arrive in Kawaguchiko and Fuji-Q",
+    "places": []
+   },
+   "days": []
+  },
   "shizuoka-tokyo": {
    "arrive": {
     "title": "Arrive in Tokyo with YR",
@@ -1047,6 +1380,13 @@
   "numazu": {
    "arrive": {
     "title": "Arrive in Numazu or Mishima",
+    "places": []
+   },
+   "days": []
+  },
+  "ito-base": {
+   "arrive": {
+    "title": "Arrive in Ito town",
     "places": []
    },
    "days": []
@@ -1102,7 +1442,7 @@
   },
   "toyama": {
    "arrive": {
-    "title": "Arrive in Toyama and Kurobe",
+    "title": "Arrive in Toyama and Amaharashi",
     "places": []
    },
    "days": []
@@ -1146,8 +1486,9 @@
    "days": [
     {
      "id": "tokyo-yanaka",
-     "title": "Yanaka, Nezu, Sendagi and Ueno modernism",
+     "title": "Daikanyama Morning Cruise, Yanaka and Ueno modernism",
      "places": [
+      "tokyo-daikanyama-tsite",
       "tokyo-yanaka",
       "tokyo-hakusan-hydrangea",
       "tokyo-nmwa",
@@ -1155,7 +1496,7 @@
      ],
      "walk": "about 9 km",
      "pace": "medium",
-     "note": "National Museum of Western Art is closed Mondays. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028. Hakusan hydrangea dates for 2027 not out. Dinner: Asakusa Unatetsu, about 2 km from Ueno (map pins). Eel grilled over binchotan, with bone crackers (hone senbei, ¥630). Hours not checked. It takes online bookings."
+     "note": "Start early (07:00 to 09:00) at Daikanyama T-SITE Morning Cruise car meet (second Sunday of the month, 2027 schedule to confirm), then head to Yanaka and Ueno. National Museum of Western Art is closed Mondays. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028. Hakusan hydrangea dates for 2027 not out. Dinner: Asakusa Unatetsu, about 2 km from Ueno (map pins). Eel grilled over binchotan, with bone crackers (hone senbei, ¥630). Hours not checked. It takes online bookings."
     },
     {
      "id": "tokyo-east",
@@ -1277,7 +1618,7 @@
      "narita-t1",
      "mito-art-tower"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Art Tower only if time remains. Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
+    "note": "Land 08:55. Niconico car pick-up 13:30. Mito is an easy post-flight sleep stopover (Ben already visited Oarai and Hitachi, so stop at Hitachi only if poppies or roses are peaking). Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
     "driveKm": 88,
     "tollYen": 3020,
     "extras": [
@@ -1299,7 +1640,9 @@
     "tollYen": 5660,
     "extras": [
      "zao-kokeshi-museum",
-     "zao-katta-mine-satomiya"
+     "zao-katta-mine-satomiya",
+     "yonezawa-beef-bekoya",
+     "yonezawa-beef-tokiwa"
     ]
    },
    {
@@ -1313,7 +1656,8 @@
     "tollYen": 3290,
     "extras": [
      "ichinoseki-genbikei-kakko",
-     "ichinoseki-numata-residence"
+     "ichinoseki-numata-residence",
+     "oshu-gyusho-ogata"
     ]
    },
    {
@@ -1328,7 +1672,11 @@
     "tollYen": 4310,
     "extras": [
      "ichinoseki-takadachi-gikeido",
-     "oirase-towada-shrine"
+     "osawa-marukan-shokudo",
+     "morioka-azumaya-ekimae",
+     "morioka-wakana",
+     "oirase-towada-shrine",
+     "hachimantai-dragon-eye"
     ]
    },
    {
@@ -1343,6 +1691,7 @@
     "tollYen": 1130,
     "extras": [
      "oirase-hakkoda-ropeway",
+     "aomori-aspam",
      "tsugaru-aomori-museum-art",
      "hirosaki-castle"
     ]
@@ -1358,6 +1707,7 @@
     "driveKm": 133,
     "tollYen": 0,
     "extras": [
+     "tsugaru-tsuru-no-maihashi",
      "juniko-senjojiki-coast",
      "juniko-nihon-canyon"
     ]
@@ -1373,6 +1723,7 @@
     "tollYen": 0,
     "extras": [
      "nyuto-tazawako-tatsuko",
+     "nyuto-kata-bunko",
      "kakunodate"
     ]
    },
@@ -1381,7 +1732,7 @@
     "places": [
      "tsuruoka-tenjin"
     ],
-    "note": "Drive 195 km on free roads, planning estimate. 2027 festival programme unverified.",
+    "note": "Drive 195 km on free roads, planning estimate. 2027 festival programme unverified. City centre roads close for the afternoon parade, so use outlying lots such as Komakihara or station parking.",
     "driveKm": 195,
     "tollYen": 0,
     "extras": [
@@ -1418,6 +1769,7 @@
     "tollYen": 0,
     "extras": [
      "sado-kyomachi",
+     "sado-donden",
      "sado-tarai-yajima",
      "ogi-pillow-lava"
     ]
@@ -1434,7 +1786,9 @@
     "tollYen": 0,
     "ferry": "ogi",
     "extras": [
+     "tsutsuishi-station",
      "matsunoyama-kiyotsu-gorge",
+     "matsunoyama-misashima-station",
      "matsunoyama-bijinbayashi"
     ]
    },
@@ -1450,7 +1804,8 @@
     "extras": [
      "yunokami-tsuruga-castle",
      "aizu-sazaedo",
-     "yunokami-to-no-hetsuri"
+     "yunokami-to-no-hetsuri",
+     "tadami-bridge1"
     ]
    },
    {
@@ -1465,12 +1820,13 @@
     "driveKm": 216,
     "tollYen": 0,
     "extras": [
+     "yunisagawa-onsen-station",
      "nikko-toshogu",
      "nikko-kegon-falls",
      "nikko-ryuzu-falls",
      "nikko-senjogahara",
-     "nikko-yudaki",
-     "numata-fukiware"
+     "numata-fukiware",
+     "gunma-kusaki-drivein"
     ]
    },
    {
@@ -1490,7 +1846,7 @@
      "narita-t1",
      "mito-art-tower"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Art Tower only if time remains. Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
+    "note": "Land 08:55. Niconico car pick-up 13:30. Mito is an easy post-flight sleep stopover (Ben already visited Oarai and Hitachi, so stop at Hitachi only if poppies or roses are peaking). Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
     "driveKm": 88,
     "tollYen": 3020,
     "extras": [
@@ -1512,7 +1868,9 @@
     "tollYen": 5660,
     "extras": [
      "zao-kokeshi-museum",
-     "zao-katta-mine-satomiya"
+     "zao-katta-mine-satomiya",
+     "yonezawa-beef-bekoya",
+     "yonezawa-beef-tokiwa"
     ]
    },
    {
@@ -1526,7 +1884,8 @@
     "tollYen": 3290,
     "extras": [
      "ichinoseki-genbikei-kakko",
-     "ichinoseki-numata-residence"
+     "ichinoseki-numata-residence",
+     "oshu-gyusho-ogata"
     ]
    },
    {
@@ -1541,7 +1900,11 @@
     "tollYen": 4310,
     "extras": [
      "ichinoseki-takadachi-gikeido",
-     "oirase-towada-shrine"
+     "osawa-marukan-shokudo",
+     "morioka-azumaya-ekimae",
+     "morioka-wakana",
+     "oirase-towada-shrine",
+     "hachimantai-dragon-eye"
     ]
    },
    {
@@ -1556,6 +1919,7 @@
     "tollYen": 1130,
     "extras": [
      "oirase-hakkoda-ropeway",
+     "aomori-aspam",
      "tsugaru-aomori-museum-art",
      "hirosaki-castle"
     ]
@@ -1571,6 +1935,7 @@
     "driveKm": 133,
     "tollYen": 0,
     "extras": [
+     "tsugaru-tsuru-no-maihashi",
      "juniko-senjojiki-coast",
      "juniko-nihon-canyon"
     ]
@@ -1586,6 +1951,7 @@
     "tollYen": 0,
     "extras": [
      "nyuto-tazawako-tatsuko",
+     "nyuto-kata-bunko",
      "kakunodate"
     ]
    },
@@ -1594,7 +1960,7 @@
     "places": [
      "tsuruoka-tenjin"
     ],
-    "note": "Drive 195 km on free roads, planning estimate. 2027 festival programme unverified.",
+    "note": "Drive 195 km on free roads, planning estimate. 2027 festival programme unverified. City centre roads close for the afternoon parade, so use outlying lots such as Komakihara or station parking.",
     "driveKm": 195,
     "tollYen": 0,
     "extras": [
@@ -1631,6 +1997,7 @@
     "tollYen": 0,
     "extras": [
      "sado-kyomachi",
+     "sado-donden",
      "sado-tarai-yajima",
      "ogi-pillow-lava"
     ]
@@ -1647,7 +2014,9 @@
     "tollYen": 0,
     "ferry": "ogi",
     "extras": [
+     "tsutsuishi-station",
      "matsunoyama-kiyotsu-gorge",
+     "matsunoyama-misashima-station",
      "matsunoyama-bijinbayashi"
     ]
    },
@@ -1663,7 +2032,8 @@
     "extras": [
      "yunokami-tsuruga-castle",
      "aizu-sazaedo",
-     "yunokami-to-no-hetsuri"
+     "yunokami-to-no-hetsuri",
+     "tadami-bridge1"
     ]
    },
    {
@@ -1692,7 +2062,7 @@
      "narita-t1",
      "mito-art-tower"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Art Tower only if time remains. Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
+    "note": "Land 08:55. Niconico car pick-up 13:30. Mito is an easy post-flight sleep stopover (Ben already visited Oarai and Hitachi, so stop at Hitachi only if poppies or roses are peaking). Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
     "driveKm": 88,
     "tollYen": 3020,
     "extras": [
@@ -1714,7 +2084,9 @@
     "tollYen": 5660,
     "extras": [
      "zao-kokeshi-museum",
-     "zao-katta-mine-satomiya"
+     "zao-katta-mine-satomiya",
+     "yonezawa-beef-bekoya",
+     "yonezawa-beef-tokiwa"
     ]
    },
    {
@@ -1882,6 +2254,441 @@
     "tollYen": 3520
    }
   ],
+  "grand": [
+   {
+    "title": "Narita to Mito",
+    "places": [
+     "narita-t1",
+     "mito-art-tower"
+    ],
+    "note": "Land 08:55. Niconico car pick-up 13:30. Mito is an easy post-flight sleep stopover (Ben already visited Oarai and Hitachi, so stop at Hitachi only if poppies or roses are peaking). Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
+    "driveKm": 88,
+    "tollYen": 3020,
+    "extras": [
+     "sawara-mitsubishikan",
+     "mito-kairakuen",
+     "hitachi-seaside-park",
+     "kashima-jingu"
+    ]
+   },
+   {
+    "title": "Yonezawa Beef and Zao Togatta (Onsen 1)",
+    "places": [
+     "yonezawa-beef-tokiwa",
+     "yonezawa-shirakawa-dam",
+     "zao-togatta-onsen"
+    ],
+    "note": "Head inland via Yonezawa Beef Tokiwa (founded 1894, sukiyaki/yakiniku/steak) and Shirakawa Dam before Zao Togatta Onsen. Rough planning estimate.",
+    "driveKm": 260,
+    "tollYen": 3500,
+    "extras": [
+     "yonezawa-beef-bekoya",
+     "zao-kokeshi-museum",
+     "zao-katta-mine-satomiya"
+    ]
+   },
+   {
+    "title": "Zao Okama, Maesawa Beef and Morioka Wanko Soba",
+    "places": [
+     "zao-okama",
+     "oshu-gyusho-ogata",
+     "morioka-azumaya-ekimae"
+    ],
+    "note": "Morning Okama crater, Maesawa wagyu at Gyusho Ogata, then Azumaya Morioka for the 100-bowl Wanko Soba wooden certificate (4,500 yen). Coin laundry in Morioka.",
+    "driveKm": 220,
+    "tollYen": 3200,
+    "extras": [
+     "ichinoseki-genbikei-kakko",
+     "osawa-marukan-shokudo",
+     "morioka-wakana"
+    ]
+   },
+   {
+    "title": "Hachimantai Dragon Eye, Matsuo Mine and Aomori ASPAM",
+    "places": [
+     "hachimantai-dragon-eye",
+     "hachimantai-matsuo-mine",
+     "hachimantai-matsukawa-geothermal",
+     "aomori-aspam"
+    ],
+    "note": "Cross Hachimantai (late May Dragon Eye snow-melt pond, legal exterior Matsuo ruins, Matsukawa geothermal) to Aomori City harbour and ASPAM pyramid.",
+    "driveKm": 195,
+    "tollYen": 2100,
+    "extras": [
+     "oirase-hakka-pass",
+     "tsugaru-sannai-maruyama"
+    ]
+   },
+   {
+    "title": "Lake Towada, Oirase and Hachinohe",
+    "places": [
+     "oirase-kankodai",
+     "oirase-gorge-walk"
+    ],
+    "note": "Drive across Hakkoda or Towada and Oirase Gorge to Hachinohe city hotel for an early rest before Sunday market.",
+    "driveKm": 155,
+    "tollYen": 0,
+    "extras": [
+     "aomori-aspam",
+     "oirase-towada-shrine",
+     "oirase-garlic-center-takko",
+     "hachinohe-mutsuminato"
+    ]
+   },
+   {
+    "title": "Tatehana Sunday Market, Osarizawa Mine and Nyuto (Onsen 2)",
+    "places": [
+     "hachinohe-tatehana",
+     "oirase-osarizawa-mine",
+     "nyuto-kata-bunko",
+     "nyuto-kyukamura"
+    ],
+    "note": "Sunrise to 09:00 at Tatehana Wharf Morning Market (free 500-car wharf lot, Fish Market 1 of 2), Osarizawa Mine, Kata Branch School and Nyuto Onsen (coin laundry).",
+    "driveKm": 210,
+    "tollYen": 1200,
+    "extras": [
+     "nyuto-tazawako-tatsuko"
+    ]
+   },
+   {
+    "title": "Port Tower Selion, Mount Chokai and Tsuruoka",
+    "places": [
+     "tsuchizaki-selion",
+     "hijiori-mototaki",
+     "sakata-sankyo"
+    ],
+    "note": "Port Tower Selion (1970s udon machine) and coastal drive past Mount Chokai Mototaki falls and Sakata Sankyo Warehouses to Tsuruoka.",
+    "driveKm": 215,
+    "tollYen": 0,
+    "extras": [
+     "nyuto-dakigaeri-gorge",
+     "hijiori-jurokurakan",
+     "tsuruoka-kamo-aquarium"
+    ]
+   },
+   {
+    "title": "Tsuruoka Tenjin Matsuri and Niigata City",
+    "places": [
+     "tsuruoka-tenjin"
+    ],
+    "note": "Morning in Tsuruoka then afternoon Tenjin Matsuri parade (expect city road closures, park at outlying or station lots), then coastal drive to Niigata City (in-room washer).",
+    "driveKm": 158,
+    "tollYen": 1450,
+    "extras": [
+     "tsuruoka-haguro",
+     "niigata-bandai-bridge",
+     "niigata-bakauke-observatory"
+    ]
+   },
+   {
+    "title": "Sado Full Day 1: Onogame, Donden, Kitazawa and Gold Mine",
+    "places": [
+     "niigata-port-terminal",
+     "sado-ryotsu-port",
+     "sado-onogame",
+     "sado-donden",
+     "sado-kitazawa",
+     "sado-gold-mine",
+     "sado-aikawa-detention"
+    ],
+    "note": "Take an early Niigata to Ryotsu ferry (e.g. 06:00 or 09:25) for a full day driving northern Sado: Onogame monolith, Donden ridge, Kitazawa ruins, Gold Mine and Old Aikawa Prison.",
+    "driveKm": 110,
+    "tollYen": 0,
+    "ferry": "niigata",
+    "extras": [
+     "sado-kamo-lake",
+     "sado-shikisai-ajiyoshi",
+     "sado-kyomachi"
+    ]
+   },
+   {
+    "title": "Sado Full Day 2: Senkaku, Benkei Rock, Iwakubi and Shukunegi",
+    "places": [
+     "sado-senkaku",
+     "sado-benkei-rock",
+     "ryotsu-iwakubi-tanada",
+     "sado-shukunegi",
+     "sado-tarai-yajima",
+     "sado-coffee-hiyoriyama"
+    ],
+    "note": "Full island drive down the west and south coasts: Senkaku Bay, Benkei Scissors Rock, Iwakubi Rice Terraces, Shukunegi village, tarai-bune and Coffee Hiyoriyama in Ogi (in-room washer).",
+    "driveKm": 95,
+    "tollYen": 0,
+    "extras": [
+     "sado-dragon-cave",
+     "sado-toki-park",
+     "ogi-pillow-lava"
+    ]
+   },
+   {
+    "title": "Ogi ferry, Tsutsuishi and Misashima Mole Stations, Minakami (Onsen 3)",
+    "places": [
+     "sado-ogi-port",
+     "naoetsu-port",
+     "tsutsuishi-station",
+     "matsunoyama-hoshitoge",
+     "matsunoyama-misashima-station"
+    ],
+    "note": "Morning Ogi 10:35 to Naoetsu 13:15 ferry, visit Tsutsuishi Mole Station (290 steps), Hoshitoge terraces and Misashima Mole Station (blast doors) on the way to Minakami Onsen.",
+    "driveKm": 165,
+    "tollYen": 0,
+    "ferry": "ogi",
+    "extras": [
+     "matsunoyama-kiyotsu-gorge",
+     "matsunoyama-bijinbayashi"
+    ]
+   },
+   {
+    "title": "Doai Mole Station, Agattan Railbike and Karuizawa",
+    "places": [
+     "doai-ropeway-base",
+     "doai-station",
+     "gunma-agattan-railbike",
+     "karuizawa"
+    ],
+    "note": "Park at Tanigawadake Ropeway base (500 yen) and walk 1.5 km to Doai Mole Station (462+24 steps), optional Agattan railbike, sleep in Karuizawa (laundry).",
+    "driveKm": 135,
+    "tollYen": 1800,
+    "extras": [
+     "minakami-hoshi-onsen",
+     "karuizawa-kyu-mikasa"
+    ]
+   },
+   {
+    "title": "Karuizawa to Fuji-Q Highland",
+    "places": [
+     "karuizawa-kumoba",
+     "fujiq-highland"
+    ],
+    "note": "Unhurried Fuji-Q Highland day without a 6-hour round trip, sleeping right beside Kawaguchiko.",
+    "driveKm": 150,
+    "tollYen": 2400
+   },
+   {
+    "title": "Tabayama Roller Slide, Okutama Dam and Tokyo drop for JZ",
+    "places": [
+     "tabayama-roller-slide",
+     "okutama-ogouchi-dam"
+    ],
+    "note": "Drive Route 411 via Tabayama Roller Slide and Okutama Ogouchi Dam (car and walk only, no Okutama cycling) into central Tokyo to drop JZ.",
+    "driveKm": 130,
+    "tollYen": 1800
+   }
+  ],
+  "fujiqstart": [
+   {
+    "title": "Narita to Kawaguchiko",
+    "places": [
+     "narita-t1",
+     "kawaguchiko-toyoko"
+    ],
+    "note": "Land 08:55, pick up car 13:30 and drive straight to Kawaguchiko (~3 h) so Fuji-Q starts fresh tomorrow.",
+    "driveKm": 165,
+    "tollYen": 4500,
+    "extras": [
+     "tabayama-roller-slide"
+    ]
+   },
+   {
+    "title": "Fuji-Q Highland and drive to Karuizawa",
+    "places": [
+     "fujiq-highland",
+     "karuizawa"
+    ],
+    "note": "Fresh full day at Fuji-Q Highland, then evening drive north to Karuizawa (~2.5 h).",
+    "driveKm": 150,
+    "tollYen": 2400
+   },
+   {
+    "title": "Karuizawa, Agattan and Doai Mole Station (Onsen 1)",
+    "places": [
+     "karuizawa-kumoba",
+     "gunma-agattan-railbike",
+     "doai-ropeway-base",
+     "doai-station"
+    ],
+    "note": "Morning in Karuizawa, Agattan railbike and Doai Mole Station (park at ropeway base 500 yen) before Minakami Onsen.",
+    "driveKm": 135,
+    "tollYen": 1800,
+    "extras": [
+     "karuizawa-kyu-mikasa",
+     "minakami-hoshi-onsen"
+    ]
+   },
+   {
+    "title": "Misashima Mole Station, Hoshitoge and Niigata",
+    "places": [
+     "matsunoyama-misashima-station",
+     "matsunoyama-hoshitoge"
+    ],
+    "note": "Visit Misashima underground station and Hoshitoge terraces, then drive to Niigata City (in-room washer).",
+    "driveKm": 160,
+    "tollYen": 1200,
+    "extras": [
+     "matsunoyama-kiyotsu-gorge",
+     "niigata-bandai-bridge"
+    ]
+   },
+   {
+    "title": "Sado Full Day 1: Onogame, Donden, Kitazawa and Gold Mine",
+    "places": [
+     "niigata-port-terminal",
+     "sado-ryotsu-port",
+     "sado-onogame",
+     "sado-donden",
+     "sado-kitazawa",
+     "sado-gold-mine"
+    ],
+    "note": "Early ferry Niigata to Ryotsu for full Day 1 driving northern Sado and Aikawa (in-room washer).",
+    "driveKm": 110,
+    "tollYen": 0,
+    "ferry": "niigata",
+    "extras": [
+     "sado-kamo-lake",
+     "sado-shikisai-ajiyoshi",
+     "sado-kyomachi"
+    ]
+   },
+   {
+    "title": "Sado Full Day 2: Old Prison, Iwakubi and Shukunegi",
+    "places": [
+     "sado-aikawa-detention",
+     "sado-benkei-rock",
+     "ryotsu-iwakubi-tanada",
+     "sado-shukunegi",
+     "sado-tarai-yajima"
+    ],
+    "note": "Full Day 2 driving Sado south and east coasts before staying in Ogi (in-room washer).",
+    "driveKm": 95,
+    "tollYen": 0,
+    "extras": [
+     "sado-dragon-cave",
+     "sado-coffee-hiyoriyama",
+     "ogi-pillow-lava"
+    ]
+   },
+   {
+    "title": "Ogi ferry, Tsutsuishi Mole Station and Tsuruoka",
+    "places": [
+     "sado-ogi-port",
+     "naoetsu-port",
+     "tsutsuishi-station"
+    ],
+    "note": "Ogi 10:35 to Naoetsu 13:15 ferry, Tsutsuishi Mole Station, then coast drive to Tsuruoka (shared washer).",
+    "driveKm": 270,
+    "tollYen": 2200,
+    "ferry": "ogi",
+    "extras": [
+     "matsunoyama-bijinbayashi",
+     "tsuruoka-kamo-aquarium"
+    ]
+   },
+   {
+    "title": "Tsuruoka Tenjin Matsuri and Akita City",
+    "places": [
+     "tsuruoka-tenjin",
+     "sakata-sankyo"
+    ],
+    "note": "Catch Tsuruoka Tenjin Matsuri on 25 May (park away from parade streets), Sakata Sankyo, then north to Akita City (in-room washer).",
+    "driveKm": 135,
+    "tollYen": 0,
+    "extras": [
+     "tsuruoka-haguro",
+     "hijiori-mototaki"
+    ]
+   },
+   {
+    "title": "Selion, Kata School, Dakigaeri and Nyuto (Onsen 2)",
+    "places": [
+     "tsuchizaki-selion",
+     "nyuto-kata-bunko",
+     "nyuto-dakigaeri-gorge",
+     "nyuto-kyukamura"
+    ],
+    "note": "Port Tower Selion udon vending machine, Kata Branch School, Dakigaeri Gorge and Nyuto Onsen (coin laundry).",
+    "driveKm": 115,
+    "tollYen": 0,
+    "extras": [
+     "nyuto-tazawako-tatsuko"
+    ]
+   },
+   {
+    "title": "Hachimantai Dragon Eye, Matsuo Mine and Hirosaki",
+    "places": [
+     "hachimantai-dragon-eye",
+     "hachimantai-matsuo-mine",
+     "takayama-inari"
+    ],
+    "note": "Hachimantai Aspite Line Dragon Eye and Matsuo Mine Ruins, then Takayama Inari Shrine to Hirosaki (laundry).",
+    "driveKm": 210,
+    "tollYen": 1130,
+    "extras": [
+     "oirase-osarizawa-mine",
+     "hachimantai-matsukawa-geothermal",
+     "tsugaru-tsuru-no-maihashi",
+     "hirosaki-castle"
+    ]
+   },
+   {
+    "title": "Aomori ASPAM, Lake Towada and Oirase",
+    "places": [
+     "aomori-aspam",
+     "oirase-kankodai",
+     "oirase-gorge-walk"
+    ],
+    "note": "Aomori Bay Bridge and ASPAM, then Hakkoda to Lake Towada and Oirase Gorge.",
+    "driveKm": 130,
+    "tollYen": 0,
+    "extras": [
+     "oirase-hakkoda-ropeway",
+     "oirase-towada-shrine"
+    ]
+   },
+   {
+    "title": "Takko Garlic Center and Hachinohe",
+    "places": [
+     "oirase-garlic-center-takko"
+    ],
+    "note": "Drive out of Oirase via Takko Garlic Center to Hachinohe city hotel (coin laundry) for Sunday dawn market.",
+    "driveKm": 95,
+    "tollYen": 0,
+    "extras": [
+     "hachinohe-mutsuminato",
+     "hachinohe-samekado-lighthouse"
+    ]
+   },
+   {
+    "title": "Hachinohe Sunday Market, Morioka Wanko, Maesawa Beef and Zao (Onsen 3)",
+    "places": [
+     "hachinohe-tatehana",
+     "morioka-azumaya-ekimae",
+     "oshu-gyusho-ogata",
+     "zao-togatta-onsen"
+    ],
+    "note": "Sun 30 May: Tatehana Wharf Morning Market (free lot), Morioka Wanko Soba 100-bowl cert (Azumaya), Maesawa Beef (Ogata) and Zao Togatta Onsen.",
+    "driveKm": 285,
+    "tollYen": 3800,
+    "extras": [
+     "morioka-wakana",
+     "osawa-marukan-shokudo",
+     "ichinoseki-genbikei-kakko"
+    ]
+   },
+   {
+    "title": "Zao Okama, Yonezawa Beef and Tokyo drop for JZ",
+    "places": [
+     "zao-okama",
+     "yonezawa-beef-tokiwa"
+    ],
+    "note": "Zao Okama crater and Yonezawa Beef Tokiwa lunch, then Tohoku Expressway south to drop JZ in Tokyo.",
+    "driveKm": 340,
+    "tollYen": 6200,
+    "extras": [
+     "yonezawa-beef-bekoya",
+     "yonezawa-shirakawa-dam"
+    ]
+   }
+  ],
   "shizuoka": [
    {
     "title": "Tokyo after dropping JZ",
@@ -1901,6 +2708,7 @@
     "driveKm": 198,
     "tollYen": 5540,
     "extras": [
+     "yaizu-nagisa",
      "shimizu-nihondaira",
      "shimizu-kunozan",
      "shimizu-miho"
@@ -1917,23 +2725,27 @@
     "driveKm": 155,
     "tollYen": 2520,
     "extras": [
+     "fujieda-rairaitei",
+     "shizuoka-foret-chameikan",
      "kawane-yume-tsuribashi"
     ]
    },
    {
-    "title": "Mishima and Hatoya",
+    "title": "Mishima and Ito drop for YR",
     "places": [
      "ito-mishima-sakuraya",
      "ito-nirayama-furnaces",
-     "ito-hatoya"
+     "ito-hotel-station"
     ],
-    "note": "Drive 37 km, about 1 h 15 min on free roads from Mishima to Nirayama to Hatoya (OSRM plus 25 percent, 13 Dec 2026). Ben stays at Hatoya alone. Note: on the evening of 3 June, YR drives Hatoya to Narita (197 km, about 4 h 10 min, ETC toll ¥5,480), returns the car at Narita by 13:30 on 4 June and flies at 16:00. Airline and terminal unverified. Fuel in the budget counts both drives, 234 km.",
+    "note": "Drive 37 km, about 1 h 15 min on free roads from Mishima to Nirayama to Ito (OSRM plus 25 percent, 13 Dec 2026). Ben stays at Ito Station Hotel on Thu 3 June (Hatoya solo starts Fri 4 June) with 5 coin washers/dryers. Note: on the evening of 3 June, YR drives Ito to Narita (197 km, about 4 h 10 min, ETC toll ¥5,480), returns the car at Narita by 13:30 on 4 June and flies at 16:00. Airline and terminal unverified. Fuel in the budget counts both drives, 234 km.",
     "driveKm": 234,
     "tollYen": 5480,
     "extras": [
      "mishima-skywalk",
      "mishima-kakitagawa",
      "izu-shuzenji",
+     "ito-tokaikan",
+     "ito-sweet-house-wakaba",
      "ito-jogasaki"
     ]
    }
@@ -1941,19 +2753,13 @@
   "solo": {
    "a": [
     {
-     "title": "Train to Hamamatsu",
+     "title": "Hatoya Hotel in Ito (solo begins)",
      "places": [
-      "hamamatsu-station",
-      "yaizu-suzuki-plaza"
+      "ito-tokaikan",
+      "ito-sweet-house-wakaba",
+      "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Train fares, times and access are unverified. Planning estimate, not researched yet."
-    },
-    {
-     "title": "Hamamatsu and Iwata",
-     "places": [
-      "yaizu-yamaha-cp"
-     ],
-     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
      "title": "Train to Shimoda",
@@ -1966,6 +2772,21 @@
      "title": "Shimoda coast",
      "places": [
       "shimoda-station"
+     ],
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+    },
+    {
+     "title": "Train to Hamamatsu",
+     "places": [
+      "hamamatsu-station"
+     ],
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+    },
+    {
+     "title": "Hamamatsu Suzuki and Yamaha",
+     "places": [
+      "yaizu-suzuki-plaza",
+      "yaizu-yamaha-cp"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
@@ -1989,22 +2810,17 @@
       "tomioka-silk-mill"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
-    },
-    {
-     "title": "Tomioka and Joshin Railway",
-     "places": [
-      "tomioka-silk-mill"
-     ],
-     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     }
    ],
    "b": [
     {
-     "title": "Train to Hamamatsu",
+     "title": "Hatoya Hotel in Ito (solo begins)",
      "places": [
-      "hamamatsu-station"
+      "ito-tokaikan",
+      "ito-sweet-house-wakaba",
+      "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
      "title": "Train to Nagoya",
@@ -2038,10 +2854,10 @@
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Kurobe outing",
+     "title": "Toyama Glass Museum and Amaharashi Coast",
      "places": [
-      "kurobe-dam",
-      "unazuki-onsen-station"
+      "toyama-glass-art-museum",
+      "toyama-amaharashi-coast"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
@@ -2063,11 +2879,13 @@
    ],
    "c": [
     {
-     "title": "Train to Hamamatsu",
+     "title": "Hatoya Hotel in Ito (solo begins)",
      "places": [
-      "hamamatsu-station"
+      "ito-tokaikan",
+      "ito-sweet-house-wakaba",
+      "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
      "title": "Train to Kobe",
@@ -2142,6 +2960,13 @@
    "status": "booked",
    "note": "Niconico pick-up at Narita at 13:30."
   },
+  "narita>kawaguchiko": {
+   "mode": "car",
+   "yen": 0,
+   "firm": true,
+   "status": "booked",
+   "note": "Niconico pick-up at Narita at 13:30, drive to Kawaguchiko."
+  },
   "yunohama>ryotsu": {
    "label": "Car ferry Niigata to Ryotsu",
    "mode": "ferry",
@@ -2151,7 +2976,34 @@
    "status": "dated",
    "note": "Car ferry Niigata to Ryotsu. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
   },
+  "niigata>ryotsu": {
+   "label": "Car ferry Niigata to Ryotsu",
+   "mode": "ferry",
+   "yen": 9873,
+   "min": 150,
+   "firm": true,
+   "status": "dated",
+   "note": "Car ferry Niigata to Ryotsu. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
+  },
   "ogi>matsunoyama": {
+   "label": "Car ferry Ogi to Naoetsu",
+   "mode": "ferry",
+   "yen": 10573,
+   "min": 160,
+   "firm": true,
+   "status": "dated",
+   "note": "Car ferry Ogi to Naoetsu. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
+  },
+  "ogi>minakami": {
+   "label": "Car ferry Ogi to Naoetsu",
+   "mode": "ferry",
+   "yen": 10573,
+   "min": 160,
+   "firm": true,
+   "status": "dated",
+   "note": "Car ferry Ogi to Naoetsu. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
+  },
+  "ogi>tsuruoka": {
    "label": "Car ferry Ogi to Naoetsu",
    "mode": "ferry",
    "yen": 10573,
@@ -2267,30 +3119,37 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "numazu>ito": {
+  "numazu>ito-base": {
    "mode": "car",
    "yen": 0,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "ito>hamamatsu": {
+  "ito-base>ito": {
+   "mode": "walk",
+   "yen": 0,
+   "firm": true,
+   "status": "official-latest",
+   "note": "Short local transfer from Ito Station Hotel to Hatoya Hotel (or Hatoya shuttle from JR Ito Station)."
+  },
+  "ito>shimoda": {
    "mode": "rail",
-   "yen": 3000,
+   "yen": 1700,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "hamamatsu>shimoda": {
+  "shimoda>hamamatsu": {
    "mode": "rail",
-   "yen": 4000,
+   "yen": 6500,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "shimoda>chichibu": {
+  "hamamatsu>chichibu": {
    "mode": "rail",
-   "yen": 7000,
+   "yen": 7500,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
@@ -2309,9 +3168,9 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "hamamatsu>nagoya": {
+  "ito>nagoya": {
    "mode": "rail",
-   "yen": 5000,
+   "yen": 8500,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
@@ -2344,9 +3203,9 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "hamamatsu>kobe": {
+  "ito>kobe": {
    "mode": "rail",
-   "yen": 12000,
+   "yen": 14500,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
@@ -2368,6 +3227,139 @@
   "onomichi>tokyo": {
    "mode": "rail",
    "yen": 20000,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "zao>morioka": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "morioka>tsugaru": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "tsugaru>hachinohe": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "hachinohe>nyuto": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "nyuto>tsuruoka": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "tsuruoka>niigata": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "minakami>karuizawa": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "karuizawa>kawaguchiko": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "kawaguchiko>shizuoka-tokyo": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "kawaguchiko>karuizawa": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "karuizawa>minakami": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "minakami>niigata": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "tsuruoka>akita": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "akita>nyuto": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "nyuto>hirosaki": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "hirosaki>oirase": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "oirase>hachinohe": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "hachinohe>zao": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "zao>shizuoka-tokyo": {
+   "mode": "car",
+   "yen": 0,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
@@ -2481,7 +3473,7 @@
    "fuelKmPerL": 17.5,
    "fuelYenPerL": 174,
    "fuelNote": "Planning estimate. Based on 15 to 20 km a litre and 169 to 179 yen a litre, midpoint 17.5 km a litre at 174 yen.",
-   "tollNote": "ETC tolls per car from NEXCO Drive Plaza weekday searches, split 3 ways to 31 May and 2 ways from 1 June. Loop totals: Option bdoai ¥28,050 (small 30 May Konsei tolls not priced), Option b ¥22,380, Option a ¥24,870. Shizuoka total ¥13,540."
+   "tollNote": "ETC tolls per car from NEXCO Drive Plaza weekday searches, split 3 ways to 31 May and 2 ways from 1 June. Loop totals: Option bdoai ¥28,050 (small 30 May Konsei tolls not priced), Option b ¥22,380, Option a ¥24,870. Shizuoka total ¥13,540. Grand and Fuji-Q-start totals are planning estimates."
   },
   "luggageNote": "No forwarding is planned."
  },
@@ -2497,19 +3489,20 @@
    "title": "Daikanyama Morning Cruise car meet",
    "status": "official-latest",
    "note": "Second Sunday of each month in the T-SITE car park. The June 2026 edition ran 7:00 to 9:00. The 2027 date is not out.",
-   "fix": "You are already in Tokyo from 12 June, so take the morning train to Daikanyama if you want to go."
+   "fix": "You sleep in Tokyo from Sat 12 June, so take an early train to Daikanyama T-SITE on Sun 13 June (around 07:00 to 09:00)."
   },
   {
    "id": "tenjin",
    "place": "tsuruoka-tenjin",
    "date": "2027-05-25",
    "near": [
-    "yunohama"
+    "yunohama",
+    "tsuruoka"
    ],
    "title": "Tsuruoka Tenjin (Bakemono) festival",
    "status": "dated",
    "note": "The city says it is every 25 May. 2027 programme due around April 2027. 2026 main parade was at 14:00.",
-   "fix": "All three loop options reach Tsuruoka on 25 May and sleep at Yunohama."
+   "fix": "All loop options reach Tsuruoka on 25 May."
   }
  ],
  "refs": {},

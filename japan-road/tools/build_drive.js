@@ -33,6 +33,7 @@ function allHops(NB) {
   const hops = new Map(), walks = new Map(), ferries = new Map(); let days = 0;
   const pt = p => ({ id: p.id, name: p.name, lat: p.lat, lng: p.lng });
   const put = (a, b) => { const d = NB.km(a.lat, a.lng, b.lat, b.lng); if (d < 0.05) return; const key = NB.driveKey(a, b), m = d <= 1.2 ? walks : hops; if (!m.has(key)) m.set(key, { a, b }); };
+  const putCar = (a, b) => { const d = NB.km(a.lat, a.lng, b.lat, b.lng); if (d < 0.05) return; const key = NB.driveKey(a, b); if (!hops.has(key)) hops.set(key, { a, b }); };
   const take = r => {
     const dp = {}; NB.drivePath(r, null, PINS).forEach(d => { days++; dp[d.date] = d; d.hops.forEach(h => { if (h.k === 'car' || h.k === 'walk') put(h.a, h.b); if (h.k === 'ferry') { const fk = NB.driveKey(h.a, h.b); if (!ferries.has(fk)) ferries.set(fk, { a: h.a, b: h.b }); } }); });
     r.days.forEach(x => {
@@ -44,11 +45,11 @@ function allHops(NB) {
         if (longT && !crossed && km > 25 && P[a.id].block !== P[b.id].block) { crossed = true; continue; }
         if (km <= 1.2 || d) put(a, b);
       }
-      /* optional stops: the legs to price each one as a detour from the best two places in the day's order */
+      /* optional stops: the legs to price each one as a detour from the best two car hops in the day's order */
       (x.extras || []).map(id => P[id]).filter(p => p && p.lat != null).map(pt).forEach(e => {
         if (d) {
-          d.hops.filter(h => h.k === 'car' || h.k === 'walk').map(h => ({ h, s: NB.km(h.a.lat, h.a.lng, e.lat, e.lng) + NB.km(e.lat, e.lng, h.b.lat, h.b.lng) - h.km }))
-            .sort((p, q) => p.s - q.s).slice(0, 2).forEach(o => { put(o.h.a, e); put(e, o.h.b); });
+          d.hops.filter(h => h.k === 'car').map(h => ({ h, s: NB.km(h.a.lat, h.a.lng, e.lat, e.lng) + NB.km(e.lat, e.lng, h.b.lat, h.b.lng) - h.km }))
+            .sort((p, q) => p.s - q.s).slice(0, 2).forEach(o => { putCar(o.h.a, e); putCar(e, o.h.b); });
         } else {
           const near = stops.map(s => ({ s, km: NB.km(s.lat, s.lng, e.lat, e.lng) })).sort((p, q) => p.km - q.km)[0];
           if (near && near.km <= 1.2) { put(near.s, e); put(e, near.s); }
