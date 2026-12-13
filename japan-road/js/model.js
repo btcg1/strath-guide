@@ -340,7 +340,7 @@
     "washer": "unknown",
     "rateYen": 19800,
     "rateStatus": "estimate",
-    "rateNote": "Based on the price for 11 June 2027."
+    "rateNote": "Based on the price for 11 June 2027. Laundry: the official facilities page lists a guest laundry inside the indoor hot-spring pool area (read 13 Dec 2026). It does not say if it is coin-operated or has a dryer."
    },
    "group": 1
   },
@@ -1279,7 +1279,14 @@
     ],
     "note": "Land 08:55. Niconico car pick-up 13:30. Art Tower only if time remains. Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
     "driveKm": 88,
-    "tollYen": 3020
+    "tollYen": 3020,
+    "extras": [
+     "sawara-mitsubishikan",
+     "sawara-dashi-kaikan",
+     "mito-kairakuen",
+     "hitachi-seaside-park",
+     "kashima-jingu"
+    ]
    },
    {
     "title": "Shiroishi Castle and Togatta",
@@ -1289,7 +1296,11 @@
     ],
     "note": "Drive 255 km, planning estimate. ETC toll ¥5,660 for the car.",
     "driveKm": 255,
-    "tollYen": 5660
+    "tollYen": 5660,
+    "extras": [
+     "zao-kokeshi-museum",
+     "zao-katta-mine-satomiya"
+    ]
    },
    {
     "title": "Zao Fox Village and Okama",
@@ -1299,7 +1310,11 @@
     ],
     "note": "Drive 168 km, planning estimate. ETC toll ¥3,290 for the car. Check the 2027 mountain road opening.",
     "driveKm": 168,
-    "tollYen": 3290
+    "tollYen": 3290,
+    "extras": [
+     "ichinoseki-genbikei-kakko",
+     "ichinoseki-numata-residence"
+    ]
    },
    {
     "title": "Chusonji, Lake Towada and Oirase",
@@ -1310,7 +1325,11 @@
     ],
     "note": "Drive 262 km, planning estimate. ETC toll ¥4,310 for the car. Keep the Oirase walk short.",
     "driveKm": 262,
-    "tollYen": 4310
+    "tollYen": 4310,
+    "extras": [
+     "ichinoseki-takadachi-gikeido",
+     "oirase-towada-shrine"
+    ]
    },
    {
     "title": "Aomori and Hirosaki",
@@ -1321,7 +1340,12 @@
     ],
     "note": "Drive 102 km, planning estimate. ETC toll ¥1,130 for the car. Laundry night.",
     "driveKm": 102,
-    "tollYen": 1130
+    "tollYen": 1130,
+    "extras": [
+     "oirase-hakkoda-ropeway",
+     "tsugaru-aomori-museum-art",
+     "hirosaki-castle"
+    ]
    },
    {
     "title": "Takayama Inari and Juniko",
@@ -1332,7 +1356,11 @@
     ],
     "note": "Drive 133 km, planning estimate. Check the 2027 Juniko road.",
     "driveKm": 133,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "juniko-senjojiki-coast",
+     "juniko-nihon-canyon"
+    ]
    },
    {
     "title": "Akita dogs and Nyuto",
@@ -1342,7 +1370,11 @@
     ],
     "note": "Drive 167 km, planning estimate. Dog room closed Mondays under the latest official rule.",
     "driveKm": 167,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "nyuto-tazawako-tatsuko",
+     "kakunodate"
+    ]
    },
    {
     "title": "Tsuruoka Tenjin Matsuri",
@@ -1351,7 +1383,12 @@
     ],
     "note": "Drive 195 km on free roads, planning estimate. 2027 festival programme unverified.",
     "driveKm": 195,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "tsuruoka-haguro",
+     "tsuruoka-kamo-aquarium",
+     "tsuruoka-chido-museum"
+    ]
    },
    {
     "title": "Car ferry Niigata to Ryotsu",
@@ -1362,7 +1399,12 @@
     "note": "Drive 158 km, planning estimate. ETC toll ¥1,450 for the car. Ferry 16:05 to 18:35, published 2027 timetable. Vehicle space and check-in unverified. Laundry night.",
     "driveKm": 158,
     "tollYen": 1450,
-    "ferry": "niigata"
+    "ferry": "niigata",
+    "extras": [
+     "niigata-bandai-bridge",
+     "niigata-furumachi",
+     "niigata-bakauke-observatory"
+    ]
    },
    {
     "title": "Sado mine, Kitazawa and Shukunegi",
@@ -1373,7 +1415,12 @@
     ],
     "note": "Drive 56 km, planning estimate.",
     "driveKm": 56,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "sado-kyomachi",
+     "sado-tarai-yajima",
+     "ogi-pillow-lava"
+    ]
    },
    {
     "title": "Car ferry Ogi to Naoetsu",
@@ -1385,7 +1432,11 @@
     "note": "Drive 51 km, planning estimate. Ferry 10:35 to 13:15, published 2027 timetable. Vehicle space and check-in unverified.",
     "driveKm": 51,
     "tollYen": 0,
-    "ferry": "ogi"
+    "ferry": "ogi",
+    "extras": [
+     "matsunoyama-kiyotsu-gorge",
+     "matsunoyama-bijinbayashi"
+    ]
    },
    {
     "title": "Ouchijuku and Yunokami",
@@ -1395,7 +1446,12 @@
     ],
     "note": "Drive 157 km, planning estimate.",
     "driveKm": 157,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "yunokami-tsuruga-castle",
+     "aizu-sazaedo",
+     "yunokami-to-no-hetsuri"
+    ]
    },
    {
     "title": "Nikko, Konsei Pass and Doai",
@@ -1407,7 +1463,15 @@
     ],
     "note": "Drive 216 km, planning estimate. Small tolls on the Konsei route are not priced. The Konsei Pass road is planned to reopen on 23 Apr 2027, weather permitting (Tochigi prefecture page, updated 1 Dec 2026). Doai has no parking. Park at the ropeway base (500 yen a car in the green season, ropeway site, read 13 Dec 2026) and walk 1.5 km on a narrow pavement.",
     "driveKm": 216,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "nikko-toshogu",
+     "nikko-kegon-falls",
+     "nikko-ryuzu-falls",
+     "nikko-senjogahara",
+     "nikko-yudaki",
+     "numata-fukiware"
+    ]
    },
    {
     "title": "Fuji-Q Highland and Tokyo drop for JZ",
@@ -1428,7 +1492,14 @@
     ],
     "note": "Land 08:55. Niconico car pick-up 13:30. Art Tower only if time remains. Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
     "driveKm": 88,
-    "tollYen": 3020
+    "tollYen": 3020,
+    "extras": [
+     "sawara-mitsubishikan",
+     "sawara-dashi-kaikan",
+     "mito-kairakuen",
+     "hitachi-seaside-park",
+     "kashima-jingu"
+    ]
    },
    {
     "title": "Shiroishi Castle and Togatta",
@@ -1438,7 +1509,11 @@
     ],
     "note": "Drive 255 km, planning estimate. ETC toll ¥5,660 for the car.",
     "driveKm": 255,
-    "tollYen": 5660
+    "tollYen": 5660,
+    "extras": [
+     "zao-kokeshi-museum",
+     "zao-katta-mine-satomiya"
+    ]
    },
    {
     "title": "Zao Fox Village and Okama",
@@ -1448,7 +1523,11 @@
     ],
     "note": "Drive 168 km, planning estimate. ETC toll ¥3,290 for the car. Check the 2027 mountain road opening.",
     "driveKm": 168,
-    "tollYen": 3290
+    "tollYen": 3290,
+    "extras": [
+     "ichinoseki-genbikei-kakko",
+     "ichinoseki-numata-residence"
+    ]
    },
    {
     "title": "Chusonji, Lake Towada and Oirase",
@@ -1459,7 +1538,11 @@
     ],
     "note": "Drive 262 km, planning estimate. ETC toll ¥4,310 for the car. Keep the Oirase walk short.",
     "driveKm": 262,
-    "tollYen": 4310
+    "tollYen": 4310,
+    "extras": [
+     "ichinoseki-takadachi-gikeido",
+     "oirase-towada-shrine"
+    ]
    },
    {
     "title": "Aomori and Hirosaki",
@@ -1470,7 +1553,12 @@
     ],
     "note": "Drive 102 km, planning estimate. ETC toll ¥1,130 for the car. Laundry night.",
     "driveKm": 102,
-    "tollYen": 1130
+    "tollYen": 1130,
+    "extras": [
+     "oirase-hakkoda-ropeway",
+     "tsugaru-aomori-museum-art",
+     "hirosaki-castle"
+    ]
    },
    {
     "title": "Takayama Inari and Juniko",
@@ -1481,7 +1569,11 @@
     ],
     "note": "Drive 133 km, planning estimate. Check the 2027 Juniko road.",
     "driveKm": 133,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "juniko-senjojiki-coast",
+     "juniko-nihon-canyon"
+    ]
    },
    {
     "title": "Akita dogs and Nyuto",
@@ -1491,7 +1583,11 @@
     ],
     "note": "Drive 167 km, planning estimate. Dog room closed Mondays under the latest official rule.",
     "driveKm": 167,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "nyuto-tazawako-tatsuko",
+     "kakunodate"
+    ]
    },
    {
     "title": "Tsuruoka Tenjin Matsuri",
@@ -1500,7 +1596,12 @@
     ],
     "note": "Drive 195 km on free roads, planning estimate. 2027 festival programme unverified.",
     "driveKm": 195,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "tsuruoka-haguro",
+     "tsuruoka-kamo-aquarium",
+     "tsuruoka-chido-museum"
+    ]
    },
    {
     "title": "Car ferry Niigata to Ryotsu",
@@ -1511,7 +1612,12 @@
     "note": "Drive 158 km, planning estimate. ETC toll ¥1,450 for the car. Ferry 16:05 to 18:35, published 2027 timetable. Vehicle space and check-in unverified. Laundry night.",
     "driveKm": 158,
     "tollYen": 1450,
-    "ferry": "niigata"
+    "ferry": "niigata",
+    "extras": [
+     "niigata-bandai-bridge",
+     "niigata-furumachi",
+     "niigata-bakauke-observatory"
+    ]
    },
    {
     "title": "Sado mine, Kitazawa and Shukunegi",
@@ -1522,7 +1628,12 @@
     ],
     "note": "Drive 56 km, planning estimate.",
     "driveKm": 56,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "sado-kyomachi",
+     "sado-tarai-yajima",
+     "ogi-pillow-lava"
+    ]
    },
    {
     "title": "Car ferry Ogi to Naoetsu",
@@ -1534,7 +1645,11 @@
     "note": "Drive 51 km, planning estimate. Ferry 10:35 to 13:15, published 2027 timetable. Vehicle space and check-in unverified.",
     "driveKm": 51,
     "tollYen": 0,
-    "ferry": "ogi"
+    "ferry": "ogi",
+    "extras": [
+     "matsunoyama-kiyotsu-gorge",
+     "matsunoyama-bijinbayashi"
+    ]
    },
    {
     "title": "Ouchijuku and Yunokami",
@@ -1544,14 +1659,23 @@
     ],
     "note": "Drive 157 km, planning estimate.",
     "driveKm": 157,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "yunokami-tsuruga-castle",
+     "aizu-sazaedo",
+     "yunokami-to-no-hetsuri"
+    ]
    },
    {
     "title": "Yunokami to Mito",
     "places": [],
     "note": "Drive 157 km, about 3 h on free roads (OSRM plus 25 percent, 13 Dec 2026). Laundry night.",
     "driveKm": 157,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "mito-kairakuen",
+     "hitachi-seaside-park"
+    ]
    },
    {
     "title": "Mito to Tokyo",
@@ -1570,7 +1694,14 @@
     ],
     "note": "Land 08:55. Niconico car pick-up 13:30. Art Tower only if time remains. Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
     "driveKm": 88,
-    "tollYen": 3020
+    "tollYen": 3020,
+    "extras": [
+     "sawara-mitsubishikan",
+     "sawara-dashi-kaikan",
+     "mito-kairakuen",
+     "hitachi-seaside-park",
+     "kashima-jingu"
+    ]
    },
    {
     "title": "Shiroishi Castle and Togatta",
@@ -1580,7 +1711,11 @@
     ],
     "note": "Drive 255 km, planning estimate. ETC toll ¥5,660 for the car.",
     "driveKm": 255,
-    "tollYen": 5660
+    "tollYen": 5660,
+    "extras": [
+     "zao-kokeshi-museum",
+     "zao-katta-mine-satomiya"
+    ]
    },
    {
     "title": "Fox Village, Okama and Ouchijuku",
@@ -1591,7 +1726,10 @@
     ],
     "note": "Drive 168 km, planning estimate.",
     "driveKm": 168,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "yunokami-to-no-hetsuri"
+    ]
    },
    {
     "title": "Kiyotsu Gorge and Hoshitoge",
@@ -1601,7 +1739,12 @@
     ],
     "note": "Drive 188 km, planning estimate.",
     "driveKm": 188,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "yunokami-tsuruga-castle",
+     "aizu-sazaedo",
+     "matsunoyama-bijinbayashi"
+    ]
    },
    {
     "title": "Car ferry Naoetsu to Ogi",
@@ -1613,7 +1756,10 @@
     "note": "Drive 53 km, planning estimate. Ferry 14:00 to 16:40, published 2027 timetable.",
     "driveKm": 53,
     "tollYen": 0,
-    "ferry": "naoetsu"
+    "ferry": "naoetsu",
+    "extras": [
+     "sado-ogi-folk-museum"
+    ]
    },
    {
     "title": "Ogi tub boats and Tatakokan",
@@ -1624,7 +1770,11 @@
     ],
     "note": "Drive 7 km, planning estimate.",
     "driveKm": 7,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "ogi-pillow-lava",
+     "sado-ogi-folk-museum"
+    ]
    },
    {
     "title": "Sado gold mine and Kitazawa",
@@ -1634,7 +1784,11 @@
     ],
     "note": "Drive 36 km, planning estimate.",
     "driveKm": 36,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "sado-kyomachi",
+     "aikawa-folk-museum"
+    ]
    },
    {
     "title": "Car ferry Ryotsu to Niigata and Tsuruoka festival",
@@ -1646,7 +1800,11 @@
     "note": "Drive 171 km, planning estimate. Ferry 05:30 to 08:00, published 2027 timetable. Vehicle space and check-in unverified. ETC toll ¥1,450 for the car (Atsumi-Onsen to Niigata-Chuo, other direction).",
     "driveKm": 171,
     "tollYen": 1450,
-    "ferry": "ryotsu"
+    "ferry": "ryotsu",
+    "extras": [
+     "niigata-bandai-bridge",
+     "tsuruoka-kamo-aquarium"
+    ]
    },
    {
     "title": "Sankyo Warehouses and Nyuto",
@@ -1656,7 +1814,11 @@
     ],
     "note": "Drive 211 km, planning estimate.",
     "driveKm": 211,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "sakata-honma-residence",
+     "nyuto-tazawako-tatsuko"
+    ]
    },
    {
     "title": "Akita dogs and Juniko",
@@ -1667,7 +1829,10 @@
     ],
     "note": "Drive 167 km, planning estimate.",
     "driveKm": 167,
-    "tollYen": 0
+    "tollYen": 0,
+    "extras": [
+     "juniko-nihon-canyon"
+    ]
    },
    {
     "title": "Hirosaki and Aomori",
@@ -1678,7 +1843,11 @@
     ],
     "note": "Drive 228 km, planning estimate. ETC toll ¥1,130 for the car (Aomori and Owani-Hirosaki).",
     "driveKm": 228,
-    "tollYen": 1130
+    "tollYen": 1130,
+    "extras": [
+     "juniko-senjojiki-coast",
+     "hirosaki-castle"
+    ]
    },
    {
     "title": "Oirase and Hiraizumi",
@@ -1688,14 +1857,22 @@
     ],
     "note": "Drive 262 km, planning estimate. ETC toll ¥2,150 for the car (Morioka-Minami to Hiraizumi-Maesawa).",
     "driveKm": 262,
-    "tollYen": 2150
+    "tollYen": 2150,
+    "extras": [
+     "oirase-hakkoda-ropeway",
+     "oirase-towada-shrine",
+     "ichinoseki-genbikei-kakko"
+    ]
    },
    {
     "title": "Long drive to Mito",
     "places": [],
     "note": "Drive 378 km and 6.3 h, planning estimate. ETC toll ¥7,940 for the car (Ichinoseki to Mito).",
     "driveKm": 378,
-    "tollYen": 7940
+    "tollYen": 7940,
+    "extras": [
+     "mito-kairakuen"
+    ]
    },
    {
     "title": "Mito to Tokyo",
@@ -1722,7 +1899,12 @@
     ],
     "note": "Drive 198 km, planning estimate. ETC toll ¥5,540 for the car. Laundry night in Yaizu.",
     "driveKm": 198,
-    "tollYen": 5540
+    "tollYen": 5540,
+    "extras": [
+     "shimizu-nihondaira",
+     "shimizu-kunozan",
+     "shimizu-miho"
+    ]
    },
    {
     "title": "Ryogoku bridge and Ikawa Line",
@@ -1731,9 +1913,12 @@
      "ryogoku-tsuribashi",
      "okuoikojo-station"
     ],
-    "note": "Drive 155 km, about 2 h 25 min from the Yaizu hotel to Senzu to Mishima (OSRM plus 25 percent, 13 Dec 2026). Expressway Shimada-Kanaya to Nagaizumi-Numazu at the end, ETC toll ¥2,520 for the car. At Senzu, take the Ikawa tourist train to Okuoikojo and back. ¥3,500 per adult per trip, official. Return fare rule unverified.",
+    "note": "Drive 155 km, about 2 h 25 min from the Yaizu hotel to Senzu to Mishima (OSRM plus 25 percent, 13 Dec 2026). Expressway Shimada-Kanaya to Nagaizumi-Numazu at the end, ETC toll ¥2,520 for the car. At Senzu, take the Ikawa tourist train to Okuoikojo and back. ¥3,500 per adult for each ride, booked ahead, so ¥7,000 there and back (official page, read 13 Dec 2026). The timetable on that page has Senzu departures at 9:15, 10:05, 12:20, 13:35 and 14:35, about 70 minutes to Okuoikojo. Check the 2027 timetable before booking. The Oigawa main line between Kawane-Onsen-Sasamado and Senzu is not running, so drive to Senzu.",
     "driveKm": 155,
-    "tollYen": 2520
+    "tollYen": 2520,
+    "extras": [
+     "kawane-yume-tsuribashi"
+    ]
    },
    {
     "title": "Mishima and Hatoya",
@@ -1744,7 +1929,13 @@
     ],
     "note": "Drive 37 km, about 1 h 15 min on free roads from Mishima to Nirayama to Hatoya (OSRM plus 25 percent, 13 Dec 2026). Ben stays at Hatoya alone. Note: on the evening of 3 June, YR drives Hatoya to Narita (197 km, about 4 h 10 min, ETC toll ¥5,480), returns the car at Narita by 13:30 on 4 June and flies at 16:00. Airline and terminal unverified. Fuel in the budget counts both drives, 234 km.",
     "driveKm": 234,
-    "tollYen": 5480
+    "tollYen": 5480,
+    "extras": [
+     "mishima-skywalk",
+     "mishima-kakitagawa",
+     "izu-shuzenji",
+     "ito-jogasaki"
+    ]
    }
   ],
   "solo": {

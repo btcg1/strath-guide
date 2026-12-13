@@ -211,7 +211,7 @@
         else if (dt <= '2027-06-03') routeDay = M.daily.shizuoka[+dt.slice(8)];
         else routeDay = M.daily.solo[solo][+dt.slice(8) - 4];
         if (routeDay) {
-          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note};
+          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note, extras: routeDay.extras || []};
           day.driveKm = routeDay.driveKm;
           day.tollYen = routeDay.tollYen || 0;
           day.ferry = routeDay.ferry || null;
@@ -370,7 +370,7 @@
       }
     }
     line('transfers', 'Trains and Sado car ferries, your share', rail, 'estimate', 'Ferries use a dated car fare divided by three.' + (r.days.some(function (x) { return x.transfer && x.transfer.mode !== 'ferry'; }) ? ' Solo trains use planning estimates, not researched yet.' : ''), 'Travel');
-    line('ikawa', 'Ikawa Line, two trips', 7000, 'estimate', 'Planning estimate for two trips at the official adult fare of ¥3,500 each. Return fare rule is unverified.', 'Travel');
+    line('ikawa', 'Ikawa Line, two trips', 7000, 'quoted', 'Official page, read 13 Dec 2026: a flat ¥3,500 per adult for each ride, booked ahead. Two rides, there and back.', 'Travel');
     var outing = 0; r.days.forEach(function (x) { x.legs.forEach(function (l) { if (l.fareYen) outing += l.fareYen; }); if (x.type === 'karuizawa') kz = 1; });
     var stopY = 0, stopN = ''; r.days.forEach(function (x) { if (x.stopover) { stopY += x.stopover.extraYen + x.stopover.lockerYen; stopN = x.stopover.costNote || stopN; } });
     if (stopY) line('stopover', 'Karuizawa stop: split express ticket and locker', stopY, 'estimate', stopN || 'Planning estimate. Price the split ticket on Eki-net.', 'Travel');
@@ -515,7 +515,7 @@
     if (kg) out.push({ id: 'kiyotsu', kind: 'Activity', title: 'Kiyotsu Gorge Tunnel, ' + fmt(kg.date), when: 'Check its reservation calendar in spring 2027. Timed tickets are needed on busy days.', note: 'If the calendar asks for them, buy timed tickets on Asoview or Seven Ticket. Last entry 16:30.', status: 'unverified' });
     var ut = r.days.filter(function (x) { return x.places.indexOf('tokyo-unatetsu') >= 0; })[0];
     if (ut) out.push({ id: 'unatetsu', kind: 'Restaurant', title: 'Asakusa Unatetsu, ' + fmt(ut.date), when: 'Book online through ebica, linked from the official access page. How early it opens is not stated.', note: 'Book the main store by Asakusa Station. Check the June 2027 calendar first.', status: 'official-latest' });
-    out.push({ id: 'ekinet', kind: 'Rail', title: 'Reserved seats on long trains', when: 'About one month ahead at 10:00 JST on Eki-net (check)', note: 'Compare ticketless discounts before buying.', status: 'unverified' });
+    if (r.days.some(function (x) { return x.transfer && x.transfer.mode && x.transfer.mode !== 'ferry' && x.transfer.mode !== 'car'; })) out.push({ id: 'ekinet', kind: 'Rail', title: 'Reserved seats on long trains', when: 'About one month ahead at 10:00 JST (check). JR East trains on Eki-net, the Tokaido Shinkansen on smartEX.', note: 'Compare ticketless discounts before buying.', status: 'unverified' });
     out.forEach(function (b) { var s = state.bookings[b.id] || {}; b.done = s.done == null ? b.status === 'booked' : !!s.done; b.price = s.price; b.memo = s.memo || ''; });
     return out;
   }
@@ -635,7 +635,7 @@
     var final = r.conflicts.filter(function (c) { return c.level === 'problem'; }).length === 0 && bk.every(function (b) { return b.done; });
     line('# Northbound Japan 2027 route plan (Claude build export)');
     line('');
-    line('Exported ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC from https://btcg1.github.io/strath-guide/japan/');
+    line('Exported ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC from https://btcg1.github.io/strath-guide/japan-road/');
     line('');
     line('**Status: ' + (final ? 'All nights, travel and bookings resolve.' : 'Working draft. Not final.') + '** ' + (r.conflicts.length ? r.conflicts.length + ' open issue' + (r.conflicts.length > 1 ? 's' : '') + ' listed below.' : ''));
     line('');
