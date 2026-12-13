@@ -353,7 +353,12 @@
     }
     r.stays.forEach(function (st) {
       var s = stayOf(st.block, state), rate = s.rateYen;
-      line('room:' + st.block, 'Room: ' + s.name + ', ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), rate == null ? null : rate * st.nights, (s.rateStatus === 'official-latest' || s.rateStatus === 'pub2027') ? 'quoted' : 'estimate', s.rateNote || '', 'Rooms');
+      var bk = state.bookings && state.bookings['stay:' + st.block], bp = bk && bk.price;
+      var hasPaid = bp != null && bp !== '' && !isNaN(+bp) && +bp >= 0;
+      var defYen = hasPaid ? Math.round(+bp) : rate == null ? null : rate * st.nights;
+      var defSt = hasPaid ? 'booked' : (s.rateStatus === 'official-latest' || s.rateStatus === 'pub2027') ? 'quoted' : 'estimate';
+      var defNote = hasPaid ? 'Your paid room price from Bookings.' : s.rateNote || '';
+      line('room:' + st.block, 'Room: ' + s.name + ', ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), defYen, defSt, defNote, 'Rooms');
     });
     var rail = 0, railQ = true, kz = 0;
     var nT = 0, nE = 0;
@@ -422,9 +427,10 @@
     r.days.forEach(function (x) {
       var nt = x.night, s = nt && stayOf(nt.block, state), p = { room: 0, travel: 0, food: 0, fees: 0 }, unknown = [], mine = false;
       if (nt) {
-        var ra = act['room:' + nt.block];
-        if (ra != null && ra !== '') {
-          var all = Math.round(+ra), each = Math.floor(all / nt.nights), k = 0;
+        var ra = act['room:' + nt.block], bk = state.bookings && state.bookings['stay:' + nt.block], bp = bk && bk.price;
+        var ra2 = (ra != null && ra !== '') ? ra : (bp != null && bp !== '' && !isNaN(+bp) && +bp >= 0 ? bp : null);
+        if (ra2 != null) {
+          var all = Math.round(+ra2), each = Math.floor(all / nt.nights), k = 0;
           while (add(nt.checkIn, k) < x.date) k++;
           p.room = each + (k < all - each * nt.nights ? 1 : 0); mine = true;
         }

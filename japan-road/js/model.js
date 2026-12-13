@@ -439,13 +439,13 @@
    "ja": "沼津・三島",
    "region": "shizuoka",
    "stay": {
-    "name": "Numazu or Mishima hotel to choose",
-    "place": "ito-mishima-sakuraya",
+    "name": "Toyoko Inn Fujisan Mishima Eki",
+    "place": "mishima-hotel-toyoko",
     "room": "Room for two (Ben and YR, cost split 2 ways)",
-    "washer": "unknown",
+    "washer": "coin",
     "rateYen": 5723,
-    "rateStatus": "estimate",
-    "rateNote": "About 5,723 yen each. Rakuten, 13 Dec 2026: Toyoko Inn Fujisan Mishima Eki, 11,446 yen for 2 in an economy double with breakfast, 2 June 2027. Hotel Elm Regency was 9,400 yen room only. Hotel not chosen yet."
+    "rateStatus": "pub2027",
+    "rateNote": "Rakuten, 13 Dec 2026: Toyoko Inn Fujisan Mishima Eki, 11,446 yen for 2 (5,723 yen each) in an economy double with breakfast, 2 June 2027."
    },
    "group": 2
   },
@@ -478,6 +478,36 @@
     "rateNote": "Official June 2027 solo calendar (read 13 Dec 2026): 19,800 yen available Fri 4, Sat 5, Fri 11, Sat 12, Sun 13 June 2027 (unavailable Tue 1 to Thu 3 June). Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page, coin or dryer not stated)."
    },
    "group": 1
+  },
+  "yonezawa": {
+   "name": "Yonezawa",
+   "ja": "米沢",
+   "region": "south",
+   "stay": {
+    "name": "Royal Pines Hotel Yonezawa",
+    "place": "yonezawa-royalpines",
+    "room": "Room shared by three",
+    "washer": "coin",
+    "rateYen": 7500,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (7,500 yen each for 3). Central city hotel near Yonezawa Beef Tokiwa with coin laundry, keeping total loop onsens to 3."
+   },
+   "group": 3
+  },
+  "hijiori": {
+   "name": "Hijiori Onsen",
+   "ja": "肘折温泉",
+   "region": "shonai",
+   "stay": {
+    "name": "Miharuya, Hijiori Onsen",
+    "place": "hijiori-miharuya",
+    "room": "Room shared by three",
+    "washer": "none",
+    "rateYen": 13500,
+    "rateStatus": "estimate",
+    "rateNote": "Based on the price for 24 May 2027."
+   },
+   "group": 3
   },
   "hamamatsu": {
    "name": "Hamamatsu",
@@ -539,63 +569,78 @@
    },
    "group": 1
   },
-  "nagoya": {
-   "name": "Nagoya and Kiso",
-   "ja": "名古屋",
-   "region": "shizuoka",
+  "kiryu": {
+   "name": "Kiryu and Watarase",
+   "ja": "桐生",
+   "region": "south",
    "stay": {
-    "name": "Nagoya hotel to choose",
-    "place": "nagoya-station",
-    "room": "One adult",
-    "washer": "coin",
-    "rateYen": 12195,
-    "rateStatus": "estimate",
-    "rateNote": "About 12,195 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (APA Hotel Nagoya Ekimae Kita, 5 to 7 June, room only). Hotel not chosen yet. That hotel lists a paid coin laundry on Rakuten."
-   },
-   "group": 1
-  },
-  "takayama": {
-   "name": "Takayama",
-   "ja": "高山",
-   "region": "shizuoka",
-   "stay": {
-    "name": "Takayama hotel to choose",
-    "place": "takayama-station",
-    "room": "One adult",
-    "washer": "unknown",
-    "rateYen": 14800,
-    "rateStatus": "estimate",
-    "rateNote": "About 14,800 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Kuretakeso Takayama Ekimae, 7 June, book 28 days ahead). Hotel not chosen yet. Laundry not checked."
-   },
-   "group": 1
-  },
-  "toyama": {
-   "name": "Toyama and Amaharashi",
-   "ja": "富山",
-   "region": "niigata",
-   "stay": {
-    "name": "Toyama hotel to choose",
-    "place": "toyama-station",
-    "room": "One adult",
+    "name": "Toyoko Inn Kiryu Ekiminami-guchi",
+    "place": "kiryu-toyoko",
+    "room": "One adult (Ben alone)",
     "washer": "coin",
     "rateYen": 7500,
     "rateStatus": "estimate",
-    "rateNote": "About 7,500 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Route-Inn Toyama Ekimae, economy single, 8 to 10 June, breakfast included). Hotel not chosen yet. That hotel lists a paid coin laundry on Rakuten."
+    "rateNote": "Planning estimate (7,500 yen solo). Station base with coin laundry for Watarase Keikoku Railway and Ashio Copper Mine."
    },
    "group": 1
   },
-  "kanazawa": {
-   "name": "Kanazawa",
-   "ja": "金沢",
-   "region": "niigata",
+  "shima": {
+   "name": "Shima Onsen",
+   "ja": "四万温泉",
+   "region": "south",
    "stay": {
-    "name": "Kanazawa hotel to choose",
-    "place": "kanazawa-station",
-    "room": "One adult",
-    "washer": "coin",
-    "rateYen": 8080,
+    "name": "Shima Onsen ryokan or guesthouse (to choose)",
+    "place": "shima-hotel-ryokan",
+    "room": "One adult (Ben alone)",
+    "washer": "unknown",
+    "rateYen": 12000,
     "rateStatus": "estimate",
-    "rateNote": "About 8,080 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Kanazawa Ekimae Hotel, 10 to 12 June, room only). Hotel not chosen yet. That hotel lists a paid coin laundry on Rakuten."
+    "rateNote": "Planning estimate (12,000 yen a night solo). Gateway via JR Nakanojo for Sekizenkan, Ikaho Stone Steps and Hakoshima spring."
+   },
+   "group": 1
+  },
+  "kusatsu": {
+   "name": "Kusatsu Onsen",
+   "ja": "草津温泉",
+   "region": "south",
+   "stay": {
+    "name": "Kusatsu Onsen hotel near Yubatake (to choose)",
+    "place": "kusatsu-hotel-base",
+    "room": "One adult (Ben alone)",
+    "washer": "unknown",
+    "rateYen": 11000,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (11,000 yen a night solo near Yubatake). Gateway for Agatsuma Line, Sainokawara bath and Usui Pass / Karuizawa."
+   },
+   "group": 1
+  },
+  "sawara": {
+   "name": "Sawara canals",
+   "ja": "佐原",
+   "region": "south",
+   "stay": {
+    "name": "Hotel Route-Inn Katori Sawara Ekimae",
+    "place": "sawara-routeinn",
+    "room": "One adult (Ben alone)",
+    "washer": "coin",
+    "rateYen": 8000,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (8,000 yen solo). Coin laundry on site. Edo canal town, Ino Tadataka house and Suigo Iris Festival."
+   },
+   "group": 1
+  },
+  "choshi": {
+   "name": "Choshi peninsula",
+   "ja": "銚子",
+   "region": "choshi",
+   "stay": {
+    "name": "Hotel Sunrise Choshi",
+    "place": "choshi-sunrise",
+    "room": "One adult (Ben alone)",
+    "washer": "coin",
+    "rateYen": 8000,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (8,000 yen solo). Base for Choshi Electric Railway, Tokawa, Inubosaki Lighthouse and Byobugaura cliffs."
    },
    "group": 1
   },
@@ -741,14 +786,14 @@
     },
     {
      "id": "grand",
-     "label": "Grand Loop: City bases, Hachinohe Sunday market, 2 Sado days, Wanko and beef",
+     "label": "Grand Loop: City stays, Hijiori, Springs, Hachinohe and 2 Sado days",
      "blocks": [
       [
        "mito",
        1
       ],
       [
-       "zao",
+       "yonezawa",
        1
       ],
       [
@@ -768,7 +813,7 @@
        1
       ],
       [
-       "tsuruoka",
+       "hijiori",
        1
       ],
       [
@@ -796,8 +841,8 @@
        1
       ]
      ],
-     "photo": "sado-onogame",
-     "verdict": "Unhurried city stays (3 onsens max), Hachinohe Sunday market, Tsuruoka festival, 2 full Sado days, Wanko soba, Maesawa/Yonezawa beef, 3 mole stations, Karuizawa, unhurried Fuji-Q and Okutama.",
+     "photo": "hijiori-onsen-market",
+     "verdict": "Hijiori Onsen and 05:30 morning market, Chokai natural springs trail, 3 onsens total, Hachinohe Sunday market, Tsuruoka festival, 2 full Sado days, Wanko soba, Yonezawa/Maesawa beef, 3 mole stations, Karuizawa and unhurried Fuji-Q.",
      "rec": false,
      "gains": [],
      "loses": [],
@@ -1064,11 +1109,11 @@
    "ja": "一人旅",
    "romaji": "Solo",
    "region": "shizuoka",
-   "intro": "Hatoya on Fri 4 June, then seven nights to 11 June before Tokyo.",
+   "intro": "Hatoya on Fri 4 June, then seven nights across Izu, Hamamatsu, Chichibu, Gunma, Sawara-Choshi or Setouchi before Tokyo.",
    "options": [
     {
      "id": "a",
-     "label": "Stay close",
+     "label": "Stay close: Izu, Hamamatsu and Chichibu",
      "blocks": [
       [
        "ito",
@@ -1105,31 +1150,31 @@
     },
     {
      "id": "b",
-     "label": "Alps and Kanazawa",
+     "label": "Gunma: Watarase, Ashio, Shima, Kusatsu and Usui Pass",
      "blocks": [
       [
        "ito",
        1
       ],
       [
-       "nagoya",
+       "kiryu",
        2
       ],
       [
-       "takayama",
+       "shima",
+       2
+      ],
+      [
+       "kusatsu",
+       2
+      ],
+      [
+       "tomioka",
        1
-      ],
-      [
-       "toyama",
-       2
-      ],
-      [
-       "kanazawa",
-       2
       ]
      ],
-     "photo": "yaizu-yamaha-cp",
-     "verdict": "Hatoya (4 June), Nagoya, Kiso, Takayama, Toyama Glass Museum/Amaharashi and Kanazawa.",
+     "photo": "minakami-hoshi-onsen",
+     "verdict": "100% fresh regions: Watarase Keikoku Railway, Ashio Copper Mine, Shima Sekizenkan, Hakoshima Spring, Ikaho Stone Steps, Kusatsu Yubatake, Usui Railway Heritage Park and Tomioka Silk Mill.",
      "rec": false,
      "gains": [],
      "loses": [],
@@ -1142,7 +1187,44 @@
     },
     {
      "id": "c",
-     "label": "Setouchi",
+     "label": "Hamamatsu, Kiryu, Sawara and Choshi coast",
+     "blocks": [
+      [
+       "ito",
+       1
+      ],
+      [
+       "hamamatsu",
+       2
+      ],
+      [
+       "kiryu",
+       2
+      ],
+      [
+       "sawara",
+       1
+      ],
+      [
+       "choshi",
+       2
+      ]
+     ],
+     "photo": "sawara-dashi-kaikan",
+     "verdict": "Fresh Grad pins end-to-end: Hamamatsu Suzuki/Yamaha, Kiryu Watarase and Ashio, Sawara Edo canals and June Iris Festival, Choshi Electric Railway and Inubosaki.",
+     "rec": false,
+     "gains": [],
+     "loses": [],
+     "bestIf": "",
+     "cost": "See the budget. Rates for other dates are marked.",
+     "time": "",
+     "moves": 5,
+     "weak": "",
+     "later": ""
+    },
+    {
+     "id": "d",
+     "label": "Setouchi coast (parts already visited)",
      "blocks": [
       [
        "ito",
@@ -1162,7 +1244,7 @@
       ]
      ],
      "photo": "ito-station",
-     "verdict": "Hatoya (4 June), Kobe, Okayama and the Setouchi coast.",
+     "verdict": "Hatoya (4 June), Kobe, Okayama and Setouchi. Older lists show visits in Kobe/Onomichi, best only if targeting Akashi Bridge, Inujima, Okunoshima and Kure.",
      "rec": false,
      "gains": [],
      "loses": [],
@@ -1398,6 +1480,20 @@
    },
    "days": []
   },
+  "yonezawa": {
+   "arrive": {
+    "title": "Arrive in Yonezawa",
+    "places": []
+   },
+   "days": []
+  },
+  "hijiori": {
+   "arrive": {
+    "title": "Arrive in Hijiori Onsen",
+    "places": []
+   },
+   "days": []
+  },
   "hamamatsu": {
    "arrive": {
     "title": "Arrive in Hamamatsu",
@@ -1426,30 +1522,37 @@
    },
    "days": []
   },
-  "nagoya": {
+  "kiryu": {
    "arrive": {
-    "title": "Arrive in Nagoya and Kiso",
+    "title": "Arrive in Kiryu and Watarase",
     "places": []
    },
    "days": []
   },
-  "takayama": {
+  "shima": {
    "arrive": {
-    "title": "Arrive in Takayama",
+    "title": "Arrive in Shima Onsen",
     "places": []
    },
    "days": []
   },
-  "toyama": {
+  "kusatsu": {
    "arrive": {
-    "title": "Arrive in Toyama and Amaharashi",
+    "title": "Arrive in Kusatsu Onsen",
     "places": []
    },
    "days": []
   },
-  "kanazawa": {
+  "sawara": {
    "arrive": {
-    "title": "Arrive in Kanazawa",
+    "title": "Arrive in Sawara canals",
+    "places": []
+   },
+   "days": []
+  },
+  "choshi": {
+   "arrive": {
+    "title": "Arrive in Choshi peninsula",
     "places": []
    },
    "days": []
@@ -1642,7 +1745,8 @@
      "zao-kokeshi-museum",
      "zao-katta-mine-satomiya",
      "yonezawa-beef-bekoya",
-     "yonezawa-beef-tokiwa"
+     "yonezawa-beef-tokiwa",
+     "fukushima-onogawa-spring"
     ]
    },
    {
@@ -1675,6 +1779,7 @@
      "osawa-marukan-shokudo",
      "morioka-azumaya-ekimae",
      "morioka-wakana",
+     "morioka-daiji-shimizu",
      "oirase-towada-shrine",
      "hachimantai-dragon-eye"
     ]
@@ -1693,7 +1798,8 @@
      "oirase-hakkoda-ropeway",
      "aomori-aspam",
      "tsugaru-aomori-museum-art",
-     "hirosaki-castle"
+     "hirosaki-castle",
+     "hirosaki-tomita-shimizu"
     ]
    },
    {
@@ -1709,7 +1815,8 @@
     "extras": [
      "tsugaru-tsuru-no-maihashi",
      "juniko-senjojiki-coast",
-     "juniko-nihon-canyon"
+     "juniko-nihon-canyon",
+     "odate-railbike"
     ]
    },
    {
@@ -1724,6 +1831,7 @@
     "extras": [
      "nyuto-tazawako-tatsuko",
      "nyuto-kata-bunko",
+     "nyuto-oyasukyo-daifunto",
      "kakunodate"
     ]
    },
@@ -1736,6 +1844,11 @@
     "driveKm": 195,
     "tollYen": 0,
     "extras": [
+     "hijiori-onsen-market",
+     "hijiori-ideyukan",
+     "chokai-sanjin-water",
+     "chokai-dohara-falls",
+     "sakata-maruike-sama",
      "tsuruoka-haguro",
      "tsuruoka-kamo-aquarium",
      "tsuruoka-chido-museum"
@@ -1787,6 +1900,7 @@
     "ferry": "ogi",
     "extras": [
      "tsutsuishi-station",
+     "niigata-ryugakubo",
      "matsunoyama-kiyotsu-gorge",
      "matsunoyama-misashima-station",
      "matsunoyama-bijinbayashi"
@@ -1805,7 +1919,8 @@
      "yunokami-tsuruga-castle",
      "aizu-sazaedo",
      "yunokami-to-no-hetsuri",
-     "tadami-bridge1"
+     "tadami-bridge1",
+     "yunokami-jododaira"
     ]
    },
    {
@@ -1826,7 +1941,9 @@
      "nikko-ryuzu-falls",
      "nikko-senjogahara",
      "numata-fukiware",
-     "gunma-kusaki-drivein"
+     "gunma-kusaki-drivein",
+     "ashio-mine",
+     "gunma-hakoshima-spring"
     ]
    },
    {
@@ -1870,7 +1987,8 @@
      "zao-kokeshi-museum",
      "zao-katta-mine-satomiya",
      "yonezawa-beef-bekoya",
-     "yonezawa-beef-tokiwa"
+     "yonezawa-beef-tokiwa",
+     "fukushima-onogawa-spring"
     ]
    },
    {
@@ -1903,6 +2021,7 @@
      "osawa-marukan-shokudo",
      "morioka-azumaya-ekimae",
      "morioka-wakana",
+     "morioka-daiji-shimizu",
      "oirase-towada-shrine",
      "hachimantai-dragon-eye"
     ]
@@ -1921,7 +2040,8 @@
      "oirase-hakkoda-ropeway",
      "aomori-aspam",
      "tsugaru-aomori-museum-art",
-     "hirosaki-castle"
+     "hirosaki-castle",
+     "hirosaki-tomita-shimizu"
     ]
    },
    {
@@ -1937,7 +2057,8 @@
     "extras": [
      "tsugaru-tsuru-no-maihashi",
      "juniko-senjojiki-coast",
-     "juniko-nihon-canyon"
+     "juniko-nihon-canyon",
+     "odate-railbike"
     ]
    },
    {
@@ -1952,6 +2073,7 @@
     "extras": [
      "nyuto-tazawako-tatsuko",
      "nyuto-kata-bunko",
+     "nyuto-oyasukyo-daifunto",
      "kakunodate"
     ]
    },
@@ -1964,6 +2086,11 @@
     "driveKm": 195,
     "tollYen": 0,
     "extras": [
+     "hijiori-onsen-market",
+     "hijiori-ideyukan",
+     "chokai-sanjin-water",
+     "chokai-dohara-falls",
+     "sakata-maruike-sama",
      "tsuruoka-haguro",
      "tsuruoka-kamo-aquarium",
      "tsuruoka-chido-museum"
@@ -2015,6 +2142,7 @@
     "ferry": "ogi",
     "extras": [
      "tsutsuishi-station",
+     "niigata-ryugakubo",
      "matsunoyama-kiyotsu-gorge",
      "matsunoyama-misashima-station",
      "matsunoyama-bijinbayashi"
@@ -2033,7 +2161,8 @@
      "yunokami-tsuruga-castle",
      "aizu-sazaedo",
      "yunokami-to-no-hetsuri",
-     "tadami-bridge1"
+     "tadami-bridge1",
+     "yunokami-jododaira"
     ]
    },
    {
@@ -2086,7 +2215,8 @@
      "zao-kokeshi-museum",
      "zao-katta-mine-satomiya",
      "yonezawa-beef-bekoya",
-     "yonezawa-beef-tokiwa"
+     "yonezawa-beef-tokiwa",
+     "fukushima-onogawa-spring"
     ]
    },
    {
@@ -2272,19 +2402,17 @@
     ]
    },
    {
-    "title": "Yonezawa Beef and Zao Togatta (Onsen 1)",
+    "title": "Yonezawa Beef and Shirakawa Submerged Forest",
     "places": [
      "yonezawa-beef-tokiwa",
      "yonezawa-shirakawa-dam",
-     "zao-togatta-onsen"
+     "fukushima-onogawa-spring"
     ],
-    "note": "Head inland via Yonezawa Beef Tokiwa (founded 1894, sukiyaki/yakiniku/steak) and Shirakawa Dam before Zao Togatta Onsen. Rough planning estimate.",
-    "driveKm": 260,
-    "tollYen": 3500,
+    "note": "Head inland via Yonezawa Beef Tokiwa (founded 1894, sukiyaki/yakiniku/steak), Lake Shirakawa submerged forest and Onogawa spring water, sleeping in Yonezawa city.",
+    "driveKm": 235,
+    "tollYen": 3400,
     "extras": [
-     "yonezawa-beef-bekoya",
-     "zao-kokeshi-museum",
-     "zao-katta-mine-satomiya"
+     "yonezawa-beef-bekoya"
     ]
    },
    {
@@ -2292,11 +2420,12 @@
     "places": [
      "zao-okama",
      "oshu-gyusho-ogata",
-     "morioka-azumaya-ekimae"
+     "morioka-azumaya-ekimae",
+     "morioka-daiji-shimizu"
     ],
-    "note": "Morning Okama crater, Maesawa wagyu at Gyusho Ogata, then Azumaya Morioka for the 100-bowl Wanko Soba wooden certificate (4,500 yen). Coin laundry in Morioka.",
-    "driveKm": 220,
-    "tollYen": 3200,
+    "note": "Morning Okama crater, Maesawa wagyu at Gyusho Ogata, Azumaya Morioka for the 100-bowl Wanko Soba certificate (4,500 yen) and Daiji Shimizu Edo spring wells. Coin laundry.",
+    "driveKm": 265,
+    "tollYen": 3600,
     "extras": [
      "ichinoseki-genbikei-kakko",
      "osawa-marukan-shokudo",
@@ -2316,7 +2445,8 @@
     "tollYen": 2100,
     "extras": [
      "oirase-hakka-pass",
-     "tsugaru-sannai-maruyama"
+     "tsugaru-sannai-maruyama",
+     "hirosaki-tomita-shimizu"
     ]
    },
    {
@@ -2336,46 +2466,53 @@
     ]
    },
    {
-    "title": "Tatehana Sunday Market, Osarizawa Mine and Nyuto (Onsen 2)",
+    "title": "Tatehana Sunday Market, Kosaka Railbike and Nyuto (Onsen 1)",
     "places": [
      "hachinohe-tatehana",
      "oirase-osarizawa-mine",
+     "odate-railbike",
      "nyuto-kata-bunko",
      "nyuto-kyukamura"
     ],
-    "note": "Sunrise to 09:00 at Tatehana Wharf Morning Market (free 500-car wharf lot, Fish Market 1 of 2), Osarizawa Mine, Kata Branch School and Nyuto Onsen (coin laundry).",
-    "driveKm": 210,
+    "note": "Sunrise to 09:00 at Tatehana Wharf Morning Market (free 500-car wharf lot, Fish Market 1 of 2), Osarizawa Mine, Odate-Kosaka Railbike, Kata Branch School and Nyuto Onsen (coin laundry).",
+    "driveKm": 215,
     "tollYen": 1200,
     "extras": [
-     "nyuto-tazawako-tatsuko"
+     "nyuto-tazawako-tatsuko",
+     "nyuto-oyasukyo-daifunto"
     ]
    },
    {
-    "title": "Port Tower Selion, Mount Chokai and Tsuruoka",
+    "title": "Selion, Mt. Chokai Springs and Hijiori Onsen (Onsen 2)",
     "places": [
      "tsuchizaki-selion",
      "hijiori-mototaki",
-     "sakata-sankyo"
+     "chokai-sanjin-water",
+     "chokai-dohara-falls",
+     "hijiori-ideyukan"
     ],
-    "note": "Port Tower Selion (1970s udon machine) and coastal drive past Mount Chokai Mototaki falls and Sakata Sankyo Warehouses to Tsuruoka.",
-    "driveKm": 215,
+    "note": "Port Tower Selion (1970s udon machine), Mt. Chokai natural spring water trail (Mototaki, Sanjin no Mizu, Dohara twin spouts), then south into caldera valley Hijiori Onsen (Ideyukan bath and 80-car market lot).",
+    "driveKm": 255,
     "tollYen": 0,
     "extras": [
-     "nyuto-dakigaeri-gorge",
+     "sakata-maruike-sama",
      "hijiori-jurokurakan",
-     "tsuruoka-kamo-aquarium"
+     "yuza-omonoimi-fukura"
     ]
    },
    {
-    "title": "Tsuruoka Tenjin Matsuri and Niigata City",
+    "title": "Hijiori 05:30 Morning Market, Tsuruoka Tenjin Matsuri and Niigata",
     "places": [
+     "hijiori-onsen-market",
+     "hijiori-caldera-onsenkan",
      "tsuruoka-tenjin"
     ],
-    "note": "Morning in Tsuruoka then afternoon Tenjin Matsuri parade (expect city road closures, park at outlying or station lots), then coastal drive to Niigata City (in-room washer).",
-    "driveKm": 158,
+    "note": "05:30 Hijiori Onsen Morning Market and carbonated spring Caldera Onsen-kan, then afternoon Tsuruoka Tenjin Matsuri parade (use outlying/station parking), then coastal drive to Niigata City (in-room washer).",
+    "driveKm": 215,
     "tollYen": 1450,
     "extras": [
      "tsuruoka-haguro",
+     "tsuruoka-kamo-aquarium",
      "niigata-bandai-bridge",
      "niigata-bakauke-observatory"
     ]
@@ -2391,7 +2528,7 @@
      "sado-gold-mine",
      "sado-aikawa-detention"
     ],
-    "note": "Take an early Niigata to Ryotsu ferry (e.g. 06:00 or 09:25) for a full day driving northern Sado: Onogame monolith, Donden ridge, Kitazawa ruins, Gold Mine and Old Aikawa Prison.",
+    "note": "Take an early Niigata to Ryotsu ferry (06:00 or 09:25) for a full day driving northern Sado: Onogame monolith, Donden ridge, Kitazawa ruins, Gold Mine and Old Aikawa Prison.",
     "driveKm": 110,
     "tollYen": 0,
     "ferry": "niigata",
@@ -2421,16 +2558,17 @@
     ]
    },
    {
-    "title": "Ogi ferry, Tsutsuishi and Misashima Mole Stations, Minakami (Onsen 3)",
+    "title": "Ogi ferry, Tsutsuishi, Ryugakubo Spring, Misashima and Minakami (Onsen 3)",
     "places": [
      "sado-ogi-port",
      "naoetsu-port",
      "tsutsuishi-station",
+     "niigata-ryugakubo",
      "matsunoyama-hoshitoge",
      "matsunoyama-misashima-station"
     ],
-    "note": "Morning Ogi 10:35 to Naoetsu 13:15 ferry, visit Tsutsuishi Mole Station (290 steps), Hoshitoge terraces and Misashima Mole Station (blast doors) on the way to Minakami Onsen.",
-    "driveKm": 165,
+    "note": "Morning Ogi 10:35 to Naoetsu 13:15 ferry, Tsutsuishi Mole Station, Ryugakubo emerald spring pond, Hoshitoge terraces and Misashima Mole Station to Minakami Onsen.",
+    "driveKm": 180,
     "tollYen": 0,
     "ferry": "ogi",
     "extras": [
@@ -2439,30 +2577,36 @@
     ]
    },
    {
-    "title": "Doai Mole Station, Agattan Railbike and Karuizawa",
+    "title": "Doai Mole Station, Agattan Railbike, Hakoshima Spring and Karuizawa",
     "places": [
      "doai-ropeway-base",
      "doai-station",
      "gunma-agattan-railbike",
+     "gunma-hakoshima-spring",
      "karuizawa"
     ],
-    "note": "Park at Tanigawadake Ropeway base (500 yen) and walk 1.5 km to Doai Mole Station (462+24 steps), optional Agattan railbike, sleep in Karuizawa (laundry).",
-    "driveKm": 135,
+    "note": "Park at Tanigawadake Ropeway base (500 yen) and walk 1.5 km to Doai Mole Station, Agattan railbike, Hakoshima cedar-root spring water, sleep in Karuizawa (laundry).",
+    "driveKm": 140,
     "tollYen": 1800,
     "extras": [
      "minakami-hoshi-onsen",
-     "karuizawa-kyu-mikasa"
+     "karuizawa-kyu-mikasa",
+     "ashio-mine"
     ]
    },
    {
-    "title": "Karuizawa to Fuji-Q Highland",
+    "title": "Karuizawa, Oshino Hakkai Springs and Fuji-Q Highland",
     "places": [
      "karuizawa-kumoba",
+     "kawaguchiko-oshino-hakkai",
      "fujiq-highland"
     ],
-    "note": "Unhurried Fuji-Q Highland day without a 6-hour round trip, sleeping right beside Kawaguchiko.",
-    "driveKm": 150,
-    "tollYen": 2400
+    "note": "Unhurried Fuji-Q Highland and Mt. Fuji Oshino Hakkai spring ponds without a 6-hour round trip, sleeping beside Kawaguchiko.",
+    "driveKm": 155,
+    "tollYen": 2400,
+    "extras": [
+     "fujinomiya-jinba-falls"
+    ]
    },
    {
     "title": "Tabayama Roller Slide, Okutama Dam and Tokyo drop for JZ",
@@ -2486,6 +2630,8 @@
     "driveKm": 165,
     "tollYen": 4500,
     "extras": [
+     "kawaguchiko-oshino-hakkai",
+     "fujinomiya-jinba-falls",
      "tabayama-roller-slide"
     ]
    },
@@ -2512,7 +2658,8 @@
     "tollYen": 1800,
     "extras": [
      "karuizawa-kyu-mikasa",
-     "minakami-hoshi-onsen"
+     "minakami-hoshi-onsen",
+     "gunma-hakoshima-spring"
     ]
    },
    {
@@ -2525,6 +2672,7 @@
     "driveKm": 160,
     "tollYen": 1200,
     "extras": [
+     "niigata-ryugakubo",
      "matsunoyama-kiyotsu-gorge",
      "niigata-bandai-bridge"
     ]
@@ -2594,7 +2742,12 @@
     "tollYen": 0,
     "extras": [
      "tsuruoka-haguro",
-     "hijiori-mototaki"
+     "hijiori-onsen-market",
+     "hijiori-ideyukan",
+     "chokai-sanjin-water",
+     "chokai-dohara-falls",
+     "hijiori-mototaki",
+     "sakata-maruike-sama"
     ]
    },
    {
@@ -2609,7 +2762,8 @@
     "driveKm": 115,
     "tollYen": 0,
     "extras": [
-     "nyuto-tazawako-tatsuko"
+     "nyuto-tazawako-tatsuko",
+     "nyuto-oyasukyo-daifunto"
     ]
    },
    {
@@ -2626,7 +2780,8 @@
      "oirase-osarizawa-mine",
      "hachimantai-matsukawa-geothermal",
      "tsugaru-tsuru-no-maihashi",
-     "hirosaki-castle"
+     "hirosaki-castle",
+     "hirosaki-tomita-shimizu"
     ]
    },
    {
@@ -2669,6 +2824,7 @@
     "driveKm": 285,
     "tollYen": 3800,
     "extras": [
+     "morioka-daiji-shimizu",
      "morioka-wakana",
      "osawa-marukan-shokudo",
      "ichinoseki-genbikei-kakko"
@@ -2685,7 +2841,8 @@
     "tollYen": 6200,
     "extras": [
      "yonezawa-beef-bekoya",
-     "yonezawa-shirakawa-dam"
+     "yonezawa-shirakawa-dam",
+     "fukushima-onogawa-spring"
     ]
    }
   ],
@@ -2708,6 +2865,7 @@
     "driveKm": 198,
     "tollYen": 5540,
     "extras": [
+     "yaizu-uogashi-shokudo",
      "yaizu-nagisa",
      "shimizu-nihondaira",
      "shimizu-kunozan",
@@ -2741,6 +2899,8 @@
     "driveKm": 234,
     "tollYen": 5480,
     "extras": [
+     "fujinomiya-jinba-falls",
+     "kawaguchiko-oshino-hakkai",
      "mishima-skywalk",
      "mishima-kakitagawa",
      "izu-shuzenji",
@@ -2807,7 +2967,8 @@
     {
      "title": "Train to Tomioka",
      "places": [
-      "tomioka-silk-mill"
+      "tomioka-silk-mill",
+      "gunma-usui-railway-park"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     }
@@ -2823,61 +2984,125 @@
      "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Train to Nagoya",
+     "title": "Train to Kiryu",
      "places": [
-      "nagoya-station",
-      "nagoya-toyota-museum"
+      "kiryu-watarase-railway",
+      "kiryu-sawtooth"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Kiso valley",
+     "title": "Watarase Keikoku and Ashio Copper Mine",
      "places": [
-      "narai-juku",
-      "tsumago-juku"
+      "ashio-mine"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Train to Takayama",
+     "title": "Agatsuma Line to Shima Onsen",
      "places": [
-      "takayama-station",
-      "takayama-sanmachi"
+      "gunma-shima-sekizenkan"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Train to Toyama",
+     "title": "Hakoshima Spring and Ikaho Stone Steps",
      "places": [
-      "toyama-station"
+      "gunma-hakoshima-spring",
+      "gunma-ikaho-steps"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Toyama Glass Museum and Amaharashi Coast",
+     "title": "Bus and rail to Kusatsu Onsen",
      "places": [
-      "toyama-glass-art-museum",
-      "toyama-amaharashi-coast"
+      "gunma-kusatsu-yubatake"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Train to Kanazawa",
+     "title": "Kusatsu rest and baths",
      "places": [
-      "kanazawa-station",
-      "kanazawa-omicho"
+      "kusatsu-hotel-base"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Kanazawa old town",
+     "title": "Usui Railway Park and Tomioka Silk Mill",
      "places": [
-      "kanazawa-higashi-chaya"
+      "gunma-usui-railway-park",
+      "tomioka-silk-mill"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     }
    ],
    "c": [
+    {
+     "title": "Hatoya Hotel in Ito (solo begins)",
+     "places": [
+      "ito-tokaikan",
+      "ito-sweet-house-wakaba",
+      "ito-hatoya"
+     ],
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+    },
+    {
+     "title": "Train to Hamamatsu",
+     "places": [
+      "hamamatsu-station"
+     ],
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+    },
+    {
+     "title": "Hamamatsu Suzuki and Yamaha",
+     "places": [
+      "yaizu-suzuki-plaza",
+      "yaizu-yamaha-cp"
+     ],
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+    },
+    {
+     "title": "Train to Kiryu",
+     "places": [
+      "kiryu-watarase-railway",
+      "kiryu-sawtooth"
+     ],
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+    },
+    {
+     "title": "Watarase Keikoku and Ashio Copper Mine",
+     "places": [
+      "ashio-mine"
+     ],
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+    },
+    {
+     "title": "Sawara canals and Iris Festival",
+     "places": [
+      "sawara-ono-canal",
+      "sawara-ino-house",
+      "sawara-mitsubishikan"
+     ],
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+    },
+    {
+     "title": "Choshi Electric Railway and Tokawa",
+     "places": [
+      "choshi-dentetsu",
+      "choshi-tokawa"
+     ],
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+    },
+    {
+     "title": "Inubosaki Lighthouse and Byobugaura cliffs",
+     "places": [
+      "choshi-inubosaki",
+      "choshi-byobugaura"
+     ],
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+    }
+   ],
+   "d": [
     {
      "title": "Hatoya Hotel in Ito (solo begins)",
      "places": [
@@ -3168,37 +3393,65 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "ito>nagoya": {
-   "mode": "rail",
-   "yen": 8500,
-   "firm": false,
-   "status": "estimate",
-   "note": "Planning estimate, not researched yet."
-  },
-  "nagoya>takayama": {
+  "ito>kiryu": {
    "mode": "rail",
    "yen": 6000,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "takayama>toyama": {
+  "kiryu>shima": {
    "mode": "rail",
-   "yen": 4000,
+   "yen": 3200,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "toyama>kanazawa": {
+  "shima>kusatsu": {
    "mode": "rail",
-   "yen": 3000,
+   "yen": 3200,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "kanazawa>tokyo": {
+  "kusatsu>tomioka": {
    "mode": "rail",
-   "yen": 15000,
+   "yen": 3500,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "ito>hamamatsu": {
+   "mode": "rail",
+   "yen": 5000,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "hamamatsu>kiryu": {
+   "mode": "rail",
+   "yen": 9500,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "kiryu>sawara": {
+   "mode": "rail",
+   "yen": 4200,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "sawara>choshi": {
+   "mode": "rail",
+   "yen": 990,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "choshi>tokyo": {
+   "mode": "rail",
+   "yen": 2800,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
@@ -3231,7 +3484,14 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "zao>morioka": {
+  "mito>yonezawa": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "yonezawa>morioka": {
    "mode": "car",
    "yen": 0,
    "firm": false,
@@ -3259,14 +3519,14 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "nyuto>tsuruoka": {
+  "nyuto>hijiori": {
    "mode": "car",
    "yen": 0,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "tsuruoka>niigata": {
+  "hijiori>niigata": {
    "mode": "car",
    "yen": 0,
    "firm": false,
@@ -3497,7 +3757,8 @@
    "date": "2027-05-25",
    "near": [
     "yunohama",
-    "tsuruoka"
+    "tsuruoka",
+    "hijiori"
    ],
    "title": "Tsuruoka Tenjin (Bakemono) festival",
    "status": "dated",
