@@ -1133,4 +1133,5 @@ a.pcard { text-decoration: none; color: inherit; }
 .ochip.hi { background: var(--sea-2); border-color: #C4D0E2; color: var(--sea); }
 .theme-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .theme-bar .btn.small { min-height: 38px; padding: 4px 12px; border-radius: 99px; font-size: .82rem; }
+.bk-links { display: inline-flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 4px; }
 @media (max-width: 639px) { .theme-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; } .theme-bar .btn.small { flex: none; } }

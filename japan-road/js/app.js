@@ -141,7 +141,7 @@
   var PRESS = 'https://www.jreast.co.jp/press/2026/20260807_ho02.pdf';
   var TIPS = [
     { who: 'all', when: 'Weekend drives (22, 23, 29, 30 May)', t: 'NEXCO ETC 30% holiday discount on regional expressways', b: 'NEXCO regional expressways continue a 30% weekend and national holiday ETC discount for ordinary passenger cars outside peak blackout periods (May 2027 is outside Golden Week). Ask Niconico for an ETC card. Note: from 4 Feb 2027 the late-night 30% discount only credits via ETC Mileage Service registration, so a rental ETC card will not earn the late-night discount.', s: 'About 30% off weekend rural expressway legs', src: 'https://www.driveplaza.com/', sn: 'NEXCO Drive Plaza', st: 'official-latest' },
-    { who: 'all', when: 'The Sado crossings', t: 'Sado ferries: the Sadomaru Club discount', b: 'Sado\'s free Sadomaru Club gives a ferry discount only when you stay at a partner inn on Sado (marked with a star) and book the round trip through the club, from 2 months before. Tours and ferry and hotel packages do not count. The Airbnb house is probably not a partner (judgement), so this helps only if you switch to a partner inn.', s: 'Check the club fares before you book', src: 'https://sadomaru.sado-dmo.com/', sn: 'Sadomaru Club', st: 'official-latest' },
+    { who: 'all', when: 'The Sado crossings', t: 'Sado ferries: the Sadomaru Club discount', b: 'Sado\'s free Sadomaru Club gives a special vehicle discount (~7,700 yen saved on a 4 m to under 5 m car under 2026 rules, verify May 2027 tariff once sales open) whenever you stay at any paid Sado accommodation (no separate partner inn list required). Applies to both Niigata-Ryotsu round trips and open-jaw crossings mixing Niigata-Ryotsu with Ogi-Naoetsu. Register free and book through the Sadomaru Club app or web page at least 3 days before sailing.', s: 'About 7,700 yen off a 4 to 5 m car ferry booking (2026 tariff)', src: 'https://sadomaru.sado-dmo.com/files/sadomaru_2026_0605.pdf', sn: 'Sadomaru Club PDF, 2026 rules', st: 'official-latest' },
     { who: 'all', when: 'Every driving day', t: 'Michi-no-Eki roadside stations and Toyoko Inn Club', b: 'Michi-no-Eki roadside stations offer free rest parking and affordable local lunches (avoiding pricey tourist traps). For hotel stays on the road and solo legs, compare direct Toyoko Inn Club rates against Booking.com Genius Level 3 before locking rooms in.', s: 'Free parking and local-price meals', src: 'https://www.michi-no-eki.jp/', sn: 'Michi-no-Eki official portal', st: 'official-latest' },
     { who: 'all', when: 'Every long train', t: 'Book a month ahead', b: 'Shinkansen seats go on sale one month before the train at 10:00 JST. Eki-net also takes requests from 14:00 one week before that and books them when sales open, without a promise of a seat.', s: 'Better seats, and the sale fares when they run', src: PRESS, sn: 'JR East press release, 7 Aug 2026', st: 'official-latest' },
     { who: 'ben', when: 'Solo Shinkansen days', t: 'Tokaido Shinkansen: no paper pickup from April 2027', b: 'Smart EX stops paper ticket pickup on 31 Mar 2027. From 1 Apr 2027 you board with a QR ticket or an IC card.', s: 'No saving. Avoids a problem at the gate', src: 'https://smart-ex.jp/en/topics/detail/?id=897', sn: 'Smart EX notice', st: 'official-latest' },
@@ -184,12 +184,25 @@
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/—/g, ',').replace(/;/g, '.').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  /* Booking.com search for a stay's dates and group, so Genius prices can be compared signed in. Not for Airbnb stays. */
+  /* Multi-platform search links for a stay's dates and group: Booking.com, Trip.com, Rakuten Travel, Airbnb and official site. */
   function bkLink(s, b) {
-    if (!b || !b.name || /airbnb/i.test(b.name + ' ' + (b.rateNote || '').slice(0, 8))) return '';
-    var n = /three/.test(b.room || '') ? 3 : /for two/.test(b.room || '') ? 2 : s.checkIn < '2027-05-31' ? 3 : 1, q = b.name.replace(/\s*\([^)]*\)/g, '').trim();
-    var u = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(q) + '&checkin=' + s.checkIn + '&checkout=' + s.checkOut + '&group_adults=' + n + '&no_rooms=1&group_children=0';
-    return '<br><a class="small" href="' + esc(u) + '" target="_blank" rel="noopener">Compare on Booking.com (sign in for Genius), ' + n + (n > 1 ? ' adults' : ' adult') + '</a>';
+    if (!b || !b.name) return '';
+    var n = (M.blocks[s.block] && M.blocks[s.block].group) || (/three|3 adults/i.test(b.room || '') ? 3 : /for two|2 adults/i.test(b.room || '') ? 2 : s.checkIn < '2027-05-31' ? 3 : 1);
+    var q = b.name.replace(/\s*\([^)]*\)/g, '').trim(), city = N.name(s.block).split(',')[0];
+    var bkUrl = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(q) + '&checkin=' + s.checkIn + '&checkout=' + s.checkOut + '&group_adults=' + n + '&no_rooms=1&group_children=0';
+    var tripUrl = 'https://www.trip.com/hotels/list?cityName=' + encodeURIComponent(city) + '&checkIn=' + s.checkIn + '&checkOut=' + s.checkOut + '&adult=' + n + '&keyword=' + encodeURIComponent(q);
+    var rkUrl = 'https://search.travel.rakuten.co.jp/ds/undated/search?f_keyword=' + encodeURIComponent(q);
+    var airUrl = 'https://www.airbnb.com/s/' + encodeURIComponent(city + ', Japan') + '/homes?checkin=' + s.checkIn + '&checkout=' + s.checkOut + '&adults=' + n;
+    var offUrl = b.place && P[b.place] && P[b.place].hotel && P[b.place].hotel.booking;
+    var parts = [];
+    if (!/airbnb/i.test(b.name + ' ' + (b.rateNote || '').slice(0, 8))) {
+      parts.push('<a class="small" href="' + esc(bkUrl) + '" target="_blank" rel="noopener">Booking.com (' + n + (n > 1 ? ' adults' : ' adult') + ')</a>');
+      parts.push('<a class="small" href="' + esc(tripUrl) + '" target="_blank" rel="noopener">Trip.com</a>');
+      parts.push('<a class="small" href="' + esc(rkUrl) + '" target="_blank" rel="noopener">Rakuten (undated search)</a>');
+    }
+    parts.push('<a class="small" href="' + esc(airUrl) + '" target="_blank" rel="noopener">Airbnb area</a>');
+    if (offUrl) parts.push('<a class="small" href="' + esc(offUrl) + '" target="_blank" rel="noopener">Official</a>');
+    return '<br><span class="bk-links">' + parts.join(' · ') + '</span>';
   }
   function st(code) { return code ? '<span class="st st-' + esc(code) + '">' + esc(N.STATUS_LABEL[code] || code) + '</span>' : ''; }
   function colour(block) { var b = M.blocks[block]; return b ? M.regions[b.region].colour : '#CBD3D1'; }
@@ -1573,9 +1586,12 @@
     var hint = L.DomUtil.create('div', 'maphint', el); hint.textContent = 'Tap the map to move it';
     m.once('click', function () { m.dragging.enable(); if (hint.parentNode) hint.parentNode.removeChild(hint); });
   }
-  function walkRoutes(ids) {
+  function walkRoutes(ids, r) {
+    var carHop = {};
+    if (r && r.dp && r.dp.hops) r.dp.hops.forEach(function (hp) { if (hp.k === 'car' && hp.a && hp.b) carHop[hp.a.id + '>' + hp.b.id] = 1; });
+    else if (r && r.hops && r.stops) r.hops.forEach(function (hp, i) { if (hp.k === 'car' && r.stops[i] && r.stops[i + 1]) carHop[r.stops[i].id + '>' + r.stops[i + 1].id] = 1; });
     var pts = ids.map(function (id) { return P[id]; }).filter(function (p) { return p && p.lat != null && p.lng != null; }), groups = [], g = [];
-    pts.forEach(function (p) { if (g.length && N.km(g[g.length - 1].lat, g[g.length - 1].lng, p.lat, p.lng) > 2.5) { groups.push(g); g = []; } g.push(p); });
+    pts.forEach(function (p) { if (g.length && (N.km(g[g.length - 1].lat, g[g.length - 1].lng, p.lat, p.lng) > 2.5 || carHop[g[g.length - 1].id + '>' + p.id])) { groups.push(g); g = []; } g.push(p); });
     if (g.length) groups.push(g);
     var parts = []; groups.filter(function (x) { return x.length > 1; }).forEach(function (x) { for (var s0 = 0; s0 < x.length - 1; s0 += 9) parts.push(x.slice(s0, s0 + 10)); });  /* the app takes 9 stops after the start */
     return parts.map(function (x) {
@@ -1708,7 +1724,7 @@
     var header = '<div class="ds-photo' + (ph ? '' : ' nophoto') + '" data-swipe>' + (ph ? pimg(ph, { big: true, sizes: '(min-width: 900px) 900px, 100vw', eager: D === curDay }) : '') + '<span class="ds-ja" lang="ja">' + esc(x.night ? jaName(x.night.block) : '') + '</span>' + (done ? '<span class="ds-planned">Planned</span>' : '') + (ph ? '<small>Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></small>' : '') + '</div>' +
       '<header class="ds-head"><p class="ds-date">' + esc(N.fmt(D)) + '</p><h3>' + esc(plan.title || x.title) + '</h3><p>' + journey + '</p><div class="ds-chips">' + (t && t.min ? '<span>Travel about ' + hm(t.min).trim() + '</span>' : '') + (t && !t.missing ? '<span>' + tCost(t) + ' ' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</span>' : '') + (plan.pace ? '<span>Pace: ' + esc(plan.pace) + '</span>' : '') + (plan.walk ? '<span>Walk ' + esc(plan.walk) + ', estimated</span>' : '') + '</div></header>';
     var routeMarkup = routeHtml(x), mapAt = routeMarkup.indexOf('<div class="map rmap"'), mapHtml = mapAt >= 0 ? routeMarkup.slice(mapAt) : '';
-    var links = chainLinks(r), walks = walkRoutes(places), walkLinks = walks.map(function (q, i) { return '<div class="ds-drive-item"><a class="btn jbtn ext" href="' + esc(q.url) + '" target="_blank" rel="noopener">' + (walks.length === 1 ? 'Walk in Google Maps' : 'Walk, part ' + (i + 1)) + '</a><small>' + esc(q.from) + ' to ' + esc(q.to) + '</small></div>'; }).join(''), tools = '<div class="ds-tools">' + (links || '') + (walkLinks ? '<div class="ds-drive-buttons ds-walk-buttons">' + walkLinks + '</div>' : '') + (mapHtml ? '<button class="btn ds-showmap" data-act="show-map" data-d="' + D + '">Show map</button>' : '') + (links || walkLinks ? '<p class="small muted">Opens best in the Google Maps app, which takes up to 9 stops. Trains, buses and ferries have their own Directions links in the timeline.</p>' : '') + '</div>';
+    var links = chainLinks(r), walks = walkRoutes(places, r), walkLinks = walks.map(function (q, i) { return '<div class="ds-drive-item"><a class="btn jbtn ext" href="' + esc(q.url) + '" target="_blank" rel="noopener">' + (walks.length === 1 ? 'Walk in Google Maps' : 'Walk, part ' + (i + 1)) + '</a><small>' + esc(q.from) + ' to ' + esc(q.to) + '</small></div>'; }).join(''), tools = '<div class="ds-tools">' + (links || '') + (walkLinks ? '<div class="ds-drive-buttons ds-walk-buttons">' + walkLinks + '</div>' : '') + (mapHtml ? '<button class="btn ds-showmap" data-act="show-map" data-d="' + D + '">Show map</button>' : '') + (links || walkLinks ? '<p class="small muted">Opens best in the Google Maps app, which takes up to 9 stops. Trains, buses and ferries have their own Directions links in the timeline.</p>' : '') + '</div>';
     var optShown = {}, optionalAt = function (n) { optShown[n] = 1; return [false, true].map(function (low) { var group = opts.filter(function (o) { return !!o.low === low && o.after === n; }); if (!group.length) return ''; var id = places[n - 1], next = dp && dp.hops.filter(function (h) { return h.a.id === id; })[0], kind = next ? next.k : r.hops[n - 1] && r.hops[n - 1].k, where = kind === 'car' ? 'on this drive' : kind === 'walk' ? 'on this walk' : 'near here'; return '<li class="ds-options ds-options-' + esc(kind || 'near') + '"><span></span><details><summary>' + group.length + (low ? ' low priority' : '') + ' optional stop' + (group.length === 1 ? '' : 's') + ' ' + where + '</summary><ul class="prows">' + optRows(group, x, 'see', null) + '</ul></details></li>'; }).join(''); };
     var bedSub = stay ? (stay.toilet === 'shared' ? 'Shared toilet' : 'Private toilet') + ', ' + esc(N.stayLaundry(stay)).replace(/^no laundry$/i, 'no laundry') : '';
     var isBedStop = function (id) { return !!(stay && !(x.custom && x.custom.length) && places.length && places[places.length - 1] === id && P[id] && stay.place === id && (P[id].hotel || (P[id].types || []).indexOf('stay') >= 0 || P[id].name === stay.name)); };
@@ -2119,6 +2135,7 @@
   var DISC_THEMES = [
     ['', 'All'],
     ['spring', 'Natural Springs'],
+    ['manhole', 'Manhole Cards'],
     ['mole', 'Mole Stations & Rail'],
     ['beef', 'Beef & Wanko Soba'],
     ['bath', 'Onsen & Baths'],
@@ -2130,7 +2147,8 @@
   function matchTheme(p, th) {
     if (!th) return true;
     var blob = (p.name + ' ' + p.ja + ' ' + p.special + ' ' + (p.notes || '')).toLowerCase(), ts = p.types || [];
-    if (th === 'spring') return !p.hotel && /natural spring water|\bshimizu\b|yusui|fukuryusui|maruike|ryugakubo|\boshino\b|\bjinba\b|kakitagawa|dohara|sanjin|mototaki|wakimizu|carbonated/.test(blob);
+    if (th === 'spring') return !p.hotel && /natural spring water|\bshimizu\b|yusui|fukuryusui|maruike|ryugakubo|\boshino\b|\bjinba\b|kakitagawa|dohara|sanjin|mototaki|wakimizu|carbonated|genbeigawa|rokugo/.test(blob);
+    if (th === 'manhole') return /manhole card|マンホールカード/.test(blob);
     if (th === 'mole') return ts.indexOf('rail') >= 0 || /mole station|underground|railbike|rotocco|dentetsu|ikawa|watarase|usui/.test(blob);
     if (th === 'beef') return /wanko|yonezawa beef|maesawa|wagyu|yakiniku|steak|tokiwa|ogata|wakana|azumaya/.test(blob);
     if (th === 'bath') return ts.indexOf('bath') >= 0;

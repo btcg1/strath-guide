@@ -580,12 +580,12 @@
           return;
         }
         if (a) {
-          var d = km(a.lat, a.lng, q.p.lat, q.p.lng), k = q.how || (FERRY[a.id] === q.p.id ? 'ferry' : d <= 1.2 ? 'walk' : 'car');
+          var d = km(a.lat, a.lng, q.p.lat, q.p.lng), k = q.how || (FERRY[a.id] === q.p.id ? 'ferry' : a.kind === 'airport' ? 'car' : d <= 1.2 ? 'walk' : 'car');
           hops.push({ k: k, a: a, b: q.p, km: d, key: k === 'car' ? driveKey(a, q.p) : null });
         }
         pts.push(q.p);
       });
-      out.push({ date: x.date, i: x.i, type: x.type, title: (x.plan && x.plan.title) || x.title, from: carAM ? name(pn.block) : name('narita'), to: tn ? name(tn.block) : x.date === '2027-06-03' ? 'Hatoya drop' : 'Tokyo', pts: pts, hops: hops, carAM: carAM, carPM: carPM });
+      out.push({ date: x.date, i: x.i, type: x.type, title: (x.plan && x.plan.title) || x.title, from: carAM ? name(pn.block) : name('narita'), to: tn ? name(tn.block) : x.date === '2027-06-03' ? 'Ito drop' : 'Tokyo', pts: pts, hops: hops, carAM: carAM, carPM: carPM });
     });
     return out;
   }

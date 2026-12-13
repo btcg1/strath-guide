@@ -139,13 +139,13 @@
    "ja": "青森",
    "region": "north",
    "stay": {
-    "name": "Aomori city hotel near station (to choose)",
-    "place": "aomori-hotel-toyoko",
+    "name": "HOTEL MYSTAYS Aomori Station",
+    "place": "aomori-hotel-mystays",
     "room": "Room shared by three",
     "washer": "coin",
-    "rateYen": 7000,
+    "rateYen": 8500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (7,000 yen each for 3). City base near Aomori Station and ASPAM harbour."
+    "rateNote": "Planning estimate (6,500 to 13,000 yen each for 3 adults in a 3-bed triple, source 13 Dec 2026). Partner parking 700 yen/night, guest laundry on site."
    },
    "group": 3
   },
@@ -379,13 +379,13 @@
    "ja": "軽井沢",
    "region": "niigata",
    "stay": {
-    "name": "Karuizawa hotel near station (to choose)",
-    "place": "karuizawa-hotel-apa",
+    "name": "Hotel Rosso Karuizawa",
+    "place": "karuizawa-hotel-rosso",
     "room": "Room shared by three",
     "washer": "coin",
     "rateYen": 8500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (8,500 yen each for 3). Station-area base for Karuizawa and northern Gunma."
+    "rateNote": "Planning estimate (6,000 to 12,000 yen each for 3 in a superior twin with extra bed, source 13 Dec 2026). Free parking (1 car/room), coin washer."
    },
    "group": 3
   },
@@ -394,13 +394,13 @@
    "ja": "河口湖",
    "region": "shizuoka",
    "stay": {
-    "name": "Kawaguchiko / Fujiyoshida hotel (to choose)",
-    "place": "kawaguchiko-toyoko",
+    "name": "Family Lodge Hatagoya Fujiyoshida",
+    "place": "kawaguchiko-hatagoya",
     "room": "Room shared by three",
     "washer": "coin",
-    "rateYen": 8000,
-    "rateStatus": "estimate",
-    "rateNote": "Planning estimate (8,000 yen each for 3). Base right beside Fuji-Q Highland."
+    "rateYen": 6500,
+    "rateStatus": "pub2027",
+    "rateNote": "Published 2027 rate from 1 Feb 2027: 10,800 to 26,400 yen/room (3,600 to 8,800 yen each for 3 in 2 queen beds, official site 13 Dec 2026). Free parking, coin laundry."
    },
    "group": 3
   },
@@ -514,13 +514,13 @@
    "ja": "浜松",
    "region": "shizuoka",
    "stay": {
-    "name": "Hamamatsu hotel to choose",
-    "place": "hamamatsu-station",
-    "room": "One adult",
+    "name": "Toyoko Inn Hamamatsu-eki Kita-guchi",
+    "place": "hamamatsu-toyoko",
+    "room": "One adult (Ben alone)",
     "washer": "coin",
-    "rateYen": 9325,
+    "rateYen": 8000,
     "rateStatus": "estimate",
-    "rateNote": "About 9,325 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Route-Inn Hamamatsu Eki Higashi, 4 to 6 June, breakfast included). Hotel not chosen yet. That hotel lists a paid coin laundry on Rakuten."
+    "rateNote": "Planning estimate (6,000 to 10,000 yen solo, source 13 Dec 2026). 5 min from JR Hamamatsu, breakfast and coin washer-dryers."
    },
    "group": 1
   },
@@ -529,13 +529,13 @@
    "ja": "下田",
    "region": "shizuoka",
    "stay": {
-    "name": "Shimoda hotel to choose",
-    "place": "shimoda-station",
-    "room": "One adult",
-    "washer": "unknown",
-    "rateYen": 6798,
+    "name": "Shimoda Itoen Hotel Hanamisaki",
+    "place": "shimoda-hanamisaki",
+    "room": "One adult (Ben alone)",
+    "washer": "coin",
+    "rateYen": 9500,
     "rateStatus": "estimate",
-    "rateNote": "About 6,798 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Shimoda Kaihin Hotel, single without a view, 6 to 8 June). Hotel not chosen yet. Laundry not checked."
+    "rateNote": "Planning estimate (8,000 to 15,000 yen solo, source 13 Dec 2026). Onsen, 70 free spaces and coin laundry."
    },
    "group": 1
   },
@@ -544,13 +544,13 @@
    "ja": "秩父",
    "region": "south",
    "stay": {
-    "name": "Chichibu hotel to choose",
-    "place": "chichibu-station",
-    "room": "One adult",
+    "name": "Hotel Route-Inn Seibu Chichibu Ekimae",
+    "place": "chichibu-routeinn",
+    "room": "One adult (Ben alone)",
     "washer": "coin",
     "rateYen": 9900,
     "rateStatus": "estimate",
-    "rateNote": "About 9,900 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Route-Inn Grand Chichibu, 8 to 10 June). Hotel not chosen yet. That hotel lists a paid coin laundry on Rakuten."
+    "rateNote": "Planning estimate (8,000 to 13,000 yen solo, source 13 Dec 2026). 3 min from Seibu-Chichibu, free parking and coin washer-dryer."
    },
    "group": 1
   },
@@ -559,13 +559,13 @@
    "ja": "富岡",
    "region": "south",
    "stay": {
-    "name": "Takasaki hotel to choose (for Tomioka)",
-    "place": "tomioka-silk-mill",
-    "room": "One adult",
+    "name": "Toyoko Inn Takasaki-eki Nishi-guchi No. 1",
+    "place": "tomioka-toyoko-takasaki",
+    "room": "One adult (Ben alone)",
     "washer": "coin",
-    "rateYen": 8250,
+    "rateYen": 8000,
     "rateStatus": "estimate",
-    "rateNote": "About 8,250 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Hotel Route-Inn Takasaki Eki Nishiguchi, 10 to 12 June. The hotel is in Takasaki, not Tomioka). Hotel not chosen yet. That hotel lists a paid coin laundry on Rakuten."
+    "rateNote": "Planning estimate (6,000 to 10,000 yen solo, source 13 Dec 2026). By Takasaki Station for Tomioka Silk Mill and Usui Pass Railway Park, coin laundry."
    },
    "group": 1
   },
@@ -589,13 +589,13 @@
    "ja": "四万温泉",
    "region": "south",
    "stay": {
-    "name": "Shima Onsen ryokan or guesthouse (to choose)",
-    "place": "shima-hotel-ryokan",
+    "name": "SHIN Toji Hotel LULUD",
+    "place": "shima-hotel-lulud",
     "room": "One adult (Ben alone)",
-    "washer": "unknown",
-    "rateYen": 12000,
+    "washer": "coin",
+    "rateYen": 9500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (12,000 yen a night solo). Gateway via JR Nakanojo for Sekizenkan, Ikaho Stone Steps and Hakoshima spring."
+    "rateNote": "Planning estimate (7,000 to 13,000 yen solo, source 13 Dec 2026). Dedicated solo plans and paid coin washer-dryer in Shima Onsen."
    },
    "group": 1
   },
@@ -604,13 +604,13 @@
    "ja": "草津温泉",
    "region": "south",
    "stay": {
-    "name": "Kusatsu Onsen hotel near Yubatake (to choose)",
-    "place": "kusatsu-hotel-base",
+    "name": "Hanamizuki Kusatsu Onsen",
+    "place": "kusatsu-hanamizuki",
     "room": "One adult (Ben alone)",
     "washer": "unknown",
-    "rateYen": 11000,
+    "rateYen": 7500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (11,000 yen a night solo near Yubatake). Gateway for Agatsuma Line, Sainokawara bath and Usui Pass / Karuizawa."
+    "rateNote": "Planning estimate (5,000 to 9,000 yen solo, source 13 Dec 2026). 2 min from Kusatsu Bus Terminal with free parking."
    },
    "group": 1
   },
@@ -649,13 +649,13 @@
    "ja": "神戸",
    "region": "shizuoka",
    "stay": {
-    "name": "Kobe hotel to choose",
-    "place": "kobe-sannomiya",
-    "room": "One adult",
+    "name": "Sotetsu Fresa Inn Kobe-Sannomiya",
+    "place": "kobe-fresa-sannomiya",
+    "room": "One adult (Ben alone)",
     "washer": "coin",
-    "rateYen": 11250,
+    "rateYen": 9500,
     "rateStatus": "estimate",
-    "rateNote": "About 11,250 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (APA Hotel Kobe Sannomiya, 5 to 7 June, room only). Hotel not chosen yet. That hotel lists a paid coin laundry on Rakuten."
+    "rateNote": "Planning estimate (7,000 to 13,000 yen solo, source 13 Dec 2026). Central Sannomiya with 5 guest washer-dryers."
    },
    "group": 1
   },
@@ -664,13 +664,13 @@
    "ja": "岡山",
    "region": "shizuoka",
    "stay": {
-    "name": "Okayama hotel to choose",
-    "place": "okayama-station",
-    "room": "One adult",
+    "name": "Toyoko Inn Okayama-eki Nishi-guchi Hiroba",
+    "place": "okayama-toyoko-nishi",
+    "room": "One adult (Ben alone)",
     "washer": "coin",
-    "rateYen": 7335,
+    "rateYen": 7500,
     "rateStatus": "estimate",
-    "rateNote": "About 7,335 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (APA Hotel Okayama Ekimae, 7 to 9 June, room only). Hotel not chosen yet. That hotel lists a paid coin laundry on Rakuten."
+    "rateNote": "Planning estimate (6,000 to 10,000 yen solo, source 13 Dec 2026). 2 min from Okayama West Exit with coin laundry."
    },
    "group": 1
   },
@@ -679,13 +679,13 @@
    "ja": "尾道",
    "region": "shizuoka",
    "stay": {
-    "name": "Onomichi hotel to choose",
-    "place": "onomichi-station",
-    "room": "One adult",
+    "name": "Sakura Shimanami Hotel Onomichi Ekimae",
+    "place": "onomichi-sakura-shimanami",
+    "room": "One adult (Ben alone)",
     "washer": "coin",
-    "rateYen": 8400,
+    "rateYen": 9500,
     "rateStatus": "estimate",
-    "rateNote": "About 8,400 yen a night, from the cheapest suitable Rakuten plan on 13 Dec 2026 (Onomichi Kokusai Hotel, 9 to 12 June, book 60 days ahead). Hotel not chosen yet. That hotel lists a paid coin laundry on Rakuten."
+    "rateNote": "Planning estimate (8,000 to 14,000 yen solo, source 13 Dec 2026). Opposite JR Onomichi with paid coin laundry."
    },
    "group": 1
   },
@@ -1716,17 +1716,19 @@
  "daily": {
   "bdoai": [
    {
-    "title": "Narita to Mito",
+    "title": "Toho Shrine, Sawara and drive to Mito",
     "places": [
      "narita-t1",
-     "mito-art-tower"
+     "narita-toho-shrine",
+     "sawara-ono-canal"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Mito is an easy post-flight sleep stopover (Ben already visited Oarai and Hitachi, so stop at Hitachi only if poppies or roses are peaking). Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
-    "driveKm": 88,
+    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car dead-end pull-off, carry passports for routine police checks), then stop by Sawara canal town before driving straight to JR East Hotel Mets Mito. Drive about 105 km, planning estimate. ETC toll ¥3,020 for the car (less via Route 51).",
+    "driveKm": 105,
     "tollYen": 3020,
     "extras": [
      "sawara-mitsubishikan",
      "sawara-dashi-kaikan",
+     "mito-art-tower",
      "mito-kairakuen",
      "hitachi-seaside-park",
      "kashima-jingu"
@@ -1958,17 +1960,19 @@
   ],
   "b": [
    {
-    "title": "Narita to Mito",
+    "title": "Toho Shrine, Sawara and drive to Mito",
     "places": [
      "narita-t1",
-     "mito-art-tower"
+     "narita-toho-shrine",
+     "sawara-ono-canal"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Mito is an easy post-flight sleep stopover (Ben already visited Oarai and Hitachi, so stop at Hitachi only if poppies or roses are peaking). Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
-    "driveKm": 88,
+    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car dead-end pull-off, carry passports for routine police checks), then stop by Sawara canal town before driving straight to JR East Hotel Mets Mito. Drive about 105 km, planning estimate. ETC toll ¥3,020 for the car (less via Route 51).",
+    "driveKm": 105,
     "tollYen": 3020,
     "extras": [
      "sawara-mitsubishikan",
      "sawara-dashi-kaikan",
+     "mito-art-tower",
      "mito-kairakuen",
      "hitachi-seaside-park",
      "kashima-jingu"
@@ -2186,17 +2190,19 @@
   ],
   "a": [
    {
-    "title": "Narita to Mito",
+    "title": "Toho Shrine, Sawara and drive to Mito",
     "places": [
      "narita-t1",
-     "mito-art-tower"
+     "narita-toho-shrine",
+     "sawara-ono-canal"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Mito is an easy post-flight sleep stopover (Ben already visited Oarai and Hitachi, so stop at Hitachi only if poppies or roses are peaking). Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
-    "driveKm": 88,
+    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car dead-end pull-off, carry passports for routine police checks), then stop by Sawara canal town before driving straight to JR East Hotel Mets Mito. Drive about 105 km, planning estimate. ETC toll ¥3,020 for the car (less via Route 51).",
+    "driveKm": 105,
     "tollYen": 3020,
     "extras": [
      "sawara-mitsubishikan",
      "sawara-dashi-kaikan",
+     "mito-art-tower",
      "mito-kairakuen",
      "hitachi-seaside-park",
      "kashima-jingu"
@@ -2386,16 +2392,18 @@
   ],
   "grand": [
    {
-    "title": "Narita to Mito",
+    "title": "Toho Shrine, Sawara and drive to Mito",
     "places": [
      "narita-t1",
-     "mito-art-tower"
+     "narita-toho-shrine",
+     "sawara-ono-canal"
     ],
-    "note": "Land 08:55. Niconico car pick-up 13:30. Mito is an easy post-flight sleep stopover (Ben already visited Oarai and Hitachi, so stop at Hitachi only if poppies or roses are peaking). Drive 88 km, planning estimate. ETC toll ¥3,020 for the car.",
-    "driveKm": 88,
+    "note": "Land 08:55. Niconico car pick-up 13:30. Visit Toho Shrine beside Narita Runway B first (tiny 2 to 3 car dead-end pull-off, carry passports for routine police checks), then stop by Sawara canal town before driving straight to JR East Hotel Mets Mito. Drive about 105 km, planning estimate. ETC toll ¥3,020 for the car (less via Route 51).",
+    "driveKm": 105,
     "tollYen": 3020,
     "extras": [
      "sawara-mitsubishikan",
+     "mito-art-tower",
      "mito-kairakuen",
      "hitachi-seaside-park",
      "kashima-jingu"
@@ -2621,14 +2629,15 @@
   ],
   "fujiqstart": [
    {
-    "title": "Narita to Kawaguchiko",
+    "title": "Toho Shrine, Sawara and drive to Fujiyoshida",
     "places": [
      "narita-t1",
-     "kawaguchiko-toyoko"
+     "narita-toho-shrine",
+     "sawara-ono-canal"
     ],
-    "note": "Land 08:55, pick up car 13:30 and drive straight to Kawaguchiko (~3 h) so Fuji-Q starts fresh tomorrow.",
-    "driveKm": 165,
-    "tollYen": 4500,
+    "note": "Land 08:55, pick up car 13:30. Visit Toho Shrine beside Narita Runway B first (carry passports for police checks), then stop by Sawara canal town, then drive west to Family Lodge Hatagoya Fujiyoshida (about 230 km) so Fuji-Q starts fresh on 19 May.",
+    "driveKm": 230,
+    "tollYen": 4900,
     "extras": [
      "kawaguchiko-oshino-hakkai",
      "fujinomiya-jinba-falls",
@@ -3023,7 +3032,7 @@
     {
      "title": "Kusatsu rest and baths",
      "places": [
-      "kusatsu-hotel-base"
+      "kusatsu-hanamizuki"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
