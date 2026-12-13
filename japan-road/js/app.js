@@ -41,6 +41,7 @@
   }
   function frText(t) { return t; }
   var FKEEP = ['car', 'fuel', 'tolls', 'transfers', 'outings', 'local', 'meals', 'fees', 'fujiq', 'ikawa', 'laundry'];
+  function jzYen() { var y = 0; N.budgetByDay(route, state).rows.forEach(function (x) { if (x.date < '2027-05-31') y += x.yen; else if (x.date === '2027-05-31') y += x.yen - x.parts.room; }); return y; }
   function fBudget() {
     var B = N.budget(route, state, { days: route.days.length }), lines = B.lines.filter(function (l) { return /^room:/.test(l.id) || FKEEP.indexOf(l.id) >= 0; }), y = 0, unk = [];
     /* YR sleeps near Narita on 3 June, after the Hatoya drop. Not in the route, so added here. */
@@ -51,7 +52,8 @@
   var BOOKSPLIT = 'Each of you books your own flights. Ben has not yet said who books the rest: the rooms, car, ferries, tours and trains. Ask him before you book any of them, so nothing is booked twice.';
   function myBookings() {
     var bk = N.bookings(route, state);
-    return isF() ? bk.filter(function (b) { return /^(stay:|car$|ferry:|tatakokan$|kiyotsu$|ikawa$|fujiq$)/.test(b.id) && (!/^stay:/.test(b.id) || !/^(stay:hamamatsu|stay:shimoda|stay:chichibu|stay:tomioka|stay:nagoya|stay:takayama|stay:toyama|stay:kanazawa|stay:kobe|stay:okayama|stay:onomichi|stay:tokyo)$/.test(b.id)); }) : bk;
+    if (isF() && route.days.some(function (x) { return x.date === '2027-06-03'; })) { var yn = state.bookings.yrnarita || {}; bk = bk.concat([{ id: 'yrnarita', kind: 'Room', title: 'Room near Narita for YR', when: N.fmt('2027-06-03') + ' for 1 night', note: 'Only YR needs this. Rakuten, 13 Dec 2026: Toyoko Inn Narita Airport Honkan 7,450 yen, Hotel R9 The Yard Narita Airport West 7,700 yen. Not booked.', status: 'estimate', done: !!yn.done, price: yn.price, memo: yn.memo || '' }]); }
+    return isF() ? bk.filter(function (b) { return /^(stay:|car$|ferry:|tatakokan$|kiyotsu$|ikawa$|fujiq$|yrnarita$)/.test(b.id) && (!/^stay:/.test(b.id) || !/^(stay:hamamatsu|stay:shimoda|stay:chichibu|stay:tomioka|stay:nagoya|stay:takayama|stay:toyama|stay:kanazawa|stay:kobe|stay:okayama|stay:onomichi|stay:tokyo)$/.test(b.id)); }) : bk;
   }
   function voteStart() {
     var vo = groupOptions();
@@ -65,7 +67,7 @@
       '<p class="lede">All three drive the northern loop to Tokyo on 31 May. JZ leaves the plan there. The Shizuoka days are for Ben and YR only.</p>' +
       '<p class="stats"><span><b>' + days.length + '</b> days</span><span><b>13</b> shared loop nights</span><span><b>4</b> YR only nights</span></p>' +
       (state.friendNote ? '<blockquote class="fnote"><p>' + esc(state.friendNote) + '</p><footer>Ben</footer></blockquote>' : '') +
-      '<div class="meter"><div class="meter-top"><span>YR planning share through 3 June, flights not included</span><b>' + N.yen(F.yen) + '</b></div><p class="small muted">About ' + N.sgd(F.yen / F.fx) + '. JZ leaves the plan on 31 May.</p></div>' +
+      '<div class="meter"><div class="meter-top"><span>YR planning share through 3 June, flights not included</span><b>' + N.yen(F.yen) + '</b></div><p class="small muted">About ' + N.sgd(F.yen / F.fx) + '. JZ leaves the plan on 31 May. JZ\'s loop share is about ' + N.yen(jzYen()) + '.</p></div>' +
       '<div class="row"><a class="btn primary" href="#/itinerary/days/' + days[0].date + '">Open day 1</a><a class="btn quiet" href="#/book/budget">How your share is worked out</a></div></section>';
     var groups = [], cur = null;
     days.forEach(function (x) {
@@ -84,12 +86,13 @@
   function fBudgetView() {
     var F = fBudget(), groups = {};
     F.lines.forEach(function (l) { (groups[l.group] = groups[l.group] || []).push(l); });
-    var h = '<section class="panel"><h3>YR planning share</h3><p class="tot">' + N.yen(F.yen) + '</p><p class="small">About ' + N.sgd(F.yen / F.fx) + ' at ¥' + F.fx + ' to S$1. JZ shares only the loop to the Tokyo drop on 31 May. Shizuoka costs are for Ben and YR.</p><p class="small muted">Flights, travel insurance, mobile data and shopping are outside this figure.</p>' +
+    var h = '<section class="panel"><h3>YR planning share</h3><p class="tot">' + N.yen(F.yen) + '</p><p class="small">About ' + N.sgd(F.yen / F.fx) + ' at ¥' + F.fx + ' to S$1. JZ shares only the loop to the Tokyo drop on 31 May. Shizuoka costs are for Ben and YR.</p><p class="small"><b>JZ, loop only (18 to 31 May): about ' + N.yen(jzYen()) + '.</b> The same day costs as YR to 31 May, with the car share, but without the Tokyo room.</p><p class="small muted">Flights, travel insurance, mobile data and shopping are outside this figure.</p>' +
       (F.unknown.length ? '<p class="flag warn small">Unknown and left out: ' + esc(F.unknown.join(', ')) + '.</p>' : '') + '</section>';
     h += '<section class="panel"><h3>The lines</h3><div class="cmp-wrap" tabindex="0" role="region" aria-label="Your budget lines"><table class="tbl"><thead><tr><th scope="col">Item</th><th scope="col" class="num">Yen</th><th scope="col">Status</th></tr></thead><tbody>' +
       Object.keys(groups).map(function (g) { return '<tr><th colspan="3">' + esc(g) + '</th></tr>' + groups[g].map(function (l) { return '<tr><td>' + esc(l.label) + (l.note ? '<br><span class="small muted">' + esc(l.note) + '</span>' : '') + '</td><td class="num">' + N.yen(l.yen) + '</td><td>' + st(l.status) + '</td></tr>'; }).join(''); }).join('') +
       '<tr><th>Your share</th><td class="num"><b>' + N.yen(F.yen) + '</b></td><td>' + N.sgd(F.yen / F.fx) + '</td></tr></tbody></table></div></section>';
     var D = N.budgetByDay(route, state);
+    D.rows.forEach(function (x) { if (x.date === '2027-06-03') { x.parts.room += 7450; x.yen += 7450; } });
     h += '<section class="panel"><h3>By day</h3><div class="cmp-wrap" tabindex="0" role="region" aria-label="Your budget by day"><table class="tbl"><thead><tr><th scope="col">Date</th><th scope="col" class="num">Day</th><th scope="col" class="num">Room</th><th scope="col" class="num">Travel</th><th scope="col" class="num">Food</th><th scope="col" class="num">Fees</th></tr></thead><tbody>' +
       D.rows.map(function (x) { return '<tr><th scope="row"><a href="#/itinerary/days/' + x.date + '">' + N.fmt(x.date) + '</a></th><td class="num"><b>' + N.yen(x.yen) + '</b></td><td class="num">' + N.yen(x.parts.room) + '</td><td class="num">' + N.yen(x.parts.travel) + '</td><td class="num">' + N.yen(x.parts.food) + '</td><td class="num">' + N.yen(x.parts.fees) + '</td></tr>'; }).join('') +
       '</tbody></table></div><p class="small muted">The per-day travel column includes the paid car share on 18 May, and estimated tolls and fuel on driving days.</p></section>';
@@ -771,6 +774,9 @@
   }
   function placeVotes(id) { var g = groupP(id); return '<div class="pvotes"><p class="small"><b>' + (voter() ? esc(PNAME[voter()]) + ', how keen are you?' : 'Votes') + '</b></p>' + pVoteBtns(id) + (g.n ? '<p class="small">Votes so far: ' + chips(g.by) + '</p>' : '') + '</div>'; }
   /* Places in the day plans of every option the viewer can choose (friends: the road trip stages only). */
+  /* Day plans live in M.daily: by loop option id, then shizuoka, then solo by option id. Their places are rated too. */
+  function dailyOf(s, o) { var D = M.daily || {}; if (s.id === M.stages[0].id) return D[o.id] || []; var x = D[s.id]; return Array.isArray(x) ? x : (x && x[o.id]) || []; }
+  function dailyPlaces(s, o, fn) { var nb = []; (o.blocks || []).forEach(function (b) { for (var k = 0; k < b[1]; k++) nb.push(b[0]); }); dailyOf(s, o).forEach(function (x, i) { fn(x, nb[Math.min(i, nb.length - 1)]); }); }
   function votePlaces() {
     var seen = {}, out = [];
     STG().forEach(function (s) { s.options.forEach(function (o) { blocksOf(o).forEach(function (b) {
@@ -781,6 +787,10 @@
         seen[id] = 1; out.push({ id: id, block: b });
       }); }); });
     }); }); });
+    STG().forEach(function (s) { s.options.forEach(function (o) { dailyPlaces(s, o, function (x, nb) { ((x && x.places) || []).forEach(function (raw) { String(raw).split('|').forEach(function (id) {
+      var p = P[id]; if (!p || p.hotel || seen[id] || (p.types || []).some(function (y) { return y === 'transport' || y === 'stay'; })) return;
+      seen[id] = 1; out.push({ id: id, block: p.block && blocksOf(o).indexOf(p.block) >= 0 ? p.block : nb });
+    }); }); }); }); });
     return out;
   }
   function groupStages() { var cs = (M.budget.car && M.budget.car.stages) || []; return M.stages.filter(function (s) { return (cs.length ? cs.indexOf(s.id) >= 0 : true) && s.options.length > 1; }); }
@@ -788,6 +798,7 @@
   function sharedPlaces() { var cs = (M.budget.car && M.budget.car.stages) || [], seen = {}, out = [];
     M.stages.filter(function (s) { return cs.indexOf(s.id) >= 0; }).forEach(function (s) { s.options.forEach(function (o) { blocksOf(o).forEach(function (b) { var pl = M.plans[b]; if (!pl) return; var t = [pl.arrive].concat(pl.days || []); Object.keys(pl.arriveFrom || {}).forEach(function (k) { t.push(pl.arriveFrom[k]); });
       t.forEach(function (x) { ((x && x.places) || []).forEach(function (raw) { String(raw).split('|').forEach(function (id) { var p = P[id]; if (p && !p.hotel && !seen[id] && !(p.types || []).some(function (y) { return y === 'transport' || y === 'stay'; })) { seen[id] = 1; out.push(id); } }); }); }); }); }); });
+    M.stages.filter(function (s) { return cs.indexOf(s.id) >= 0; }).forEach(function (s) { s.options.forEach(function (o) { dailyPlaces(s, o, function (x) { ((x && x.places) || []).forEach(function (raw) { String(raw).split('|').forEach(function (id) { var p = P[id]; if (p && !p.hotel && !seen[id] && !(p.types || []).some(function (y) { return y === 'transport' || y === 'stay'; })) { seen[id] = 1; out.push(id); } }); }); }); }); });
     return out; }
   function schedMap() { var m = {}; route.days.forEach(function (x) { x.places.forEach(function (id) { (m[id] = m[id] || []).push(x.date); }); }); return m; }
   function fmtAt(iso) { try { if (isNaN(Date.parse(iso))) return ''; return new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
@@ -1601,7 +1612,7 @@
     }
     if (st0.length) decisions += st0.map(function (s) { var c = N.chosen(state, s.id); return '<div class="ds-choice">Stage ' + s.n + ' route: <b>' + esc(c.opt.label) + '</b><details><summary class="btn small">Change route</summary>' + chooseHtml([s]) + '</details></div>'; }).join('');
     var from = prior ? prior.name : x.type === 'arrival' ? M.trip.out.to : (t && t.key ? N.name(t.key.split('>')[0]) : 'Start');
-    var to = stay ? stay.name : x.type === 'flight' ? M.trip.ret.to : isF() && D === '2027-06-03' ? 'Hatoya drop, then YR drives toward Narita' : 'No bed';
+    var to = stay ? stay.name : x.type === 'flight' ? M.trip.ret.to : isF() && D === '2027-06-03' ? 'YR: a room near Narita, not booked yet' : 'No bed';
     var journey = from === to ? 'Day out from <b>' + esc(from) + '</b>' : '<b>' + esc(from) + '</b> to <b>' + esc(to) + '</b>';
     var header = '<div class="ds-photo' + (ph ? '' : ' nophoto') + '" data-swipe>' + (ph ? pimg(ph, { big: true, sizes: '(min-width: 900px) 900px, 100vw', eager: D === curDay }) : '') + '<span class="ds-ja" lang="ja">' + esc(x.night ? jaName(x.night.block) : '') + '</span>' + (done ? '<span class="ds-planned">Planned</span>' : '') + (ph ? '<small>Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></small>' : '') + '</div>' +
       '<header class="ds-head"><p class="ds-date">' + esc(N.fmt(D)) + '</p><h3>' + esc(plan.title || x.title) + '</h3><p>' + journey + '</p><div class="ds-chips">' + (t && t.min ? '<span>Travel about ' + hm(t.min).trim() + '</span>' : '') + (t && !t.missing ? '<span>' + tCost(t) + ' ' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</span>' : '') + (plan.pace ? '<span>Pace: ' + esc(plan.pace) + '</span>' : '') + (plan.walk ? '<span>Walk ' + esc(plan.walk) + ', estimated</span>' : '') + '</div></header>';
@@ -1934,7 +1945,7 @@
     D.forEach(function (d) { kmT += d.km; drv += d.drive; miss += d.miss; d.hops.forEach(function (h) { if (h.k === 'ferry') fer++; }); d.pts.forEach(function (p) { if (p.kind === 'station') sta.push(p.name); }); });
     var a = D[0], z = D[D.length - 1], from = sta[0] || a.from || (a.pts[0] && (a.pts[0].name || N.name(a.pts[0].block))) || 'Narita', to = sta.length > 1 ? sta[sta.length - 1] : z.to;
     html += '<section class="panel drive-h"><p class="eyebrow">' + N.fmt(a.date) + ' to ' + N.fmt(z.date) + ' 2027</p><h2>The whole drive</h2>' +
-      '<p class="lede">One car from ' + esc(from) + (z.date === '2027-06-03' ? ', back to Narita Airport on 4 June after the Hatoya drop' : ' to ' + esc(to)) + (fer ? ', and the car rides ' + (fer === 2 ? 'both ferries, to Sado and back.' : fer === 1 ? 'one ferry.' : fer + ' ferries.') : '.') + ' Tap a day to see it on the map.</p>' +
+      '<p class="lede">One car from ' + esc(from) + (z.date === '2027-06-03' ? ', back to Narita Airport on 4 June after the Hatoya drop' : ' to ' + esc(to)) + (fer ? ', and the car rides ' + (fer === 2 ? 'both ferries, to Sado and back.' : fer === 1 ? 'one ferry.' : fer + ' ferries.') : '.') + ' Tap a day to see it on the map.</p>' + (z.date === '2027-06-03' ? '<p class="small muted">The distance and the map stop at Hatoya. YR\'s drive on to Narita (about 197 km and 4 h 10 min) is not in them, but its fuel and tolls are in the budget.</p>' : '') +
       '<p class="stats"><span><b>' + Math.round(kmT).toLocaleString('en-US') + '</b> km by car</span><span><b>' + hm(drv).trim() + '</b> of driving</span>' + (fer ? '<span><b>' + fer + '</b> car ferr' + (fer === 1 ? 'y' : 'ies') + '</span>' : '') + '<span><b>' + D.length + '</b> days</span></p></section>';
     var items = D.map(function (d) {
       var ic = ['train', 'car', 'ferry'].filter(function (k) { return d.modes[k]; }).map(function (k) { return '<span class="lmt" style="--tc:' + TM[k].c + '">' + tmIcon(k) + '<span class="vh">' + TM[k].w + '</span></span>'; }).join('');

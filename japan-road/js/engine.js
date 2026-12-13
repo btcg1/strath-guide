@@ -416,6 +416,7 @@
      and category figures you typed for other lines are not split by day, so the gap is shown, never hidden. */
   function budgetByDay(r, state) {
     var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, seenP = {}, rows = [], run = 0, sum = 0, cov = {};
+    var full = budget(r, state), LY = {}; full.lines.forEach(function (l) { LY[l.id] = l.yen; });
     var coin = {}; r.laundry.washes.forEach(function (w) { if (w.f === 'coin') coin[w.date] = 1; });
     function a(id, v) { return act[id] != null && act[id] !== '' ? +act[id] : v; }
     r.days.forEach(function (x) {
@@ -435,14 +436,14 @@
       var kmPerL = (B.car && B.car.fuelKmPerL) || 17.5, yenPerL = (B.car && B.car.fuelYenPerL) || 174;
       if (x.tollYen) p.travel += Math.round(x.tollYen / (x.date <= '2027-05-31' ? 3 : 2));
       if (x.driveKm) p.travel += Math.round(x.driveKm / kmPerL * yenPerL / (x.date <= '2027-05-31' ? 3 : 2));
-      if (x.date === '2027-05-18') p.travel += 39644;
-      if (x.date === '2027-06-02') p.travel += 7000;
+      if (x.date === '2027-05-18' && LY.car != null) p.travel += LY.car;
+      if (x.date === '2027-06-02' && LY.ikawa != null) p.travel += LY.ikawa;
       x.legs.forEach(function (l) { if (l.fareYen) p.travel += l.fareYen; });
       if (x.stopover) p.travel += x.stopover.extraYen + x.stopover.lockerYen;
       p.travel += B.localPerDay;
       p.food = B.mealsPerDay - (nt && s.halfBoard ? B.dinnerYen : 0);
       x.places.forEach(function (id) { if (!seenP[id] && P[id] && P[id].feeYen) { p.fees += P[id].feeYen; seenP[id] = 1; } });
-      if (x.places.indexOf('fujiq-highland') >= 0) p.fees += 7900;
+      if (x.places.indexOf('fujiq-highland') >= 0) p.fees += LY.fujiq != null ? LY.fujiq : 7900;
       if (coin[x.date]) p.fees += B.washYen;
       if (nt) cov['room:' + nt.block] = (cov['room:' + nt.block] || 0) + p.room;
       var tot = p.room + p.travel + p.food + p.fees;
@@ -451,7 +452,7 @@
         roomQuoted: !!(s && !s.rateDraft && (s.rateStatus === 'official-latest' || s.rateStatus === 'pub2027')), runSgd: run / fx, unknown: unknown, mine: mine, coin: !!coin[x.date] });
     });
     var wide = a('taxi', B.taxiYen) + a('luggage', B.luggageYen) + a('data', B.dataYen) + a('contingency', B.contingencyYen);
-    var full = budget(r, state), roomGap = 0, WIDE = ['taxi', 'luggage', 'data', 'contingency'];
+    var roomGap = 0, WIDE = ['taxi', 'luggage', 'data', 'contingency'];
     full.lines.forEach(function (l) { if (/^room:/.test(l.id) && l.yen != null) roomGap += l.yen - (cov[l.id] || 0); });
     var other = full.groundYen - sum - wide - roomGap;
     var typed = full.lines.some(function (l) { return l.status === 'actual' && !/^room:/.test(l.id) && WIDE.indexOf(l.id) < 0; });
