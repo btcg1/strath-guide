@@ -13,7 +13,7 @@
      Ben sees the whole trip. YR and JZ see the shared loop and Shizuoka days and their own share of the costs.
      Ben's link carries his route choices only. Notes, booking ticks and budget figures never leave his browser. */
   var SPLIT = '2027-06-04', FR = 'YR and JZ', WHOKEY = 'nb-road-who';
-  var SHARE_KEYS = ['choice', 'status', 'nights', 'places', 'custom', 'dayPlan', 'karuizawa', 'hotel', 'wash', 'dayEdit', 'stopStatus', 'dayStart', 'stopDur', 'paceBuf', 'dayMeals', 'friendNote'];
+  var SHARE_KEYS = ['choice', 'status', 'nights', 'places', 'custom', 'dayPlan', 'karuizawa', 'hotel', 'wash', 'dayEdit', 'stopStatus', 'dayStart', 'stopDur', 'paceBuf', 'dayMeals', 'stopCat', 'friendNote'];
   var SYNC_URL = 'https://northbound-sync.btcg1.workers.dev';
   var SYNC_KEY_STORAGE = 'nb-road-sync-key', SYNC_REV_STORAGE = 'nb-road-sync-rev';
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -429,8 +429,20 @@
     var h = hashParts();
     var tab = TABOF[h.view] || h.view; if (h.view === 'itinerary' && h.arg && h.arg !== 'days' && IT[h.arg]) tab = 'book';
     document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    renderSummary(); setHH();
+    renderSummary(); var hh = setHH();
     var fk = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-k');
+    var curCard = main.querySelector('.day-sheet:not([hidden])');
+    var keepDay = !jumpTo && curCard ? curCard.id : '';
+    var keepY = window.scrollY;
+    var keepMapShown = !!(keepDay && curCard.querySelector('.ds-map-wrap.shown'));
+    var scrollAnc = null;
+    if (keepDay && keepY > 20) {
+      var rows = curCard.querySelectorAll('[data-rowkey]');
+      for (var ri = 0; ri < rows.length; ri++) {
+        var rTop = rows[ri].getBoundingClientRect().top;
+        if (rTop >= hh - 8) { scrollAnc = { key: rows[ri].getAttribute('data-rowkey'), top: rTop }; break; }
+      }
+    }
     maps.forEach(function (m) { try { m.remove(); } catch (e) { /* gone */ } }); maps = []; mapCfgs = [];
     var openOpts = {};
     main.querySelectorAll('details[data-optkey][open]').forEach(function (el) { openOpts[el.dataset.optkey] = 1; });
@@ -440,6 +452,13 @@
       var dt = main.querySelector('details[data-optkey="' + ok.replace(/"/g, '') + '"]');
       if (dt) dt.open = true;
     });
+    if (keepMapShown && keepDay) {
+      var newCard = main.querySelector('#' + keepDay);
+      var mw = newCard && newCard.querySelector('.ds-map-wrap');
+      var mb = newCard && newCard.querySelector('[data-act="show-map"]');
+      if (mw) mw.classList.add('shown');
+      if (mb) mb.textContent = 'Hide map';
+    }
     var ctxEl = document.getElementById('ctx'), vi = h.view === 'itinerary' && (!IT[h.arg] || h.arg === 'days') ? route.days.filter(function (x) { return x.date === curDay; })[0] : null;
     if (ctxEl) ctxEl.textContent = vi ? N.fmt(curDay) + ', Day ' + (vi.i + 1) + ' of ' + route.days.length : (tab === 'book' ? CTX.book : (CTX[h.view] || CTX[tab] || CTX.start));
     if (sheet.open && sheetFn) { var sc = sheet.scrollTop; sheet.innerHTML = sheetFn(); sheet.scrollTop = sc; }
@@ -448,6 +467,16 @@
     startHero(); fitHero();
     if (fk) { var el = document.querySelector('[data-k="' + fk.replace(/"/g, '') + '"]'); if (el) el.focus({ preventScroll: true }); }
     if (jumpTo) { var jid = 'd-' + jumpTo; jumpTo = null; setTimeout(function () { var jd = document.getElementById(jid); if (jd) { jd.scrollIntoView(); jd.setAttribute('tabindex', '-1'); jd.focus({ preventScroll: true }); } }, 0); }
+    else if (keepDay && main.querySelector('#' + keepDay + ':not([hidden])')) {
+      var nc = main.querySelector('#' + keepDay);
+      var anc = scrollAnc && nc && nc.querySelector('[data-rowkey="' + scrollAnc.key.replace(/"/g, '') + '"]');
+      if (anc) {
+        var deltaY = anc.getBoundingClientRect().top - scrollAnc.top;
+        if (Math.abs(deltaY) > 1) window.scrollTo(0, Math.max(0, window.scrollY + deltaY));
+      } else if (keepY > 0) {
+        window.scrollTo(0, keepY);
+      }
+    }
   }
 
   /* ---------- look: hero crossfade, kanji font subset, ink filter ---------- */
@@ -830,8 +859,8 @@
     snack: { key: 'snack', label: 'Dessert / snack', short: 'Dessert / snack', c: '#BE185D' }
   };
   var CAT_IDS = {
-    activity: 'fujiq-highland aizu-nasu-buggy-park gunma-agattan-railbike odate-railbike tabayama-roller-slide hokota-melon-no-mori sado-tarai-yajima sado-dragon-cave sado-tatakokan sado-senkaku sawara-ono-canal tokyo-daikanyama-tsite hachimantai-shin-tamagawa hijiori-caldera-onsenkan minakami-hoshi-onsen senzu-station okuoikojo-station tsuruoka-tenjin tokyo-hakusan-hydrangea'.split(' '),
-    shop: 'juniko-kasose-ikayakimura hijiori-onsen-market hachinohe-tatehana hachinohe-mutsuminato nakaminato-market niigata-ponshukan matsunoyama-uonuma-sato oirase-garlic-center-takko aomori-aspam karuizawa tsuchizaki-selion'.split(' '),
+    activity: 'fujiq-highland aizu-nasu-buggy-park gunma-agattan-railbike odate-railbike tabayama-roller-slide sado-tarai-yajima sado-dragon-cave sado-tatakokan sado-senkaku tokyo-daikanyama-tsite hachimantai-shin-tamagawa hijiori-caldera-onsenkan minakami-hoshi-onsen senzu-station okuoikojo-station tsuruoka-tenjin'.split(' '),
+    shop: 'juniko-kasose-ikayakimura hijiori-onsen-market hachinohe-tatehana hachinohe-mutsuminato nakaminato-market hokota-melon-no-mori niigata-ponshukan matsunoyama-uonuma-sato oirase-garlic-center-takko aomori-aspam karuizawa tsuchizaki-selion'.split(' '),
     snack: 'aizu-nasu-candy-castle aizu-nasu-cheese-garden aizu-nasu-minamigaoka hirosaki-taisho-roman hirosaki-apple-park hitachi-station ito-sweet-house-wakaba sado-coffee-hiyoriyama shizuoka-foret-chameikan tokyo-jinbocho'.split(' '),
     meal: 'morioka-azumaya-ekimae morioka-azumaya-honten osawa-marukan-shokudo oshu-gyusho-ogata yonezawa-beef-tokiwa yonezawa-beef-bekoya niigata-ootoya-meike shizuoka-ootoya-kakitagawa tokyo-ootoya-etchujima sado-shikisai-ajiyoshi ito-mishima-sakuraya yaizu-nagisa yaizu-uogashi-shokudo fujieda-rairaitei tokyo-biryani-osawa tokyo-unatetsu morioka-wakana nyuto-sato-yosuke-honten'.split(' '),
     sight_quick: 'narita-toho-shrine oarai-isosaki hitachi-hoshiimo-shrine hitachi-sakatsura-shrine hitachi-izura-rokkakudo hitachi-ryujin-bridge aizu-sazaedo zao-okama oirase-hakka-pass oirase-kankodai hirosaki-tomita-shimizu tsugaru-tsuru-no-maihashi juniko-senjojiki-coast chokai-sanjin-water chokai-dohara-falls morioka-daiji-shimizu iwate-kanazawa-shimizu niigata-bandai-bridge sado-onogame sado-donden sado-benkei-rock ryotsu-iwakubi-tanada matsunoyama-hoshitoge matsunoyama-misashima-station tsutsuishi-station niigata-ryugakubo gunma-hakoshima-spring karuizawa-kumoba fujinomiya-jinba-falls okutama-ogouchi-dam yonezawa-shirakawa-submerged ryogoku-tsuribashi yaizu-shimada-horaibashi shimizu-nihondaira shimizu-miho mishima-skywalk ogi-pillow-lava hachinohe-samekado-lighthouse sakata-maruike-sama daigo-tsukimachi-waterfall mito-art-tower tokyo-st-marys urayama-dam mishima-kakitagawa'.split(' ')
@@ -839,13 +868,15 @@
   var CAT_ANCHORS = 'narita-t1 niigata-port-terminal sado-ryotsu-port sado-ogi-port naoetsu-port doai-ropeway-base shimoda-station hamamatsu-station chichibu-station'.split(' ');
   function placeCategory(id, p, isBed, custom) {
     if (isBed || CAT_ANCHORS.indexOf(id) >= 0) return null;
+    var ov = state && state.stopCat && state.stopCat[id];
+    if (ov && PLACE_CATS[ov]) return PLACE_CATS[ov];
     if (custom) {
       if (custom.type === 'food') return /cafe|sweet|dessert|bakery|snack|ice cream|cake|coffee|tea/i.test(custom.name || '') ? PLACE_CATS.snack : PLACE_CATS.meal;
       return PLACE_CATS.sight_quick;
     }
     if (!p) return null;
     var t = p.types || [], txt = (p.name || '') + ' ' + (p.special || '');
-    if (CAT_IDS.activity.indexOf(id) >= 0 || ((t.indexOf('bath') >= 0 || t.indexOf('boat') >= 0 || t.indexOf('festival') >= 0) && id !== 'hijiori-onsen-market' && id !== 'ito-tokaikan') || /(?:buggy|railbike|roller slide|amusement park|tub boat|tarai-bune|boat tour|melon picking|morning cruise|day-use bath)/i.test(txt)) return PLACE_CATS.activity;
+    if (CAT_IDS.activity.indexOf(id) >= 0 || ((t.indexOf('bath') >= 0 || t.indexOf('boat') >= 0 || t.indexOf('festival') >= 0) && id !== 'hijiori-onsen-market' && id !== 'ito-tokaikan') || /(?:buggy|railbike|roller slide|amusement park|tub boat|tarai-bune|boat tour|morning cruise|day-use bath)/i.test(txt)) return PLACE_CATS.activity;
     if (/^(?:michi-|mh-)/.test(id) || CAT_IDS.shop.indexOf(id) >= 0 || t.indexOf('market') >= 0 || /michi-no-eki|roadside station|manhole card|souvenir|shotengai|ponshukan|uonuma no sato|garlic center/i.test(txt)) return PLACE_CATS.shop;
     if (CAT_IDS.snack.indexOf(id) >= 0 || (t.indexOf('cafe') >= 0 && id !== 'daigo-tsukimachi-waterfall' && id !== 'karuizawa-kyu-mikasa') || (t.indexOf('food') >= 0 && id !== 'osawa-marukan-shokudo' && id !== 'ichinoseki-genbikei-kakko' && /sweet|bakery|cheesecake|apple pie|soft serve|dairy|parlour|tea room|kissaten|coffee|cake|candy|gelato|pudding|pastry|dessert|snack/i.test(txt))) return PLACE_CATS.snack;
     if (CAT_IDS.meal.indexOf(id) >= 0 || (t.indexOf('food') >= 0 && !/^(?:ichinoseki-genbikei-kakko|tokyo-yanaka|tokyo-monzen-nakacho|tokyo-koenji|tokyo-tateishi|tokyo-shimbashi-ekimae)$/.test(id))) return PLACE_CATS.meal;
@@ -855,6 +886,14 @@
   function catPillHtml(cat) {
     if (!cat) return '';
     return '<span class="cat-pill cat-' + cat.key + '">' + esc(cat.label) + '</span>';
+  }
+  function catCtrlHtml(id, cat, label) {
+    if (!cat) return '';
+    if (isF()) return catPillHtml(cat);
+    var keys = ['activity', 'shop', 'sight_quick', 'sight_deep', 'meal', 'snack'];
+    return '<select class="cat-sel cat-' + cat.key + '" data-bind="stop-cat" data-id="' + esc(id) + '" data-k="cat-' + esc(id) + '" aria-label="Category for ' + esc(label || 'stop') + '">' +
+      keys.map(function (ck) { var c = PLACE_CATS[ck]; return '<option value="' + ck + '"' + (ck === cat.key ? ' selected' : '') + '>' + esc(c.label) + '</option>'; }).join('') +
+      '</select>';
   }
   function stayMeals(stay, p) {
     if (!stay) return { breakfast: false, dinner: false, bText: 'No hotel stay', dText: 'No hotel stay', stayBadge: '', stayCls: 'hm-none' };
@@ -1911,7 +1950,7 @@
     if (opt) ord = 0;
     return '<li class="prow' + (cl ? ' closed' : '') + (mine ? ' mine' : '') + (opt ? ' opt' + (opt.low ? ' low' : '') : '') + '" style="--r:' + (n || 0) + '"><button class="prb' + (on ? ' sel' : '') + '" data-act="psel" data-d="' + x.date + '" data-t="' + k + '" data-id="' + esc(id) + '"' + (mine ? ' data-mine="1"' : '') + (on ? ' aria-current="true"' : '') + '>' +
       '<span class="pth">' + (ph ? pimg(ph, { sizes: '80px', alt: '' }) : '<span aria-hidden="true"' + (mine ? '' : ' lang="ja"') + '>' + esc((mine ? nm : (p.ja || nm)).slice(0, 1)) + '</span>') + (ord ? '<span class="pord"><span class="vh">Stop </span>' + ord + '</span>' : '') + '</span>' +
-      '<span class="pnm">' + (opt ? '<span class="oeye">Optional</span>' : '') + '<b>' + esc(nm) + '</b><small>' + esc(mine ? 'My place' : cl ? 'Closed that day' : (p.town || '')) + '</small>' + (opt ? '<span class="otag">' + esc(opt.text) + '</span>' + (opt.cat || opt.park || opt.preview ? '<span class="ometa">' + (opt.cat ? catPillHtml(opt.cat) : '') + (opt.park ? parkPillHtml(opt.park, true) : '') + (opt.preview ? '<span class="otime' + (opt.preview.over7pm ? ' over' : '') + '">' + esc(opt.preview.text) + '</span>' : '') + '</span>' : '') : '') +
+      '<span class="pnm">' + (opt ? '<span class="oeye">Optional</span>' : '') + '<b>' + esc(nm) + '</b><small>' + esc(mine ? 'My place' : cl ? 'Closed that day' : (p.town || '')) + '</small>' + (opt ? '<span class="otag">' + esc(opt.text) + '</span>' + (opt.cat || opt.park || opt.preview ? '<span class="ometa">' + (opt.cat ? catPillHtml(opt.cat) : '') + (opt.park ? parkPillHtml(opt.park, true) : '') + (opt.preview ? '<span class="otime' + (opt.preview.over || opt.preview.over7pm ? ' over' : '') + '">' + esc(opt.preview.text) + '</span>' : '') + '</span>' : '') : '') +
       (mine ? '' : chips(groupP(id).by)) + '<span class="nmark" data-note-for="' + esc(id) + '"' + (nt ? '' : ' hidden') + '>' + icon('pen') + '<span>' + esc(nt) + '</span></span></span>' + icon('chev') + '</button>' + (opt && !isF() ? '<button class="btn small" data-act="v-add" data-d="' + x.date + '" data-id="' + esc(id) + '">Add</button>' : '') + '</li>';
   }
   function noteBox(id, mine, key, nm) {
@@ -1930,7 +1969,7 @@
     var p = P[id], ph = R.photos[id], cl = N.closedOn(p, D);
     return '<div class="pdet">' + (ph ? '<div class="pd-ph">' + pimg(ph, { big: true, sizes: '(min-width: 900px) 360px, 100vw' }) + '</div><p class="credit">Photo: <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></p>' : '<div class="pd-ph"><span lang="ja" aria-hidden="true">' + esc((p.ja || p.name).slice(0, 2)) + '</span></div><p class="nophoto">' + gPhoto(p, 'small') + '</p>') +
       (inSheet ? '' : '<h4>' + esc(p.name) + (p.ja ? '<span class="ja" lang="ja">' + esc(p.ja) + '</span>' : '') + '</h4>') +
-      (function () { var pc = placeCategory(id, p, !!p.hotel, null); return pc ? '<p style="margin:0 0 6px">' + catPillHtml(pc) + '</p>' : ''; }()) +
+      (function () { var pc = placeCategory(id, p, !!p.hotel, null); return pc ? '<p style="margin:0 0 6px">' + catCtrlHtml(id, pc, p.name) + '</p>' : ''; }()) +
       (cl ? '<p class="flag small"><b>Closed that day.</b> ' + esc(cl) + '</p>' : '') +
       (p.special ? '<p>' + esc(p.special) + '</p>' : '') +
       ((function () { var pk = parkingInfo(id, p, null, !!p.hotel); return '<dl class="facts">' + (p.time ? '<dt>Time</dt><dd>' + esc(p.time) + '</dd>' : '') + (p.hours ? '<dt>Hours</dt><dd>' + esc(p.hours) + '</dd>' : '') + (p.fee ? '<dt>Fee</dt><dd>' + esc(p.fee) + '</dd>' : '') + '<dt>Parking</dt><dd>' + parkPillHtml(pk, false) + ' ' + esc(pk.detail) + (parkingMapsUrl(p) ? ' <a href="' + esc(parkingMapsUrl(p)) + '" target="_blank" rel="noopener">Find parking</a>' : '') + '</dd></dl>'; })()) +
@@ -2029,24 +2068,73 @@
     }
     return 'activity';
   }
-  function parseCloseMin(p, isoDate) {
-    if (!p) return null;
-    var h = String(p.hours || ''), dt = new Date(isoDate + 'T00:00:00Z'), wd = dt.getUTCDay();
-    if (!h && p.special) {
-      var sm = String(p.special).match(/(\d{1,2}:\d{2}\s*to\s*\d{1,2}:\d{2}|last\s*entry\s*\d{1,2}:\d{2})/i);
-      if (sm) h = sm[0];
+  var SKIP_HOURS_IDS = { 'narita-t1': 1, 'niigata-port-terminal': 1, 'sado-ryotsu-port': 1, 'sado-ogi-port': 1, 'naoetsu-port': 1, 'sado-senkaku': 1, 'oshu-gyusho-ogata': 1, 'daigo-tsukimachi-waterfall': 1 };
+  function parseHoursInfo(p, isoDate) {
+    if (!p || SKIP_HOURS_IDS[p.id]) return null;
+    if (p.id === 'hijiori-onsen-market') return { openMin: 330, closeMin: 450, lastEntryMin: null, windows: [[330, 450]], isOrder: false };
+    var rawH = String(p.hours || '').trim(), h = '';
+    if (rawH) {
+      if (/example only|not published|hours.*not checked|dining hours not checked|^not checked\.?$/i.test(rawH)) return null;
+      if (/open 24 hours|open outdoors|open-air|open grounds|crossing allowed all day|bridge crossing possible at any time|grounds open daily|no visiting hours are posted/i.test(rawH)) return null;
+      h = rawH;
+    } else if (p.special) {
+      var sp = String(p.special);
+      if (/phone enquiries|coin lockers|hours.*not checked/i.test(sp)) return null;
+      if (/\d{1,2}:\d{2}\s*(?:to|-)\s*\d{1,2}:\d{2}/i.test(sp)) h = sp;
     }
     if (!h) return null;
-    var isWknd = wd === 0 || wd === 6;
-    if (/weekends?/i.test(h) && /weekdays?/i.test(h)) {
-      var seg = isWknd ? h.match(/weekends?[^.]*/i) : h.match(/weekdays?[^.,]*/i);
+    var dt = new Date(isoDate + 'T00:00:00Z'), wd = dt.getUTCDay(), isWknd = wd === 0 || wd === 6;
+    if (/weekdays?/i.test(h) && /weekends?|sat[, ]*sun/i.test(h)) {
+      var seg = isWknd ? h.match(/(?:weekends?|sat[^.]*sun)[^.]*/i) : h.match(/weekdays?[^.]*/i);
       if (seg) h = seg[0];
     }
-    var lm = h.match(/last\s*(?:entry|food\s*order|order)?\s*(?:is\s*)?(\d{1,2}:\d{2})/i);
-    if (lm) { var v = parseClock(lm[1]); if (v != null && v >= 720 && v < 1140) return v; }
-    var cm = h.match(/\b(?:closes|to)\s*(\d{1,2}:\d{2})/i);
-    if (cm) { var v2 = parseClock(cm[1]); if (v2 != null && v2 >= 720 && v2 < 1140) return v2; }
-    return null;
+    h = h.replace(/(?:Dec|Nov|Oct)\s+to\s+(?:Feb|Mar|Apr|5\s*Jan)[^.;)]*/gi, '')
+      .replace(/\(8:00 to 16:00 in early spring[^)]*\)/gi, '')
+      .replace(/or to 16:30 while night road restrictions[^.]*/gi, '')
+      .replace(/toilets 24 hours/gi, '');
+    if (/(?:museum|direct shop|goshuin)\s+[^.]*\d{1,2}:\d{2}/i.test(h)) {
+      h = h.replace(/,\s*(?:restaurant|diner)\s+\d{1,2}:\d{2}\s*(?:to|-)\s*\d{1,2}:\d{2}/gi, '');
+    }
+    var windows = [];
+    var sunM = h.match(/(\d{1,2}:\d{2})\s*to\s*sunset/i);
+    if (sunM) {
+      var oSun = parseClock(sunM[1]);
+      if (oSun != null) windows.push([oSun, 1125]);
+    }
+    var rg = /(\d{1,2}:\d{2})\s*(?:to|-)\s*(\d{1,2}:\d{2})/g, rm;
+    while ((rm = rg.exec(h)) !== null) {
+      var oM = parseClock(rm[1]), cM = parseClock(rm[2]);
+      if (oM != null && cM != null && cM > oM && cM <= 1439) windows.push([oM, cM]);
+    }
+    var singleClose = null;
+    if (!windows.length) {
+      var uc = h.match(/(?:until|closes)\s*~?(\d{1,2}:\d{2})/i);
+      if (uc) singleClose = parseClock(uc[1]);
+    }
+    var openMin = windows.length ? windows[0][0] : null;
+    var closeMin = windows.length ? windows[windows.length - 1][1] : singleClose;
+    var lastEntryMin = null;
+    var lem = h.match(/last\s+(?:[a-z-]+\s+){0,2}(?:entry|admission|food\s+order|order)\s*(?:is\s*|at\s*)?(\d{1,2}:\d{2})/i);
+    if (lem) lastEntryMin = parseClock(lem[1]);
+    if (lastEntryMin == null) {
+      var rcm = h.match(/(?:reception|trail\s+entry)\s+(?:to|closes|until)\s*~?(\d{1,2}:\d{2})/i);
+      if (rcm) lastEntryMin = parseClock(rcm[1]);
+    }
+    if (lastEntryMin == null && closeMin != null) {
+      var tsm = h.match(/tickets?\s+stop\s+(\d+)\s*min\s+before/i);
+      if (tsm) lastEntryMin = closeMin - (+tsm[1]);
+    }
+    if (lastEntryMin == null) {
+      var osm = h.match(/(\d{1,2}:\d{2})\s*\(order stop\)/i);
+      if (osm) lastEntryMin = parseClock(osm[1]);
+    }
+    if (closeMin != null && lastEntryMin != null && lastEntryMin > closeMin) lastEntryMin = null;
+    if (closeMin == null && lastEntryMin == null) return null;
+    return { openMin: openMin, closeMin: closeMin, lastEntryMin: lastEntryMin, windows: windows, isOrder: /order/i.test(h) };
+  }
+  function parseCloseMin(p, isoDate) {
+    var info = parseHoursInfo(p, isoDate);
+    return info ? (info.closeMin || info.lastEntryMin) : null;
   }
   function defaultStayMin(id, p, isBed, custom) {
     if (isBed || id === 'narita-t1') return 0;
@@ -2107,7 +2195,7 @@
   }
   function simSeq(seq, startMin, startPt, endPt, isCarDay, mode, ferryInfo) {
     var curMin = startMin, curPt = startPt, totalDriveMin = 0, totalBufferMin = 0, totalStayMin = 0;
-    var lastActEnd = null, lastStopEnd = startMin, over7pmCount = 0, maxOverEnd = null, ferryMissed = false, byId = {};
+    var lastActEnd = null, lastStopEnd = startMin, over7pmCount = 0, maxOverEnd = null, ferryMissed = false, byId = {}, closeViolations = [];
     seq.forEach(function (it) {
       var tr = hopTravelMin(curPt, it.pt, isCarDay, mode, ferryInfo && curPt && it.pt && ferryInfo.match(curPt, it.pt) ? Object.assign({}, ferryInfo, { fromId: curPt.id, toId: it.pt.id }) : null);
       if (tr.kind === 'ferry' && tr.ferryDep != null) {
@@ -2128,10 +2216,37 @@
       curMin = dep;
       lastStopEnd = dep;
       var over7pm = it.cls === 'activity' && dep > 1140;
-      var closeWarn = it.closeMin != null && (arr > it.closeMin - 15 || dep > it.closeMin + 15);
+      var hi = it.hoursInfo, cMin = hi && hi.closeMin, leMin = hi && hi.lastEntryMin, oMin = hi && hi.openMin, wins = hi && hi.windows;
+      var closeStatus = null, closeMsg = '';
+      if (cMin != null && arr >= cMin) {
+        closeStatus = 'closed';
+        closeMsg = 'Closed on arrival (closes ' + fmtClock(cMin) + ')';
+      } else if (leMin != null && arr > leMin) {
+        closeStatus = 'last_entry';
+        closeMsg = (hi.isOrder ? 'Past last order (' : 'Past last entry (') + fmtClock(leMin) + (cMin && cMin !== leMin ? ', closes ' + fmtClock(cMin) : '') + ')';
+      } else if (wins && wins.length > 1) {
+        for (var wi = 0; wi < wins.length - 1; wi++) {
+          if (arr >= wins[wi][1] && arr < wins[wi + 1][0]) {
+            closeStatus = 'mid_break';
+            closeMsg = 'Closed for mid-day break (' + fmtClock(wins[wi][1]) + ' to ' + fmtClock(wins[wi + 1][0]) + ')';
+            break;
+          }
+        }
+      }
+      if (!closeStatus && cMin != null && arr < cMin && dep > cMin) {
+        closeStatus = 'past_close';
+        closeMsg = 'Runs past closing time (closes ' + fmtClock(cMin) + ', ends ' + fmtClock(dep) + ')';
+      }
+      if (!closeStatus && oMin != null && arr < oMin - 5) {
+        closeStatus = 'early';
+        closeMsg = 'Not open yet (opens ' + fmtClock(oMin) + ', arrives ' + fmtDur(oMin - arr) + ' early)';
+      }
+      if (closeStatus && closeStatus !== 'early') {
+        closeViolations.push({ id: it.id, name: it.name || it.id, status: closeStatus, arr: arr, dep: dep, closeMin: cMin, lastEntryMin: leMin, msg: closeMsg });
+      }
       if (it.cls === 'activity') lastActEnd = Math.max(lastActEnd || 0, dep);
       if (over7pm) { over7pmCount++; maxOverEnd = Math.max(maxOverEnd || 0, dep); }
-      byId[it.id] = { arr: arr, dep: dep, dur: dur, park: pk, drive: tr.min, cls: it.cls, over7pm: over7pm, overBy: over7pm ? dep - 1140 : 0, closeMin: it.closeMin, closeWarn: closeWarn, approxDrive: tr.approx };
+      byId[it.id] = { arr: arr, dep: dep, dur: dur, park: pk, drive: tr.min, cls: it.cls, over7pm: over7pm, overBy: over7pm ? dep - 1140 : 0, closeMin: cMin, lastEntryMin: leMin, closeStatus: closeStatus, closeMsg: closeMsg, closeWarn: !!closeStatus, approxDrive: tr.approx };
       if (it.pt && it.pt.lat != null) curPt = it.pt;
     });
     var hotelEta = curMin;
@@ -2146,7 +2261,7 @@
         totalDriveMin += endTr.min;
       }
     }
-    return { startMin: startMin, hotelEta: hotelEta, lastActEnd: lastActEnd, lastStopEnd: lastStopEnd, over7pmCount: over7pmCount, maxOverEnd: maxOverEnd, ferryMissed: ferryMissed, totalDriveMin: totalDriveMin, totalBufferMin: totalBufferMin, totalStayMin: totalStayMin, byId: byId };
+    return { startMin: startMin, hotelEta: hotelEta, lastActEnd: lastActEnd, lastStopEnd: lastStopEnd, over7pmCount: over7pmCount, maxOverEnd: maxOverEnd, ferryMissed: ferryMissed, closeViolations: closeViolations, closeFailCount: closeViolations.length, totalDriveMin: totalDriveMin, totalBufferMin: totalBufferMin, totalStayMin: totalStayMin, byId: byId };
   }
   function buildDaySchedule(x, plan, places, stepList, prior, stay, dp, opts) {
     var D = x.date, modeKey = BUF_CFG[state.paceBuf] ? state.paceBuf : 'generous', mode = BUF_CFG[modeKey];
@@ -2178,13 +2293,15 @@
     }
     var makeItem = function (id, ord, custom) {
       var p = custom ? null : P[id];
+      var nm = custom ? custom.name : (p ? p.name : id);
       var cls = stopActivityClass(id, p, false, custom);
       var defDur = defaultStayMin(id, p, false, custom);
       var dur = durOv(id, defDur);
       var parkMin = stopParkMin(id, p, false, isCarDay, mode);
-      var closeMin = custom ? null : parseCloseMin(p, D);
+      var hoursInfo = custom ? null : parseHoursInfo(p, D);
+      var closeMin = hoursInfo ? hoursInfo.closeMin : null;
       var pt = custom ? (custom.lat != null ? { id: id, name: custom.name, lat: custom.lat, lng: custom.lng } : null) : (p ? { id: id, name: p.name, lat: p.lat, lng: p.lng } : null);
-      return { id: id, ord: ord, pt: pt, cls: cls, durMin: dur, defDur: defDur, parkMin: parkMin, closeMin: closeMin, pk: parkingInfo(id, p, isCarDay, false), cat: placeCategory(id, p, false, custom) };
+      return { id: id, name: nm, ord: ord, pt: pt, cls: cls, durMin: dur, defDur: defDur, parkMin: parkMin, hoursInfo: hoursInfo, closeMin: closeMin, pk: parkingInfo(id, p, isCarDay, false), cat: placeCategory(id, p, false, custom) };
     };
     var dayItems = [];
     places.forEach(function (id, idx) {
@@ -2200,6 +2317,16 @@
     var mainSim = simSeq(confItems, startMin, startPt, endPt, isCarDay, mode, ferryInfo);
     var allSim = simSeq(activeItems, startMin, startPt, endPt, isCarDay, mode, ferryInfo);
     var whatIf = {};
+    var findPushedClose = function (wi, selfId) {
+      var list = (wi && wi.closeViolations) || [];
+      for (var k = 0; k < list.length; k++) {
+        var v = list[k];
+        if (v.id === selfId) continue;
+        var prev = mainSim.byId[v.id];
+        if (!(prev && prev.closeStatus && prev.closeStatus !== 'early')) return v;
+      }
+      return null;
+    };
     dayItems.forEach(function (it, pos) {
       var sv = stopSt(it.id);
       if (sv === 'confirmed' || sv === 'skip') return;
@@ -2209,7 +2336,11 @@
       var res = wi.byId[it.id];
       if (!res) return;
       var delta = Math.max(5, wi.hotelEta - mainSim.hotelEta);
-      whatIf[it.id] = { arr: res.arr, dep: res.dep, dur: res.dur, deltaMin: delta, hotelEta: wi.hotelEta, over7pm: res.over7pm || (wi.over7pmCount > mainSim.over7pmCount), overEnd: res.over7pm ? res.dep : wi.maxOverEnd, cls: res.cls };
+      var selfBad = !!(res.closeStatus && res.closeStatus !== 'early');
+      var pushed = findPushedClose(wi, it.id);
+      var closeBad = selfBad || !!pushed;
+      var closeMsg = selfBad ? res.closeMsg : (pushed ? 'pushes ' + pushed.name + ' (' + pushed.msg.charAt(0).toLowerCase() + pushed.msg.slice(1) + ')' : '');
+      whatIf[it.id] = { arr: res.arr, dep: res.dep, dur: res.dur, deltaMin: delta, hotelEta: wi.hotelEta, over7pm: res.over7pm || (wi.over7pmCount > mainSim.over7pmCount), overEnd: res.over7pm ? res.dep : wi.maxOverEnd, cls: res.cls, closeStatus: res.closeStatus, closeBad: closeBad, closeMsg: closeMsg };
     });
     (opts || []).forEach(function (o) {
       var p = P[o.id];
@@ -2227,9 +2358,14 @@
         var delta = Math.max(5, wi.hotelEta - mainSim.hotelEta);
         var over = res.over7pm || (wi.over7pmCount > mainSim.over7pmCount);
         var endAt = res.over7pm ? res.dep : wi.maxOverEnd;
+        var oSelfBad = !!(res.closeStatus && res.closeStatus !== 'early');
+        var oPushed = findPushedClose(wi, o.id);
+        var oCloseBad = oSelfBad || !!oPushed;
+        var oCloseMsg = oSelfBad ? res.closeMsg : (oPushed ? 'pushes ' + oPushed.name + ' past closing' : '');
         o.preview = {
           arr: res.arr, dep: res.dep, deltaMin: delta, hotelEta: wi.hotelEta, over7pm: over, overEnd: endAt,
-          text: 'If added: ' + fmtClock(res.arr) + ' to ' + fmtClock(res.dep) + (over ? ' (pushes activity to ' + fmtClock(endAt) + ', past 7pm limit)' : ' (+' + fmtDur(delta) + ', check-in ' + fmtClock(wi.hotelEta) + ')')
+          closeBad: oCloseBad, closeMsg: oCloseMsg, over: over || oCloseBad,
+          text: 'If added: ' + fmtClock(res.arr) + ' to ' + fmtClock(res.dep) + (oCloseBad ? ' (' + oCloseMsg + ')' : over ? ' (pushes activity to ' + fmtClock(endAt) + ', past 7pm limit)' : ' (+' + fmtDur(delta) + ', check-in ' + fmtClock(wi.hotelEta) + ')')
         };
       }
     });
@@ -2237,80 +2373,173 @@
     return { startMin: startMin, defStart: defStart, startIsCustom: startIsCustom, mode: mode, isCarDay: isCarDay, main: mainSim, all: allSim, whatIf: whatIf, itemsById: itemsById, confCount: confItems.length, activeCount: activeItems.length, stopCount: dayItems.length, bedPark: stayId && P[stayId] ? parkingInfo(stayId, P[stayId], isCarDay, true) : null };
   }
   var CURATED_MEALS = {
-    '2027-05-18': { lunch: ['Gyukatsu near Narita T1 (airport arrival lunch)', 'Unagi near Narita Airport (Kawatoyo)'], dinner: ['Mito Station Excel izakaya / Natto tonkatsu', 'Oarai / Mito local seafood teishoku'] },
-    karuizawa: { lunch: ['Kawakami-an Kyu-Karuizawa (Shinshu soba)', 'Harunire Terrace casual lunch'], dinner: ['Karuizawa Station izakaya / Shinshu miso ramen', 'Old Karuizawa Yoshoku dinner'] },
+    '2027-05-18': { lunch: ['Narita Airport Terminal 1 lunch (before car pickup)', 'Narita Airport / Kawatoyo unagi before pickup', 'Sawara old town soba / unagi (late lunch)'], dinner: ['Mito Station Excel dining / Natto tonkatsu', 'Mito Station izakaya / Hitachi beef teishoku'] },
+    daigo: { lunch: ['Okukuji Shamo chicken soba near Fukuroda', 'Michi-no-Eki Okukuji Daigo dining'], dinner: ['Hotel dinner buffet (Okukujikan)', 'Daigo local shamo izakaya'] },
+    aizu: { lunch: ['Ouchijuku Negi-soba (green onion soba)', 'Nasu highway cafe or local soba'], dinner: ['Aizu Sauce Katsudon / Kozuyu near Station', 'Aizuwakamatsu Station izakaya / yakitori'] },
+    ichinoseki: { lunch: ['Ichinoseki Mochi cuisine or Hiraizumi soba', 'Tsuruga / Inawashiro local lunch'], dinner: ['Ichinoseki Station izakaya / Maezawa beef', 'Kitakami / Ichinoseki tonkatsu or ramen'] },
+    odate: { lunch: ['Morioka Jajamen or local teishoku', 'Kazuno Antler station dining'], dinner: ['Odate Hinaiya kiritanpo / hinai-jidori', 'Odate Station izakaya / ramen'] },
+    juniko: { lunch: ['Hirosaki Tsugaru soba / apple curry', 'Towada barayaki grilled beef'], dinner: ['Hotel dinner at Koganezaki Furofushi Onsen', 'Fukaura local seafood teishoku'] },
+    hijiori: { lunch: ['Akita Port Selion seafood or Inaniwa udon', 'Nikaho local sashimi teishoku'], dinner: ['Ryokan dinner at Hijiori Onsen', 'Hijiori Onsen village soba'] },
+    niigata: { lunch: ['Sakata fish market kaisendon / Shonai ramen', 'Tsuruoka festival stalls / Shonai soba'], dinner: ['Niigata Station Tare Katsudon / Heyagi soba', 'Niigata Bandai City izakaya'] },
+    ryotsu: { lunch: ['Ryotsu Port brasserie / Buri-katsudon', 'Onogame / northern coast cafeteria'], dinner: ['Ryotsu / Sawata local sashimi & sake izakaya', 'Sado Buri-katsudon (amberjack cutlet) near stay'] },
+    sado: { lunch: ['Aikawa Kinzan / coastal teishoku', 'Sawata casual noodle or cafe'], dinner: ['Ryotsu / Sawata local seafood izakaya', 'Sado local sushi near tonight\'s stay'] },
+    ogi: { lunch: ['Shukunegi village / coastal teishoku', 'Sawata or Mano local soba'], dinner: ['Ogi Port local seafood / izakaya', 'Ogi area ramen or casual dinner'] },
+    minakami: { lunch: ['Naoetsu or Matsudai rice-terrace cafe / soba', 'Tokamachi Hegisoba noodles'], dinner: ['Numata Tonkatsu Kaido / local izakaya', 'Numata Station ramen or yoshoku'] },
+    karuizawa: { lunch: ['Kawakami-an Kyu-Karuizawa (Shinshu soba)', 'Agatsuma Gorge roadside lunch'], dinner: ['Karuizawa Station izakaya / Shinshu miso ramen', 'Old Karuizawa Yoshoku dinner'] },
     kawaguchiko: { lunch: ['Fuji-Q Highland park food stalls', 'Yoshida Udon near Fujiyoshida'], dinner: ['Hoto Fudo / Kosaku Hoto (Fujiyoshida)', 'Fujisan Station izakaya / yakitori'] },
+    'shizuoka-tokyo': { lunch: ['Okutama lakeside soba / dam cafe', 'Ome local teishoku'], dinner: ['Monzen-nakacho Fukagawa meshi / izakaya', 'Tokyo Monzen-nakacho ramen or unagi'] },
+    yaizu: { lunch: ['Yaizu Port skipjack tataki / seafood bowl', 'Utsunoya local oden or soba'], dinner: ['Yaizu Station izakaya / grilled maguro collar', 'Yaizu Port seafood & Shizuoka oden'] },
+    numazu: { lunch: ['Senzu Station / Oigawa local soba or yam', 'Nakakawane tea house lunch'], dinner: ['Mishima Station unagi or izakaya', 'Mishima North Exit casual dining'] },
+    'ito-base': { lunch: ['Mishima Skywalk cafe or Rakumiya uzuwa', 'Nirayama local teishoku'], dinner: ['Ito Station seafood / kinmedai izakaya', 'Ito Marine Town or Yu-no-machi grill'] },
+    ito: { lunch: ['Ito arcade sashimi teishoku', 'Jogasaki coast cliff cafe'], dinner: ['Hotel kaiseki / Hatoya dinner', 'Ito Station izakaya'] },
     shimoda: { lunch: ['Shimoda Port Kinmedai (splendid alfonsino) bowl', 'Izu local sashimi teishoku'], dinner: ['Shimoda station izakaya / grilled seafood'] },
     hamamatsu: { lunch: ['Hamamatsu Unagi (Kanzanji / Station)', 'Hamamatsu Gyoza (Ishinomatsu)'], dinner: ['Hamamatsu Station gyoza & Enshu izakaya'] },
     chichibu: { lunch: ['Chichibu Waraji Katsudon / Miso Butadon', 'Chichibu walnut-sauce handmade soba'], dinner: ['Seibu-Chichibu Station Matsuri-no-Yu food court'] },
     tomioka: { lunch: ['Tomioka Silk Mill Silk Soba / Okkirikomi noodles', 'Joshu konnyaku & local bento'], dinner: ['Takasaki Station pasta or Joshu pork teishoku'] }
   };
-  function dayMealOptions(x, places, opts, stay, prior, isCarDay) {
+  function dayMealOptions(x, places, opts, stay, prior, isCarDay, sched) {
     var D = x.date, townBlock = (x.night && x.night.block) || '', priorBlock = (prior && prior.place && P[prior.place] && P[prior.place].block) || '';
     var priorSt = prior ? stayMeals(prior, prior.place && P[prior.place]) : null;
     var curSt = stay ? stayMeals(stay, stay.place && P[stay.place]) : null;
-    var bf = x.type === 'arrival'
+    var bfSummary = x.type === 'arrival'
       ? { badge: 'Arrival breakfast', cls: 'hm-none', text: 'Land Narita T1 08:55 (ZIPAIR). Coffee/light bite at Terminal 1 before car pickup.' }
       : (priorSt && priorSt.breakfast
         ? { badge: priorSt.bText, cls: 'hm-bf', text: priorSt.bText + ((places[0] === 'hijiori-onsen-market' || /tatehana|mutsuminato/.test(places[0] || '')) ? ' plus early morning market stalls' : '') }
         : { badge: priorSt ? priorSt.bText : 'Own breakfast', cls: 'hm-none', text: priorSt ? priorSt.bText + ' (conbini / cafe before departure)' : 'Grab breakfast at a cafe or conbini before setting off.' });
+    var bf = Object.assign({ shortText: x.type === 'arrival' ? 'Airport arrival' : (priorSt && priorSt.breakfast ? 'Hotel incl.' : 'Own / conbini') }, bfSummary);
     var onDay = {};
     places.forEach(function (id) { onDay[id] = 1; });
-    var dayPts = places.map(function (id) { return P[id]; }).filter(function (p) { return p && p.lat != null; });
     var endPt = stay && stay.place && P[stay.place] && P[stay.place].lat != null ? P[stay.place] : null;
-    if (endPt) dayPts.push(endPt);
-    var seen = {}, pool = [];
-    var pushP = function (id, tagLabel, prio) {
-      if (seen[id] || !P[id]) return;
-      var p = P[id];
-      if (p.hotel || N.closedOn(p, D) || /-event-/.test(id)) return;
+    if (!endPt && places.length) {
+      var lp = P[places[places.length - 1]];
+      if (lp && lp.lat != null) endPt = lp;
+    }
+    var isSadoB = function (b) { return /^(?:sado|ryotsu|ogi)$/.test(b || ''); };
+    var endIsSado = !!(stay && isSadoB(stay.block));
+
+    // Identify geographic midday anchors (for Lunch) and tonight's hotel anchor (for Dinner)
+    var midPts = [];
+    if (D === '2027-05-18') {
+      if (P['narita-t1']) midPts = [P['narita-t1']];
+    } else {
+      var simMap = sched ? (sched.confCount >= 2 ? sched.main.byId : sched.all.byId) : null;
+      if (simMap) {
+        places.forEach(function (id) {
+          var s = simMap[id], p = P[id];
+          if (s && p && p.lat != null && s.dep >= 645 && s.arr <= 915) midPts.push(p);
+        });
+      }
+      if (!midPts.length && places.length) {
+        var iA = Math.floor(places.length / 4), iB = Math.max(iA + 1, Math.ceil(places.length * 3 / 4));
+        places.slice(iA, iB).forEach(function (id) { if (P[id] && P[id].lat != null) midPts.push(P[id]); });
+      }
+      if (!midPts.length && endPt) midPts.push(endPt);
+    }
+
+    var isFoodVenue = function (id, p) {
+      if (!p || p.hotel || N.closedOn(p, D) || /-event-/.test(id)) return false;
+      if (/^(?:daigo-tsukimachi-waterfall|karuizawa-kyu-mikasa|hokota-melon-no-mori)$/.test(id)) return false;
+      if (/mentai-park|mentai-shop|abumo|sake-brewery|antique-market|hanpen-shop/i.test(id + ' ' + p.name)) return false;
       var cat = placeCategory(id, p, false, null);
-      if (!cat || (cat.key !== 'meal' && cat.key !== 'snack' && cat.key !== 'shop')) return;
-      if (cat.key === 'shop' && (p.types || []).indexOf('food') < 0 && (p.types || []).indexOf('market') < 0) return;
-      seen[id] = 1;
-      var cMin = parseCloseMin(p, D);
-      var stAc = stopActivityClass(id, p, false, null);
+      if (!cat) return false;
+      if (cat.key === 'meal') return true;
+      return /^(?:nakaminato-market|niigata-ponshukan|juniko-kasose-ikayakimura|ichinoseki-genbikei-kakko|hirosaki-apple-park|hirosaki-taisho-roman|aizu-nasu-cheese-garden|sado-shikisai-ajiyoshi|sado-coffee-hiyoriyama)$/.test(id);
+    };
+    var minDistTo = function (p, pts) {
+      var best = 999;
+      pts.forEach(function (a) { if (a && a.lat != null) { var d = N.km(a.lat, a.lng, p.lat, p.lng); if (d < best) best = d; } });
+      return best;
+    };
+    var mkObj = function (id, tagLabel, prio, hi, cat, p) {
       var subParts = [p.town || ''];
-      if (p.hours) subParts.push(p.hours.split('.')[0].slice(0, 48));
-      pool.push({
+      if (p.hours && !/not checked/i.test(p.hours)) subParts.push(p.hours.split('.')[0].slice(0, 48));
+      return {
         id: id, p: p, cat: cat, pk: parkingInfo(id, p, isCarDay, false),
         onRoute: !!onDay[id], tag: onDay[id] ? 'On today\'s route' : tagLabel,
-        prio: prio + (cat.key === 'meal' ? 0 : cat.key === 'snack' ? 20 : 25),
-        closeMin: cMin, dinnerOk: stAc === 'dinner' || (cMin == null && /ootoya|yakiniku|unagi|ramen|izakaya|beef|sakuraya|nagisa|marugen|pairon|ajiyoshi|hinaiya/i.test(id + ' ' + p.name)) || (cMin != null && cMin >= 1170),
-        sub: subParts.filter(Boolean).join(' \u00b7 ')
-      });
+        prio: prio + (cat.key === 'meal' ? 0 : cat.key === 'snack' ? 18 : 22),
+        hoursInfo: hi, sub: subParts.filter(Boolean).join(' \u00b7 ')
+      };
     };
-    places.forEach(function (id) { pushP(id, 'On route', 0); });
-    (opts || []).forEach(function (o) { pushP(o.id, 'Optional nearby', 5); });
+
+    var saved = (state.dayMeals && state.dayMeals[D]) || {};
+    var customLunch = Array.isArray(saved.customLunch) ? saved.customLunch : [];
+    var customDinner = Array.isArray(saved.customDinner) ? saved.customDinner : [];
+
+    var lunchSeen = {}, lunchPool = [];
     Object.keys(P).forEach(function (id) {
-      var p = P[id]; if (!p || p.lat == null) return;
-      var minKm = 999;
-      dayPts.forEach(function (pt) { var d = N.km(pt.lat, pt.lng, p.lat, p.lng); if (d < minKm) minKm = d; });
-      if (minKm <= 22) pushP(id, minKm < 2 ? 'Right nearby' : Math.round(minKm) + ' km away', 10 + minKm);
+      if (lunchSeen[id]) return;
+      var p = P[id];
+      if (!isFoodVenue(id, p)) return;
+      var hi = parseHoursInfo(p, D);
+      if (hi && hi.closeMin != null && hi.closeMin <= 720) return;
+      if (hi && hi.openMin != null && hi.openMin >= 990) return;
+      var dm = p.lat != null ? minDistTo(p, midPts) : 999;
+      var maxKm = D === '2027-05-18' ? 5 : (p.chain ? 3 : 8);
+      if (dm > maxKm) return;
+      if (!onDay[id] && D !== '2027-05-18' && midPts.length && midPts[0] && isSadoB(midPts[0].block) !== isSadoB(p.block)) return;
+      lunchSeen[id] = 1;
+      var cat = placeCategory(id, p, false, null);
+      var tLab = onDay[id] ? 'On today\'s route' : (dm < 1.5 ? 'Near midday stop' : dm.toFixed(1) + ' km from midday');
+      var basePr = (onDay[id] ? 0 : 8) + dm + (p.chain ? 15 : 0);
+      lunchPool.push(mkObj(id, tLab, basePr, hi, cat, p));
     });
-    var lunchOpts = pool.slice().sort(function (a, b) { return a.prio - b.prio; }).slice(0, 8);
-    var dinnerPool = pool.filter(function (o) { return o.dinnerOk || (o.cat.key === 'meal' && (o.closeMin == null || o.closeMin >= 1080)); });
+    if (D === '2027-05-18' && P['sawara-koboriya'] && !lunchSeen['sawara-koboriya'] && !N.closedOn(P['sawara-koboriya'], D)) {
+      lunchPool.push(mkObj('sawara-koboriya', 'Late lunch in Sawara', 35, parseHoursInfo(P['sawara-koboriya'], D), placeCategory('sawara-koboriya', P['sawara-koboriya'], false, null), P['sawara-koboriya']));
+    }
+    var lunchOpts = [];
+    customLunch.forEach(function (cm) {
+      if (cm && cm.id && cm.name) lunchOpts.push({ id: cm.id, label: cm.name, sub: cm.note || 'My lunch option', url: cm.url || '', kind: 'custom' });
+    });
+    var cKey = CURATED_MEALS[D] ? D : CURATED_MEALS[townBlock] ? townBlock : CURATED_MEALS[priorBlock] ? priorBlock : '';
+    var cLunchLead = cKey && CURATED_MEALS[cKey] && D === '2027-05-18' ? CURATED_MEALS[cKey].lunch[0] : null;
+    if (cLunchLead) {
+      lunchOpts.push({ id: 'cur:l:0:' + cLunchLead, label: cLunchLead, sub: 'Planned before car pickup', kind: 'cur', query: cLunchLead });
+    }
+    lunchPool.sort(function (a, b) { return a.prio - b.prio; }).slice(0, 7).forEach(function (o) { lunchOpts.push(o); });
+    if (cKey && CURATED_MEALS[cKey]) {
+      CURATED_MEALS[cKey].lunch.forEach(function (nm, idx) {
+        if (D === '2027-05-18' && idx === 0) return;
+        if (lunchOpts.length < (D === '2027-05-18' ? 5 : 4)) lunchOpts.push({ id: 'cur:l:' + idx + ':' + nm, label: nm, sub: 'Area suggestion', kind: 'cur', query: nm + ' ' + N.name(townBlock || '') });
+      });
+    }
+
+    var dinnerPool = [];
+    if (endPt) {
+      Object.keys(P).forEach(function (id) {
+        var p = P[id];
+        if (!p || p.lat == null || !isFoodVenue(id, p)) return;
+        var cat = placeCategory(id, p, false, null);
+        if (!cat || cat.key !== 'meal') return;
+        if (stay && isSadoB(p.block) !== endIsSado) return;
+        var hi = parseHoursInfo(p, D);
+        if (hi && hi.closeMin != null && hi.closeMin < 1110) return;
+        var de = N.km(endPt.lat, endPt.lng, p.lat, p.lng);
+        var maxDKm = p.chain ? 3 : 10;
+        if (de > maxDKm) return;
+        var basePr = (onDay[id] && de <= 5 ? -4 : 0) + de + (p.chain ? 15 : 0);
+        dinnerPool.push(mkObj(id, de < 1.2 ? 'Right by hotel' : de.toFixed(1) + ' km from hotel', basePr, hi, cat, p));
+      });
+    }
     var dinnerOpts = [];
+    customDinner.forEach(function (cm) {
+      if (cm && cm.id && cm.name) dinnerOpts.push({ id: cm.id, label: cm.name, sub: cm.note || 'My dinner option', url: cm.url || '', kind: 'custom' });
+    });
     if (curSt && curSt.dinner === true) {
       dinnerOpts.push({ id: 'hotel:dinner', label: 'Hotel dinner included (' + stay.name + ')', sub: 'Included with tonight\'s stay', kind: 'hotel', stayCls: 'hm-both' });
     } else if (curSt && curSt.dinner === 'opt') {
-      dinnerOpts.push({ id: 'hotel:dinner-opt', label: 'Optional hotel half-board (' + stay.name + ')', sub: 'Add half-board at booking or eat out before arrival', kind: 'hotel', stayCls: 'hm-bf' });
+      dinnerOpts.push({ id: 'hotel:dinner-opt', label: 'Optional hotel half-board (' + stay.name + ')', sub: 'Add half-board at booking or eat out near hotel', kind: 'hotel', stayCls: 'hm-bf' });
     }
-    dinnerPool.sort(function (a, b) { return (a.onRoute ? -5 : 0) - (b.onRoute ? -5 : 0) || a.prio - b.prio; }).slice(0, 7).forEach(function (o) { dinnerOpts.push(o); });
-    var cKey = CURATED_MEALS[D] ? D : CURATED_MEALS[townBlock] ? townBlock : CURATED_MEALS[priorBlock] ? priorBlock : '';
+    dinnerPool.sort(function (a, b) { return a.prio - b.prio; }).slice(0, 6).forEach(function (o) { dinnerOpts.push(o); });
     if (cKey && CURATED_MEALS[cKey]) {
-      CURATED_MEALS[cKey].lunch.forEach(function (nm, idx) {
-        if (lunchOpts.length < 5) lunchOpts.push({ id: 'cur:l:' + idx + ':' + nm, label: nm, sub: 'Area suggestion', kind: 'cur', query: nm + ' ' + N.name(townBlock || '') });
-      });
       CURATED_MEALS[cKey].dinner.forEach(function (nm, idx) {
-        if (dinnerOpts.length < 5) dinnerOpts.push({ id: 'cur:d:' + idx + ':' + nm, label: nm, sub: 'Area evening dining', kind: 'cur', query: nm + ' ' + N.name(townBlock || '') });
+        if (dinnerOpts.length < 4) dinnerOpts.push({ id: 'cur:d:' + idx + ':' + nm, label: nm, sub: 'Area evening dining', kind: 'cur', query: nm + ' ' + N.name(townBlock || '') });
       });
     }
-    var defLunch = (lunchOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal'; })[0] || lunchOpts.filter(function (o) { return o.cat && o.cat.key === 'meal'; })[0] || lunchOpts[0] || { id: 'flex' }).id;
-    var defDinner = (dinnerOpts.filter(function (o) { return o.kind === 'hotel'; })[0] || dinnerOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal'; })[0] || dinnerOpts[0] || { id: 'flex' }).id;
+
+    var defLunch = (D === '2027-05-18' && lunchOpts.filter(function (o) { return o.kind === 'cur'; })[0] || lunchOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal'; })[0] || lunchOpts.filter(function (o) { return o.cat && o.cat.key === 'meal'; })[0] || lunchOpts[0] || { id: 'flex' }).id;
+    var defDinner = (dinnerOpts.filter(function (o) { return o.kind === 'hotel'; })[0] || dinnerOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal'; })[0] || dinnerOpts.filter(function (o) { return o.cat && o.cat.key === 'meal'; })[0] || dinnerOpts[0] || { id: 'flex' }).id;
     lunchOpts.push({ id: 'flex', label: 'Flexible / pick a spot on the road', sub: 'Use Google Maps near current stop', kind: 'flex' });
     dinnerOpts.push({ id: 'flex', label: 'Flexible / eat near tonight\'s hotel', sub: 'Use Google Maps near check-in', kind: 'flex' });
-    var saved = (state.dayMeals && state.dayMeals[D]) || {};
     var validL = lunchOpts.some(function (o) { return o.id === saved.lunch; });
     var validD = dinnerOpts.some(function (o) { return o.id === saved.dinner; });
     var townNm = stay ? N.name(stay.block) : N.name(townBlock || 'tokyo');
@@ -2320,8 +2549,8 @@
       townName: townNm, stayMeals: curSt, priorMeals: priorSt
     };
   }
-  function daySheetRow(kind, time, qualifier, name, sub, extra, number) {
-    return '<li class="ds-row ds-' + kind + '"><span class="ds-time">' + (time ? esc(time) + (qualifier ? '<small>' + qualifier + '</small>' : '') : '') + '</span><div class="ds-body"' + (number ? ' data-n="' + number + '"' : '') + '><div class="ds-name">' + name + '</div>' + (sub ? '<div class="ds-sub">' + sub + '</div>' : '') + (extra || '') + '</div></li>';
+  function daySheetRow(kind, time, qualifier, name, sub, extra, number, rowKey) {
+    return '<li class="ds-row ds-' + kind + '"' + (rowKey ? ' data-rowkey="' + esc(rowKey) + '"' : '') + '><span class="ds-time">' + (time ? esc(time) + (qualifier ? '<small>' + qualifier + '</small>' : '') : '') + '</span><div class="ds-body"' + (number ? ' data-n="' + number + '"' : '') + '><div class="ds-name">' + name + '</div>' + (sub ? '<div class="ds-sub">' + sub + '</div>' : '') + (extra || '') + '</div></li>';
   }
   function daySheetStep(s) {
     var k = tmKind(s.mode), time = /^\d{1,2}:\d\d$/.test(s.dep || '') ? s.dep : '';
@@ -2339,7 +2568,7 @@
     var tag = function (word, body) { watch.push('<p><span class="ds-tag ds-tag-' + word.toLowerCase() + '">' + word + '</span><span>' + body + '</span></p>'); };
     var stepList = t && t.leg ? t.leg.steps : [], seenLeg = t && t.leg && t.leg.id;
     var sched = buildDaySchedule(x, plan, places, stepList, prior, stay, dp, opts);
-    var meals = dayMealOptions(x, places, opts, stay, prior, sched.isCarDay);
+    var meals = dayMealOptions(x, places, opts, stay, prior, sched.isCarDay, sched);
     var otherLegs = (x.legs || []).filter(function (l) { return l.id !== seenLeg; });
     if (t && t.missing) tag('Check', 'No transfer data for ' + esc(t.label) + '. This pairing is not part of a researched route. Check the stage choices.');
     stepList.forEach(function (s) { if (s.note && /check.in|due back|counter cutoff/i.test(s.note)) { var ci = s.note.match(/check.in by (\d{1,2}:\d\d)/i); tag('Time', ci ? 'Ferry check-in closes ' + ci[1] : esc(s.note)); } });
@@ -2380,7 +2609,7 @@
     var stopCtrl = function (id, label) {
       var v = stopVal(id);
       if (isF()) return v ? '<span class="ds-st-badge ds-st-b-' + v + '">' + (v === 'confirmed' ? '\u2713 ' : '') + esc(STOP_LAB[v] || v) + '</span>' : '';
-      return '<select class="ds-status ds-st-sel-' + (v || 'none') + '" data-bind="stop-status" data-d="' + esc(D) + '" data-id="' + esc(id) + '" aria-label="Route status for ' + esc(label) + '">' + STOP_ST.map(function (o) { return '<option value="' + o[0] + '"' + (v === o[0] ? ' selected' : '') + '>' + (o[0] === 'confirmed' ? '\u2713 ' : '') + o[1] + '</option>'; }).join('') + '</select>';
+      return '<select class="ds-status ds-st-sel-' + (v || 'none') + '" data-bind="stop-status" data-d="' + esc(D) + '" data-id="' + esc(id) + '" data-k="st-' + esc(id) + '" aria-label="Route status for ' + esc(label) + '">' + STOP_ST.map(function (o) { return '<option value="' + o[0] + '"' + (v === o[0] ? ' selected' : '') + '>' + (o[0] === 'confirmed' ? '\u2713 ' : '') + o[1] + '</option>'; }).join('') + '</select>';
     };
     var stopCue = function (id) {
       var v = stopVal(id);
@@ -2388,47 +2617,72 @@
       if (v === 'confirmed') return ' <span class="ds-stored-tag">\u2713 Stored</span>';
       return '';
     };
-    var confDone = 0, confTot = 0, countConf = function (id) { confTot++; if (stopVal(id) === 'confirmed') confDone++; };
+    var startStr = fmtClock(sched.startMin);
+    var leaveTimeCtrl = function (label) {
+      if (isF()) return '';
+      return '<div class="ds-leave-inline"><span class="ds-sl">' + esc(label) + '</span><button type="button" class="ds-tbtn" data-act="day-start-step" data-d="' + esc(D) + '" data-cur="' + sched.startMin + '" data-step="-15" data-k="lv-m-' + esc(D) + '" aria-label="Leave 15 minutes earlier">-15m</button><input type="time" class="ds-start-in" data-bind="day-start" data-d="' + esc(D) + '" data-k="lv-in-' + esc(D) + '" value="' + esc(startStr) + '" step="900" aria-label="Leaving time for ' + esc(N.fmt(D)) + '"><button type="button" class="ds-tbtn" data-act="day-start-step" data-d="' + esc(D) + '" data-cur="' + sched.startMin + '" data-step="15" data-k="lv-p-' + esc(D) + '" aria-label="Leave 15 minutes later">+15m</button>' + (sched.startIsCustom ? '<button type="button" class="ds-tbtn ds-treset" data-act="day-start-reset" data-d="' + esc(D) + '" data-k="lv-r-' + esc(D) + '">Reset</button>' : '') + '</div>';
+    };
     var stop = function (id, n) {
       var p = P[id], sv = stopVal(id), sub = esc(p.town || '') + (isFood(id) ? ' \u00b7 food' : '');
       var bedStop = isBedStop(id);
+      var isAirportAnchor = id === 'narita-t1' && x.type === 'arrival';
       if (bedStop) sub += (sub ? ' \u00b7 ' : '') + 'Tonight\'s stay' + (bedSub ? ', ' + bedSub : '');
-      countConf(id);
       var itemMeta = sched.itemsById[id];
       var cat = itemMeta ? itemMeta.cat : placeCategory(id, p, bedStop, null);
-      if (cat && !bedStop) sub = catPillHtml(cat) + ' ' + sub;
+      if (cat && !bedStop) sub = catCtrlHtml(id, cat, p.name) + ' ' + sub;
       var pk = itemMeta ? itemMeta.pk : parkingInfo(id, p, sched.isCarDay, bedStop);
       sub += ' ' + parkPillHtml(pk, false);
       if (bedStop) { var hmB = stayMeals(stay, p); if (hmB.stayBadge) sub += ' <span class="hm-pill ' + hmB.stayCls + '">' + esc(hmB.stayBadge) + '</span>'; }
-      sub += stopCue(id);
-      var st = sched.main.byId[id], wi = sched.whatIf[id];
+      if (!isAirportAnchor) sub += stopCue(id);
+      var st = sched.main.byId[id], as = sched.all.byId[id], wi = sched.whatIf[id];
       var tmVal = plan.times && plan.times[id], tmQual = tmVal ? 'about' : '';
       var extraRow = '', rowCls = 'stop' + (sv ? ' ds-st-' + sv : '') + (cat && !bedStop ? ' ds-cat-' + cat.key : '');
-      if (bedStop && x.places && x.places[x.places.length - 1] === id) {
-        tmVal = fmtClock(sched.main.hotelEta); tmQual = 'check-in';
-        if (sched.main.hotelEta > 1140) extraRow = '<div class="ds-trow"><span class="ds-tflag exempt">Check-in after 7pm OK</span></div>';
+      if (isAirportAnchor) {
+        tmVal = startStr; tmQual = 'depart';
+        extraRow = leaveTimeCtrl('Depart airport');
+      } else if (bedStop && x.places && x.places[x.places.length - 1] === id) {
+        var bedEst = sched.confCount === 0 && sched.activeCount > 0 ? sched.all.hotelEta : sched.main.hotelEta;
+        tmVal = (sched.confCount === 0 && sched.activeCount > 0 ? '~' : '') + fmtClock(bedEst);
+        tmQual = sched.confCount === 0 && sched.activeCount > 0 ? 'est. check-in' : 'check-in';
+        if (bedEst > 1140) extraRow = '<div class="ds-trow"><span class="ds-tflag exempt">Check-in after 7pm OK</span></div>';
       } else if (sv === 'skip') {
         tmVal = 'Skip'; tmQual = '';
       } else if (sv === 'confirmed' && st) {
         tmVal = fmtClock(st.arr); tmQual = 'to ' + fmtClock(st.dep);
         if (st.over7pm) rowCls += ' ds-over7';
+        if (st.closeStatus === 'closed' || st.closeStatus === 'last_entry' || st.closeStatus === 'mid_break') rowCls += ' ds-closed-hit';
+        else if (st.closeStatus === 'past_close') rowCls += ' ds-close-over';
         var durHtml = isF() ? '<span class="ds-dur-ro">' + esc(fmtDur(st.dur)) + ' stay</span>' :
-          '<span class="ds-dur-ctl"><button type="button" class="ds-dbtn" data-act="stop-dur" data-d="' + esc(D) + '" data-id="' + esc(id) + '" data-cur="' + st.dur + '" data-step="-15" aria-label="Shorten stay at ' + esc(p.name) + ' by 15 minutes">-15m</button><span>' + esc(fmtDur(st.dur)) + ' stay</span><button type="button" class="ds-dbtn" data-act="stop-dur" data-d="' + esc(D) + '" data-id="' + esc(id) + '" data-cur="' + st.dur + '" data-step="15" aria-label="Extend stay at ' + esc(p.name) + ' by 15 minutes">+15m</button></span>';
+          '<span class="ds-dur-ctl"><button type="button" class="ds-dbtn" data-act="stop-dur" data-d="' + esc(D) + '" data-id="' + esc(id) + '" data-cur="' + st.dur + '" data-step="-15" data-k="dm-' + esc(id) + '" aria-label="Shorten stay at ' + esc(p.name) + ' by 15 minutes">-15m</button><span>' + esc(fmtDur(st.dur)) + ' stay</span><button type="button" class="ds-dbtn" data-act="stop-dur" data-d="' + esc(D) + '" data-id="' + esc(id) + '" data-cur="' + st.dur + '" data-step="15" data-k="dp-' + esc(id) + '" aria-label="Extend stay at ' + esc(p.name) + ' by 15 minutes">+15m</button></span>';
         var bufHtml = st.park > 0 ? '<span class="ds-tbuf">+' + st.park + 'm parking/delay</span>' : '';
+        var hrsChip = !st.closeWarn && st.closeMin != null ? '<span class="ds-tbuf">Closes ' + esc(fmtClock(st.closeMin)) + '</span>' : '';
         var flagHtml = st.over7pm ? '<span class="ds-tflag over">Past 7:00 PM limit (ends ' + esc(fmtClock(st.dep)) + ')</span>' :
           (st.dep > 1140 && st.cls === 'dinner') ? '<span class="ds-tflag exempt">Dinner (after 7pm OK)</span>' :
           (st.dep > 1140 && st.cls === 'night') ? '<span class="ds-tflag exempt">Night activity (after 7pm OK)</span>' : '';
-        var closeHtml = st.closeWarn ? '<span class="ds-tflag warn">Check hours (closes ~' + esc(fmtClock(st.closeMin)) + ')</span>' : '';
-        extraRow = '<div class="ds-trow">' + durHtml + bufHtml + flagHtml + closeHtml + '</div>';
+        var closeHtml = st.closeWarn ? '<span class="ds-tflag ' + (st.closeStatus === 'early' ? 'warn' : 'over') + '">' + (st.closeStatus === 'early' ? esc(st.closeMsg) : 'Warning: ' + esc(st.closeMsg)) + '</span>' : '';
+        extraRow = '<div class="ds-trow">' + durHtml + bufHtml + hrsChip + flagHtml + closeHtml + '</div>';
       } else if (wi) {
-        tmVal = '~' + fmtClock(wi.arr); tmQual = 'if added';
-        extraRow = '<div class="ds-whatif' + (wi.over7pm ? ' over' : '') + '"><b>If confirmed:</b> ' + esc(fmtClock(wi.arr)) + ' to ' + esc(fmtClock(wi.dep)) + ' \u00b7 ' + (wi.over7pm ? 'pushes activity to ' + esc(fmtClock(wi.overEnd)) + ' (past 7pm limit)' : 'adds +' + esc(fmtDur(wi.deltaMin)) + ', check-in ' + esc(fmtClock(wi.hotelEta))) + '</div>';
+        if (sched.confCount === 0 && as) {
+          rowCls += ' ds-est';
+          tmVal = '~' + fmtClock(as.arr); tmQual = 'est.';
+          var asBad = as.over7pm || (as.closeStatus && as.closeStatus !== 'early');
+          var asTail = (as.closeStatus && as.closeStatus !== 'early')
+            ? 'Warning: ' + esc(as.closeMsg) + (as.over7pm ? ' \u00b7 past 7pm limit' : '')
+            : (as.over7pm ? 'past 7pm limit (ends ' + esc(fmtClock(as.dep)) + ')' : (as.closeMin != null ? 'closes ' + esc(fmtClock(as.closeMin)) : esc(fmtDur(as.dur)) + ' stay'));
+          extraRow = '<div class="ds-whatif' + (asBad ? ' over' : '') + '"><b>What-if (if all kept):</b> ' + esc(fmtClock(as.arr)) + ' to ' + esc(fmtClock(as.dep)) + ' \u00b7 ' + asTail + '</div>';
+        } else {
+          rowCls += ' ds-est';
+          tmVal = 'what-if'; tmQual = '';
+          var wiWarn = wi.over7pm || wi.closeBad;
+          var wiTail = wi.closeBad ? 'Warning: ' + esc(wi.closeMsg) + (wi.over7pm ? ' \u00b7 past 7pm limit' : '') : (wi.over7pm ? 'pushes activity to ' + esc(fmtClock(wi.overEnd)) + ' (past 7pm limit)' : 'adds +' + esc(fmtDur(wi.deltaMin)) + ', check-in ' + esc(fmtClock(wi.hotelEta)));
+          extraRow = '<div class="ds-whatif' + (wiWarn ? ' over' : '') + '"><b>If confirmed:</b> ' + esc(fmtClock(wi.arr)) + ' to ' + esc(fmtClock(wi.dep)) + ' \u00b7 ' + wiTail + '</div>';
+        }
       }
       var isAdded = !isF() && (x.added || []).indexOf(id) >= 0;
       var nmBtn = '<button data-act="place" data-id="' + esc(id) + '">' + esc(p.name) + '</button>';
-      var acts = stopCtrl(id, p.name) + (isAdded ? '<button class="btn small ds-rm" data-act="v-unadd" data-d="' + D + '" data-id="' + esc(id) + '" aria-label="Remove ' + esc(p.name) + '">Remove</button>' : '');
+      var acts = (!isAirportAnchor && !bedStop ? stopCtrl(id, p.name) : '') + (isAdded ? '<button class="btn small ds-rm" data-act="v-unadd" data-d="' + D + '" data-id="' + esc(id) + '" aria-label="Remove ' + esc(p.name) + '">Remove</button>' : '');
       var nmHtml = acts ? '<span class="ds-stop-line">' + nmBtn + '<span class="ds-stop-acts">' + acts + '</span></span>' : nmBtn;
-      return daySheetRow(rowCls, tmVal, tmQual, nmHtml, sub, extraRow, n);
+      return daySheetRow(rowCls, tmVal, tmQual, nmHtml, sub, extraRow, n, 'stop:' + id);
     };
     var hop = function (hp) {
       var g = geoOf(hp.a, hp.b, hp.k), km = g && g.km != null ? g.km : hp.km, min = g ? (hp.k === 'car' ? m5(g.min * 1.25) : g.min) : null;
@@ -2451,7 +2705,7 @@
     else {
       var startHtml = prior && prior.place && P[prior.place] ? 'Leave <button data-act="place" data-id="' + esc(prior.place) + '">' + esc(prior.name) + '</button>' : esc(prior ? 'Leave ' + prior.name : 'Start ' + from);
       var startSub = (prior ? esc(N.name(prev.night.block)) : '') + (meals.priorMeals ? ' <span class="hm-pill ' + (meals.priorMeals.breakfast ? 'hm-bf' : 'hm-none') + '">' + esc(meals.priorMeals.bText) + '</span>' : '');
-      timeline += daySheetRow('start', fmtClock(sched.startMin), 'leave', startHtml, startSub);
+      timeline += daySheetRow('start', fmtClock(sched.startMin), 'leave', startHtml, startSub, leaveTimeCtrl('Leave time'), null, 'start');
     }
     timeline += optionalAt(0);
     if (dp) {
@@ -2485,9 +2739,8 @@
       (byStop[places.length] || []).forEach(function (s) { timeline += daySheetStep(s); });
     }
     (x.custom || []).forEach(function (c) {
-      countConf(c.id);
       var cv = stopVal(c.id), cCtrl = stopCtrl(c.id, c.name), cName = cCtrl ? '<span class="ds-stop-line"><span>' + esc(c.name) + '</span><span class="ds-stop-acts">' + cCtrl + '</span></span>' : esc(c.name);
-      var cst = sched.main.byId[c.id], cwi = sched.whatIf[c.id], cm = sched.itemsById[c.id];
+      var cst = sched.main.byId[c.id], cas = sched.all.byId[c.id], cwi = sched.whatIf[c.id], cm = sched.itemsById[c.id];
       var cPk = cm ? cm.pk : parkingInfo(c.id, null, sched.isCarDay, false);
       var cCat = cm ? cm.cat : placeCategory(c.id, null, false, c);
       var cTm = '', cQual = '', cExtra = '', cCls = 'stop' + (cv ? ' ds-st-' + cv : '') + (cCat ? ' ds-cat-' + cCat.key : '');
@@ -2496,22 +2749,28 @@
         cTm = fmtClock(cst.arr); cQual = 'to ' + fmtClock(cst.dep);
         if (cst.over7pm) cCls += ' ds-over7';
         var cDur = isF() ? '<span class="ds-dur-ro">' + esc(fmtDur(cst.dur)) + ' stay</span>' :
-          '<span class="ds-dur-ctl"><button type="button" class="ds-dbtn" data-act="stop-dur" data-d="' + esc(D) + '" data-id="' + esc(c.id) + '" data-cur="' + cst.dur + '" data-step="-15" aria-label="Shorten stay by 15 minutes">-15m</button><span>' + esc(fmtDur(cst.dur)) + ' stay</span><button type="button" class="ds-dbtn" data-act="stop-dur" data-d="' + esc(D) + '" data-id="' + esc(c.id) + '" data-cur="' + cst.dur + '" data-step="15" aria-label="Extend stay by 15 minutes">+15m</button></span>';
+          '<span class="ds-dur-ctl"><button type="button" class="ds-dbtn" data-act="stop-dur" data-d="' + esc(D) + '" data-id="' + esc(c.id) + '" data-cur="' + cst.dur + '" data-step="-15" data-k="dm-' + esc(c.id) + '" aria-label="Shorten stay by 15 minutes">-15m</button><span>' + esc(fmtDur(cst.dur)) + ' stay</span><button type="button" class="ds-dbtn" data-act="stop-dur" data-d="' + esc(D) + '" data-id="' + esc(c.id) + '" data-cur="' + cst.dur + '" data-step="15" data-k="dp-' + esc(c.id) + '" aria-label="Extend stay by 15 minutes">+15m</button></span>';
         cExtra = '<div class="ds-trow">' + cDur + (cst.park > 0 ? '<span class="ds-tbuf">+' + cst.park + 'm parking/delay</span>' : '') + (cst.over7pm ? '<span class="ds-tflag over">Past 7:00 PM limit (ends ' + esc(fmtClock(cst.dep)) + ')</span>' : '') + '</div>';
       } else if (cwi) {
-        cTm = '~' + fmtClock(cwi.arr); cQual = 'if added';
-        cExtra = '<div class="ds-whatif' + (cwi.over7pm ? ' over' : '') + '"><b>If confirmed:</b> ' + esc(fmtClock(cwi.arr)) + ' to ' + esc(fmtClock(cwi.dep)) + ' \u00b7 ' + (cwi.over7pm ? 'pushes activity to ' + esc(fmtClock(cwi.overEnd)) + ' (past 7pm limit)' : 'adds +' + esc(fmtDur(cwi.deltaMin)) + ', check-in ' + esc(fmtClock(cwi.hotelEta))) + '</div>';
+        cCls += ' ds-est';
+        if (sched.confCount === 0 && cas) {
+          cTm = '~' + fmtClock(cas.arr); cQual = 'est.';
+          cExtra = '<div class="ds-whatif' + (cas.over7pm ? ' over' : '') + '"><b>What-if (if all kept):</b> ' + esc(fmtClock(cas.arr)) + ' to ' + esc(fmtClock(cas.dep)) + ' \u00b7 ' + (cas.over7pm ? 'past 7pm limit' : esc(fmtDur(cas.dur)) + ' stay') + '</div>';
+        } else {
+          cTm = 'what-if'; cQual = '';
+          cExtra = '<div class="ds-whatif' + (cwi.over7pm ? ' over' : '') + '"><b>If confirmed:</b> ' + esc(fmtClock(cwi.arr)) + ' to ' + esc(fmtClock(cwi.dep)) + ' \u00b7 ' + (cwi.over7pm ? 'pushes activity to ' + esc(fmtClock(cwi.overEnd)) + ' (past 7pm limit)' : 'adds +' + esc(fmtDur(cwi.deltaMin)) + ', check-in ' + esc(fmtClock(cwi.hotelEta))) + '</div>';
+        }
       }
-      timeline += daySheetRow(cCls, cTm, cQual, cName, (cCat ? catPillHtml(cCat) + ' ' : '') + 'My place ' + parkPillHtml(cPk, false) + stopCue(c.id), cExtra);
+      timeline += daySheetRow(cCls, cTm, cQual, cName, (cCat ? catCtrlHtml(c.id, cCat, c.name) + ' ' : '') + 'My place ' + parkPillHtml(cPk, false) + stopCue(c.id), cExtra, null, 'custom:' + c.id);
     });
     if (x.type === 'flight') timeline += daySheetRow('hop plane', M.trip.ret.dep, '', '<b>' + esc(M.trip.ret.flight) + '</b> ' + esc(M.trip.ret.from) + ' to ' + esc(M.trip.ret.to), 'Arrive ' + esc(M.trip.ret.arr));
     else if (stay && !isBedStop(lastStopId)) {
-      var bid = stay.place || ('stay:' + x.night.block); countConf(bid); var bv = stopVal(bid), bCtrl = stopCtrl(bid, stay.name);
       var bMain = stay.place && P[stay.place] ? '<button data-act="place" data-id="' + esc(stay.place) + '">' + esc(stay.name) + '</button>' : esc(stay.name);
-      var bName = bCtrl ? '<span class="ds-stop-line">' + bMain + '<span class="ds-stop-acts">' + bCtrl + '</span></span>' : bMain;
-      var bEta = fmtClock(sched.main.hotelEta);
-      var bSub = bedSub + (sched.bedPark ? ' ' + parkPillHtml(sched.bedPark, false) : '') + (meals.stayMeals && meals.stayMeals.stayBadge ? ' <span class="hm-pill ' + meals.stayMeals.stayCls + '">' + esc(meals.stayMeals.stayBadge) + '</span>' : '') + (bEta ? ' \u00b7 Est. check-in ' + bEta + (sched.main.hotelEta > 1140 ? ' (exempt from 7pm limit)' : '') : '') + stopCue(bid);
-      timeline += daySheetRow('bed' + (bv ? ' ds-st-' + bv : ''), bEta, bEta ? 'check-in' : '', bName, bSub);
+      var bEta = sched.confCount === 0 && sched.activeCount > 0 ? sched.all.hotelEta : sched.main.hotelEta;
+      var bQual = sched.confCount === 0 && sched.activeCount > 0 ? 'est. check-in' : 'check-in';
+      var bEtaTxt = (sched.confCount === 0 && sched.activeCount > 0 ? '~' : '') + fmtClock(bEta);
+      var bSub = bedSub + (sched.bedPark ? ' ' + parkPillHtml(sched.bedPark, false) : '') + (meals.stayMeals && meals.stayMeals.stayBadge ? ' <span class="hm-pill ' + meals.stayMeals.stayCls + '">' + esc(meals.stayMeals.stayBadge) + '</span>' : '') + (bEta ? (sched.confCount === 0 && sched.activeCount > 0 ? ' \u00b7 Est. check-in if all stops confirmed (direct drive ' + fmtClock(sched.main.hotelEta) + ')' : ' \u00b7 Check-in after confirmed stops' + (bEta > 1140 ? ' (exempt from 7pm limit)' : '')) : '');
+      timeline += daySheetRow('bed' + (sched.confCount === 0 && sched.activeCount > 0 ? ' ds-est' : ''), bEtaTxt, bQual, bMain, bSub, '', null, 'bed');
     }
     Object.keys(opts.reduce(function (m, o) { if (!optShown[o.after]) m[o.after] = 1; return m; }, {})).forEach(function (n) { timeline += optionalAt(+n); });
     timeline += '</ol>';
@@ -2526,56 +2785,77 @@
     var dn = (state.dayNote || {})[D] || '', options = '<label class="f" for="dn-' + D + '">My note for this day</label><textarea id="dn-' + D + '" rows="3" data-bind="daynote" data-d="' + D + '">' + esc(dn) + '</textarea>' + (done ? '<button class="btn" data-act="done" data-d="' + D + '">Mark as not planned</button>' : '');
     var fold = function (id, title, body, preview) { return '<details class="ds-fold" id="ds-' + D + '-' + id + '"><summary><span>' + title + '</span><small>' + preview + '</small></summary><div class="ds-in">' + body + '</div></details>'; };
     var foot = done || isF() ? nextDay ? '<a class="btn primary" href="#/itinerary/days/' + nextDay.date + '">Next day</a>' : '<a class="btn primary" href="#/book/budget">See the budget</a>' : '<button class="btn primary" data-act="done" data-d="' + D + '">Mark this day planned</button>';
-    var sBadge = syncBadgeHtml(), tlMeta = (confTot > 0 || sBadge) ? '<span class="ds-tl-meta">' + (confTot > 0 ? '<span class="ds-prog' + (confDone === confTot ? ' all' : confDone > 0 ? ' some' : '') + '">' + confDone + ' / ' + confTot + ' confirmed</span>' : '') + sBadge + '</span>' : '';
-    var tlHead = '<div class="ds-tl-head"><h4>The day in order</h4>' + tlMeta + '</div>';
-    var ms = sched.main, al = sched.all, startStr = fmtClock(sched.startMin), bufPct = ms.lastActEnd != null ? Math.min(100, Math.max(0, Math.round((ms.lastActEnd - sched.startMin) / Math.max(60, 1140 - sched.startMin) * 100))) : 0;
-    var mCls = ms.over7pmCount > 0 ? 'over' : (ms.lastActEnd != null && ms.lastActEnd > 1095 ? 'tight' : 'ok');
-    var startCtrl = isF() ? '<span class="ds-start-ro">Leave <b>' + esc(startStr) + '</b></span>' :
-      '<div class="ds-start-ctl"><span class="ds-sl">Leave</span><button type="button" class="ds-tbtn" data-act="day-start-step" data-d="' + esc(D) + '" data-cur="' + sched.startMin + '" data-step="-15" aria-label="Leave 15 minutes earlier">-15m</button><input type="time" class="ds-start-in" data-bind="day-start" data-d="' + esc(D) + '" value="' + esc(startStr) + '" step="900" aria-label="Start time for ' + esc(N.fmt(D)) + '"><button type="button" class="ds-tbtn" data-act="day-start-step" data-d="' + esc(D) + '" data-cur="' + sched.startMin + '" data-step="15" aria-label="Leave 15 minutes later">+15m</button>' + (sched.startIsCustom ? '<button type="button" class="ds-tbtn ds-treset" data-act="day-start-reset" data-d="' + esc(D) + '">Reset</button>' : '') + '</div>';
-    var bufCtrl = isF() ? '<span class="ds-buf-ro">' + esc(sched.mode.label) + '</span>' :
-      '<label class="ds-buf-wrap"><span class="vh">Buffer pace</span><select class="ds-buf-sel" data-bind="pace-buf" aria-label="Timing buffer mode">' + ['generous', 'extra', 'normal'].map(function (k) { var o = BUF_CFG[k]; return '<option value="' + k + '"' + (sched.mode.key === k ? ' selected' : '') + '>' + esc(o.label) + '</option>'; }).join('') + '</select></label>';
-    var sumMain = sched.confCount > 0
-      ? '<b>Confirmed (' + sched.confCount + '/' + sched.stopCount + '):</b> ' + esc(fmtDur(ms.totalDriveMin + ms.totalBufferMin)) + ' drive & delays' + (ms.lastActEnd != null ? ' \u00b7 last activity ' + esc(fmtClock(ms.lastActEnd)) : '') + (stay ? ' \u00b7 check-in ' + esc(fmtClock(ms.hotelEta)) : '')
-      : '<b>0 activities confirmed yet</b>' + (stay ? ' \u00b7 check-in direct ' + esc(fmtClock(ms.hotelEta)) : '') + (sched.activeCount > 0 ? ' \u00b7 if all ' + sched.activeCount + ' confirmed: ' + esc(fmtClock(al.lastActEnd || al.hotelEta)) : '');
-    var limitTxt = ms.over7pmCount > 0
-      ? 'Past 7:00 PM limit: activity ends ' + esc(fmtClock(ms.maxOverEnd)) + ' (' + esc(fmtDur(ms.maxOverEnd - 1140)) + ' over)'
-      : ms.lastActEnd != null
-        ? esc(ms.lastActEnd >= 1140 ? 'Right at 7:00 PM activity limit' : fmtDur(1140 - ms.lastActEnd) + ' before 7:00 PM limit') + (ms.hotelEta > 1140 ? ' (dinner/night/check-in after 7pm OK)' : '')
-        : '7:00 PM activity limit applies to daytime activities (check-in, dinner and night activities exempt)';
-    var allHint = sched.confCount > 0 && sched.activeCount > sched.confCount
-      ? '<span class="ds-all-hint">If all ' + sched.activeCount + ' confirmed: last activity ' + esc(fmtClock(al.lastActEnd || al.hotelEta)) + (al.over7pmCount ? ' (past 7pm limit)' : stay ? ', check-in ' + esc(fmtClock(al.hotelEta)) : '') + '</span>'
+    var sBadge = syncBadgeHtml();
+    var cDone = sched.confCount, cTot = sched.stopCount;
+    var bulkBtns = !isF() && cTot > 0
+      ? (cDone < sched.activeCount ? '<button type="button" class="btn small ds-bulk-btn" data-act="day-confirm-all" data-d="' + esc(D) + '" data-k="call-' + esc(D) + '">Confirm all</button>' : '') +
+        (cDone > 0 ? '<button type="button" class="btn small ds-bulk-btn" data-act="day-clear-conf" data-d="' + esc(D) + '" data-k="cclr-' + esc(D) + '">Clear</button>' : '')
       : '';
+    var tlMeta = (cTot > 0 || sBadge || bulkBtns) ? '<span class="ds-tl-meta">' + (cTot > 0 ? '<span class="ds-prog' + (cDone === cTot ? ' all' : cDone > 0 ? ' some' : '') + '">' + cDone + ' / ' + cTot + ' confirmed</span>' : '') + bulkBtns + sBadge + '</span>' : '';
+    var tlHead = '<div class="ds-tl-head"><h4>The day in order</h4>' + tlMeta + '</div>';
+    var ms = sched.main, al = sched.all, meterEndMin = cDone > 0 ? ms.lastActEnd : al.lastActEnd;
+    var bufPct = meterEndMin != null ? Math.min(100, Math.max(0, Math.round((meterEndMin - sched.startMin) / Math.max(60, 1140 - sched.startMin) * 100))) : 0;
+    var mCls = cDone > 0
+      ? (ms.over7pmCount > 0 ? 'over' : (ms.lastActEnd != null && ms.lastActEnd > 1095 ? 'tight' : 'ok'))
+      : (al.over7pmCount > 0 ? 'over' : 'preview');
+    var bufCtrl = isF() ? '<span class="ds-buf-ro">' + esc(sched.mode.label) + '</span>' :
+      '<label class="ds-buf-wrap"><span class="vh">Buffer pace</span><select class="ds-buf-sel" data-bind="pace-buf" data-k="pbuf" aria-label="Timing buffer mode">' + ['generous', 'extra', 'normal'].map(function (k) { var o = BUF_CFG[k]; return '<option value="' + k + '"' + (sched.mode.key === k ? ' selected' : '') + '>' + esc(o.label) + '</option>'; }).join('') + '</select></label>';
     var ep = dayEndpoints(x, state);
     var canOpt = (ep.isCarDay && D !== '2027-06-02' && places.length >= 2) || (!x.transfer && places.length >= 3);
     var routeOpt = canOpt ? N.optimizeStopOrder(places, ep.startPt, ep.endPt, { date: D }) : null;
-    var optBarHtml = '';
-    if (routeOpt && routeOpt.changed && routeOpt.savedKm >= 1.0) {
-      var savTxt = routeOpt.savedKm < 10 ? routeOpt.savedKm.toFixed(1) : String(Math.round(routeOpt.savedKm));
-      optBarHtml = '<div class="ds-opt-bar has-save"><span><b>Less backtracking available</b> (saves about ' + esc(savTxt) + ' km)</span>' +
-        (isF() ? '' : '<span class="ds-opt-acts"><button type="button" class="btn small primary ds-opt-btn" data-act="day-opt-order" data-d="' + esc(D) + '">Optimize stop order</button><button type="button" class="btn small" data-act="ed-open" data-d="' + esc(D) + '">Reorder</button></span>') + '</div>';
-    } else if (x.edited) {
-      optBarHtml = '<div class="ds-opt-bar is-ok"><span>\u2713 Route order customized</span>' +
-        (isF() ? '' : '<span class="ds-opt-acts"><button type="button" class="btn small" data-act="ed-open" data-d="' + esc(D) + '">Reorder</button><button type="button" class="btn small" data-act="ed-reset" data-d="' + esc(D) + '">Reset order</button></span>') + '</div>';
-    } else if (ep.isCarDay && D !== '2027-06-02' && places.length >= 3) {
-      optBarHtml = '<div class="ds-opt-bar is-ok"><span>\u2713 Low-backtrack stop order</span>' +
-        (isF() ? '' : '<span class="ds-opt-acts"><button type="button" class="btn small" data-act="ed-open" data-d="' + esc(D) + '">Reorder</button></span>') + '</div>';
-    }
-    var catKeyHtml = '<div class="ds-cat-key" aria-label="Category colour guide">' + ['activity', 'shop', 'sight_quick', 'sight_deep', 'meal', 'snack'].map(function (ck) { var c = PLACE_CATS[ck]; return '<span><i class="ck-dot" style="background:' + c.c + '"></i>' + esc(c.label) + '</span>'; }).join('') + '</div>';
-    var schedHtml = '<div class="ds-sched"><div class="ds-sched-top">' + startCtrl + bufCtrl + '</div><div class="ds-sched-sum">' + sumMain + allHint + '</div><div class="ds-meter-row"><div class="ds-meter" aria-hidden="true"><i class="' + mCls + '" style="width:' + bufPct + '%"></i></div><span class="ds-limit ' + mCls + '">' + limitTxt + '</span></div>' + optBarHtml + catKeyHtml + (ms.ferryMissed ? '<p class="ds-ferry-warn">Departure time + delays reach the ferry after its scheduled departure. Adjust start time earlier.</p>' : '') + '</div>';
+    var hasOptSave = !!(routeOpt && routeOpt.changed && routeOpt.savedKm >= 1.0);
+    var paceHtml = cDone > 0
+      ? '<b>Confirmed:</b> ' + esc(fmtDur(ms.totalDriveMin + ms.totalBufferMin)) + ' drive & delays' +
+        (ms.lastActEnd != null ? ' \u00b7 last activity <b class="' + mCls + '">' + esc(fmtClock(ms.lastActEnd)) + '</b>' : '') +
+        (stay ? ' \u00b7 check-in <b>' + esc(fmtClock(ms.hotelEta)) + '</b>' : '') +
+        (sched.activeCount > cDone ? '<span class="ds-all-hint">If all ' + sched.activeCount + ' confirmed: last activity ' + esc(fmtClock(al.lastActEnd || al.hotelEta)) + (al.over7pmCount ? ' (past 7pm limit)' : stay ? ', check-in ' + esc(fmtClock(al.hotelEta)) : '') + (al.closeFailCount ? ' \u00b7 ' + al.closeFailCount + ' close warning' : '') + '</span>' : '')
+      : '<b>No stops confirmed yet</b>' +
+        (sched.activeCount > 0 ? ' <span class="ds-all-pill">If all ' + sched.activeCount + ' active: end ' + esc(fmtClock(al.lastActEnd || al.hotelEta)) + (stay ? ', check-in ' + esc(fmtClock(al.hotelEta)) : '') + (al.closeFailCount ? ', ' + al.closeFailCount + ' close warning' + (al.closeFailCount === 1 ? '' : 's') : '') + '</span>' : '') +
+        '<span class="ds-all-hint">Adjust leave time on ' + (x.type === 'arrival' ? 'Stop 1' : 'Leave hotel') + ' below or confirm stops to build your live timeline</span>';
+    var topActionsHtml = '<div class="ds-sched-acts">' + bufCtrl +
+      (!isF() && !hasOptSave ? '<button type="button" class="btn small ds-mini-btn" data-act="ed-open" data-d="' + esc(D) + '">Reorder</button>' : '') +
+      (!isF() && x.edited ? '<button type="button" class="btn small ds-mini-btn" data-act="ed-reset" data-d="' + esc(D) + '">Reset order</button>' : '') +
+      '</div>';
+    var limitTxt = cDone > 0
+      ? (ms.over7pmCount > 0
+        ? 'Past 7:00 PM limit: ends ' + esc(fmtClock(ms.maxOverEnd)) + ' (+' + esc(fmtDur(ms.maxOverEnd - 1140)) + ')'
+        : ms.lastActEnd != null
+          ? esc(ms.lastActEnd >= 1140 ? 'At 7:00 PM limit' : fmtDur(1140 - ms.lastActEnd) + ' under 7:00 PM limit')
+          : 'Dinner/night/check-in after 7pm OK')
+      : (al.over7pmCount > 0
+        ? 'If all active: ends ' + esc(fmtClock(al.maxOverEnd)) + ' (past 7:00 PM limit)'
+        : al.lastActEnd != null
+          ? 'Preview: ends ~' + esc(fmtClock(al.lastActEnd)) + ' (under 7:00 PM limit)'
+          : '7:00 PM daytime limit');
+    var optBarHtml = hasOptSave
+      ? '<div class="ds-opt-bar has-save"><span><b>Less backtracking available</b> (saves about ' + esc(routeOpt.savedKm < 10 ? routeOpt.savedKm.toFixed(1) : String(Math.round(routeOpt.savedKm))) + ' km)</span>' +
+        (isF() ? '' : '<span class="ds-opt-acts"><button type="button" class="btn small primary ds-opt-btn" data-act="day-opt-order" data-d="' + esc(D) + '">Optimize stop order</button><button type="button" class="btn small" data-act="ed-open" data-d="' + esc(D) + '">Reorder</button></span>') + '</div>'
+      : '';
+    var closeBannerHtml = ms.closeViolations && ms.closeViolations.length
+      ? '<p class="ds-close-banner" role="alert"><b>Closing time warning:</b> ' + ms.closeViolations.map(function (v) { return esc(v.name) + ' (' + esc(v.msg.charAt(0).toLowerCase() + v.msg.slice(1)) + ', arrives ' + esc(fmtClock(v.arr)) + ')'; }).join(', ') + '. Leave earlier, shorten stays, or skip a stop.</p>'
+      : '';
+    var catKeyHtml = '<div class="ds-cat-key" aria-label="Category colour guide">' + ['activity', 'shop', 'sight_quick', 'sight_deep', 'meal', 'snack'].map(function (ck) { var c = PLACE_CATS[ck]; return '<span><i class="ck-dot" style="background:' + c.c + '"></i>' + esc(c.label) + '</span>'; }).join('') + (isF() ? '' : '<span class="ds-cat-tip">Tap category pill to edit</span>') + '</div>';
+    var schedHtml = '<div class="ds-sched"><div class="ds-sched-top"><div class="ds-pace-line">' + paceHtml + '</div>' + topActionsHtml + '</div><div class="ds-meter-row"><div class="ds-meter" aria-hidden="true"><i class="' + mCls + '" style="width:' + bufPct + '%"></i></div><div class="ds-meter-ends"><span>Leave ' + esc(startStr) + '</span><span class="ds-limit ' + mCls + '">' + limitTxt + '</span><span>7:00 PM limit</span></div></div>' + optBarHtml + closeBannerHtml + catKeyHtml + (ms.ferryMissed ? '<p class="ds-ferry-warn">Departure time + delays reach the ferry after its scheduled departure. Adjust start time earlier.</p>' : '') + '</div>';
+    var pickLabel = function (optsList, selId) {
+      var m = optsList.filter(function (o) { return o.id === selId; })[0] || optsList[0];
+      var s = m && m.p ? m.p.name : (m ? m.label : 'Flexible');
+      return s.replace(/\s*\([^)]*\)\s*$/, '');
+    };
     var renderMealSlot = function (slot, title, list, selId) {
       var selObj = list.filter(function (o) { return o.id === selId; })[0] || list[0];
       var selName = selObj && selObj.p ? selObj.p.name : (selObj ? selObj.label : 'Flexible');
       var selLine = '';
       if (selObj && selObj.p) {
         var onTl = places.indexOf(selObj.id) >= 0;
-        selLine = '<div class="ds-meal-picked"><button class="link-btn" data-act="place" data-id="' + esc(selObj.id) + '">' + esc(selObj.p.name) + '</button>' +
-          '<div class="ds-meal-tags">' + catPillHtml(selObj.cat) + ' ' + parkPillHtml(selObj.pk, true) + (onTl ? ' <span class="ds-meal-on">\u2713 On timeline</span>' : (!isF() ? ' <button type="button" class="btn small ds-meal-add" data-act="v-add" data-d="' + esc(D) + '" data-id="' + esc(selObj.id) + '">+ Add to timeline</button>' : '')) + '</div></div>';
+        selLine = '<div class="ds-meal-picked"><div class="ds-meal-tags"><button class="link-btn" data-act="place" data-id="' + esc(selObj.id) + '">Place details</button> ' + catPillHtml(selObj.cat) + ' ' + parkPillHtml(selObj.pk, true) + (onTl ? ' <span class="ds-meal-on">\u2713 On timeline</span>' : (!isF() ? ' <button type="button" class="btn small ds-meal-add" data-act="v-add" data-d="' + esc(D) + '" data-id="' + esc(selObj.id) + '">+ Add to timeline</button>' : '')) + '</div></div>';
+      } else if (selObj && selObj.kind === 'custom') {
+        selLine = '<div class="ds-meal-picked">' + (isF() ? '<b>' + esc(selObj.label) + '</b> ' : '') + (selObj.sub ? '<span class="small muted">' + esc(selObj.sub) + '</span>' : '') + '<div class="ds-meal-tags">' + (selObj.url ? '<a class="small" href="' + eu(selObj.url) + '" target="_blank" rel="noopener">Open in Google Maps</a>' : '') + (!isF() ? '<button type="button" class="btn small ds-meal-rm" data-act="meal-custom-del" data-d="' + esc(D) + '" data-slot="' + slot + '" data-cid="' + esc(selObj.id) + '">Remove</button>' : '') + '</div></div>';
       } else if (selObj && selObj.kind === 'hotel') {
         selLine = '<div class="ds-meal-picked"><span class="hm-pill ' + esc(selObj.stayCls || 'hm-both') + '">' + esc(selObj.label) + '</span></div>';
       } else if (selObj && selObj.kind === 'cur') {
-        selLine = '<div class="ds-meal-picked"><b>' + esc(selObj.label) + '</b> <a class="small" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(selObj.query || selObj.label) + '" target="_blank" rel="noopener">Find in Google Maps</a></div>';
+        selLine = '<div class="ds-meal-picked">' + (isF() ? '<b>' + esc(selObj.label) + '</b> ' : '') + '<a class="small" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(selObj.query || selObj.label) + '" target="_blank" rel="noopener">Find in Google Maps</a></div>';
       } else {
-        selLine = '<div class="ds-meal-picked"><span class="small muted">' + esc(selName) + '</span></div>';
+        selLine = '<div class="ds-meal-picked">' + (isF() ? '<span class="small muted">' + esc(selName) + '</span>' : '<span class="small muted">' + esc(selObj && selObj.sub || selName) + '</span>') + '</div>';
       }
       var cards = list.filter(function (o) { return o.kind !== 'flex'; }).slice(0, 6);
       var gSearch = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(meals.townName + ' ' + slot + ' restaurant japan');
@@ -2583,20 +2863,22 @@
         return '<div class="ds-meal-slot"><h5>' + esc(title) + '</h5>' + selLine + '</div>';
       }
       var selMenu = '<select class="ds-meal-sel" data-bind="day-meal" data-d="' + esc(D) + '" data-slot="' + slot + '" aria-label="Choose ' + slot + ' for ' + esc(N.fmt(D)) + '">' + list.map(function (o) {
-        var lab = o.p ? o.p.name + (o.onRoute ? ' (on route)' : o.cat && o.cat.key === 'snack' ? ' (snack)' : '') : o.label;
+        var lab = o.p ? o.p.name + (o.onRoute ? ' (on route)' : o.tag ? ' (' + o.tag + ')' : '') : o.label;
         return '<option value="' + esc(o.id) + '"' + (o.id === selId ? ' selected' : '') + '>' + esc(lab) + '</option>';
       }).join('') + '</select>';
-      var showcase = '<details class="ds-meal-more" data-optkey="' + esc('meal:' + D + ':' + slot) + '"><summary>Compare ' + cards.length + ' ' + slot + ' options</summary><div class="ds-meal-cards">' + cards.map(function (o) {
+      var showcase = '<details class="ds-meal-more" data-optkey="' + esc('meal:' + D + ':' + slot) + '"><summary>Compare ' + cards.length + ' options</summary><div class="ds-meal-cards">' + cards.map(function (o) {
         var on = o.id === selId;
         var nm = o.p ? o.p.name : o.label;
         return '<div class="ds-meal-card' + (on ? ' on' : '') + '">' +
           '<div class="ds-mc-h">' + (o.p ? '<button class="link-btn" data-act="place" data-id="' + esc(o.id) + '">' + esc(nm) + '</button>' : '<b>' + esc(nm) + '</b>') + (o.cat ? catPillHtml(o.cat) : '') + '</div>' +
           (o.sub ? '<p class="small muted ds-mc-s">' + esc(o.sub) + '</p>' : '') +
-          '<div class="ds-mc-a">' + (o.pk ? parkPillHtml(o.pk, true) : '') + '<button type="button" class="btn small' + (on ? ' st-use' : '') + '" data-act="meal-pick" data-d="' + esc(D) + '" data-slot="' + slot + '" data-val="' + esc(o.id) + '">' + (on ? '\u2713 Chosen' : 'Pick') + '</button>' + (o.p && places.indexOf(o.id) < 0 ? '<button type="button" class="btn small" data-act="v-add" data-d="' + esc(D) + '" data-id="' + esc(o.id) + '">+ Timeline</button>' : '') + '</div></div>';
+          '<div class="ds-mc-a">' + (o.pk ? parkPillHtml(o.pk, true) : '') + '<button type="button" class="btn small' + (on ? ' st-use' : '') + '" data-act="meal-pick" data-d="' + esc(D) + '" data-slot="' + slot + '" data-val="' + esc(o.id) + '">' + (on ? '\u2713 Chosen' : 'Pick') + '</button>' + (o.p && places.indexOf(o.id) < 0 ? '<button type="button" class="btn small" data-act="v-add" data-d="' + esc(D) + '" data-id="' + esc(o.id) + '">+ Timeline</button>' : '') + (o.kind === 'custom' ? '<button type="button" class="btn small ds-meal-rm" data-act="meal-custom-del" data-d="' + esc(D) + '" data-slot="' + slot + '" data-cid="' + esc(o.id) + '">Remove</button>' : '') + '</div></div>';
       }).join('') + '</div><p class="small muted" style="margin:6px 0 0"><a href="' + esc(gSearch) + '" target="_blank" rel="noopener">Search more ' + esc(slot) + ' spots near ' + esc(meals.townName) + ' in Google Maps</a></p></details>';
-      return '<div class="ds-meal-slot"><h5>' + esc(title) + '</h5>' + selMenu + selLine + showcase + '</div>';
+      var addOwn = '<details class="ds-meal-add-own" data-optkey="' + esc('meal-add:' + D + ':' + slot) + '"><summary>+ Add my own ' + slot + '</summary><form class="ds-meal-form" data-d="' + esc(D) + '" data-slot="' + slot + '"><input name="name" type="text" required placeholder="' + (slot === 'lunch' ? 'e.g. Narita T1 restaurant before car pickup' : 'e.g. Local izakaya near station') + '"><input name="note" type="text" placeholder="Optional note or time (e.g. 11:30 at Terminal 1 4F)"><input name="url" type="url" placeholder="Optional Google Maps link"><button type="submit" class="btn small primary">Save ' + esc(slot) + '</button></form></details>';
+      return '<div class="ds-meal-slot"><h5>' + esc(title) + '</h5>' + selMenu + selLine + '<div class="ds-meal-acts">' + showcase + addOwn + '</div></div>';
     };
-    var mealsHtml = '<section class="ds-meals" aria-label="Daily meals"><div class="ds-meal-bf"><b>Breakfast</b> <span class="hm-pill ' + meals.breakfast.cls + '">' + esc(meals.breakfast.text) + '</span></div><div class="ds-meal-grid">' + renderMealSlot('lunch', 'Lunch', meals.lunchOpts, meals.selLunch) + renderMealSlot('dinner', 'Dinner', meals.dinnerOpts, meals.selDinner) + '</div></section>';
+    var sumL = pickLabel(meals.lunchOpts, meals.selLunch), sumD = pickLabel(meals.dinnerOpts, meals.selDinner);
+    var mealsHtml = '<details class="ds-meals" data-optkey="' + esc('meals:' + D) + '" aria-label="Daily meals"><summary class="ds-meal-summary"><span class="ds-meal-title">Meals</span><span class="ds-meal-pills"><span class="hm-pill ' + meals.breakfast.cls + '"><b>B:</b> ' + esc(meals.breakfast.shortText) + '</span><span class="hm-pill ds-mp-l"><b>L:</b> ' + esc(sumL) + '</span><span class="hm-pill ds-mp-d"><b>D:</b> ' + esc(sumD) + '</span></span><span class="ds-meal-tog">' + (isF() ? 'Details' : 'Change') + ' \u25be</span></summary><div class="ds-meal-body"><div class="ds-meal-bf"><b>Breakfast</b> <span class="hm-pill ' + meals.breakfast.cls + '">' + esc(meals.breakfast.text) + '</span></div><div class="ds-meal-grid">' + renderMealSlot('lunch', 'Lunch', meals.lunchOpts, meals.selLunch) + renderMealSlot('dinner', 'Dinner', meals.dinnerOpts, meals.selDinner) + '</div></div></details>';
     return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + tools + '<div class="ds-main"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline">' + tlHead + schedHtml + mealsHtml + timeline + '</section><section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapHtml + '</section></div>' + (transfer ? fold('move', 'Ferry, train and fare details', transfer, 'fare, backups, sources') : '') + fold('tonight', 'Tonight', tonight, 'bed, laundry') + fold('notes', 'Background notes', notes, 'plan, walks') + (isF() ? '' : fold('change', 'Add or change', changes, 'edit this day') + fold('options', 'Day options', options, 'note, status')) + '<div class="ds-footer">' + foot + '</div></article>';
   }
   function dayCard(x, bk) { return daySheet(x, bk); }
@@ -3074,7 +3356,7 @@
     var errs = [];
     if (!o || typeof o !== 'object') return ['Not a JSON object.'];
     if (o.v !== 1) errs.push('Unknown backup version.');
-    ['choice', 'status', 'nights', 'places', 'notes', 'dayStart', 'stopDur', 'dayMeals'].forEach(function (k) { if (o[k] && typeof o[k] !== 'object') errs.push(k + ' should be an object.'); });
+    ['choice', 'status', 'nights', 'places', 'notes', 'dayStart', 'stopDur', 'dayMeals', 'stopCat'].forEach(function (k) { if (o[k] && typeof o[k] !== 'object') errs.push(k + ' should be an object.'); });
     if (o.custom && !Array.isArray(o.custom)) errs.push('custom should be a list.');
     if (o.hotel != null && (typeof o.hotel !== 'object' || Array.isArray(o.hotel))) errs.push('hotel should be an object.');
     Object.keys(o.choice || {}).forEach(function (sid) { if (!N.STAGE[sid] || !N.option(N.STAGE[sid], o.choice[sid])) errs.push('Unknown choice ' + sid + ':' + o.choice[sid] + '.'); });
@@ -3203,6 +3485,34 @@
         break;
       }
       case 'day-start-reset': if (isF()) break; commit(function (s) { if (s.dayStart) delete s.dayStart[d.d]; }, 'Start time reset to default.'); break;
+      case 'day-confirm-all': {
+        if (isF()) break;
+        var cx = dayOf(d.d); if (!cx) break;
+        var cStay = cx.night ? N.stayOf(cx.night.block, state) : null;
+        var cPls = cx.places || [];
+        var cBed = function (id) { return !!(cStay && !(cx.custom && cx.custom.length) && cPls.length && cPls[cPls.length - 1] === id && P[id] && cStay.place === id && (P[id].hotel || (P[id].types || []).indexOf('stay') >= 0 || P[id].name === cStay.name)); };
+        var bulkIds = [];
+        cPls.forEach(function (id, ix) { if (!(id === 'narita-t1' && ix === 0 && cx.type === 'arrival') && !cBed(id)) bulkIds.push(id); });
+        (cx.custom || []).forEach(function (c) { bulkIds.push(c.id); });
+        commit(function (s) {
+          s.stopStatus = s.stopStatus || {};
+          bulkIds.forEach(function (id) {
+            var k = d.d + ':' + id;
+            if (s.stopStatus[k] !== 'skip') s.stopStatus[k] = 'confirmed';
+          });
+        }, 'Confirmed all stops on ' + N.fmt(d.d) + '.');
+        break;
+      }
+      case 'day-clear-conf': {
+        if (isF()) break;
+        commit(function (s) {
+          if (!s.stopStatus) return;
+          Object.keys(s.stopStatus).forEach(function (k) {
+            if (k.indexOf(d.d + ':') === 0 && s.stopStatus[k] === 'confirmed') delete s.stopStatus[k];
+          });
+        }, 'Cleared confirmations on ' + N.fmt(d.d) + '.');
+        break;
+      }
       case 'stop-dur': {
         if (isF()) break;
         var cd = +d.cur || 60, nd = Math.max(15, Math.min(420, cd + (+d.step || 0)));
@@ -3212,6 +3522,16 @@
       case 'meal-pick': {
         if (isF()) break;
         commit(function (s) { s.dayMeals = s.dayMeals || {}; s.dayMeals[d.d] = s.dayMeals[d.d] || {}; s.dayMeals[d.d][d.slot] = d.val; }, 'Saved ' + d.slot + ' for ' + N.fmt(d.d) + '.');
+        break;
+      }
+      case 'meal-custom-del': {
+        if (isF()) break;
+        commit(function (s) {
+          var dm = s.dayMeals && s.dayMeals[d.d]; if (!dm) return;
+          var arrKey = d.slot === 'lunch' ? 'customLunch' : 'customDinner';
+          if (Array.isArray(dm[arrKey])) dm[arrKey] = dm[arrKey].filter(function (cm) { return cm && cm.id !== d.cid; });
+          if (dm[d.slot] === d.cid) delete dm[d.slot];
+        }, 'Removed custom ' + d.slot + ' option.');
         break;
       }
       case 'jump': e.preventDefault(); var el = document.getElementById('d-' + d.d); if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView(); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } break;
@@ -3244,6 +3564,23 @@
       if (!kv) { toast('Enter your Sync key first.'); return; }
       setSyncKey(kv);
       pullCloud(true).then(function () { return pushCloud(true); });
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('ds-meal-form')) {
+      e.preventDefault();
+      if (isF()) return;
+      var mf = e.target, md = new FormData(mf), mNm = String(md.get('name') || '').trim(), mNt = String(md.get('note') || '').trim(), mUrl = String(md.get('url') || '').trim();
+      if (!mNm) { toast('Enter a meal option name first.'); return; }
+      if (mUrl && !/^https?:\/\//.test(mUrl)) mUrl = 'https://' + mUrl;
+      var mDt = mf.dataset.d, mSlot = mf.dataset.slot, mCid = 'custom:' + mSlot[0] + '-' + Date.now().toString(36);
+      commit(function (s) {
+        s.dayMeals = s.dayMeals || {};
+        var dm = s.dayMeals[mDt] = s.dayMeals[mDt] || {};
+        var arrKey = mSlot === 'lunch' ? 'customLunch' : 'customDinner';
+        dm[arrKey] = Array.isArray(dm[arrKey]) ? dm[arrKey].slice() : [];
+        dm[arrKey].push({ id: mCid, name: mNm, note: mNt, url: mUrl });
+        dm[mSlot] = mCid;
+      }, 'Saved custom ' + mSlot + ': ' + mNm + '.');
       return;
     }
     if (e.target.classList && e.target.classList.contains('qadd')) {
@@ -3319,6 +3656,12 @@
       case 'day-meal': {
         if (isF()) break;
         commit(function (s) { s.dayMeals = s.dayMeals || {}; s.dayMeals[t.dataset.d] = s.dayMeals[t.dataset.d] || {}; s.dayMeals[t.dataset.d][t.dataset.slot] = t.value; }, 'Saved ' + t.dataset.slot + ' for ' + N.fmt(t.dataset.d) + '.');
+        break;
+      }
+      case 'stop-cat': {
+        if (isF()) break;
+        if (!PLACE_CATS[t.value]) break;
+        commit(function (s) { s.stopCat = s.stopCat || {}; s.stopCat[t.dataset.id] = t.value; }, 'Category updated to ' + PLACE_CATS[t.value].label + '.');
         break;
       }
       case 'wash': commit(function (s) { if (t.value === 'auto') delete s.wash[t.dataset.d]; else s.wash[t.dataset.d] = t.value === 'wash'; }); break;
