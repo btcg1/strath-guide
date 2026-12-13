@@ -14,6 +14,15 @@
      Ben's link carries his route choices only. Notes, booking ticks and budget figures never leave his browser. */
   var SPLIT = '2027-06-04', FR = 'YR and JZ', WHOKEY = 'nb-road-who';
   var SHARE_KEYS = ['choice', 'status', 'nights', 'places', 'custom', 'dayPlan', 'karuizawa', 'hotel', 'wash', 'dayEdit', 'stopStatus', 'friendNote'];
+  var SYNC_URL = 'https://northbound-sync.btcg1.workers.dev';
+  var SYNC_KEY_STORAGE = 'nb-road-sync-key', SYNC_REV_STORAGE = 'nb-road-sync-rev';
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } }
+  var syncState = { status: 'idle', rev: +(lsGet(SYNC_REV_STORAGE) || 0), updatedAt: '', err: '', lastPull: 0 }, syncPushT = null;
+  function syncUrl() { return window.__NB_SYNC_URL || (location.protocol === 'file:' ? '' : SYNC_URL); }
+  function getSyncKey() { return lsGet(SYNC_KEY_STORAGE) || ''; }
+  function setSyncKey(v) { if (v) lsSet(SYNC_KEY_STORAGE, v); else lsDel(SYNC_KEY_STORAGE); }
   var WHO = (function () {
     var f = null; try { f = new URLSearchParams(location.search).get('for'); } catch (e) { /* old browser */ }
     if (f === 'friends' || f === 'ben') { try { localStorage.setItem(WHOKEY, f); } catch (e) { /* private mode */ } return f; }
@@ -24,7 +33,7 @@
   function b64e(t) { return btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function b64d(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return decodeURIComponent(escape(atob(t))); }
   function pageUrl() { return location.href.split('#')[0].split('?')[0]; }
-  function shareLink() {
+  function sharePayload() {
     var o = {};
     SHARE_KEYS.forEach(function (k) {
       if (k === 'places') {
@@ -40,7 +49,136 @@
         o[k] = (state.custom || []).map(function (c) { var x = {}; ['id', 'name', 'type', 'block', 'date', 'addr', 'url', 'lat', 'lng'].forEach(function (f) { if (c[f] !== undefined) x[f] = c[f]; }); return x; });
       } else o[k] = state[k];
     });
-    return pageUrl() + '?for=friends&plan=' + b64e(JSON.stringify(o)) + '#/start';
+    return o;
+  }
+  function shareLink() {
+    return pageUrl() + '?for=friends&plan=' + b64e(JSON.stringify(sharePayload())) + '#/start';
+  }
+  function applyCloudData(cloud, quiet) {
+    if (!cloud || !cloud.data || typeof cloud.data !== 'object') return false;
+    var inc = cloud.data, prevPlaces = state.places || {}, prevCustom = {};
+    (state.custom || []).forEach(function (c) { if (c && c.id) prevCustom[c.id] = c; });
+    var m = merge(Object.assign({}, state, inc));
+    if (inc.places) {
+      var mergedPlaces = {};
+      Object.keys(m.places || {}).forEach(function (id) {
+        var base = Object.assign({}, m.places[id]);
+        if (prevPlaces[id] && prevPlaces[id].note) base.note = prevPlaces[id].note;
+        mergedPlaces[id] = base;
+      });
+      Object.keys(prevPlaces).forEach(function (id) {
+        if (!mergedPlaces[id] && prevPlaces[id] && prevPlaces[id].note) mergedPlaces[id] = { note: prevPlaces[id].note };
+      });
+      m.places = mergedPlaces;
+    }
+    if (inc.custom) {
+      m.custom = (m.custom || []).map(function (c) {
+        var old = c && c.id && prevCustom[c.id];
+        if (!old) return c;
+        var merged = Object.assign({}, c);
+        if (old.note !== undefined) merged.note = old.note;
+        if (old.cost !== undefined) merged.cost = old.cost;
+        if (old.costStatus !== undefined) merged.costStatus = old.costStatus;
+        return merged;
+      });
+    }
+    SHARE_KEYS.forEach(function (k) { if (inc[k] !== undefined) state[k] = m[k]; });
+    save();
+    syncState.rev = cloud.rev || 0;
+    syncState.updatedAt = cloud.updatedAt || '';
+    syncState.status = 'synced';
+    syncState.err = '';
+    lsSet(SYNC_REV_STORAGE, String(syncState.rev));
+    render();
+    if (!quiet) toast('Loaded latest cloud plan.');
+    return true;
+  }
+  function refreshSyncPills() {
+    document.querySelectorAll('.sync-pill').forEach(function (el) {
+      var tmp = document.createElement('div');
+      tmp.innerHTML = syncBadgeHtml();
+      if (tmp.firstChild) el.replaceWith(tmp.firstChild);
+    });
+  }
+  function pullCloud(force) {
+    var u = syncUrl();
+    if (!u || typeof fetch !== 'function') return Promise.resolve(false);
+    return fetch(u + '/plan', { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (cloud) {
+      syncState.lastPull = Date.now();
+      syncState.updatedAt = (cloud && cloud.updatedAt) || syncState.updatedAt;
+      syncState.err = '';
+      if (cloud && cloud.data && ((cloud.rev || 0) > syncState.rev || (force && (cloud.rev || 0) > 0))) {
+        return applyCloudData(cloud, !force);
+      }
+      syncState.status = (getSyncKey() || isF()) ? 'synced' : 'local';
+      refreshSyncPills();
+      return false;
+    }).catch(function () {
+      syncState.status = 'offline';
+      syncState.err = 'Offline. Changes stay in this browser.';
+      refreshSyncPills();
+      return false;
+    });
+  }
+  function pushCloud(manual) {
+    var u = syncUrl(), key = getSyncKey();
+    if (isF() || !u || typeof fetch !== 'function') return Promise.resolve(false);
+    if (!key) { syncState.status = 'local'; refreshSyncPills(); return Promise.resolve(false); }
+    syncState.status = 'syncing';
+    syncState.err = '';
+    refreshSyncPills();
+    return fetch(u + '/plan', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({ data: sharePayload() })
+    }).then(function (res) {
+      if (res.status === 401) {
+        syncState.status = 'auth';
+        syncState.err = 'Sync key was rejected. Check your key.';
+        render();
+        toast('Wrong sync key. Nothing saved online.');
+        return false;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json().then(function (out) {
+        syncState.rev = out.rev || syncState.rev;
+        syncState.updatedAt = out.updatedAt || new Date().toISOString();
+        syncState.status = 'synced';
+        syncState.err = '';
+        lsSet(SYNC_REV_STORAGE, String(syncState.rev));
+        refreshSyncPills();
+        if (manual) { render(); toast('Synced online.'); }
+        return true;
+      });
+    }).catch(function () {
+      syncState.status = 'offline';
+      syncState.err = 'Offline. Saved in this browser.';
+      refreshSyncPills();
+      if (manual) toast('Offline right now. Saved in this browser.');
+      return false;
+    });
+  }
+  function scheduleCloudPush() {
+    if (isF() || !syncUrl() || !getSyncKey()) return;
+    clearTimeout(syncPushT);
+    syncPushT = setTimeout(function () { pushCloud(false); }, 450);
+  }
+  function syncBadgeHtml() {
+    if (!syncUrl()) return '';
+    if (isF()) {
+      if (syncState.status === 'synced' && syncState.rev > 0) return '<span class="sync-pill is-synced" role="status">Live synced</span>';
+      if (syncState.status === 'offline') return '<span class="sync-pill is-offline" role="status">Offline</span>';
+      return '';
+    }
+    var key = getSyncKey();
+    if (!key) return '<a class="sync-pill is-local" href="#/start">Local only</a>';
+    if (syncState.status === 'syncing') return '<span class="sync-pill is-syncing" role="status">Syncing...</span>';
+    if (syncState.status === 'auth') return '<a class="sync-pill is-auth" href="#/start" role="status">Wrong sync key</a>';
+    if (syncState.status === 'offline') return '<span class="sync-pill is-offline" role="status">Offline</span>';
+    return '<span class="sync-pill is-synced" role="status">Synced online</span>';
   }
   var planNote = (function () {
     var q = null; try { q = new URLSearchParams(location.search).get('plan'); } catch (e) { return ''; }
@@ -106,7 +244,7 @@
       '<p class="stats"><span><b>' + days.length + '</b> days</span><span><b>13</b> shared loop nights</span><span><b>4</b> YR only nights</span></p>' +
       (state.friendNote ? '<blockquote class="fnote"><p>' + esc(state.friendNote) + '</p><footer>Ben</footer></blockquote>' : '') +
       '<div class="meter"><div class="meter-top"><span>YR planning share through 3 June, flights not included</span><b>' + N.yen(F.yen) + '</b></div><p class="small muted">About ' + N.sgd(F.yen / F.fx) + '. JZ leaves the plan on 31 May. JZ\'s loop share is about ' + N.yen(jzYen()) + '.</p></div>' +
-      '<div class="row"><a class="btn primary" href="#/itinerary/days/' + days[0].date + '">Open day 1</a><a class="btn quiet" href="#/book/budget">How your share is worked out</a></div></section>';
+      '<div class="row"><a class="btn primary" href="#/itinerary/days/' + days[0].date + '">Open day 1</a><a class="btn quiet" href="#/book/budget">How your share is worked out</a> ' + syncBadgeHtml() + '</div></section>';
     var groups = [], cur = null;
     days.forEach(function (x) {
       var sy = x.night && route.stays.filter(function (y) { return y.block === x.night.block; })[0], sg = sy ? sy.stage : (cur ? cur.sg : null);
@@ -160,11 +298,25 @@
     var d = STG().filter(function (s) { return N.chosen(state, s.id).draft; })[0], nx = route.days.filter(function (x) { return !(state.done && state.done[x.date]); })[0];
     return d ? '<a class="btn primary" href="#/route/' + d.id + '">Continue with step 1</a>' : nx ? '<a class="btn primary" href="#/itinerary/days/' + nx.date + '">Continue with ' + N.fmt(nx.date) + '</a>' : '<a class="btn primary" href="#/book">Continue with step 3</a>';
   }
+  function syncPanel() {
+    if (!syncUrl()) return '';
+    var key = getSyncKey(), badge = syncBadgeHtml();
+    var body = key
+      ? '<p class="small">Connected on this browser. Every route, hotel and stop confirmation syncs automatically across your devices and YR and JZ\'s read-only view.</p>' +
+        (syncState.err ? '<p class="flag small">' + esc(syncState.err) + '</p>' : '') +
+        (syncState.updatedAt ? '<p class="small muted">Last synced: ' + esc(syncState.updatedAt.slice(0, 16).replace('T', ' ')) + ' UTC (rev ' + syncState.rev + ')</p>' : '') +
+        '<div class="row"><button class="btn primary" data-act="sync-now">Sync now</button><button class="btn quiet" data-act="sync-off">Disconnect</button></div>'
+      : '<p class="small">Enter your Sync key once on your laptop and phone so confirmations and route choices auto-sync online.</p>' +
+        (syncState.err ? '<p class="flag small">' + esc(syncState.err) + '</p>' : '') +
+        '<form id="syncform" class="sync-form"><label class="vh" for="sync-key-in">Sync key</label><input id="sync-key-in" name="key" type="password" autocomplete="off" placeholder="Enter your Sync key" required><button class="btn primary" type="submit">Connect and sync</button></form>';
+    return '<section class="panel" id="sync-panel"><div class="ds-tl-head"><h3>Cloud auto-sync</h3>' + badge + '</div>' + body +
+      '<p class="small muted">Private notes, booking references and budget figures stay offline in this browser only.</p></section>';
+  }
   function sharePanel() {
     return '<section class="panel"><h3>YR and JZ\'s page</h3><p class="small">They see the shared loop to Tokyo. Shizuoka is marked YR only. Ben\'s solo weeks stay out.</p>' +
       '<label class="f" for="fnote">A note for them, shown on their Start page</label><textarea id="fnote" rows="3" data-bind="fnote" placeholder="Optional">' + esc(state.friendNote || '') + '</textarea>' +
       '<div class="row"><button class="btn primary" data-act="share">Copy their link</button><button class="btn quiet" data-act="who" data-w="friends">Preview their view</button></div>' +
-      '<p class="small muted">The link carries your current route choices. Send a new link after you change the route.</p></section>';
+      '<p class="small muted">' + (syncUrl() ? 'When Cloud auto-sync is connected, YR and JZ get live updates automatically on their ?for=friends link.' : 'The link carries your current route choices. Send a new link after you change the route.') + '</p></section>';
   }
 
   /* ---------- state ---------- */
@@ -179,8 +331,8 @@
   function cleanCustom(a) { return (Array.isArray(a) ? a : []).filter(function (x) { return x && typeof x === 'object'; }).map(function (x) { return x.url && !okUrl(x.url) ? Object.assign({}, x, { url: '' }) : x; }); }
   function cleanHotel(h) { var o = {}; if (h && typeof h === 'object') Object.keys(h).forEach(function (b) { if (N.hotelOk(b, h[b])) o[b] = h[b]; }); return o; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { toast('Could not save in this browser.'); } }
-  function commit(fn, msg) { undo.push(JSON.stringify(state)); if (undo.length > 40) undo.shift(); fn(state); save(); render(); if (msg) toast(msg, true); }
-  function doUndo() { if (!undo.length) { toast('Nothing to undo.'); return; } state = JSON.parse(undo.pop()); save(); render(); toast('Last change undone.'); }
+  function commit(fn, msg) { undo.push(JSON.stringify(state)); if (undo.length > 40) undo.shift(); fn(state); save(); render(); scheduleCloudPush(); if (msg) toast(msg, true); }
+  function doUndo() { if (!undo.length) { toast('Nothing to undo.'); return; } state = JSON.parse(undo.pop()); save(); render(); scheduleCloudPush(); toast('Last change undone.'); }
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/—/g, ',').replace(/;/g, '.').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1161,8 +1313,9 @@
       (todo.length ? '<ul class="plain next-bk">' + todo.slice(0, 4).map(function (b) { return '<li><span class="tag">' + esc(b.kind) + '</span> <b>' + esc(b.title) + '</b><br><span class="small muted">' + esc(b.when) + '</span></li>'; }).join('') + '</ul>' : '<p>All booked.</p>') +
       '<div class="row"><a class="btn primary" href="#/book">Open bookings</a><a class="btn quiet" href="#/dates">Important dates</a><a class="btn quiet" href="#/book/stays">Rooms and Booking.com prices</a><a class="btn quiet" href="#/book/tickets">Cheaper tickets</a></div></section>';
     html += voteStart();
+    html += syncPanel();
     html += sharePanel();
-    html += '<section class="panel"><h3>Also here</h3><ul class="plain also"><li><a href="#/discover">Explore places</a>: every researched sight, meal and bath, with what is already on your days.</li><li><a href="#/research">Research and sources</a>: the notes and every page the research used.</li><li><a href="#/book/export">Export</a>: the whole plan as one Markdown file.</li></ul><p class="small muted">Everything you change saves in this browser only.</p></section>';
+    html += '<section class="panel"><h3>Also here</h3><ul class="plain also"><li><a href="#/discover">Explore places</a>: every researched sight, meal and bath, with what is already on your days.</li><li><a href="#/research">Research and sources</a>: the notes and every page the research used.</li><li><a href="#/book/export">Export</a>: the whole plan as one Markdown file.</li></ul><p class="small muted">' + (syncUrl() ? 'Confirmed stops and route choices sync automatically when connected. Private notes and budget entries stay in this browser.' : 'Everything you change saves in this browser only.') + '</p></section>';
     return '<h2 class="vh">Start here</h2>' + html;
   };
   VIEWS.book = function (h) {
@@ -1807,7 +1960,8 @@
     var dn = (state.dayNote || {})[D] || '', options = '<label class="f" for="dn-' + D + '">My note for this day</label><textarea id="dn-' + D + '" rows="3" data-bind="daynote" data-d="' + D + '">' + esc(dn) + '</textarea>' + (done ? '<button class="btn" data-act="done" data-d="' + D + '">Mark as not planned</button>' : '');
     var fold = function (id, title, body, preview) { return '<details class="ds-fold" id="ds-' + D + '-' + id + '"><summary><span>' + title + '</span><small>' + preview + '</small></summary><div class="ds-in">' + body + '</div></details>'; };
     var foot = done || isF() ? nextDay ? '<a class="btn primary" href="#/itinerary/days/' + nextDay.date + '">Next day</a>' : '<a class="btn primary" href="#/book/budget">See the budget</a>' : '<button class="btn primary" data-act="done" data-d="' + D + '">Mark this day planned</button>';
-    var tlHead = '<div class="ds-tl-head"><h4>The day in order</h4>' + (confTot > 0 ? '<span class="ds-prog' + (confDone === confTot ? ' all' : confDone > 0 ? ' some' : '') + '">' + confDone + ' / ' + confTot + ' confirmed</span>' : '') + '</div>';
+    var sBadge = syncBadgeHtml(), tlMeta = (confTot > 0 || sBadge) ? '<span class="ds-tl-meta">' + (confTot > 0 ? '<span class="ds-prog' + (confDone === confTot ? ' all' : confDone > 0 ? ' some' : '') + '">' + confDone + ' / ' + confTot + ' confirmed</span>' : '') + sBadge + '</span>' : '';
+    var tlHead = '<div class="ds-tl-head"><h4>The day in order</h4>' + tlMeta + '</div>';
     return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + tools + '<div class="ds-main"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline">' + tlHead + timeline + '</section><section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapHtml + '</section></div>' + (transfer ? fold('move', 'Ferry, train and fare details', transfer, 'fare, backups, sources') : '') + fold('tonight', 'Tonight', tonight, 'bed, laundry') + fold('notes', 'Background notes', notes, 'plan, walks') + (isF() ? '' : fold('change', 'Add or change', changes, 'edit this day') + fold('options', 'Day options', options, 'note, status')) + '<div class="ds-footer">' + foot + '</div></article>';
   }
   function dayCard(x, bk) { return daySheet(x, bk); }
@@ -2345,6 +2499,8 @@
       case 'undo': doUndo(); break;
       case 'who': WHO = d.w === 'friends' ? 'friends' : 'ben'; try { localStorage.setItem(WHOKEY, WHO); } catch (e2) { /* private mode */ } render(); window.scrollTo(0, 0); toast(isF() ? 'Showing YR and JZ\'s view.' : 'Showing Ben\'s view.'); break;
       case 'share': { var lk = shareLink(); if (navigator.clipboard) navigator.clipboard.writeText(lk).then(function () { toast('Link copied. Send it to YR and JZ.'); }, function () { window.prompt('Copy this link for YR and JZ', lk); }); else window.prompt('Copy this link for YR and JZ', lk); break; }
+      case 'sync-now': pushCloud(true); break;
+      case 'sync-off': setSyncKey(''); syncState.status = 'local'; syncState.err = ''; render(); toast('Cloud sync disconnected on this browser.'); break;
       case 'ed-open': if (isF()) break; edQ = ''; edAll = false; edSlot = 'morning'; openSheet(function () { return dayEditor(d.d); }); break;
       case 'ed-add': if (isF()) break; editDay(d.d, function (ed, s) {
         var curIds = ed.items.filter(function (it) { return P[it.id]; }).map(function (it) { return it.id; });
@@ -2411,6 +2567,14 @@
     }
   });
   document.addEventListener('submit', function (e) {
+    if (e.target.id === 'syncform') {
+      e.preventDefault();
+      var kf = new FormData(e.target), kv = String(kf.get('key') || '').trim();
+      if (!kv) { toast('Enter your Sync key first.'); return; }
+      setSyncKey(kv);
+      pullCloud(true).then(function () { return pushCloud(true); });
+      return;
+    }
     if (e.target.classList && e.target.classList.contains('qadd')) {
       e.preventDefault();
       var qf = e.target, qd = new FormData(qf), q = {}; qd.forEach(function (v, k) { q[k] = String(v).trim(); });
@@ -2439,7 +2603,7 @@
     switch (bd) {
       case 'note': if (live) { state.notes[t.dataset.s] = t.value; save(); } break;
       case 'pnote': if (live) { var pid = t.dataset.id, pv = t.value; if (t.dataset.mine === '1') { var cc = mineRec(pid); if (cc) cc.note = pv; } else state.places[pid] = Object.assign({}, state.places[pid], { note: pv }); save(); document.querySelectorAll('[data-note-for]').forEach(function (m) { if (m.getAttribute('data-note-for') !== pid) return; m.hidden = !pv; var sp = m.querySelector('span'); if (sp) sp.textContent = pv; }); } break;
-      case 'fnote': if (live) { state.friendNote = t.value; save(); } break;
+      case 'fnote': if (live) { state.friendNote = t.value; save(); scheduleCloudPush(); } break;
       case 'vf-show': if (!live) { VF.show = t.value; render(); } break;
       case 'vf-region': if (!live) { VF.region = t.value; render(); } break;
       case 'vf-hideno': if (!live) { VF.hideNo = t.checked; render(); } break;
@@ -2507,4 +2671,8 @@
   window.addEventListener('resize', function () { clearTimeout(fitHero._t); fitHero._t = setTimeout(fitHero, 150); });
   if (planNote) toast(planNote);
   (function () { var q = null; try { q = new URLSearchParams(location.search).get('votes'); } catch (e) { return; } if (!q) return; try { history.replaceState(null, '', pageUrl() + location.hash); } catch (e) { /* file:// */ } readVotes(q); })();
+  if (syncUrl() && !planNote) pullCloud(false);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && syncUrl() && Date.now() - syncState.lastPull > 30000) pullCloud(false);
+  });
 })();
