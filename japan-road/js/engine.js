@@ -163,29 +163,250 @@
     var p = s && s.place && P[s.place], c = R.centres.filter(function (z) { return z.block === st.block; })[0];
     return p && p.lat != null ? p : c || null;
   }
+  var FERRY_PAIRS = { 'naoetsu-port': 'sado-ogi-port', 'sado-ogi-port': 'naoetsu-port', 'sado-ryotsu-port': 'niigata-port-terminal', 'niigata-port-terminal': 'sado-ryotsu-port' };
+  var DAWN_FIRST = { 'hijiori-onsen-market': 1, 'hachinohe-tatehana': 1 };
+  var TIMED_BARRIERS = { 'tsuruoka-tenjin': 1 };
+
+  function havPt(a, b) {
+    return (!a || !b || a.lat == null || b.lat == null) ? 0 : km(a.lat, a.lng, b.lat, b.lng);
+  }
+  function roadGeoKm(a, b, G) {
+    if (!a || !b || a.lat == null || b.lat == null) return 0;
+    if (havPt(a, b) < 0.05) return 0;
+    var g = G[driveKey(a, b)];
+    return g && g.km != null ? g.km : null;
+  }
+
   function bestInsertIndex(ids, newId, startPt, endPt) {
     var e = P[newId];
     if (!e || e.lat == null) return ids.length;
-    var G = (typeof window !== 'undefined' && window.NB_DRIVE && window.NB_DRIVE.seg) || {};
-    var ferryPairs = { 'naoetsu-port': 'sado-ogi-port', 'sado-ogi-port': 'naoetsu-port', 'sado-ryotsu-port': 'niigata-port-terminal', 'niigata-port-terminal': 'sado-ryotsu-port' };
-    function segDist(a, b) {
-      if (!a || !b || a.lat == null || b.lat == null) return 0;
-      var d = km(a.lat, a.lng, b.lat, b.lng);
-      if (d < 0.05) return 0;
-      var g = G[driveKey(a, b)];
-      return g && g.km != null ? g.km : d * 1.35;
+    var minIdx = 0;
+    if (ids.length && ids[0] === 'narita-t1') {
+      minIdx = ids.length > 1 && ids[1] === 'narita-toho-shrine' ? 2 : 1;
+    } else if (ids.length && DAWN_FIRST[ids[0]]) {
+      minIdx = 1;
     }
-    var minIdx = ids.length && ids[0] === 'narita-t1' ? 1 : 0;
-    var bestPos = ids.length, bestCost = Infinity;
-    for (var pos = minIdx; pos <= ids.length; pos++) {
+    var maxIdx = ids.length && endPt && endPt.id && ids[ids.length - 1] === endPt.id ? ids.length - 1 : ids.length;
+    if (minIdx > maxIdx) minIdx = maxIdx;
+    var bestPos = maxIdx, bestCost = Infinity;
+    for (var pos = minIdx; pos <= maxIdx; pos++) {
       var a = pos > 0 ? P[ids[pos - 1]] : startPt;
       var b = pos < ids.length ? P[ids[pos]] : endPt;
-      if (a && b && ferryPairs[a.id] === b.id) continue;
+      if (a && b && FERRY_PAIRS[a.id] === b.id) continue;
       if (!a && !b) { if (0 < bestCost) { bestCost = 0; bestPos = pos; } continue; }
-      var cost = a && b ? segDist(a, e) + segDist(e, b) - segDist(a, b) : segDist(a || b, e) * 2;
+      var cost = a && b ? havPt(a, e) + havPt(e, b) - havPt(a, b) : havPt(a || b, e) * 2;
       if (cost < bestCost - 1e-6) { bestCost = cost; bestPos = pos; }
     }
     return bestPos;
+  }
+
+  function optimizeSegHav(segIds, segStart, segEnd) {
+    var m = segIds.length;
+    if (m <= 1) return segIds.slice();
+    var pts = segIds.map(function (id) { return P[id]; });
+    var startD = pts.map(function (p) { return segStart ? havPt(segStart, p) : 0; });
+    var endD = pts.map(function (p) { return segEnd ? havPt(p, segEnd) : 0; });
+    var distM = [];
+    for (var i = 0; i < m; i++) {
+      distM[i] = [];
+      for (var j = 0; j < m; j++) distM[i][j] = i === j ? 0 : havPt(pts[i], pts[j]);
+    }
+    if (m <= 11) {
+      var N = 1 << m;
+      var dp = new Float64Array(N * m);
+      var par = new Int8Array(N * m);
+      for (var k = 0; k < dp.length; k++) { dp[k] = Infinity; par[k] = -1; }
+      for (var i0 = 0; i0 < m; i0++) dp[(1 << i0) * m + i0] = startD[i0];
+      for (var mask = 1; mask < N; mask++) {
+        for (var u = 0; u < m; u++) {
+          var cur = dp[mask * m + u];
+          if (!isFinite(cur)) continue;
+          for (var v = 0; v < m; v++) {
+            if (mask & (1 << v)) continue;
+            var nmask = mask | (1 << v);
+            var nd = cur + distM[u][v];
+            if (nd < dp[nmask * m + v] - 1e-6) {
+              dp[nmask * m + v] = nd;
+              par[nmask * m + v] = u;
+            }
+          }
+        }
+      }
+      var best = Infinity, last = -1, full = N - 1;
+      for (var lu = 0; lu < m; lu++) {
+        var val = dp[full * m + lu] + endD[lu];
+        if (val < best - 1e-6) { best = val; last = lu; }
+      }
+      var orderIdx = [];
+      var cm = full, cu = last;
+      while (cu !== -1) {
+        orderIdx.push(cu);
+        var p = par[cm * m + cu];
+        cm ^= (1 << cu);
+        cu = p;
+      }
+      orderIdx.reverse();
+      return orderIdx.map(function (idx) { return segIds[idx]; });
+    }
+    function pathCostIdx(arr) {
+      var tot = startD[arr[0]];
+      for (var q = 0; q < arr.length - 1; q++) tot += distM[arr[q]][arr[q + 1]];
+      tot += endD[arr[arr.length - 1]];
+      return tot;
+    }
+    function twoOpt(arr) {
+      var curArr = arr.slice(), improved = true, guard = 0;
+      while (improved && guard++ < 60) {
+        improved = false;
+        for (var a = 0; a < curArr.length - 1; a++) {
+          for (var b = a + 1; b < curArr.length; b++) {
+            var before = (a > 0 ? distM[curArr[a - 1]][curArr[a]] : startD[curArr[a]]) + (b < curArr.length - 1 ? distM[curArr[b]][curArr[b + 1]] : endD[curArr[b]]);
+            var after = (a > 0 ? distM[curArr[a - 1]][curArr[b]] : startD[curArr[b]]) + (b < curArr.length - 1 ? distM[curArr[a]][curArr[b + 1]] : endD[curArr[a]]);
+            if (after < before - 1e-6) {
+              var rev = curArr.slice(a, b + 1).reverse();
+              for (var r = 0; r < rev.length; r++) curArr[a + r] = rev[r];
+              improved = true;
+            }
+          }
+        }
+      }
+      return curArr;
+    }
+    var origIdx = []; for (var oi = 0; oi < m; oi++) origIdx.push(oi);
+    var nnIdx = [], usedNN = {};
+    for (var step = 0; step < m; step++) {
+      var bestK = -1, bestD = Infinity, prevI = step ? nnIdx[step - 1] : -1;
+      for (var c = 0; c < m; c++) {
+        if (usedNN[c]) continue;
+        var dc = prevI < 0 ? startD[c] : distM[prevI][c];
+        if (dc < bestD - 1e-6) { bestD = dc; bestK = c; }
+      }
+      usedNN[bestK] = 1; nnIdx.push(bestK);
+    }
+    var optA = twoOpt(origIdx), optB = twoOpt(nnIdx);
+    var bestIdx = pathCostIdx(optB) < pathCostIdx(optA) - 1e-6 ? optB : optA;
+    return bestIdx.map(function (idx) { return segIds[idx]; });
+  }
+
+  function polishSegRoad(segOrder, segStart, segEnd, G) {
+    var arr = segOrder.slice(), m = arr.length, polishSavedKm = 0;
+    if (m < 2) return { order: arr, savedKm: 0 };
+    function windowRoad(sub, stPt, enPt) {
+      var tot = 0;
+      if (stPt) {
+        var gs = roadGeoKm(stPt, P[sub[0]], G);
+        if (gs === null) return null;
+        tot += gs;
+      }
+      for (var i = 0; i < sub.length - 1; i++) {
+        var gm = roadGeoKm(P[sub[i]], P[sub[i + 1]], G);
+        if (gm === null) return null;
+        tot += gm;
+      }
+      if (enPt) {
+        var ge = roadGeoKm(P[sub[sub.length - 1]], enPt, G);
+        if (ge === null) return null;
+        tot += ge;
+      }
+      return tot;
+    }
+    for (var pass = 0; pass < 10; pass++) {
+      var moved = false;
+      for (var len = 2; len <= 3; len++) {
+        for (var k = 0; k + len <= m; k++) {
+          var endIdx = k + len - 1;
+          var stPt = k > 0 ? P[arr[k - 1]] : segStart;
+          var enPt = endIdx < m - 1 ? P[arr[endIdx + 1]] : segEnd;
+          var curSub = arr.slice(k, endIdx + 1);
+          var revSub = curSub.slice().reverse();
+          var beforeR = windowRoad(curSub, stPt, enPt);
+          if (beforeR === null) continue;
+          var afterR = windowRoad(revSub, stPt, enPt);
+          if (afterR === null) continue;
+          if (afterR < beforeR - 0.2) {
+            for (var r = 0; r < revSub.length; r++) arr[k + r] = revSub[r];
+            polishSavedKm += (beforeR - afterR);
+            moved = true;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+    return { order: arr, savedKm: polishSavedKm };
+  }
+
+  function optimizeStopOrder(ids, startPt, endPt, opts) {
+    opts = opts || {};
+    var src = (ids || []).slice();
+    if (src.length < 2 || opts.date === '2027-06-02') {
+      return { order: src, curKm: 0, optKm: 0, savedKm: 0, changed: false };
+    }
+    var G = (typeof window !== 'undefined' && window.NB_DRIVE && window.NB_DRIVE.seg) || {};
+    var pin = {};
+    if (src[0] === 'narita-t1' || DAWN_FIRST[src[0]]) pin[0] = true;
+    if (src[0] === 'narita-t1' && src[1] === 'narita-toho-shrine') pin[1] = true;
+    if (endPt && endPt.id && src[src.length - 1] === endPt.id) pin[src.length - 1] = true;
+    for (var i = 0; i < src.length; i++) {
+      if (i + 1 < src.length && FERRY_PAIRS[src[i]] === src[i + 1]) { pin[i] = true; pin[i + 1] = true; }
+      if (TIMED_BARRIERS[src[i]] || !P[src[i]] || P[src[i]].lat == null) pin[i] = true;
+    }
+    var optOrder = [], polishSavedKm = 0, idx = 0;
+    while (idx < src.length) {
+      if (pin[idx]) {
+        optOrder.push(src[idx]);
+        idx++;
+        continue;
+      }
+      var endSeg = idx;
+      while (endSeg < src.length && !pin[endSeg]) endSeg++;
+      var segIds = src.slice(idx, endSeg);
+      var segStart = idx > 0 ? (P[src[idx - 1]] && P[src[idx - 1]].lat != null ? P[src[idx - 1]] : startPt) : startPt;
+      var segEnd = endSeg < src.length ? (P[src[endSeg]] && P[src[endSeg]].lat != null ? P[src[endSeg]] : endPt) : endPt;
+      if (segIds.length >= 2) {
+        var havOpt = optimizeSegHav(segIds, segStart, segEnd);
+        var pol = polishSegRoad(havOpt, segStart, segEnd, G);
+        polishSavedKm += pol.savedKm;
+        pol.order.forEach(function (id) { optOrder.push(id); });
+      } else {
+        optOrder.push(segIds[0]);
+      }
+      idx = endSeg;
+    }
+    function measureSeq(seq) {
+      var pts = [];
+      if (startPt && startPt.lat != null) pts.push(startPt);
+      seq.forEach(function (id) { if (P[id] && P[id].lat != null) pts.push(P[id]); });
+      if (endPt && endPt.lat != null) pts.push(endPt);
+      var havSum = 0, roadSum = 0, allRoad = true;
+      for (var k = 0; k < pts.length - 1; k++) {
+        havSum += havPt(pts[k], pts[k + 1]);
+        var rk = roadGeoKm(pts[k], pts[k + 1], G);
+        if (rk === null) allRoad = false;
+        else roadSum += rk;
+      }
+      return { hav: havSum, road: allRoad ? roadSum : null };
+    }
+    var mCur = measureSeq(src), mOpt = measureSeq(optOrder);
+    var curKm, optKm, savedKm;
+    if (mCur.road !== null && mOpt.road !== null) {
+      curKm = mCur.road;
+      optKm = mOpt.road;
+      savedKm = Math.max(0, curKm - optKm);
+    } else {
+      var havSaved = Math.max(0, (mCur.hav - mOpt.hav) * 1.35);
+      savedKm = Math.max(havSaved, polishSavedKm);
+      curKm = mCur.hav * 1.35;
+      optKm = Math.max(0, curKm - savedKm);
+    }
+    var diff = optOrder.some(function (id, k) { return id !== src[k]; });
+    var changed = diff && savedKm >= 0.5;
+    return {
+      order: changed ? optOrder : src,
+      curKm: curKm,
+      optKm: changed ? optKm : curKm,
+      savedKm: changed ? savedKm : 0,
+      changed: changed
+    };
   }
 
   function buildDays(r, state) {
@@ -302,6 +523,9 @@
         day.custom.forEach(function (c) { if (!items.some(function (it) { return it.id === c.id; })) items.push({ id: c.id, slot: 'any' }); });
         day.items = items; day.edited = true;
         ids = items.filter(function (it) { return P[it.id]; }).map(function (it) { return it.id; });
+      } else if (day.added.length && dt <= '2027-06-03' && dt !== '2027-06-02' && (carAM || carPM)) {
+        var optRes = optimizeStopOrder(ids, startPt, endPt, { date: dt });
+        if (optRes.changed) ids = optRes.order;
       }
       day.places = ids.filter(function (id) { return P[id]; });
       day.extras = rawExtras.filter(function (id, k, a) { return P[id] && day.places.indexOf(id) < 0 && a.indexOf(id) === k; });
@@ -814,5 +1038,5 @@
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
     add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
     buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, mapsQuery: mapsQuery, km: km, placeState: placeState, preview: preview,
-    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayLaundry: stayLaundry, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey, bestInsertIndex: bestInsertIndex };
+    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayLaundry: stayLaundry, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey, bestInsertIndex: bestInsertIndex, optimizeStopOrder: optimizeStopOrder };
 })();

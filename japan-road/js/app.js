@@ -1499,6 +1499,18 @@
   /* ---------- day editing ---------- */
   var SLOTS = N.SLOTS, edQ = '', edAll = false, edSlot = 'morning', edT = null;
   function dayOf(dt) { return route.days.filter(function (d) { return d.date === dt; })[0]; }
+  function dayEndpoints(x, s) {
+    if (!x) return { startPt: null, endPt: null, isCarDay: false };
+    var prev = route.days[x.i - 1], cs = (M.budget.car && M.budget.car.stages) || [];
+    var carAM = x.date <= '2027-06-03' && !!(prev && prev.night && cs.indexOf(prev.night.stage) >= 0);
+    var carPM = x.date <= '2027-06-03' && !!(x.night && cs.indexOf(x.night.stage) >= 0);
+    var stPt = function (st) {
+      if (!st) return null;
+      var ss = N.stayOf(st.block, s), sp = ss && ss.place && P[ss.place], cc = R.centres.filter(function (z) { return z.block === st.block; })[0];
+      return sp && sp.lat != null ? sp : cc || null;
+    };
+    return { startPt: carAM ? stPt(prev.night) : null, endPt: carPM ? stPt(x.night) : null, isCarDay: carAM || carPM };
+  }
   function itemName(x, it) { if (P[it.id]) return P[it.id].name; var c = state.custom.filter(function (cc) { return cc.id === it.id; })[0]; return c ? c.name : it.id; }
   function seedItems(x) {
     if (x.edited) return x.items.map(function (it) { return Object.assign({}, it); });
@@ -1544,8 +1556,11 @@
     var x = dayOf(dt);
     if (!x) return sheetHead('Edit day') + '<div class="sheet-body"><p>This date is not in the trip.</p></div>';
     var items = seedItems(x), used = items.map(function (it) { return it.id; });
+    var epEd = dayEndpoints(x, state);
+    var edOpt = x.places.length >= 2 && dt !== '2027-06-02' ? N.optimizeStopOrder(x.places, epEd.startPt, epEd.endPt, { date: dt }) : null;
     var h = sheetHead('Edit ' + N.fmt(dt), esc(x.plan.title)) + '<div class="sheet-body stack">' +
-      '<p class="small muted">Changes save as you go and can be undone. Bases for this day: ' + esc(x.blocks.map(N.name).join(', ')) + '. ' + (x.edited ? 'This day is edited by you.' : 'This is the planner\'s plan. Your first change saves it as your own.') + '</p>';
+      '<p class="small muted">Changes save as you go and can be undone. Bases for this day: ' + esc(x.blocks.map(N.name).join(', ')) + '. ' + (x.edited ? 'This day is edited by you.' : 'This is the planner\'s plan. Your first change saves it as your own.') + '</p>' +
+      (!isF() && edOpt && edOpt.changed && edOpt.savedKm >= 1.0 ? '<p><button class="btn small primary" data-act="day-opt-order" data-d="' + dt + '">Auto-optimize order (save about ' + (edOpt.savedKm < 10 ? edOpt.savedKm.toFixed(1) : Math.round(edOpt.savedKm)) + ' km)</button></p>' : '');
     SLOTS.forEach(function (sl) {
       var its = items.filter(function (it) { return it.slot === sl[0]; });
       h += '<section class="slot"><h3>' + sl[1] + ' <span class="small muted">(' + its.length + ')</span></h3>';
@@ -2530,8 +2545,23 @@
     var allHint = sched.confCount > 0 && sched.activeCount > sched.confCount
       ? '<span class="ds-all-hint">If all ' + sched.activeCount + ' confirmed: last activity ' + esc(fmtClock(al.lastActEnd || al.hotelEta)) + (al.over7pmCount ? ' (past 7pm limit)' : stay ? ', check-in ' + esc(fmtClock(al.hotelEta)) : '') + '</span>'
       : '';
+    var ep = dayEndpoints(x, state);
+    var canOpt = (ep.isCarDay && D !== '2027-06-02' && places.length >= 2) || (!x.transfer && places.length >= 3);
+    var routeOpt = canOpt ? N.optimizeStopOrder(places, ep.startPt, ep.endPt, { date: D }) : null;
+    var optBarHtml = '';
+    if (routeOpt && routeOpt.changed && routeOpt.savedKm >= 1.0) {
+      var savTxt = routeOpt.savedKm < 10 ? routeOpt.savedKm.toFixed(1) : String(Math.round(routeOpt.savedKm));
+      optBarHtml = '<div class="ds-opt-bar has-save"><span><b>Less backtracking available</b> (saves about ' + esc(savTxt) + ' km)</span>' +
+        (isF() ? '' : '<span class="ds-opt-acts"><button type="button" class="btn small primary ds-opt-btn" data-act="day-opt-order" data-d="' + esc(D) + '">Optimize stop order</button><button type="button" class="btn small" data-act="ed-open" data-d="' + esc(D) + '">Reorder</button></span>') + '</div>';
+    } else if (x.edited) {
+      optBarHtml = '<div class="ds-opt-bar is-ok"><span>\u2713 Route order customized</span>' +
+        (isF() ? '' : '<span class="ds-opt-acts"><button type="button" class="btn small" data-act="ed-open" data-d="' + esc(D) + '">Reorder</button><button type="button" class="btn small" data-act="ed-reset" data-d="' + esc(D) + '">Reset order</button></span>') + '</div>';
+    } else if (ep.isCarDay && D !== '2027-06-02' && places.length >= 3) {
+      optBarHtml = '<div class="ds-opt-bar is-ok"><span>\u2713 Low-backtrack stop order</span>' +
+        (isF() ? '' : '<span class="ds-opt-acts"><button type="button" class="btn small" data-act="ed-open" data-d="' + esc(D) + '">Reorder</button></span>') + '</div>';
+    }
     var catKeyHtml = '<div class="ds-cat-key" aria-label="Category colour guide">' + ['activity', 'shop', 'sight_quick', 'sight_deep', 'meal', 'snack'].map(function (ck) { var c = PLACE_CATS[ck]; return '<span><i class="ck-dot" style="background:' + c.c + '"></i>' + esc(c.label) + '</span>'; }).join('') + '</div>';
-    var schedHtml = '<div class="ds-sched"><div class="ds-sched-top">' + startCtrl + bufCtrl + '</div><div class="ds-sched-sum">' + sumMain + allHint + '</div><div class="ds-meter-row"><div class="ds-meter" aria-hidden="true"><i class="' + mCls + '" style="width:' + bufPct + '%"></i></div><span class="ds-limit ' + mCls + '">' + limitTxt + '</span></div>' + catKeyHtml + (ms.ferryMissed ? '<p class="ds-ferry-warn">Departure time + delays reach the ferry after its scheduled departure. Adjust start time earlier.</p>' : '') + '</div>';
+    var schedHtml = '<div class="ds-sched"><div class="ds-sched-top">' + startCtrl + bufCtrl + '</div><div class="ds-sched-sum">' + sumMain + allHint + '</div><div class="ds-meter-row"><div class="ds-meter" aria-hidden="true"><i class="' + mCls + '" style="width:' + bufPct + '%"></i></div><span class="ds-limit ' + mCls + '">' + limitTxt + '</span></div>' + optBarHtml + catKeyHtml + (ms.ferryMissed ? '<p class="ds-ferry-warn">Departure time + delays reach the ferry after its scheduled departure. Adjust start time earlier.</p>' : '') + '</div>';
     var renderMealSlot = function (slot, title, list, selId) {
       var selObj = list.filter(function (o) { return o.id === selId; })[0] || list[0];
       var selName = selObj && selObj.p ? selObj.p.name : (selObj ? selObj.label : 'Flexible');
@@ -3132,6 +3162,21 @@
         var t = its[i]; its[i] = its[j]; its[j] = t;
       }); break;
       case 'ed-reset': if (isF()) break; commit(function (s) { if (s.dayEdit) delete s.dayEdit[d.d]; }, 'Back to the planner\'s plan for ' + N.fmt(d.d) + '.'); break;
+      case 'day-opt-order': {
+        if (isF()) break;
+        var ox = dayOf(d.d); if (!ox) break;
+        var oep = dayEndpoints(ox, state);
+        var ores = N.optimizeStopOrder(ox.places || [], oep.startPt, oep.endPt, { date: d.d });
+        if (!ores.changed) { toast('Stops are already in low-backtrack order.'); break; }
+        var savT = ores.savedKm < 10 ? ores.savedKm.toFixed(1) : String(Math.round(ores.savedKm));
+        editDay(d.d, function (ed) {
+          var byId = {}, customs = [];
+          ed.items.forEach(function (it) { if (P[it.id]) byId[it.id] = it; else customs.push(it); });
+          var nextItems = ores.order.map(function (id) { return byId[id] || { id: id, slot: 'any' }; });
+          ed.items = nextItems.concat(customs);
+        }, 'Optimized stop order (saves about ' + savT + ' km).');
+        break;
+      }
       case 'ed-discard': if (isF()) break; commit(function (s) { if (s.dayEdit) delete s.dayEdit[d.d]; }, 'Old edit discarded.'); break;
       case 'reset': openSheet(function () { return sheetHead('Reset to the clean draft') + '<div class="sheet-body stack"><p>This clears your choices, picks, notes, custom places and budget entries from this browser. You can undo straight after, but a backup is safer.</p><div class="row"><button class="btn" data-act="dl-json">Download backup first</button><button class="btn danger" data-act="reset-go">Reset everything</button><button class="btn" data-act="close">Cancel</button></div></div>'; }); break;
       case 'reset-go': closeSheet(); commit(function (s) { var f = N.defaultState(); Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, f); s.seen = { intro: 1 }; }, 'Reset to the clean draft.'); break;
