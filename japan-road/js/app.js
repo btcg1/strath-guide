@@ -51,10 +51,18 @@
   function frText(t) { return t; }
   var FKEEP = ['car', 'fuel', 'tolls', 'transfers', 'outings', 'local', 'meals', 'fees', 'fujiq', 'ikawa', 'laundry'];
   function jzYen() { var y = 0; N.budgetByDay(route, state).rows.forEach(function (x) { if (x.date < '2027-05-31') y += x.yen; else if (x.date === '2027-05-31') y += x.yen - x.parts.room; }); return y; }
+  function yrNaritaRoom() {
+    var yn = state.bookings && state.bookings.yrnarita, p = yn && yn.price;
+    if (p != null && p !== '' && !isNaN(+p) && +p >= 0) return { yen: +p, status: 'booked' };
+    return { yen: 7450, status: 'estimate' };
+  }
   function fBudget() {
     var B = N.budget(route, state, { days: route.days.length }), lines = B.lines.filter(function (l) { return /^room:/.test(l.id) || FKEEP.indexOf(l.id) >= 0; }), y = 0, unk = [];
     /* YR sleeps near Narita on 3 June, after the Hatoya drop. Not in the route, so added here. */
-    if (route.days.some(function (x) { return x.date === '2027-06-03'; })) lines.push({ id: 'yr-narita', label: 'Room near Narita for YR, 3 June, 1 night', yen: 7450, status: 'estimate', note: 'Rakuten, 13 Dec 2026: Toyoko Inn Narita Airport Honkan, twin for one, 7,450 yen. Not booked. Only YR pays this, JZ does not.', group: 'Rooms' });
+    if (route.days.some(function (x) { return x.date === '2027-06-03'; })) {
+      var yr = yrNaritaRoom();
+      lines.push({ id: 'yr-narita', label: 'Room near Narita for YR, 3 June, 1 night', yen: yr.yen, status: yr.status, note: yr.status === 'booked' ? 'Your paid room price from Bookings.' : 'Rakuten, 13 Dec 2026: Toyoko Inn Narita Airport Honkan, twin for one, 7,450 yen. Not booked. Only YR pays this, JZ does not.', group: 'Rooms' });
+    }
     lines.forEach(function (l) { if (l.yen == null) unk.push(l.label); else y += l.yen; });
     return { lines: lines, yen: y, fx: B.fx, unknown: unk };
   }
@@ -100,8 +108,8 @@
     h += '<section class="panel"><h3>The lines</h3><div class="cmp-wrap" tabindex="0" role="region" aria-label="Your budget lines"><table class="tbl"><thead><tr><th scope="col">Item</th><th scope="col" class="num">Yen</th><th scope="col">Status</th></tr></thead><tbody>' +
       Object.keys(groups).map(function (g) { return '<tr><th colspan="3">' + esc(g) + '</th></tr>' + groups[g].map(function (l) { return '<tr><td>' + esc(l.label) + (l.note ? '<br><span class="small muted">' + esc(l.note) + '</span>' : '') + '</td><td class="num">' + N.yen(l.yen) + '</td><td>' + st(l.status) + '</td></tr>'; }).join(''); }).join('') +
       '<tr><th>Your share</th><td class="num"><b>' + N.yen(F.yen) + '</b></td><td>' + N.sgd(F.yen / F.fx) + '</td></tr></tbody></table></div></section>';
-    var D = N.budgetByDay(route, state);
-    D.rows.forEach(function (x) { if (x.date === '2027-06-03') { x.parts.room += 7450; x.yen += 7450; } });
+    var D = N.budgetByDay(route, state), yrDay = yrNaritaRoom();
+    D.rows.forEach(function (x) { if (x.date === '2027-06-03') { x.parts.room += yrDay.yen; x.yen += yrDay.yen; } });
     h += '<section class="panel"><h3>By day</h3><div class="cmp-wrap" tabindex="0" role="region" aria-label="Your budget by day"><table class="tbl"><thead><tr><th scope="col">Date</th><th scope="col" class="num">Day</th><th scope="col" class="num">Room</th><th scope="col" class="num">Travel</th><th scope="col" class="num">Food</th><th scope="col" class="num">Fees</th></tr></thead><tbody>' +
       D.rows.map(function (x) { return '<tr><th scope="row"><a href="#/itinerary/days/' + x.date + '">' + N.fmt(x.date) + '</a></th><td class="num"><b>' + N.yen(x.yen) + '</b></td><td class="num">' + N.yen(x.parts.room) + '</td><td class="num">' + N.yen(x.parts.travel) + '</td><td class="num">' + N.yen(x.parts.food) + '</td><td class="num">' + N.yen(x.parts.fees) + '</td></tr>'; }).join('') +
       '</tbody></table></div><p class="small muted">The per-day travel column includes the paid car share on 18 May, and estimated tolls and fuel on driving days.</p></section>';
