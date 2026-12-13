@@ -34,7 +34,16 @@
     return 'Ben\'s latest plan is loaded.';
   })();
   function friendRoute(r) {
-    var days = r.days.filter(function (x) { return x.date < SPLIT; }).map(function (x) { return x.date === '2027-06-03' ? Object.assign({}, x, {night:null}) : x; });
+    var days = r.days.filter(function (x) { return x.date < SPLIT; }).map(function (x) {
+      if (x.date !== '2027-06-03') return x;
+      var dropHatoya = function (a) { return (a || []).filter(function (id) { return id !== 'ito-hatoya'; }); };
+      var pl = Object.assign({}, x.plan || {}, {
+        title: 'Mishima, Nirayama and drive towards Narita',
+        places: dropHatoya(x.plan && x.plan.places),
+        note: 'Drive from Mishima via Nirayama furnaces to Ito, drop Ben at Hatoya Hotel, then YR drives towards Narita (197 km, about 4 h 10 min, ETC toll ¥5,480) to return the car by 13:30 on 4 June and fly at 16:00. Airline and terminal unverified.'
+      });
+      return Object.assign({}, x, { night: null, places: dropHatoya(x.places), plan: pl });
+    });
     var L = r.laundry, ln = L.nights.filter(function (n) { return n.date < SPLIT; }), lw = L.washes.filter(function (w) { return w.date < SPLIT; }), lg = L.gaps.filter(function (g) { return g.from < SPLIT; });
     var laundry = Object.assign({}, L, { nights: ln, washes: lw, gaps: lg, longest: lg.reduce(function (a, g) { return Math.max(a, g.days); }, 0), coinCount: lw.filter(function (w) { return w.f === 'coin'; }).length });
     return Object.assign({}, r, { days: days, stays: r.stays.filter(function (s) { return s.checkIn < SPLIT && s.block !== 'ito'; }), conflicts: r.conflicts.filter(function (c) { return c.kind === 'port'; }), laundry: laundry });
