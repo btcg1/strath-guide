@@ -430,6 +430,7 @@
     return t.join(' ');
   }
   function statusButtons(sid, oid) {
+    if (isF()) return '';
     var c = N.chosen(state, sid), s = optStatus(sid, oid), inUse = c.opt.id === oid && !c.draft;
     return '<div class="row" role="group" aria-label="Route status">' +
       '<button class="btn st-use" data-act="use" data-s="' + sid + '" data-o="' + oid + '" data-k="use-' + sid + oid + '" aria-pressed="' + inUse + '">' + (inUse ? 'In my route' : c.opt.id === oid && c.draft ? 'Confirm as my choice' : 'Use in my route') + '</button>' +
@@ -518,6 +519,7 @@
     return out.join(' ');
   }
   function placeActions(id) {
+    if (isF()) return '';
     var s = state.places[id] || {}, p = P[id], blocks = [p.block].concat(p.alsoBlocks || []), dates = [];
     route.stays.forEach(function (st) { if (blocks.indexOf(st.block) >= 0) for (var k = 0; k <= st.nights; k++) { var d = N.add(st.checkIn, k); if (dates.indexOf(d) < 0 && d <= M.trip.end) dates.push(d); } });
     if (s.date && dates.indexOf(s.date) < 0) dates.unshift(s.date);
@@ -557,12 +559,12 @@
       (opts.full ? (/approx/i.test(p.coordSource) ? '<p class="small"><span class="st st-unverified">Pin approximate</span> ' + esc(p.coordSource) + '</p>' : '<p class="small muted">Pin: ' + esc(p.coordSource) + '</p>') : '') +
       (opts.full && p.notes ? '<p class="small">' + esc(p.notes) + '</p>' : '') +
       (opts.full ? '<h4>Sources</h4><ul class="small ticks">' + srcLinks(p.sources) + '</ul>' : '') +
-      '<p class="where">' + placeWhere(id) + '</p>' + (opts.full ? placeVotes(id) : '') + '</div><div class="acts">' + placeActions(id) + '</div></article>';
+      '<p class="where">' + placeWhere(id) + '</p>' + (opts.full ? placeVotes(id) : '') + '</div>' + (isF() ? '' : '<div class="acts">' + placeActions(id) + '</div>') + '</article>';
   }
   var sheetPrev = null;
   /* C7 part 2: choose the hotel for a base (from the sheet of a hotel place, or the Nights table) */
   function hotelPickBtn(p) {
-    if (!p.hotel) return '';
+    if (isF() || !p.hotel) return '';
     var bs = [p.block].concat(p.alsoBlocks || []).filter(function (b, i, a) { return M.blocks[b] && a.indexOf(b) === i; });
     var live = bs.filter(function (b) { return !route || route.stays.some(function (s) { return s.block === b; }); });
     function back(b) { return ' <button class="btn quiet small" data-act="hotel-pick" data-b="' + esc(b) + '" data-id="">Back to the draft stay in ' + esc(N.name(b)) + '</button>'; }
@@ -578,6 +580,7 @@
       '<span class="small muted"> Laundry here: ' + esc(N.washShort(p.hotel.washer, p.hotel.laundryService)) + '. The laundry rule and budget use the hotel you choose.</span></p>';
   }
   function hotelSelect(block) {
+    if (isF()) return '';
     var base = M.blocks[block].stay, hs = N.hotelsFor(block).filter(function (p) { return p.id !== base.place; }), cur = N.hotelOk(block, state.hotel && state.hotel[block]) ? state.hotel[block] : '';
     if (!hs.length) return '';
     return '<label class="f small" for="ht-' + block + '">Choose the hotel<span class="vh"> in ' + esc(N.name(block)) + '</span></label><select class="ht-sel" id="ht-' + block + '" data-bind="hotel" data-b="' + block + '">' +
@@ -747,8 +750,8 @@
         fact('Best time and photos', p.photoTip) + fact('Access', p.access) + fact('Parking', p.parking) + fact('In the day', p.order) + fact('If it does not work', p.backup) + '</dl>' +
         (p.address ? '<p class="small">Address: <span lang="ja">' + esc(p.address) + '</span></p>' : '') + (p.notes ? '<p class="small muted">' + esc(p.notes) + '</p>' : '') + '</section>' +
       '<section class="pp-sec"><h2>On your trip</h2>' +
-        (days.length ? '<ul class="pp-days">' + days.map(function (d) { var s2 = stayOn(d); return '<li><a href="#/itinerary/days/' + d + '">' + N.fmt(d) + '</a>' + (s2 ? ' <span class="muted">night in ' + esc(N.name(s2.block)) + '</span>' : ' <span class="muted">last day of the trip</span>') + '</li>'; }).join('') + '</ul>' : '<p>Not on a day of your current route yet. Pick it below, or choose a route option that passes here.</p>') +
-        (opts.length ? '<h3>Route options that pass here</h3><ul class="pp-opts">' + opts.map(function (x) { var c = N.chosen(state, x.sid); return '<li><button class="rlink" data-act="opt" data-s="' + esc(x.sid) + '" data-o="' + esc(x.o.id) + '">Stage ' + esc(x.stage.n) + ': ' + esc(x.o.label) + '</button>' + (c.opt.id === x.o.id ? ' <span class="tag inroute">In your route</span>' : '') + '</li>'; }).join('') + '</ul>' : '') +
+        (days.length ? '<ul class="pp-days">' + days.map(function (d) { var s2 = stayOn(d); return '<li><a href="#/itinerary/days/' + d + '">' + N.fmt(d) + '</a>' + (s2 ? ' <span class="muted">night in ' + esc(N.name(s2.block)) + '</span>' : ' <span class="muted">last day of the trip</span>') + '</li>'; }).join('') + '</ul>' : '<p>' + (isF() ? 'Not on a day of the current route.' : 'Not on a day of your current route yet. Pick it below, or choose a route option that passes here.') + '</p>') +
+        (!isF() && opts.length ? '<h3>Route options that pass here</h3><ul class="pp-opts">' + opts.map(function (x) { var c = N.chosen(state, x.sid); return '<li><button class="rlink" data-act="opt" data-s="' + esc(x.sid) + '" data-o="' + esc(x.o.id) + '">Stage ' + esc(x.stage.n) + ': ' + esc(x.o.label) + '</button>' + (c.opt.id === x.o.id ? ' <span class="tag inroute">In your route</span>' : '') + '</li>'; }).join('') + '</ul>' : '') +
         '<h3>On your plan</h3><p class="where">' + placeWhere(id) + '</p>' + placeActions(id) + placeVotes(id) + '</section>' +
       (p.lat != null ? '<section class="pp-sec"><h2>Map</h2><div class="map pmap" data-pmap="' + idx + '" role="region" aria-label="Map of ' + esc(p.name) + ' and places nearby"></div>' +
         '<p class="small muted">' + (/approx/i.test(p.coordSource || '') ? 'The pin is approximate. ' : '') + 'The star is this place. Numbered pins match the Nearby cards below. Tap a pin for its page.</p></section>' : '') +
@@ -1405,7 +1408,7 @@
         });
       }
       var om = [], PLUS = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v7M2.5 6h7"/></svg>';
-      (r.opts || []).forEach(function (o) { var p = P[o.id], ox = L.marker([p.lat, p.lng], { title: 'Optional: ' + p.name, zIndexOffset: -100, icon: L.divIcon({ className: 'rpin opt' + (o.low ? ' low' : ''), html: '<span>' + PLUS + '</span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }); ox._cls = 'rpin opt' + (o.low ? ' low' : ''); ox._n = PLUS; ox._sz = 22; om.push(ox); ox.addTo(m).bindPopup('<b>Optional: ' + esc(p.name) + '</b><br>' + esc(o.text) + '<br><button class="btn small" data-act="v-add" data-d="' + r.date + '" data-id="' + esc(o.id) + '">Add to this day</button>'); });
+      (r.opts || []).forEach(function (o) { var p = P[o.id], ox = L.marker([p.lat, p.lng], { title: 'Optional: ' + p.name, zIndexOffset: -100, icon: L.divIcon({ className: 'rpin opt' + (o.low ? ' low' : ''), html: '<span>' + PLUS + '</span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }); ox._cls = 'rpin opt' + (o.low ? ' low' : ''); ox._n = PLUS; ox._sz = 22; om.push(ox); ox.addTo(m).bindPopup('<b>Optional: ' + esc(p.name) + '</b><br>' + esc(o.text) + (isF() ? '' : '<br><button class="btn small" data-act="v-add" data-d="' + r.date + '" data-id="' + esc(o.id) + '">Add to this day</button>')); });
       var ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; });
       var focus = dp ? pts.concat([dp.pts[0], dp.pts[dp.pts.length - 1]].map(function (p) { return [p.lat, p.lng]; })) : pts;
       var all = (dp ? pts.concat(dp.pts.map(function (p) { return [p.lat, p.lng]; })) : pts).concat((r.opts || []).map(function (o) { return [P[o.id].lat, P[o.id].lng]; })), fb = L.latLngBounds(focus).pad(0.15);
@@ -1506,7 +1509,7 @@
     return '<li class="prow' + (cl ? ' closed' : '') + (mine ? ' mine' : '') + (opt ? ' opt' + (opt.low ? ' low' : '') : '') + '" style="--r:' + (n || 0) + '"><button class="prb' + (on ? ' sel' : '') + '" data-act="psel" data-d="' + x.date + '" data-t="' + k + '" data-id="' + esc(id) + '"' + (mine ? ' data-mine="1"' : '') + (on ? ' aria-current="true"' : '') + '>' +
       '<span class="pth">' + (ph ? pimg(ph, { sizes: '80px', alt: '' }) : '<span aria-hidden="true"' + (mine ? '' : ' lang="ja"') + '>' + esc((mine ? nm : (p.ja || nm)).slice(0, 1)) + '</span>') + (ord ? '<span class="pord"><span class="vh">Stop </span>' + ord + '</span>' : '') + '</span>' +
       '<span class="pnm">' + (opt ? '<span class="oeye">Optional</span>' : '') + '<b>' + esc(nm) + '</b><small>' + esc(mine ? 'My place' : cl ? 'Closed that day' : (p.town || '')) + '</small>' + (opt ? '<span class="otag">' + esc(opt.text) + '</span>' : '') +
-      (mine ? '' : chips(groupP(id).by)) + '<span class="nmark" data-note-for="' + esc(id) + '"' + (nt ? '' : ' hidden') + '>' + icon('pen') + '<span>' + esc(nt) + '</span></span></span>' + icon('chev') + '</button>' + (opt ? '<button class="btn small" data-act="v-add" data-d="' + x.date + '" data-id="' + esc(id) + '">Add</button>' : '') + '</li>';
+      (mine ? '' : chips(groupP(id).by)) + '<span class="nmark" data-note-for="' + esc(id) + '"' + (nt ? '' : ' hidden') + '>' + icon('pen') + '<span>' + esc(nt) + '</span></span></span>' + icon('chev') + '</button>' + (opt && !isF() ? '<button class="btn small" data-act="v-add" data-d="' + x.date + '" data-id="' + esc(id) + '">Add</button>' : '') + '</li>';
   }
   function noteBox(id, mine, key, nm) {
     return '<label class="f" for="pn-' + key + '">My note on ' + esc(nm) + '</label><textarea id="pn-' + key + '" rows="3" data-bind="pnote" data-id="' + esc(id) + '" data-mine="' + (mine ? 1 : '') + '" placeholder="Your note, saved in this browser">' + esc(noteOf(id, mine)) + '</textarea>';
@@ -2150,22 +2153,23 @@
       case 'v-ignore': pendingVotes = null; render(); break;
       case 'v-useopt': startUse(d.s, d.o); break;
       case 'v-drop': editDay(d.d, function (ed, s) { ed.items = ed.items.filter(function (it) { return it.id !== d.id; }); if (s.places[d.id] && s.places[d.id].date === d.d) delete s.places[d.id].date; }, 'Removed from ' + N.fmt(d.d) + '.'); break;
-      case 'v-add': commit(function (s) { s.places[d.id] = Object.assign({}, s.places[d.id] || {}, { st: 'pick', date: d.d }); }, 'Added to ' + N.fmt(d.d) + '.'); break;
+      case 'v-add': if (isF()) break; commit(function (s) { s.places[d.id] = Object.assign({}, s.places[d.id] || {}, { st: 'pick', date: d.d }); }, 'Added to ' + N.fmt(d.d) + '.'); break;
       case 'pp-back': if (history.length > 1) { e.preventDefault(); history.back(); } break;
       case 'disc-more': var firstNew = discN; discN += 40; render(); var nc = document.querySelectorAll('#main .places > .place')[firstNew]; if (nc) { nc.setAttribute('tabindex', '-1'); nc.focus({ preventScroll: true }); } break;
-      case 'hotel-pick': commit(function (s) { s.hotel = s.hotel || {}; if (d.id) s.hotel[d.b] = d.id; else delete s.hotel[d.b]; }, d.id ? 'Hotel chosen for ' + N.name(d.b) + '. The laundry rule now uses it.' : 'Back to the draft stay for ' + N.name(d.b) + '.'); break;
+      case 'hotel-pick': if (isF()) break; commit(function (s) { s.hotel = s.hotel || {}; if (d.id) s.hotel[d.b] = d.id; else delete s.hotel[d.b]; }, d.id ? 'Hotel chosen for ' + N.name(d.b) + '. The laundry rule now uses it.' : 'Back to the draft stay for ' + N.name(d.b) + '.'); break;
       case 'sheet-back': if (sheetPrev) { var bf = sheetPrev; sheetPrev = null; openSheet(bf); } break;
       case 'close': closeSheet(); break;
       case 'close-nav': closeSheet(); break;
-      case 'use': startUse(d.s, d.o); break;
-      case 'apply': applyPending(); break;
+      case 'use': if (isF()) break; startUse(d.s, d.o); break;
+      case 'apply': if (isF()) break; applyPending(); break;
       case 'ostatus': {
+        if (isF()) break;
         var key = d.s + ':' + d.o, cur = state.status[key], v = d.v;
         if (v === 'no' && N.chosen(state, d.s).opt.id === d.o) { toast('This option is in your route. Choose another one first.'); break; }
         commit(function (s) { if (!v || cur === v) delete s.status[key]; else s.status[key] = v; }, !v || cur === v ? 'Status cleared.' : v === 'no' ? 'Marked not interested. Restore it any time.' : 'Shortlisted.');
         break;
       }
-      case 'pstatus': commit(function (s) { var p = s.places[d.id] || {}; p.st = p.st === d.v ? null : d.v; if (!p.st && !p.date) delete s.places[d.id]; else s.places[d.id] = p; }, d.v === 'no' ? 'Updated. Not interested places are listed in Options.' : 'Updated.'); break;
+      case 'pstatus': if (isF()) break; commit(function (s) { var p = s.places[d.id] || {}; p.st = p.st === d.v ? null : d.v; if (!p.st && !p.date) delete s.places[d.id]; else s.places[d.id] = p; }, d.v === 'no' ? 'Updated. Not interested places are listed in Options.' : 'Updated.'); break;
       case 'night': commit(function (s) { var cur = route.stays.filter(function (x) { return x.block === d.b; })[0]; if (cur && cur.nights + (+d.d) < 0) return; s.nights[d.b] = (s.nights[d.b] || 0) + (+d.d); if (!s.nights[d.b]) delete s.nights[d.b]; }); break;
       case 'nights-reset': commit(function (s) { s.nights = {}; s.balApplied = {}; }, 'Night changes cleared.'); break;
       case 'fixport': startUse(d.s, d.o); break;
@@ -2283,11 +2287,11 @@
       case 'disc-block': state.disc = Object.assign({}, state.disc, { block: t.value }); save(); if (location.hash.indexOf('#/discover/') === 0) location.hash = '#/discover' + (t.value ? '/' + t.value : ''); else render(); break;
       case 'disc-type': state.disc = Object.assign({}, state.disc, { type: t.value }); save(); render(); break;
       case 'disc-show': state.disc = Object.assign({}, state.disc, { show: t.value }); save(); render(); break;
-      case 'pdate': commit(function (s) { var p = s.places[t.dataset.id] || { st: 'pick' }; p.date = t.value || null; if (!p.st) p.st = 'pick'; s.places[t.dataset.id] = p; }, t.value ? 'Assigned to ' + N.fmt(t.value) + '.' : 'Unassigned. It stays in your picks.'); break;
+      case 'pdate': if (isF()) break; commit(function (s) { var p = s.places[t.dataset.id] || { st: 'pick' }; p.date = t.value || null; if (!p.st) p.st = 'pick'; s.places[t.dataset.id] = p; }, t.value ? 'Assigned to ' + N.fmt(t.value) + '.' : 'Unassigned. It stays in your picks.'); break;
       case 'fx': if (+t.value > 0) commit(function (s) { s.budget.fx = +t.value; }); break;
       case 'flight': commit(function (s) { s.budget.flightSgd = t.value === '' ? null : +t.value; }); break;
       case 'actual': commit(function (s) { if (t.value === '') delete s.budget.actual[t.dataset.id]; else s.budget.actual[t.dataset.id] = +t.value; }); break;
-      case 'hotel': commit(function (s) { s.hotel = s.hotel || {}; if (t.value) s.hotel[t.dataset.b] = t.value; else delete s.hotel[t.dataset.b]; }, t.value ? 'Hotel chosen for ' + N.name(t.dataset.b) + '. The laundry rule now uses it.' : 'Back to the draft stay for ' + N.name(t.dataset.b) + '.'); break;
+      case 'hotel': if (isF()) break; commit(function (s) { s.hotel = s.hotel || {}; if (t.value) s.hotel[t.dataset.b] = t.value; else delete s.hotel[t.dataset.b]; }, t.value ? 'Hotel chosen for ' + N.name(t.dataset.b) + '. The laundry rule now uses it.' : 'Back to the draft stay for ' + N.name(t.dataset.b) + '.'); break;
       case 'wash': commit(function (s) { if (t.value === 'auto') delete s.wash[t.dataset.d]; else s.wash[t.dataset.d] = t.value === 'wash'; }); break;
       case 'bk-price': commit(function (s) { var x = s.bookings[t.dataset.id] || {}; x.price = t.value === '' ? null : +t.value; s.bookings[t.dataset.id] = x; }); break;
       case 'private': state.privateExport = t.checked; save(); render(); break;
