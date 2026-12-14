@@ -164,7 +164,8 @@
     return p && p.lat != null ? p : c || null;
   }
   var FERRY_PAIRS = { 'naoetsu-port': 'sado-ogi-port', 'sado-ogi-port': 'naoetsu-port', 'sado-ryotsu-port': 'niigata-port-terminal', 'niigata-port-terminal': 'sado-ryotsu-port' };
-  var DAWN_FIRST = { 'hijiori-onsen-market': 1, 'hachinohe-tatehana': 1 };
+  var DAWN_FIRST = { 'hijiori-onsen-market': 1, 'hachinohe-tatehana': 1, 'tokyo-daikanyama-tsite': 1 };
+  var DINNER_LAST = { 'tokyo-unatetsu': 1, 'tokyo-biryani-osawa': 1 };
   var TIMED_BARRIERS = { 'tsuruoka-tenjin': 1 };
 
   function havPt(a, b) {
@@ -186,7 +187,7 @@
     } else if (ids.length && DAWN_FIRST[ids[0]]) {
       minIdx = 1;
     }
-    var maxIdx = ids.length && endPt && endPt.id && ids[ids.length - 1] === endPt.id ? ids.length - 1 : ids.length;
+    var maxIdx = ids.length && ((endPt && endPt.id && ids[ids.length - 1] === endPt.id) || DINNER_LAST[ids[ids.length - 1]]) ? ids.length - 1 : ids.length;
     if (minIdx > maxIdx) minIdx = maxIdx;
     var bestPos = maxIdx, bestCost = Infinity;
     for (var pos = minIdx; pos <= maxIdx; pos++) {
@@ -345,7 +346,7 @@
     var pin = {};
     if (src[0] === 'narita-t1' || DAWN_FIRST[src[0]]) pin[0] = true;
     if (src[0] === 'narita-t1' && src[1] === 'narita-toho-shrine') pin[1] = true;
-    if (endPt && endPt.id && src[src.length - 1] === endPt.id) pin[src.length - 1] = true;
+    if ((endPt && endPt.id && src[src.length - 1] === endPt.id) || DINNER_LAST[src[src.length - 1]]) pin[src.length - 1] = true;
     for (var i = 0; i < src.length; i++) {
       if (i + 1 < src.length && FERRY_PAIRS[src[i]] === src[i + 1]) { pin[i] = true; pin[i + 1] = true; }
       if (TIMED_BARRIERS[src[i]] || !P[src[i]] || P[src[i]].lat == null) pin[i] = true;
@@ -579,6 +580,7 @@
     }
     var h = p.hotel, own = h.rateYen != null;
     return { place: p.id, name: p.name, room: h.room || '', toilet: h.toilet, washer: WASH[h.washer] || 'unknown',
+      halfBoard: h.halfBoard != null ? !!h.halfBoard : /half.board|1泊2食|dinner included|breakfast and dinner/i.test((h.room || '') + ' ' + (h.rateNote || '')),
       washNote: (h.washer === 'in-room washer' ? 'Washer in the room, no dryer in the room. ' : h.washer === 'free shared washer' ? 'Free shared washer. ' : '') + (h.drying ? 'Drying: ' + h.drying : ''),
       rateYen: own ? h.rateYen : base.rateYen, rateStatus: own ? (p.status || 'dated') : (base.rateYen != null ? 'judgement' : null),
       rateNote: own ? (h.rateNote || '') : 'Planning figure from the draft stay, not this hotel. ' + (h.rateNote || 'No checked rate for this hotel yet.'),
@@ -653,9 +655,9 @@
       var defNote = hasPaid ? 'Your paid room price from Bookings.' : s.rateNote || '';
       line('room:' + st.block, 'Room: ' + s.name + ', ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), defYen, defSt, defNote, 'Rooms');
     });
-    var rail = 0, railQ = true, kz = 0;
+    var rail = 0, railQ = true, kz = 0, missingLegs = [];
     var nT = 0, nE = 0;
-    r.days.forEach(function (x) { if (x.transfer) { nT++; if (!x.transfer.missing) rail += x.transfer.yen || 0; if (x.transfer.missing || !x.transfer.firm) { railQ = false; nE++; } } });
+    r.days.forEach(function (x) { if (x.transfer) { nT++; if (!x.transfer.missing) rail += x.transfer.yen || 0; else missingLegs.push(x.transfer.label); if (x.transfer.missing || !x.transfer.firm) { railQ = false; nE++; } } });
     if (B.car) {
       var cst = STAGE[B.car.stage] ? chosen(state, B.car.stage).opt.id : null, cv = (B.car.variants && B.car.variants[cst]) || B.car;
       if (r.stays.some(function (s) { return B.car.stages.indexOf(s.stage) >= 0; })) {
@@ -667,7 +669,7 @@
         line('tolls', 'ETC tolls, your share', Math.round(tolls), 'estimate', cv.tollNote || B.car.tollNote || 'ETC tolls per car, split 3 ways to 31 May and 2 ways from 1 June.', 'Travel');
       }
     }
-    line('transfers', 'Trains and Sado car ferries, your share', rail, 'estimate', 'Ferries use a dated car fare divided by three.' + (r.days.some(function (x) { return x.transfer && x.transfer.mode !== 'ferry'; }) ? ' Solo trains use planning estimates, not researched yet.' : ''), 'Travel');
+    line('transfers', 'Trains and Sado car ferries, your share', rail, 'estimate', 'Ferries use a dated car fare divided by three.' + (r.days.some(function (x) { return x.transfer && x.transfer.mode !== 'ferry'; }) ? ' Solo trains use planning estimates, not researched yet.' : '') + (missingLegs.length ? ' Missing fares for ' + missingLegs.join(', ') + ' (counted as ¥0).' : ''), 'Travel');
     line('ikawa', 'Ikawa Line, two trips', 7000, 'quoted', 'Official page, read 13 Dec 2026: a flat ¥3,500 per adult for each ride, booked ahead. Two rides, there and back.', 'Travel');
     var outing = 0; r.days.forEach(function (x) { x.legs.forEach(function (l) { if (l.fareYen) outing += l.fareYen; }); if (x.type === 'karuizawa') kz = 1; });
     var stopY = 0, stopN = ''; r.days.forEach(function (x) { if (x.stopover) { stopY += x.stopover.extraYen + x.stopover.lockerYen; stopN = x.stopover.costNote || stopN; } });
@@ -689,6 +691,7 @@
     line('contingency', 'Disruption contingency', B.contingencyYen, 'estimate', 'Ferry cancellation, a missed bus, an extra night.', 'Reserve');
     var groundYen = 0, unknown = [];
     lines.forEach(function (l) { if (l.yen == null) unknown.push(l.label); else groundYen += l.yen; });
+    if (missingLegs.length) unknown.push('Unpriced transfer legs (' + missingLegs.join(', ') + ')');
     var ins = act.insurance != null && act.insurance !== '' ? +act.insurance : B.insuranceSgd;
     var flight = state.budget.flightSgd;
     function total(rate) { return groundYen / rate + ins; }
@@ -800,6 +803,8 @@
       var nxt = r.days.filter(function (x) { return x.type === 'tokyo' && x.date > bir.date && [2, 3, 4, 5].indexOf(x.wd) >= 0; })[0];
       if (nxt) out.push({ id: 'biryani2', kind: 'Restaurant', title: 'Biryani Osawa backup, ' + fmt(nxt.date), when: 'Opens ' + fmt(add(nxt.date, -7)) + ' 00:00 JST (' + fmt(add(nxt.date, -8)) + ' 23:00 SGT)', date: add(nxt.date, -8), opens: add(nxt.date, -7), at: '00:00 JST', note: 'Only if the first try fails.', status: 'official-latest' });
     }
+    var ag = r.days.filter(function (x) { return x.places.indexOf('gunma-agattan-railbike') >= 0; })[0];
+    if (ag) out.push({ id: 'agattan', kind: 'Activity', title: 'Agattan Agatsuma Gorge Railbike, ' + fmt(ag.date), when: 'Check 2027 operating calendar and reserve online (typically opens 1 month ahead).', date: addMonths(ag.date, -1), note: 'Book a railbike slot timed for your afternoon arrival from Doai Station and Hakoshima Spring. Weather cancellations apply.', status: 'unverified' });
     var kos = r.days.filter(function (x) { return x.plan && ((x.plan.places || []).indexOf('odate-railbike') >= 0 || x.plan.id === 'odate-kosaka'); })[0];
     if (kos) { var m1 = kos.date.slice(0, 8) + '01'; out.push({ id: 'railbike', kind: 'Activity', title: 'Odate-Kosaka railbike, ' + fmt(kos.date), when: 'Web booking opened 00:00 on the 1st of the month before in 2026, so about ' + fmt(addMonths(m1, -1), true), date: addMonths(m1, -1), at: '00:00 JST', note: kos.date < '2027-05-31' ? 'Book ahead. The 2027 calendar is not checked.' : 'Solo riders accepted. Ask for e-assist car 10.', status: 'official-latest' }); }
     if (r.stays.some(function (s) { return s.block === 'tsurunoyu'; })) out.push({ id: 'tsurunoyu', kind: 'Room', title: 'Tsurunoyu solo room and pickup', when: 'Book early. Arrange the Arupa Komakusa pickup if needed.', note: 'Shared toilet in the confirmed solo room.', status: 'official-latest', url: 'https://www.tsurunoyu.com/english.html' });
@@ -857,11 +862,26 @@
       }
       var carStops = stops;
       if (x.date === '2027-06-02') {
-        seq.push({ p: pt(P['senzu-station']) });
-        seq.push({ p: pt(P['ryogoku-tsuribashi']), how: 'walk' });
-        seq.push({ p: pt(P['senzu-station'], 'waypoint'), how: 'walk' });
-        seq.push({ p: pt(P['okuoikojo-station']), how: 'train' });
-        seq.push({ p: pt(P['senzu-station'], 'waypoint'), how: 'train' });
+        var senzuIdx = carStops.findIndex(function (p) { return p.id === 'senzu-station'; });
+        var hasRyogoku = carStops.some(function (p) { return p.id === 'ryogoku-tsuribashi'; });
+        var hasOkuoi = carStops.some(function (p) { return p.id === 'okuoikojo-station'; });
+        carStops.forEach(function (p, idx) {
+          if (p.id === 'senzu-station' || p.id === 'ryogoku-tsuribashi' || p.id === 'okuoikojo-station') return;
+          if (senzuIdx < 0 || idx < senzuIdx) seq.push({ p: pt(p) });
+        });
+        if (P['senzu-station']) seq.push({ p: pt(P['senzu-station']) });
+        if (hasRyogoku && P['ryogoku-tsuribashi']) {
+          seq.push({ p: pt(P['ryogoku-tsuribashi']), how: 'walk' });
+          if (P['senzu-station']) seq.push({ p: pt(P['senzu-station'], 'waypoint'), how: 'walk' });
+        }
+        if (hasOkuoi && P['okuoikojo-station']) {
+          seq.push({ p: pt(P['okuoikojo-station']), how: 'train' });
+          if (P['senzu-station']) seq.push({ p: pt(P['senzu-station'], 'waypoint'), how: 'train' });
+        }
+        carStops.forEach(function (p, idx) {
+          if (p.id === 'senzu-station' || p.id === 'ryogoku-tsuribashi' || p.id === 'okuoikojo-station') return;
+          if (senzuIdx >= 0 && idx > senzuIdx) seq.push({ p: pt(p) });
+        });
       } else carStops.forEach(function (p, k) {
         seq.push({ p: pt(p) });
         var pair = FERRY[p.id], nx = carStops[k + 1];
