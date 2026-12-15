@@ -955,9 +955,9 @@
     cars: 'Cars & Motor',
     cafe: 'Cafe & Kissaten'
   };
-  var PREF_KANJI_MAP = { '北海道': 'Hokkaido', '青森県': 'Aomori', '岩手県': 'Iwate', '宮城県': 'Miyagi', '秋田県': 'Akita', '山形県': 'Yamagata', '福島県': 'Fukushima', '茨城県': 'Ibaraki', '栃木県': 'Tochigi', '群馬県': 'Gunma', '埼玉県': 'Saitama', '千葉県': 'Chiba', '東京都': 'Tokyo', '神奈川県': 'Kanagawa', '新潟県': 'Niigata', '富山県': 'Toyama', '石川県': 'Ishikawa', '福井県': 'Fukui', '山梨県': 'Yamanashi', '長野県': 'Nagano', '岐阜県': 'Gifu', '静岡県': 'Shizuoka', '愛知県': 'Aichi', '兵庫県': 'Hyogo', '岡山県': 'Okayama', '広島県': 'Hiroshima', '香川県': 'Kagawa', '愛媛県': 'Ehime' };
-  var PREF_RX = /(北海道|青森県|岩手県|宮城県|秋田県|山形県|福島県|茨城県|栃木県|群馬県|埼玉県|千葉県|東京都|神奈川県|新潟県|富山県|石川県|福井県|山梨県|長野県|岐阜県|静岡県|愛知県|兵庫県|岡山県|広島県|香川県|愛媛県)/;
-  var BLOCK_PREF_FALLBACK = { yaizu: 'Shizuoka', ito: 'Shizuoka', 'ito-base': 'Shizuoka', numazu: 'Shizuoka', shimoda: 'Shizuoka', hamamatsu: 'Shizuoka', tokyo: 'Tokyo', 'shizuoka-tokyo': 'Tokyo', choshi: 'Chiba', sawara: 'Chiba', soga: 'Chiba', mito: 'Ibaraki', hitachi: 'Ibaraki', daigo: 'Ibaraki', okayama: 'Kagawa', onomichi: 'Ehime', kobe: 'Hyogo' };
+  var PREF_KANJI_MAP = { '北海道': 'Hokkaido', '青森県': 'Aomori', '岩手県': 'Iwate', '宮城県': 'Miyagi', '秋田県': 'Akita', '山形県': 'Yamagata', '福島県': 'Fukushima', '茨城県': 'Ibaraki', '栃木県': 'Tochigi', '群馬県': 'Gunma', '埼玉県': 'Saitama', '千葉県': 'Chiba', '東京都': 'Tokyo', '神奈川県': 'Kanagawa', '新潟県': 'Niigata', '富山県': 'Toyama', '石川県': 'Ishikawa', '福井県': 'Fukui', '山梨県': 'Yamanashi', '長野県': 'Nagano', '岐阜県': 'Gifu', '静岡県': 'Shizuoka', '愛知県': 'Aichi', '兵庫県': 'Hyogo', '岡山県': 'Okayama', '広島県': 'Hiroshima', '香川県': 'Kagawa', '愛媛県': 'Ehime', '長崎県': 'Nagasaki', '熊本県': 'Kumamoto', '鹿児島県': 'Kagoshima', '宮崎県': 'Miyazaki' };
+  var PREF_RX = /(北海道|青森県|岩手県|宮城県|秋田県|山形県|福島県|茨城県|栃木県|群馬県|埼玉県|千葉県|東京都|神奈川県|新潟県|富山県|石川県|福井県|山梨県|長野県|岐阜県|静岡県|愛知県|兵庫県|岡山県|広島県|香川県|愛媛県|長崎県|熊本県|鹿児島県|宮崎県)/;
+  var BLOCK_PREF_FALLBACK = { yaizu: 'Shizuoka', ito: 'Shizuoka', 'ito-base': 'Shizuoka', numazu: 'Shizuoka', shimoda: 'Shizuoka', hamamatsu: 'Shizuoka', tokyo: 'Tokyo', 'shizuoka-tokyo': 'Tokyo', choshi: 'Chiba', sawara: 'Chiba', soga: 'Chiba', mito: 'Ibaraki', hitachi: 'Ibaraki', daigo: 'Ibaraki', kofu: 'Yamanashi', aikawa: 'Niigata', okayama: 'Kagawa', onomichi: 'Ehime', kobe: 'Hyogo', nagasaki: 'Nagasaki', kumamoto: 'Kumamoto', kagoshima: 'Kagoshima', miyazaki: 'Miyazaki' };
   function placePrefecture(p) {
     if (!p) return '';
     var m = String(p.address || '').match(PREF_RX);
@@ -978,6 +978,7 @@
     { key: 'gunma', label: 'Gunma, Nagano & Fuji', c: '#0284C7' },
     { key: 'shizuoka', label: 'Shizuoka & Izu', c: '#E07B1E' },
     { key: 'tokyo', label: 'Tokyo', c: '#6DA544' },
+    { key: 'kyushu', label: 'Kyushu (solo flight opt)', c: '#D97706' },
     { key: 'setouchi', label: 'Setouchi & Chichibu (solo alt)', c: '#64748B' }
   ];
   var DISC_REG_MAP = {}; DISC_REGIONS.forEach(function (r) { DISC_REG_MAP[r.key] = r; });
@@ -996,6 +997,7 @@
     if (pref === 'Niigata') return DISC_REG_MAP.niigata;
     if (pref === 'Gunma' || pref === 'Nagano' || pref === 'Yamanashi') return DISC_REG_MAP.gunma;
     if (pref === 'Shizuoka') return DISC_REG_MAP.shizuoka;
+    if (/^(Nagasaki|Kumamoto|Kagoshima|Miyazaki)$/.test(pref)) return DISC_REG_MAP.kyushu;
     return DISC_REG_MAP.setouchi;
   }
   var PLACE_CATS = {
@@ -1007,11 +1009,11 @@
     snack: { key: 'snack', label: 'Dessert / snack', short: 'Dessert / snack', c: '#BE185D' }
   };
   var CAT_IDS = {
-    activity: 'fujiq-highland aizu-nasu-buggy-park gunma-agattan-railbike odate-railbike tabayama-roller-slide sado-tarai-yajima sado-dragon-cave sado-tatakokan sado-senkaku tokyo-daikanyama-tsite hachimantai-shin-tamagawa hijiori-caldera-onsenkan minakami-hoshi-onsen senzu-station okuoikojo-station tsuruoka-tenjin'.split(' '),
-    shop: 'juniko-kasose-ikayakimura hijiori-onsen-market hachinohe-tatehana hachinohe-mutsuminato nakaminato-market hokota-melon-no-mori niigata-ponshukan matsunoyama-uonuma-sato oirase-garlic-center-takko aomori-aspam karuizawa tsuchizaki-selion'.split(' '),
-    snack: 'aizu-nasu-candy-castle aizu-nasu-cheese-garden aizu-nasu-minamigaoka hirosaki-taisho-roman hirosaki-apple-park hitachi-station ito-sweet-house-wakaba sado-coffee-hiyoriyama shizuoka-foret-chameikan tokyo-jinbocho'.split(' '),
-    meal: 'morioka-azumaya-ekimae morioka-azumaya-honten osawa-marukan-shokudo oshu-gyusho-ogata yonezawa-beef-tokiwa yonezawa-beef-bekoya niigata-ootoya-meike shizuoka-ootoya-kakitagawa tokyo-ootoya-etchujima sado-shikisai-ajiyoshi ito-mishima-sakuraya yaizu-nagisa yaizu-uogashi-shokudo fujieda-rairaitei tokyo-biryani-osawa tokyo-unatetsu morioka-wakana nyuto-sato-yosuke-honten'.split(' '),
-    sight_quick: 'narita-toho-shrine oarai-isosaki hitachi-hoshiimo-shrine hitachi-sakatsura-shrine hitachi-izura-rokkakudo hitachi-ryujin-bridge aizu-sazaedo zao-okama oirase-hakka-pass oirase-kankodai hirosaki-tomita-shimizu tsugaru-tsuru-no-maihashi juniko-senjojiki-coast chokai-sanjin-water chokai-dohara-falls morioka-daiji-shimizu iwate-kanazawa-shimizu niigata-bandai-bridge sado-onogame sado-donden sado-benkei-rock ryotsu-iwakubi-tanada matsunoyama-hoshitoge matsunoyama-misashima-station tsutsuishi-station niigata-ryugakubo gunma-hakoshima-spring karuizawa-kumoba fujinomiya-jinba-falls okutama-ogouchi-dam yonezawa-shirakawa-submerged ryogoku-tsuribashi yaizu-shimada-horaibashi shimizu-nihondaira shimizu-miho mishima-skywalk ogi-pillow-lava hachinohe-samekado-lighthouse sakata-maruike-sama daigo-tsukimachi-waterfall mito-art-tower tokyo-st-marys urayama-dam mishima-kakitagawa'.split(' ')
+    activity: 'fujiq-highland aizu-nasu-buggy-park gunma-agattan-railbike odate-railbike tabayama-roller-slide sado-tarai-yajima sado-tarai-shukunegi sado-tarai-rikiya sado-dragon-cave sado-tatakokan sado-senkaku tokyo-daikanyama-tsite hachimantai-shin-tamagawa hijiori-caldera-onsenkan minakami-hoshi-onsen senzu-station okuoikojo-station tsuruoka-tenjin yamanashi-hottarakashi yamanashi-makiba-park ibusuki-saraku nagasaki-gunkanjima-port'.split(' '),
+    shop: 'juniko-kasose-ikayakimura hijiori-onsen-market hachinohe-tatehana hachinohe-mutsuminato nakaminato-market hokota-melon-no-mori niigata-ponshukan matsunoyama-uonuma-sato oirase-garlic-center-takko aomori-aspam karuizawa tsuchizaki-selion karuizawa-ginza'.split(' '),
+    snack: 'aizu-nasu-candy-castle aizu-nasu-cheese-garden aizu-nasu-minamigaoka hirosaki-taisho-roman hirosaki-apple-park hitachi-station ito-sweet-house-wakaba sado-coffee-hiyoriyama shizuoka-foret-chameikan tokyo-jinbocho yamanashi-seisen-ryo'.split(' '),
+    meal: 'morioka-azumaya-ekimae morioka-azumaya-honten osawa-marukan-shokudo oshu-gyusho-ogata yonezawa-beef-tokiwa yonezawa-beef-bekoya niigata-ootoya-meike shizuoka-ootoya-kakitagawa tokyo-ootoya-etchujima sado-shikisai-ajiyoshi ito-mishima-sakuraya yaizu-nagisa yaizu-uogashi-shokudo fujieda-rairaitei tokyo-biryani-osawa tokyo-unatetsu morioka-wakana nyuto-sato-yosuke-honten karuizawa-oginoya-yokokawa nagasaki-shinchi'.split(' '),
+    sight_quick: 'narita-toho-shrine oarai-isosaki hitachi-hoshiimo-shrine hitachi-sakatsura-shrine hitachi-izura-rokkakudo hitachi-ryujin-bridge aizu-sazaedo zao-okama oirase-hakka-pass oirase-kankodai hirosaki-tomita-shimizu tsugaru-tsuru-no-maihashi juniko-senjojiki-coast chokai-sanjin-water chokai-dohara-falls morioka-daiji-shimizu iwate-kanazawa-shimizu niigata-bandai-bridge sado-onogame sado-donden sado-benkei-rock ryotsu-iwakubi-tanada matsunoyama-hoshitoge matsunoyama-misashima-station tsutsuishi-station niigata-ryugakubo gunma-hakoshima-spring karuizawa-kumoba fujinomiya-jinba-falls okutama-ogouchi-dam yonezawa-shirakawa-submerged ryogoku-tsuribashi yaizu-shimada-horaibashi shimizu-nihondaira shimizu-miho mishima-skywalk ogi-pillow-lava hachinohe-samekado-lighthouse sakata-maruike-sama daigo-tsukimachi-waterfall mito-art-tower tokyo-st-marys urayama-dam mishima-kakitagawa karuizawa-shiraito-falls karuizawa-megane-bridge yamanashi-jr-highest yamanashi-higashizawa-bridge kagoshima-shiroyama'.split(' ')
   };
   var CAT_ANCHORS = 'narita-t1 niigata-port-terminal sado-ryotsu-port sado-ogi-port naoetsu-port doai-ropeway-base shimoda-station hamamatsu-station chichibu-station'.split(' ');
   function placeCategory(id, p, isBed, custom) {
@@ -2326,8 +2328,17 @@
     'akita-inu-no-sato': 45,
     'oirase-hakka-pass': 25,
     'tsugaru-tsuru-no-maihashi': 30,
-    'sado-gold-mine': 65,
-    'sado-shukunegi': 60
+    'karuizawa-onioshidashi': 60,
+    'karuizawa-shiraito-falls': 35,
+    'karuizawa-ginza': 60,
+    'karuizawa-megane-bridge': 25,
+    'gunma-usui-railway-park': 75,
+    'karuizawa-oginoya-yokokawa': 35,
+    'yamanashi-makiba-park': 50,
+    'yamanashi-seisen-ryo': 35,
+    'yamanashi-fuefukigawa-fruit': 60,
+    'yamanashi-hottarakashi': 75,
+    'gunma-ikaho-toy-museum': 75
   };
   function defaultStayMin(id, p, isBed, custom) {
     if (isBed || id === 'narita-t1') return 0;
@@ -2481,8 +2492,8 @@
         dep: fd, arr: fa, dur: fa - fd, checkInMin: fd - 30,
         match: function (a, b) {
           var ab = (P[a.id] && P[a.id].block) || '', bb = (P[b.id] && P[b.id].block) || '';
-          var sadoA = /^sado$|^ryotsu$|^ogi$/.test(ab) || /^sado-|^ogi-/.test(a.id || '');
-          var sadoB = /^sado$|^ryotsu$|^ogi$/.test(bb) || /^sado-|^ogi-/.test(b.id || '');
+          var sadoA = /^sado$|^ryotsu$|^ogi$|^aikawa$/.test(ab) || /^sado-|^ogi-|^aikawa-|^ryotsu-/.test(a.id || '');
+          var sadoB = /^sado$|^ryotsu$|^ogi$|^aikawa$/.test(bb) || /^sado-|^ogi-|^aikawa-|^ryotsu-/.test(b.id || '');
           return sadoA !== sadoB && N.km(a.lat, a.lng, b.lat, b.lng) > 25;
         }
       };
@@ -2569,7 +2580,7 @@
     return { startMin: startMin, defStart: defStart, startIsCustom: startIsCustom, mode: mode, isCarDay: isCarDay, main: mainSim, all: allSim, whatIf: whatIf, itemsById: itemsById, confCount: confItems.length, activeCount: activeItems.length, stopCount: dayItems.length, ferryCheckInMin: ferryInfo ? ferryInfo.checkInMin : null, bedPark: stayId && P[stayId] ? parkingInfo(stayId, P[stayId], isCarDay, true) : null };
   }
   var CURATED_MEALS = {
-    '2027-05-18': { lunch: ['Narita Airport Terminal 1 lunch (before car pickup)', 'Narita Airport / Kawatoyo unagi before pickup', 'Sawara old town soba / unagi (late lunch)'], dinner: ['Mito Station Excel dining / Natto tonkatsu', 'Mito Station izakaya / Hitachi beef teishoku'] },
+    '2027-05-18': { lunch: ['Narita Airport T1 4F lunch (note: Gyukatsu is in T2 airside, unreachable on T1 arrival)', 'Narita Airport / Kawatoyo unagi before pickup', 'Sawara old town soba / unagi (late lunch)'], dinner: ['Mito Station Excel dining / Natto tonkatsu', 'Mito Station izakaya / Hitachi beef teishoku'] },
     daigo: { lunch: ['Okukuji Shamo chicken soba near Fukuroda', 'Michi-no-Eki Okukuji Daigo dining'], dinner: ['Hotel dinner buffet (Okukujikan)', 'Daigo local shamo izakaya'] },
     aizu: { lunch: ['Ouchijuku Negi-soba (green onion soba)', 'Nasu highway cafe or local soba'], dinner: ['Aizu Sauce Katsudon / Kozuyu near Station', 'Aizuwakamatsu Station izakaya / yakitori'] },
     ichinoseki: { lunch: ['Ichinoseki Mochi cuisine or Hiraizumi soba', 'Tsuruga / Inawashiro local lunch'], dinner: ['Ichinoseki Station izakaya / Maezawa beef', 'Kitakami / Ichinoseki tonkatsu or ramen'] },
@@ -2578,10 +2589,12 @@
     hijiori: { lunch: ['Akita Port Selion seafood or Inaniwa udon', 'Nikaho local sashimi teishoku'], dinner: ['Ryokan dinner at Hijiori Onsen', 'Hijiori Onsen village soba'] },
     niigata: { lunch: ['Sakata fish market kaisendon / Shonai ramen', 'Tsuruoka festival stalls / Shonai soba'], dinner: ['Niigata Station Tare Katsudon / Heyagi soba', 'Niigata Bandai City izakaya'] },
     ryotsu: { lunch: ['Ryotsu Port brasserie / Buri-katsudon', 'Onogame / northern coast cafeteria'], dinner: ['Ryotsu / Sawata local sashimi & sake izakaya', 'Sado Buri-katsudon (amberjack cutlet) near stay'] },
+    aikawa: { lunch: ['Ryotsu Port brasserie / Buri-katsudon', 'Aikawa coastal seafood teishoku'], dinner: ['Hotel Mancho / Aikawa local seafood izakaya', 'Sado Buri-katsudon near Kyomachi Street'] },
     sado: { lunch: ['Aikawa Kinzan / coastal teishoku', 'Sawata casual noodle or cafe'], dinner: ['Ryotsu / Sawata local seafood izakaya', 'Sado local sushi near tonight\'s stay'] },
     ogi: { lunch: ['Shukunegi village / coastal teishoku', 'Sawata or Mano local soba'], dinner: ['Ogi Port local seafood / izakaya', 'Ogi area ramen or casual dinner'] },
     minakami: { lunch: ['Naoetsu or Matsudai rice-terrace cafe / soba', 'Tokamachi Hegisoba noodles'], dinner: ['Numata Tonkatsu Kaido / local izakaya', 'Numata Station ramen or yoshoku'] },
     karuizawa: { lunch: ['Kawakami-an Kyu-Karuizawa (Shinshu soba)', 'Agatsuma Gorge roadside lunch'], dinner: ['Karuizawa Station izakaya / Shinshu miso ramen', 'Old Karuizawa Yoshoku dinner'] },
+    kofu: { lunch: ['Seisen-ryo / Kiyosato ROCK curry or soba', 'Fuefukigawa Fruit Park cafe'], dinner: ['Kofu Kosaku Hoto noodles / Torimotsuni', 'Kofu Station local izakaya'] },
     kawaguchiko: { lunch: ['Fuji-Q Highland park food stalls', 'Yoshida Udon near Fujiyoshida'], dinner: ['Hoto Fudo / Kosaku Hoto (Fujiyoshida)', 'Fujisan Station izakaya / yakitori'] },
     'shizuoka-tokyo': { lunch: ['Okutama lakeside soba / dam cafe', 'Ome local teishoku'], dinner: ['Monzen-nakacho Fukagawa meshi / izakaya', 'Tokyo Monzen-nakacho ramen or unagi'] },
     yaizu: { lunch: ['Yaizu Port skipjack tataki / seafood bowl', 'Utsunoya local oden or soba'], dinner: ['Yaizu Station izakaya / grilled maguro collar', 'Yaizu Port seafood & Shizuoka oden'] },
@@ -2592,8 +2605,12 @@
     hamamatsu: { lunch: ['Hamamatsu Unagi (Kanzanji / Station)', 'Hamamatsu Gyoza (Ishinomatsu)'], dinner: ['Hamamatsu Station gyoza & Enshu izakaya'] },
     chichibu: { lunch: ['Chichibu Waraji Katsudon / Miso Butadon', 'Chichibu walnut-sauce handmade soba'], dinner: ['Seibu-Chichibu Station Matsuri-no-Yu food court'] },
     tomioka: { lunch: ['Tomioka Silk Mill Silk Soba / Okkirikomi noodles', 'Joshu konnyaku & local bento'], dinner: ['Takasaki Station pasta or Joshu pork teishoku'] },
+    nagasaki: { lunch: ['Nagasaki Shinchi Chinatown Champon / Sara Udon', 'Dejima wharf Turkish Rice (Toruko Raisu)'], dinner: ['Nagasaki Station / Shianbashi Champon & local izakaya', 'Kagomachi seafood & castella'] },
+    kumamoto: { lunch: ['Kumamoto Ramen (Keika / Kokutei)', 'Sakura-no-Baba Josaien near Kumamoto Castle'], dinner: ['Kumamoto Station / Shimotori Akaushi beef or ramen', 'Local izakaya near Kumamoto Station'] },
+    kagoshima: { lunch: ['Kagoshima Kurobuta Tonkatsu (Kurokatsutei / Kawakyu)', 'Ibusuki local seafood or Sengan-en lunch'], dinner: ['Kagoshima-Chuo Kurobuta shabu-shabu / Yataimura', 'Kagoshima Ramen (Zabon / Komurasaki)'] },
+    miyazaki: { lunch: ['Miyazaki Chicken Nanban (Ogura Honten)', 'Aoshima seaside cafe'], dinner: ['Miyazaki Jidori charcoal-grilled chicken (Maruman / Gunkei)', 'Miyazaki Station local izakaya'] },
     '2027-06-03': { lunch: ['Unagi Sakuraya, Mishima (charcoal unagi, Stop 1)', 'Mishima Skywalk cafe / Nirayama local lunch'], dinner: ['Ito Station seafood / kinmedai izakaya', 'Ito Yu-no-machi local grill'] },
-    '2027-06-12': { lunch: ['Ootoya Etchujima or local Monzen-nakacho cafe', 'Takasaki / train ekiben on arrival to Tokyo'], dinner: ['Monzen-nakacho Fukagawa meshi / local izakaya', 'Ootoya Etchujima'] },
+    '2027-06-12': { lunch: ['Ootoya Etchujima or local Monzen-nakacho cafe', 'Haneda Airport / Monzen-nakacho cafe on arrival to Tokyo'], dinner: ['Monzen-nakacho Fukagawa meshi / local izakaya', 'Ootoya Etchujima'] },
     '2027-06-13': { lunch: ['Yanaka Ginza croquettes / local soba', 'Ueno park cafe or kissaten lunch'], dinner: ['Asakusa Unatetsu (charcoal unagi and bone crackers)', 'Monzen-nakacho casual dinner'] },
     '2027-06-14': { lunch: ['Kiyosumi-shirakawa / Tateishi local shokudo', 'Monzen-nakacho Fukagawa meshi'], dinner: ['Ootoya Etchujima', 'Kiyosumi local teishoku or ramen'] },
     '2027-06-15': { lunch: ['Jinbocho Saboru / Milonga kissaten light lunch', 'Shimbashi Ekimae Parlor Kimuraya / Pont Neuf'], dinner: ['Biryani Osawa (1-15-12 Uchikanda, mutton biryani)', 'Kanda / Ootoya Etchujima'] },
@@ -2618,7 +2635,7 @@
       var lp = P[places[places.length - 1]];
       if (lp && lp.lat != null) endPt = lp;
     }
-    var isSadoB = function (b) { return /^(?:sado|ryotsu|ogi)$/.test(b || ''); };
+    var isSadoB = function (b) { return /^(?:sado|ryotsu|ogi|aikawa)$/.test(b || ''); };
     var endIsSado = !!(stay && isSadoB(stay.block));
 
     // Identify geographic midday anchors (for Lunch) and tonight's hotel anchor (for Dinner)
