@@ -24,7 +24,7 @@
    "arr": "23:15 SGT"
   },
   "airport": "Counter opens 13:55 and closes 15:55 (ZIPAIR, checked 4 Dec 2026). Target arrival 14:00 to 14:15. Leave Monzen-nakacho by about 12:35 for the 12:53 Airport Kaitoku from Nihombashi.",
-  "party": "Ben, JZ and YR drive the northern loop to Tokyo on 31 May. Ben and YR continue through Shizuoka. Ben travels alone by train or domestic flight from 4 June."
+  "party": "Ben, JZ and YR drive the northern loop to Kofu (30 May). On Mon 31 May morning JZ takes the direct Kofu to Shinjuku highway bus while Ben and YR continue straight through Shizuoka. Ben travels alone by train or domestic flight from 4 June."
  },
  "regions": {
   "chiba": {
@@ -540,13 +540,13 @@
    "ja": "焼津",
    "region": "shizuoka",
    "stay": {
-    "name": "Kuretake Inn Yaizu Ekimae",
-    "place": "yaizu-hotel-kuretake",
+    "name": "HOTEL nanvan Yaizu",
+    "place": "yaizu-nanvan",
     "room": "Non-smoking Twin for two (Ben and YR, cost split 2 ways)",
     "washer": "coin",
-    "rateYen": 7500,
+    "rateYen": 7000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~7,000 to 9,000 yen/person for a non-smoking Twin, 2 separate beds). Rakuten 10,800 yen (5,400 yen/pp) quote was a smoking single-bed double."
+    "rateNote": "Planning estimate (~6,200 to 8,000 yen/person for Non-smoking Twin, 2 separate beds, free tuna/bonito breakfast buffet, 125 free flat parking spaces, coin laundry). Cheaper alt Kuretake Inn Yaizu also selectable."
    },
    "group": 2
   },
@@ -555,13 +555,74 @@
    "ja": "沼津・三島",
    "region": "shizuoka",
    "stay": {
-    "name": "Toyoko Inn Fujisan Mishima Eki",
-    "place": "mishima-hotel-toyoko",
-    "room": "Non-smoking Twin with breakfast for two (Ben and YR, cost split 2 ways)",
+    "name": "KOKO HOTEL Numazu Inter",
+    "place": "numazu-koko-inter",
+    "room": "Non-smoking Twin for two (Ben and YR, cost split 2 ways)",
+    "washer": "coin",
+    "rateYen": 6800,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (~6,000 to 7,800 yen/person for Non-smoking Twin, 2 separate beds, 140 free flat parking spaces right off Tomei Numazu IC, coin laundry). Station alt: Toyoko Inn Fujisan Mishima."
+   },
+   "group": 2
+  },
+  "s2-fujinomiya": {
+   "name": "Fujinomiya (Mt. Fuji South)",
+   "ja": "富士宮",
+   "region": "shizuoka",
+   "stay": {
+    "name": "Fujinomiya Fujikyu Hotel",
+    "place": "fujinomiya-fujikyu",
+    "room": "Non-smoking Twin for two (Ben and YR, cost split 2 ways)",
     "washer": "coin",
     "rateYen": 7500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~7,000 to 8,500 yen/person for a non-smoking Twin, 2 separate beds, with breakfast). Rakuten 11,446 yen (5,723 yen/pp) quote was a 1-bed economy double."
+    "rateNote": "Planning estimate (~7,000 to 8,500 yen/person for Non-smoking Twin, Mon 31 May, free flat parking, coin laundry). 2 min walk from Mt. Fuji World Heritage Centre."
+   },
+   "group": 2
+  },
+  "s2-shimoda": {
+   "name": "Shimoda (Izu Peninsula)",
+   "ja": "下田",
+   "region": "shizuoka",
+   "stay": {
+    "name": "Shimoda Itoen Hotel Hanamisaki",
+    "place": "s2-shimoda-hanamisaki",
+    "room": "Non-smoking Twin with dinner & breakfast buffet (split 2 ways)",
+    "washer": "coin",
+    "halfBoard": true,
+    "rateYen": 9000,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (~8,500 to 10,500 yen/person half-board Twin, 70 free spaces, coin laundry, onsen)."
+   },
+   "group": 2
+  },
+  "s2-kawaguchiko": {
+   "name": "Kawaguchiko (Fuji-Q)",
+   "ja": "河口湖",
+   "region": "shizuoka",
+   "stay": {
+    "name": "HOTEL MYSTAYS Fuji Onsen Resort",
+    "place": "s2-kawaguchiko-mystays",
+    "room": "Standard Twin for two (Ben and YR, cost split 2 ways)",
+    "washer": "coin",
+    "rateYen": 8500,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (~7,500 to 10,000 yen/person for Mon 31 May Non-smoking Twin 5 min from Fuji-Q Highland, 115 free spaces, guest laundry)."
+   },
+   "group": 2
+  },
+  "s2-hamamatsu": {
+   "name": "Hamamatsu",
+   "ja": "浜松",
+   "region": "shizuoka",
+   "stay": {
+    "name": "Hotel Concorde Hamamatsu",
+    "place": "hamamatsu-concorde",
+    "room": "Non-smoking Twin for two (Ben and YR, cost split 2 ways)",
+    "washer": "coin",
+    "rateYen": 7500,
+    "rateStatus": "estimate",
+    "rateNote": "Planning estimate (~6,800 to 8,800 yen/person for Non-smoking Twin, Tue 1 June, 200 free parking spaces, coin laundry)."
    },
    "group": 2
   },
@@ -878,9 +939,9 @@
     "name": "Tokyu Stay Monzen-nakacho",
     "room": "Moderate double with washer-dryer, 18 m2",
     "washer": "inroom",
-    "rateYen": 14400,
+    "rateYen": 12960,
     "rateStatus": "estimate",
-    "rateNote": "Based on the price for 13 to 17 June 2027. The new 12 June night has not been priced. Rakuten Travel: ¥57,600 for 13 to 17 Jun 2027, no-smoking moderate double with washer-dryer, 18 m2, standard room-only plan (checked 6 Dec 2026). ¥51,840 on the plan for 2 nights or more. ¥52,980 if booked 28 days ahead. A standard double without a washer is ¥52,300."
+    "rateNote": "Uses the researched 2+ night continuous-stay rate (¥12,960/night instead of ¥14,400 single-night rack, saving ¥7,200 across 5 nights. Standard double without a washer is ¥51,000 for 5 nights). Based on 13 to 17 June 2027 pricing. Rakuten Travel: ¥57,600 for 13 to 17 Jun 2027, no-smoking moderate double with washer-dryer, 18 m2, standard room-only plan (checked 6 Dec 2026). ¥51,840 on the plan for 2 nights or more. ¥52,980 if booked 28 days ahead. A standard double without a washer is ¥52,300."
    }
   }
  },
@@ -892,7 +953,7 @@
    "ja": "北日本周遊",
    "romaji": "Northern loop",
    "region": "north",
-   "intro": "Ben, JZ and YR drive from Narita to Tokyo with Sado and onsen nights.",
+   "intro": "Ben, JZ and YR drive from Narita to Kofu (30 May). On Mon 31 May morning JZ takes the direct Kofu to Shinjuku highway bus while Ben and YR start Shizuoka straight from Kofu.",
    "options": [
     {
      "id": "bdoai",
@@ -1262,18 +1323,18 @@
   {
    "id": "shizuoka",
    "n": 2,
-   "title": "Shizuoka with YR",
+   "title": "Shizuoka with YR (from Kofu)",
    "ja": "静岡・伊豆",
    "romaji": "Shizuoka",
    "region": "shizuoka",
-   "intro": "Ben and YR keep the car. JZ leaves the plan after the Tokyo drop on 31 May.",
+   "intro": "On Mon 31 May morning, JZ takes the direct Chuo Highway Bus from Kofu Station South Exit Platform 6 to Shinjuku (~2 h 10 m, ¥2,300 online / ¥2,500 cash). Ben and YR keep the car and drive straight south from Kofu, avoiding any Tokyo backtrack.",
    "options": [
     {
      "id": "main",
-     "label": "Tokyo, Yaizu, Oigawa and Ito",
+     "label": "Kofu direct: Mt. Fuji South, Nihondaira, Yaizu, Oigawa and Ito",
      "blocks": [
       [
-       "shizuoka-tokyo",
+       "s2-fujinomiya",
        1
       ],
       [
@@ -1290,15 +1351,129 @@
       ]
      ],
      "photo": "yaizu-port",
-     "verdict": "YR drops Ben at Ito Station Hotel on 3 June (Hatoya solo starts Fri 4 June) and returns the car at Narita on 4 June.",
+     "verdict": "Starts directly from Kofu on Mon 31 May after JZ boards the Shinjuku highway bus, saving ¥10,500 Tokyo hotel + ¥8,940 Tokyo backtrack tolls, and ending Thu 3 June at Ito Station Hotel.",
      "rec": true,
-     "gains": [],
-     "loses": [],
-     "bestIf": "",
+     "gains": [
+      "Zero Tokyo backtrack: straight south from Kofu through Mt. Fuji World Heritage Centre, Obuchi Sasaba tea terraces, Nihondaira, Yaizu and Oigawa",
+      "Free maguro breakfast + 125 free parking spaces at HOTEL nanvan Yaizu and 140 free spaces at KOKO Numazu Inter"
+     ],
+     "loses": [
+      "Skips west Izu sea caves (covered in Izu Loop) and Monday Fuji-Q coasters (covered in Fuji-Q option)"
+     ],
+     "bestIf": "You want balanced Fuji views, Shizuoka green tea terraces, Yaizu seafood, Oigawa gorge and Mishima unagi with easy free parking.",
      "cost": "See the budget. Rates for other dates are marked.",
-     "time": "4 days, ~396 km + YR Narita return 197 km",
+     "time": "4 days from Kofu (~397 km shared, zero Tokyo backtrack)",
      "moves": 4,
-     "weak": "",
+     "weak": "Oigawa Ikawa Line round-trip (¥7,000) is an optional paid rail leg; weekday drive-in to Okuoikojo saves ¥7,000 if preferred.",
+     "later": ""
+    },
+    {
+     "id": "izu",
+     "label": "Full Izu Peninsula Coastal Loop: Dogashima, Shimoda and Kawazu (¥0 tolls)",
+     "blocks": [
+      [
+       "numazu",
+       1
+      ],
+      [
+       "s2-shimoda",
+       2
+      ],
+      [
+       "ito-base",
+       1
+      ]
+     ],
+     "photo": "ito-jogasaki",
+     "verdict": "Zero highway tolls! From Kofu via Mt. Fuji south to West Izu Dogashima Blue Grotto, Sawada cliff onsen, Cape Irozaki, Ryugu Cave, Kawazu Seven Waterfalls and Mt. Omuro to Ito.",
+     "rec": false,
+     "gains": [
+      "¥0 expressway tolls across all 4 days plus coastal sea caves, cliffside Sawada Onsen (open Tue) and Mt. Omuro crater lift",
+      "Two nights in Shimoda include half-board dinner & breakfast buffet at Hanamisaki"
+     ],
+     "loses": [
+      "Skips Yaizu fish port, Hamamatsu motor museums and Oigawa Valley trains"
+     ],
+     "bestIf": "Dramatic coastal cliffs, sea caves, waterfall walks and paying zero highway tolls sound better than cities or train excursions.",
+     "cost": "See the budget. Rates for other dates are marked.",
+     "time": "4 days (~326 km total coastal driving, ¥0 ETC tolls)",
+     "moves": 3,
+     "weak": "Winding cliff roads in west/south Izu take longer per km than expressways.",
+     "later": ""
+    },
+    {
+     "id": "fujiq",
+     "label": "Weekday Fuji-Q Coasters (31 May) + Shizuoka Tea and Oigawa",
+     "blocks": [
+      [
+       "s2-kawaguchiko",
+       1
+      ],
+      [
+       "yaizu",
+       1
+      ],
+      [
+       "numazu",
+       1
+      ],
+      [
+       "ito-base",
+       1
+      ]
+     ],
+     "photo": "fujiq-highland",
+     "verdict": "Tackle Fuji-Q Highland on quiet Mon 31 May right after JZ leaves Kofu, then cross Fuji South, Obuchi Sasaba, Yaizu seafood and Oigawa before Mishima and Ito.",
+     "rec": false,
+     "gains": [
+      "Hits Fuji-Q Highland on a Monday (shortest weekday queues) only 42 km from Kofu, then keeps Obuchi Sasaba, Yaizu and Oigawa"
+     ],
+     "loses": [
+      "Drops Nihondaira terrace on Tue morning to allow a relaxed start after coaster day"
+     ],
+     "bestIf": "You still want Fuji-Q Highland major coasters without cramming them onto a weekend.",
+     "cost": "See the budget. Rates for other dates are marked.",
+     "time": "4 days (~367 km shared, ¥1,800 ETC toll)",
+     "moves": 4,
+     "weak": "Outdoor coasters close in high winds or rain; swap to Fujinomiya tea/waterfalls if forecast turns wet.",
+     "later": ""
+    },
+    {
+     "id": "hamamatsu",
+     "label": "Shizuoka Motors (Suzuki, Yamaha, Air Park), Tea and Nihondaira",
+     "blocks": [
+      [
+       "yaizu",
+       1
+      ],
+      [
+       "s2-hamamatsu",
+       1
+      ],
+      [
+       "numazu",
+       1
+      ],
+      [
+       "ito-base",
+       1
+      ]
+     ],
+     "photo": "yaizu-suzuki-plaza",
+     "verdict": "All three Hamamatsu engineering museums (Suzuki Plaza, Yamaha Communication Plaza, JASDF Air Park) are open on Tue 1 June! Pairs Yaizu port, Horai Bridge, KADODE OOIGAWA and Mishima unagi.",
+     "rec": false,
+     "gains": [
+      "All three Hamamatsu car/motorcycle/aircraft museums align cleanly on Tue 1 June with zero closed-day conflicts",
+      "Stays at nanvan Yaizu (125 free spots) and Concorde Hamamatsu (200 free spots)"
+     ],
+     "loses": [
+      "Reaches further west (+60 km), leaving less time on the Izu coast"
+     ],
+     "bestIf": "Suzuki, Yamaha and fighter-jet hangars plus Shizuoka tea and unagi interest you most.",
+     "cost": "See the budget. Rates for other dates are marked.",
+     "time": "4 days (~403 km shared, ¥1,900 ETC toll)",
+     "moves": 4,
+     "weak": "Suzuki Plaza requires a free online reservation ahead of Tue 1 June.",
      "later": ""
     }
    ]
@@ -1495,7 +1670,7 @@
      "verdict": "Fresh Grad pins end-to-end: Hamamatsu Suzuki/Yamaha, Kiryu Watarase and Ashio, Sawara Edo canals and June Iris Festival, Choshi Electric Railway and Inubosaki.",
      "rec": false,
      "gains": [
-      "Packs Suzuki/Yamaha museums, Watarase gorge railway, Sawara seasonal irises and Choshi Electric Railway"
+      "Combines Suzuki/Yamaha museums, Watarase gorge railway, Sawara seasonal irises and Choshi Electric Railway"
      ],
      "loses": [
       "East-west cross-Kanto rail transit from Kiryu out to Sawara/Choshi takes half a day"
@@ -1509,7 +1684,7 @@
     },
     {
      "id": "d",
-     "label": "Setouchi coast (parts already visited)",
+     "label": "Honshu Setouchi coast: Kobe, Okayama, Onomichi and Kure (parts already visited)",
      "blocks": [
       [
        "ito",
@@ -1529,19 +1704,19 @@
       ]
      ],
      "photo": "ito-station",
-     "verdict": "Hatoya (4 June), Kobe, Okayama and Setouchi. Older lists show visits in Kobe/Onomichi, best only if targeting Akashi Bridge, Inujima, Okunoshima and Kure.",
+     "verdict": "Hatoya (4 June), Kobe, Okayama and Setouchi. Stays strictly on Honshu. Older lists show visits in Kobe/Onomichi, best only if targeting Akashi Bridge, Inujima, Okunoshima and Kure.",
      "rec": false,
      "gains": [
-      "Hits Akashi Kaikyo Bridge, Inujima island, Seto Ohashi, Okunoshima rabbits and Kure naval museum"
+      "Hits Akashi Kaikyo Bridge, Inujima island, Okayama Korakuen, Okunoshima rabbits and Kure naval museum cleanly by Honshu JR + local ferries"
      ],
      "loses": [
       "Highest Tokaido-Sanyo Shinkansen transport cost and repeats cities (Kobe/Onomichi) you have seen before"
      ],
-     "bestIf": "Island ferries in Setouchi and Kure museum are high enough priority to justify Shinkansen fares.",
+     "bestIf": "Honshu Setouchi islands, gardens and Kure museum are high enough priority to justify Shinkansen fares.",
      "cost": "See the budget. Rates for other dates are marked.",
      "time": "8 nights with expensive long-distance Shinkansen legs",
      "moves": 4,
-     "weak": "Highest rail cost in the solo week and unverified ferry/ferry-bus timings.",
+     "weak": "Highest rail cost in the solo week and unverified ferry timings.",
      "later": ""
     }
    ]
@@ -1800,6 +1975,34 @@
   "numazu": {
    "arrive": {
     "title": "Arrive in Numazu or Mishima",
+    "places": []
+   },
+   "days": []
+  },
+  "s2-fujinomiya": {
+   "arrive": {
+    "title": "Arrive in Fujinomiya (Mt. Fuji South)",
+    "places": []
+   },
+   "days": []
+  },
+  "s2-shimoda": {
+   "arrive": {
+    "title": "Arrive in Shimoda (Izu Peninsula)",
+    "places": []
+   },
+   "days": []
+  },
+  "s2-kawaguchiko": {
+   "arrive": {
+    "title": "Arrive in Kawaguchiko (Fuji-Q)",
+    "places": []
+   },
+   "days": []
+  },
+  "s2-hamamatsu": {
+   "arrive": {
+    "title": "Arrive in Hamamatsu",
     "places": []
    },
    "days": []
@@ -2112,6 +2315,8 @@
     "driveKm": 122,
     "tollYen": 0,
     "extras": [
+     "hitachi-izumi-shrine",
+     "hitachi-kujiragaoka",
      "hitachi-sakatsura-shrine",
      "hitachi-hoshiimo-shrine",
      "michi-okukuji-daigo",
@@ -2132,6 +2337,7 @@
     "tollYen": 0,
     "extras": [
      "daigo-tsukimachi-waterfall",
+     "aizu-yunokami-station",
      "aizu-nasu-candy-castle",
      "aizu-nasu-buggy-park",
      "michi-aizu-yugawa",
@@ -2147,10 +2353,13 @@
      "yonezawa-beef-tokiwa",
      "zao-okama"
     ],
-    "note": "Visit Tsuruga-jo Castle (08:30) and wooden spiral Sazaedo (09:15) first before Showa Nostalgia Museum opens at 10:00, then cross north to Yonezawa Beef Tokiwa for lunch, check live Zao webcam before Okama Crater and continue via Tohoku Expwy to Toyoko Inn Ichinoseki Ekimae (~292 km, ETC toll ¥3,400, 3 separate beds, coin laundry). Lake Shirakawa Submerged Forest and Goshikinuma stay in optional.",
+    "note": "Visit Tsuruga-jo Castle (08:30) and wooden spiral Sazaedo (09:15) first before Showa Nostalgia Museum opens at 10:00 (optional Mitsutaya miso dengaku next door), then cross north to Yonezawa Beef Tokiwa for lunch, check live Zao webcam before Okama Crater (Zao Highline toll ¥600 RT, parking free) and continue via Tohoku Expwy to Toyoko Inn Ichinoseki Ekimae (~292 km, ETC toll ¥3,400, 3 separate beds, coin laundry).",
     "driveKm": 292,
     "tollYen": 3400,
     "extras": [
+     "aizu-mitsutaya",
+     "aizu-shingu-nagatoko",
+     "yonezawa-uiwari-sekitei",
      "yonezawa-shirakawa-submerged",
      "yunokami-goshikinuma",
      "michi-inawashiro",
@@ -2168,10 +2377,12 @@
      "hachimantai-matsuo-mine",
      "michi-kazuno-antler"
     ],
-    "note": "Genbikei Gorge flying dango, Chusonji Temple, Marukan 6F Dining Hall lunch in Hanamaki (opens 11:00, or swap to Azumaya Wanko Soba in Morioka, pick one lunch so afternoon keeps moving), Daiji Shimizu spring water, Matsuo Mine Ruins and Roadside Station Kazuno Antler before Hotel Route-Inn Odate Eki Minami (~262 km, ETC toll ¥2,200, coin laundry).",
+    "note": "Genbikei Gorge flying dango, Chusonji Temple, Marukan 6F Dining Hall lunch in Hanamaki (opens 11:00, free 90m park validation, or swap to Azumaya Wanko Soba / Kogensha in Morioka), Daiji Shimizu spring water, Matsuo Mine Ruins and Roadside Station Kazuno Antler before Hotel Route-Inn Odate Eki Minami (~262 km, ETC toll ¥2,200, Sat/Sun ETC 30% holiday discount applies).",
     "driveKm": 262,
     "tollYen": 2200,
     "extras": [
+     "hiraizumi-takkoku-iwaya",
+     "morioka-kogensha",
      "morioka-azumaya-ekimae",
      "oshu-gyusho-ogata",
      "hachimantai-shin-tamagawa",
@@ -2188,10 +2399,12 @@
      "hirosaki-taisho-roman",
      "tsugaru-tsuru-no-maihashi"
     ],
-    "note": "Start 09:15 at Akita Dog Visitor Center (dog viewing opens 09:30), Hakka Pass Observatory over Lake Towada, Tomita no Shitsuko spring water, Hirosaki Apple Park, Taisho Roman Tea Room and Tsuru no Maihashi Bridge before Koganezaki Furofushi Onsen (~208 km). Eat dinner before 17:30 or book half-board. Keep Takayama Inari and Senjojiki Coast in optional (or early tomorrow) if afternoon runs late.",
+    "note": "Start 09:15 at Akita Dog Visitor Center (dog viewing opens 09:30), Hakka Pass Observatory over Lake Towada, Tomita no Shitsuko spring water, Hirosaki Apple Park, Taisho Roman Tea Room and Tsuru no Maihashi Bridge before Koganezaki Furofushi Onsen (~208 km). Eat dinner before 17:30 or book half-board. Kosaka Korakukan and Takayama Inari sit in optional.",
     "driveKm": 208,
     "tollYen": 0,
     "extras": [
+     "odate-kosaka-korakukan",
+     "hirosaki-starbucks-mansion",
      "takayama-inari",
      "juniko-senjojiki-coast",
      "oirase-towada-shrine",
@@ -2206,10 +2419,11 @@
      "hijiori-mototaki",
      "sakata-maruike-sama"
     ],
-    "note": "Clean coastal south run via Roadside Station Akitako (Selion udon vending machine and Manhole Card), Mototaki Fushime Spring and Maruike Pond to Maruya Ryokan in Hijiori Onsen (05:30 market steps outside, zero Tsuruoka festival markup, ~265 km, ETC toll ¥1,800). Putting Kata Branch School in optional avoids a ~420 km inland zigzag today, or visit Kata + Route 13 direct into Hijiori and save Sankyo for tomorrow morning.",
+    "note": "Clean coastal south run via Roadside Station Akitako (Selion udon vending machine and Manhole Card), Kanmanji paddy islets (optional right at Kisakata), Mototaki Fushime Spring and Maruike Pond to Maruya Ryokan in Hijiori Onsen (05:30 market steps outside, zero Tsuruoka festival markup, ~265 km, ETC toll ¥1,800). Putting Kata Branch School in optional avoids a ~420 km inland zigzag today.",
     "driveKm": 265,
     "tollYen": 1800,
     "extras": [
+     "akita-kanmanji-kisakata",
      "nyuto-kata-bunko",
      "nyuto-dakigaeri-gorge",
      "hijiori-caldera-onsenkan",
@@ -2226,12 +2440,14 @@
      "hijiori-onsen-market",
      "sakata-sankyo",
      "tsuruoka-tenjin",
-     "niigata-ootoya-meike"
+     "niigata-bandai-curry"
     ],
-    "note": "Morning photos at the 05:30 Hijiori Morning Market, Sankyo Warehouses in Sakata and Tsuruoka Tenjin Matsuri parade (~14:00 start, park away from closed downtown streets), then drive south for Tare Katsudon or Ootoya Niigata Meike before Toyoko Inn Niigata Ekimae (~226 km, ETC toll ¥1,450, coin laundry). Kamo Aquarium sits in optional.",
+    "note": "Morning photos at the 05:30 Hijiori Morning Market, Sankyo Warehouses (plus optional Somaro teahouse) in Sakata and Tsuruoka Tenjin Matsuri parade (~14:00 start, park at Komagihara South P&R outside road closures), then south to Niigata for Bandai Bus Center Curry or Tonkatsu Taro Furumachi (Tabelog 3.65, open Tue) before Toyoko Inn Niigata Ekimae (~226 km, ETC toll ¥1,450, coin laundry).",
     "driveKm": 226,
     "tollYen": 1450,
     "extras": [
+     "sakata-somaro",
+     "niigata-ootoya-meike",
      "tsuruoka-kamo-aquarium",
      "niigata-ponshukan",
      "mh-sakata-station",
@@ -2272,10 +2488,11 @@
      "sado-tarai-shukunegi",
      "sado-coffee-hiyoriyama"
     ],
-    "note": "Start 08:00 for a zero-backtrack run down western Sado: Sado Gold Mine, Old Aikawa Prison, Kitazawa Flotation Ruins, Sado Ogi Folk Museum, Shukunegi tub-boat rides (last departure ~16:30) and Coffee Hiyoriyama (closes 17:00) before Portside House Mame in Ogi (~92 km, in-room washer-dryer, steps from Rikiya Kanko Kisen).",
+    "note": "Start 08:00 for a zero-backtrack run down western Sado: Sado Gold Mine, Old Aikawa Prison (park free at Kirarium), Kitazawa Flotation Ruins, Sado Ogi Folk Museum, Shukunegi tub-boat rides (last departure ~16:30) and Coffee Hiyoriyama (closes 17:00) before Portside House Mame in Ogi (~92 km, in-room washer-dryer). Shimafumi Ocean Bakery & Myosenji Pagoda sit in optional.",
     "driveKm": 92,
     "tollYen": 0,
     "extras": [
+     "sado-shimafumi-myosenji",
      "sado-tarai-yajima",
      "sado-tarai-rikiya",
      "sado-toki-park",
@@ -2294,7 +2511,7 @@
      "matsunoyama-misashima-station",
      "matsunoyama-kiyotsu-gorge"
     ],
-    "note": "Quick 09:00 Rikiya tub boat if missed yesterday before the 10:35 Ogi to 13:15 Naoetsu ferry, then Tsutsuishi underground station, Misashima Mole Station and Kiyotsu Gorge Tunnel (16:30 last entry, check timed-ticket calendar) before Hotel Route-Inn Numata (~192 km land drive, 3 separate beds, coin laundry, keeps total loop onsens to 3). Hoshitoge terraces sit in optional, and Doai Station plus Ikaho Toy Museum shift cleanly to tomorrow morning.",
+    "note": "Quick 09:00 Rikiya tub boat if missed yesterday before the 10:35 Ogi to 13:15 Naoetsu ferry, then Tsutsuishi underground station, Misashima Mole Station and Kiyotsu Gorge Tunnel (16:30 last entry, check timed-ticket calendar) before Hotel Route-Inn Numata (~192 km land drive, 3 separate beds, coin laundry, keeps total loop onsens to 3).",
     "driveKm": 192,
     "tollYen": 0,
     "ferry": "ogi",
@@ -2306,21 +2523,22 @@
     ]
    },
    {
-    "title": "Doai Mole Station, Onioshidashi, Shiraito Falls, Karuizawa Ginza and Usui Pass",
+    "title": "Doai Mole Station, Onioshidashi, Karuizawa Ginza and Usui Pass",
     "places": [
      "doai-ropeway-base",
      "doai-station",
      "karuizawa-onioshidashi",
-     "karuizawa-shiraito-falls",
      "karuizawa-ginza",
      "karuizawa-megane-bridge",
      "gunma-usui-railway-park",
      "karuizawa-oginoya-yokokawa"
     ],
-    "note": "Early 25 min drive north from Numata to Tanigawadake Ropeway base (500 yen lot) for Doai Mole Station, then zero-backtrack loop: Onioshidashi Volcanic Park (opens 08:00), Shiraito Falls, Old Karuizawa Ginza lunch, Megane Bridge, Usui Pass Railway Heritage Park (closes 17:00) and Oginoya Yokokawa before Hotel Grand Vert Kyukaruizawa (~162 km, ETC toll ¥1,200, reserve parking ahead). Ikaho Toy Museum and Agattan sit in optional.",
-    "driveKm": 162,
+    "note": "Early 25 min drive north from Numata to Tanigawadake Info Center free 2h lot for Doai Mole Station, then zero-backtrack loop: Onioshidashi Volcanic Park (opens 08:00), Old Karuizawa Ginza lunch, Megane Bridge, Usui Pass Railway Heritage Park (closes 17:00) and Oginoya Yokokawa before Hotel Grand Vert Kyukaruizawa (~152 km, ETC toll ¥1,200, ETC 30% Sat discount). Shiraito Falls & Kumano Kotai sit in optional so 17:00 Railway Park stays safe.",
+    "driveKm": 152,
     "tollYen": 1200,
     "extras": [
+     "karuizawa-shiraito-falls",
+     "karuizawa-kumano-kotai",
      "gunma-ikaho-toy-museum",
      "gunma-agattan-railbike",
      "gunma-hakoshima-spring",
@@ -2337,10 +2555,11 @@
      "yamanashi-fuefukigawa-fruit",
      "yamanashi-hottarakashi"
     ],
-    "note": "Clean north-to-south drive down Route 141 into Kofu Basin: Makiba Park (09:00 to 17:00, open Sun), Seisen-ryo Jersey Hut soft-serve (5 min east), Fuefukigawa Fruit Park BEFORE 18:00 indoor dome close, then sunset/night Mt. Fuji views from Hottarakashi Onsen (open to 22:00) before Dormy Inn Kofu (~122 km, 3 separate beds, coin laundry). Fuji-Q Highland, JR Highest Point, Higashizawa Bridge, Moegi Village and Shosenkyo sit in optional.",
+    "note": "Clean north-to-south drive down Route 141 into Kofu Basin: Makiba Park (09:00 to 17:00, open Sun), Seisen-ryo Jersey Hut soft-serve (5 min east), Fuefukigawa Fruit Park BEFORE 18:00 indoor close, then evening Mt. Fuji soak at Hottarakashi Onsen (open till 22:00) before Dormy Inn Kofu (~122 km, 3 separate beds, coin laundry, ETC 30% Sun discount). Sanbuichi Yusui spring divider sits in optional.",
     "driveKm": 122,
     "tollYen": 0,
     "extras": [
+     "yamanashi-sanbuichi-yusui",
      "fujiq-highland",
      "yamanashi-jr-highest",
      "yamanashi-higashizawa-bridge",
@@ -2349,11 +2568,11 @@
     ]
    },
    {
-    "title": "Drive Kofu to Tokyo and drop JZ",
+    "title": "JZ takes Kofu to Shinjuku Bus, and Ben and YR start Shizuoka from Kofu",
     "places": [],
-    "note": "Relaxed ~2 h 20 m Chuo Expressway drive back into central Tokyo (~138 km, ETC toll ¥3,400) to drop JZ (JZ leaves the plan here). Optional stops along the corridor: Shosenkyo Gorge, Oshino Hakkai or Okutama Dam.",
-    "driveKm": 138,
-    "tollYen": 3400,
+    "note": "JZ catches the morning Chuo Highway Bus from Kofu Station South Exit Platform 6 to Busta Shinjuku (~2 h 10 m, ¥2,300 online / ¥2,500 cash). Ben and YR keep the car and drive straight south from Kofu (zero Tokyo backtrack tolls or hotel!).",
+    "driveKm": 0,
+    "tollYen": 0,
     "extras": [
      "yamanashi-shosenkyo",
      "kawaguchiko-oshino-hakkai",
@@ -2394,6 +2613,8 @@
     "driveKm": 122,
     "tollYen": 0,
     "extras": [
+     "hitachi-izumi-shrine",
+     "hitachi-kujiragaoka",
      "hitachi-sakatsura-shrine",
      "hitachi-hoshiimo-shrine",
      "michi-okukuji-daigo",
@@ -2414,6 +2635,7 @@
     "tollYen": 0,
     "extras": [
      "daigo-tsukimachi-waterfall",
+     "aizu-yunokami-station",
      "aizu-nasu-candy-castle",
      "aizu-nasu-buggy-park",
      "michi-aizu-yugawa",
@@ -2429,10 +2651,13 @@
      "yonezawa-beef-tokiwa",
      "zao-okama"
     ],
-    "note": "Visit Tsuruga-jo Castle (08:30) and wooden spiral Sazaedo (09:15) first before Showa Nostalgia Museum opens at 10:00, then cross north to Yonezawa Beef Tokiwa for lunch, check live Zao webcam before Okama Crater and continue via Tohoku Expwy to Toyoko Inn Ichinoseki Ekimae (~292 km, ETC toll ¥3,400, 3 separate beds, coin laundry). Lake Shirakawa Submerged Forest and Goshikinuma stay in optional.",
+    "note": "Visit Tsuruga-jo Castle (08:30) and wooden spiral Sazaedo (09:15) first before Showa Nostalgia Museum opens at 10:00 (optional Mitsutaya miso dengaku next door), then cross north to Yonezawa Beef Tokiwa for lunch, check live Zao webcam before Okama Crater (Zao Highline toll ¥600 RT, parking free) and continue via Tohoku Expwy to Toyoko Inn Ichinoseki Ekimae (~292 km, ETC toll ¥3,400, 3 separate beds, coin laundry).",
     "driveKm": 292,
     "tollYen": 3400,
     "extras": [
+     "aizu-mitsutaya",
+     "aizu-shingu-nagatoko",
+     "yonezawa-uiwari-sekitei",
      "yonezawa-shirakawa-submerged",
      "yunokami-goshikinuma",
      "michi-inawashiro",
@@ -2450,10 +2675,12 @@
      "hachimantai-matsuo-mine",
      "michi-kazuno-antler"
     ],
-    "note": "Genbikei Gorge flying dango, Chusonji Temple, Marukan 6F Dining Hall lunch in Hanamaki (opens 11:00, or swap to Azumaya Wanko Soba in Morioka, pick one lunch so afternoon keeps moving), Daiji Shimizu spring water, Matsuo Mine Ruins and Roadside Station Kazuno Antler before Hotel Route-Inn Odate Eki Minami (~262 km, ETC toll ¥2,200, coin laundry).",
+    "note": "Genbikei Gorge flying dango, Chusonji Temple, Marukan 6F Dining Hall lunch in Hanamaki (opens 11:00, free 90m park validation, or swap to Azumaya Wanko Soba / Kogensha in Morioka), Daiji Shimizu spring water, Matsuo Mine Ruins and Roadside Station Kazuno Antler before Hotel Route-Inn Odate Eki Minami (~262 km, ETC toll ¥2,200, Sat/Sun ETC 30% holiday discount applies).",
     "driveKm": 262,
     "tollYen": 2200,
     "extras": [
+     "hiraizumi-takkoku-iwaya",
+     "morioka-kogensha",
      "morioka-azumaya-ekimae",
      "oshu-gyusho-ogata",
      "hachimantai-shin-tamagawa",
@@ -2470,10 +2697,12 @@
      "hirosaki-taisho-roman",
      "tsugaru-tsuru-no-maihashi"
     ],
-    "note": "Start 09:15 at Akita Dog Visitor Center (dog viewing opens 09:30), Hakka Pass Observatory over Lake Towada, Tomita no Shitsuko spring water, Hirosaki Apple Park, Taisho Roman Tea Room and Tsuru no Maihashi Bridge before Koganezaki Furofushi Onsen (~208 km). Eat dinner before 17:30 or book half-board. Keep Takayama Inari and Senjojiki Coast in optional (or early tomorrow) if afternoon runs late.",
+    "note": "Start 09:15 at Akita Dog Visitor Center (dog viewing opens 09:30), Hakka Pass Observatory over Lake Towada, Tomita no Shitsuko spring water, Hirosaki Apple Park, Taisho Roman Tea Room and Tsuru no Maihashi Bridge before Koganezaki Furofushi Onsen (~208 km). Eat dinner before 17:30 or book half-board. Kosaka Korakukan and Takayama Inari sit in optional.",
     "driveKm": 208,
     "tollYen": 0,
     "extras": [
+     "odate-kosaka-korakukan",
+     "hirosaki-starbucks-mansion",
      "takayama-inari",
      "juniko-senjojiki-coast",
      "oirase-towada-shrine",
@@ -2488,10 +2717,11 @@
      "hijiori-mototaki",
      "sakata-maruike-sama"
     ],
-    "note": "Clean coastal south run via Roadside Station Akitako (Selion udon vending machine and Manhole Card), Mototaki Fushime Spring and Maruike Pond to Maruya Ryokan in Hijiori Onsen (05:30 market steps outside, zero Tsuruoka festival markup, ~265 km, ETC toll ¥1,800). Putting Kata Branch School in optional avoids a ~420 km inland zigzag today, or visit Kata + Route 13 direct into Hijiori and save Sankyo for tomorrow morning.",
+    "note": "Clean coastal south run via Roadside Station Akitako (Selion udon vending machine and Manhole Card), Kanmanji paddy islets (optional right at Kisakata), Mototaki Fushime Spring and Maruike Pond to Maruya Ryokan in Hijiori Onsen (05:30 market steps outside, zero Tsuruoka festival markup, ~265 km, ETC toll ¥1,800). Putting Kata Branch School in optional avoids a ~420 km inland zigzag today.",
     "driveKm": 265,
     "tollYen": 1800,
     "extras": [
+     "akita-kanmanji-kisakata",
      "nyuto-kata-bunko",
      "nyuto-dakigaeri-gorge",
      "hijiori-caldera-onsenkan",
@@ -2508,12 +2738,14 @@
      "hijiori-onsen-market",
      "sakata-sankyo",
      "tsuruoka-tenjin",
-     "niigata-ootoya-meike"
+     "niigata-bandai-curry"
     ],
-    "note": "Morning photos at the 05:30 Hijiori Morning Market, Sankyo Warehouses in Sakata and Tsuruoka Tenjin Matsuri parade (~14:00 start, park away from closed downtown streets), then drive south for Tare Katsudon or Ootoya Niigata Meike before Toyoko Inn Niigata Ekimae (~226 km, ETC toll ¥1,450, coin laundry). Kamo Aquarium sits in optional.",
+    "note": "Morning photos at the 05:30 Hijiori Morning Market, Sankyo Warehouses (plus optional Somaro teahouse) in Sakata and Tsuruoka Tenjin Matsuri parade (~14:00 start, park at Komagihara South P&R outside road closures), then south to Niigata for Bandai Bus Center Curry or Tonkatsu Taro Furumachi (Tabelog 3.65, open Tue) before Toyoko Inn Niigata Ekimae (~226 km, ETC toll ¥1,450, coin laundry).",
     "driveKm": 226,
     "tollYen": 1450,
     "extras": [
+     "sakata-somaro",
+     "niigata-ootoya-meike",
      "tsuruoka-kamo-aquarium",
      "niigata-ponshukan",
      "mh-sakata-station",
@@ -2554,10 +2786,11 @@
      "sado-tarai-shukunegi",
      "sado-coffee-hiyoriyama"
     ],
-    "note": "Start 08:00 for a zero-backtrack run down western Sado: Sado Gold Mine, Old Aikawa Prison, Kitazawa Flotation Ruins, Sado Ogi Folk Museum, Shukunegi tub-boat rides (last departure ~16:30) and Coffee Hiyoriyama (closes 17:00) before Portside House Mame in Ogi (~92 km, in-room washer-dryer, steps from Rikiya Kanko Kisen).",
+    "note": "Start 08:00 for a zero-backtrack run down western Sado: Sado Gold Mine, Old Aikawa Prison (park free at Kirarium), Kitazawa Flotation Ruins, Sado Ogi Folk Museum, Shukunegi tub-boat rides (last departure ~16:30) and Coffee Hiyoriyama (closes 17:00) before Portside House Mame in Ogi (~92 km, in-room washer-dryer). Shimafumi Ocean Bakery & Myosenji Pagoda sit in optional.",
     "driveKm": 92,
     "tollYen": 0,
     "extras": [
+     "sado-shimafumi-myosenji",
      "sado-tarai-yajima",
      "sado-tarai-rikiya",
      "sado-toki-park",
@@ -2576,7 +2809,7 @@
      "matsunoyama-misashima-station",
      "matsunoyama-kiyotsu-gorge"
     ],
-    "note": "Quick 09:00 Rikiya tub boat if missed yesterday before the 10:35 Ogi to 13:15 Naoetsu ferry, then Tsutsuishi underground station, Misashima Mole Station and Kiyotsu Gorge Tunnel (16:30 last entry, check timed-ticket calendar) before Hotel Route-Inn Numata (~192 km land drive, 3 separate beds, coin laundry, keeps total loop onsens to 3). Hoshitoge terraces sit in optional, and Doai Station plus Ikaho Toy Museum shift cleanly to tomorrow morning.",
+    "note": "Quick 09:00 Rikiya tub boat if missed yesterday before the 10:35 Ogi to 13:15 Naoetsu ferry, then Tsutsuishi underground station, Misashima Mole Station and Kiyotsu Gorge Tunnel (16:30 last entry, check timed-ticket calendar) before Hotel Route-Inn Numata (~192 km land drive, 3 separate beds, coin laundry, keeps total loop onsens to 3).",
     "driveKm": 192,
     "tollYen": 0,
     "ferry": "ogi",
@@ -2588,21 +2821,22 @@
     ]
    },
    {
-    "title": "Doai Mole Station, Onioshidashi, Shiraito Falls, Karuizawa Ginza and Usui Pass",
+    "title": "Doai Mole Station, Onioshidashi, Karuizawa Ginza and Usui Pass",
     "places": [
      "doai-ropeway-base",
      "doai-station",
      "karuizawa-onioshidashi",
-     "karuizawa-shiraito-falls",
      "karuizawa-ginza",
      "karuizawa-megane-bridge",
      "gunma-usui-railway-park",
      "karuizawa-oginoya-yokokawa"
     ],
-    "note": "Early 25 min drive north from Numata to Tanigawadake Ropeway base (500 yen lot) for Doai Mole Station, then zero-backtrack loop: Onioshidashi Volcanic Park (opens 08:00), Shiraito Falls, Old Karuizawa Ginza lunch, Megane Bridge, Usui Pass Railway Heritage Park (closes 17:00) and Oginoya Yokokawa before Hotel Grand Vert Kyukaruizawa (~162 km, ETC toll ¥1,200, reserve parking ahead). Ikaho Toy Museum and Agattan sit in optional.",
-    "driveKm": 162,
+    "note": "Early 25 min drive north from Numata to Tanigawadake Info Center free 2h lot for Doai Mole Station, then zero-backtrack loop: Onioshidashi Volcanic Park (opens 08:00), Old Karuizawa Ginza lunch, Megane Bridge, Usui Pass Railway Heritage Park (closes 17:00) and Oginoya Yokokawa before Hotel Grand Vert Kyukaruizawa (~152 km, ETC toll ¥1,200, ETC 30% Sat discount). Shiraito Falls & Kumano Kotai sit in optional so 17:00 Railway Park stays safe.",
+    "driveKm": 152,
     "tollYen": 1200,
     "extras": [
+     "karuizawa-shiraito-falls",
+     "karuizawa-kumano-kotai",
      "gunma-ikaho-toy-museum",
      "gunma-agattan-railbike",
      "gunma-hakoshima-spring",
@@ -2664,6 +2898,8 @@
     "driveKm": 122,
     "tollYen": 0,
     "extras": [
+     "hitachi-izumi-shrine",
+     "hitachi-kujiragaoka",
      "hitachi-sakatsura-shrine",
      "hitachi-hoshiimo-shrine",
      "michi-okukuji-daigo",
@@ -2902,7 +3138,7 @@
      "yonezawa-beef-tokiwa",
      "zao-okama"
     ],
-    "note": "Visit Tsuruga-jo Castle (08:30) and wooden spiral Sazaedo (09:15) first before Showa Nostalgia Museum opens at 10:00, then cross north to Yonezawa Beef Tokiwa for lunch, check live Zao webcam before Okama Crater and continue via Tohoku Expwy to Toyoko Inn Ichinoseki Ekimae (~292 km, ETC toll ¥3,400, 3 separate beds, coin laundry). Lake Shirakawa Submerged Forest and Goshikinuma stay in optional.",
+    "note": "Visit Tsuruga-jo Castle (08:30) and wooden spiral Sazaedo (09:15) first before Showa Nostalgia Museum opens at 10:00 (optional Mitsutaya miso dengaku next door), then cross north to Yonezawa Beef Tokiwa for lunch, check live Zao webcam before Okama Crater (Zao Highline toll ¥600 RT, parking free) and continue via Tohoku Expwy to Toyoko Inn Ichinoseki Ekimae (~292 km, ETC toll ¥3,400, 3 separate beds, coin laundry).",
     "driveKm": 292,
     "tollYen": 3400,
     "extras": [
@@ -2960,7 +3196,7 @@
      "hijiori-mototaki",
      "sakata-maruike-sama"
     ],
-    "note": "Clean coastal south run via Roadside Station Akitako (Selion udon vending machine and Manhole Card), Mototaki Fushime Spring and Maruike Pond to Maruya Ryokan in Hijiori Onsen (05:30 market steps outside, zero Tsuruoka festival markup, ~265 km, ETC toll ¥1,800). Putting Kata Branch School in optional avoids a ~420 km inland zigzag today, or visit Kata + Route 13 direct into Hijiori and save Sankyo for tomorrow morning.",
+    "note": "Clean coastal south run via Roadside Station Akitako (Selion udon vending machine and Manhole Card), Kanmanji paddy islets (optional right at Kisakata), Mototaki Fushime Spring and Maruike Pond to Maruya Ryokan in Hijiori Onsen (05:30 market steps outside, zero Tsuruoka festival markup, ~265 km, ETC toll ¥1,800). Putting Kata Branch School in optional avoids a ~420 km inland zigzag today.",
     "driveKm": 265,
     "tollYen": 1800,
     "extras": [
@@ -2979,9 +3215,9 @@
      "hijiori-onsen-market",
      "sakata-sankyo",
      "tsuruoka-tenjin",
-     "niigata-ootoya-meike"
+     "niigata-bandai-curry"
     ],
-    "note": "Morning photos at the 05:30 Hijiori Morning Market, Sankyo Warehouses in Sakata and Tsuruoka Tenjin Matsuri parade (~14:00 start, park away from closed downtown streets), then drive south for Tare Katsudon or Ootoya Niigata Meike before Toyoko Inn Niigata Ekimae (~226 km, ETC toll ¥1,450, coin laundry). Kamo Aquarium sits in optional.",
+    "note": "Morning photos at the 05:30 Hijiori Morning Market, Sankyo Warehouses (plus optional Somaro teahouse) in Sakata and Tsuruoka Tenjin Matsuri parade (~14:00 start, park at Komagihara South P&R outside road closures), then south to Niigata for Bandai Bus Center Curry or Tonkatsu Taro Furumachi (Tabelog 3.65, open Tue) before Toyoko Inn Niigata Ekimae (~226 km, ETC toll ¥1,450, coin laundry).",
     "driveKm": 226,
     "tollYen": 1450,
     "extras": [
@@ -3023,7 +3259,7 @@
      "sado-tarai-shukunegi",
      "sado-coffee-hiyoriyama"
     ],
-    "note": "Start 08:00 for a zero-backtrack run down western Sado: Sado Gold Mine, Old Aikawa Prison, Kitazawa Flotation Ruins, Sado Ogi Folk Museum, Shukunegi tub-boat rides (last departure ~16:30) and Coffee Hiyoriyama (closes 17:00) before Portside House Mame in Ogi (~92 km, in-room washer-dryer, steps from Rikiya Kanko Kisen).",
+    "note": "Start 08:00 for a zero-backtrack run down western Sado: Sado Gold Mine, Old Aikawa Prison (park free at Kirarium), Kitazawa Flotation Ruins, Sado Ogi Folk Museum, Shukunegi tub-boat rides (last departure ~16:30) and Coffee Hiyoriyama (closes 17:00) before Portside House Mame in Ogi (~92 km, in-room washer-dryer). Shimafumi Ocean Bakery & Myosenji Pagoda sit in optional.",
     "driveKm": 92,
     "tollYen": 0,
     "extras": [
@@ -3045,7 +3281,7 @@
      "matsunoyama-misashima-station",
      "matsunoyama-kiyotsu-gorge"
     ],
-    "note": "Quick 09:00 Rikiya tub boat if missed yesterday before the 10:35 Ogi to 13:15 Naoetsu ferry, then Tsutsuishi underground station, Misashima Mole Station and Kiyotsu Gorge Tunnel (16:30 last entry, check timed-ticket calendar) before Hotel Route-Inn Numata (~192 km land drive, 3 separate beds, coin laundry, keeps total loop onsens to 3). Hoshitoge terraces sit in optional, and Doai Station plus Ikaho Toy Museum shift cleanly to tomorrow morning.",
+    "note": "Quick 09:00 Rikiya tub boat if missed yesterday before the 10:35 Ogi to 13:15 Naoetsu ferry, then Tsutsuishi underground station, Misashima Mole Station and Kiyotsu Gorge Tunnel (16:30 last entry, check timed-ticket calendar) before Hotel Route-Inn Numata (~192 km land drive, 3 separate beds, coin laundry, keeps total loop onsens to 3).",
     "driveKm": 192,
     "tollYen": 0,
     "ferry": "ogi",
@@ -3057,19 +3293,18 @@
     ]
    },
    {
-    "title": "Doai Mole Station, Onioshidashi, Shiraito Falls, Karuizawa Ginza and Usui Pass",
+    "title": "Doai Mole Station, Onioshidashi, Karuizawa Ginza and Usui Pass",
     "places": [
      "doai-ropeway-base",
      "doai-station",
      "karuizawa-onioshidashi",
-     "karuizawa-shiraito-falls",
      "karuizawa-ginza",
      "karuizawa-megane-bridge",
      "gunma-usui-railway-park",
      "karuizawa-oginoya-yokokawa"
     ],
-    "note": "Early 25 min drive north from Numata to Tanigawadake Ropeway base (500 yen lot) for Doai Mole Station, then zero-backtrack loop: Onioshidashi Volcanic Park (opens 08:00), Shiraito Falls, Old Karuizawa Ginza lunch, Megane Bridge, Usui Pass Railway Heritage Park (closes 17:00) and Oginoya Yokokawa before Hotel Grand Vert Kyukaruizawa (~162 km, ETC toll ¥1,200, reserve parking ahead). Ikaho Toy Museum and Agattan sit in optional.",
-    "driveKm": 162,
+    "note": "Early 25 min drive north from Numata to Tanigawadake Info Center free 2h lot for Doai Mole Station, then zero-backtrack loop: Onioshidashi Volcanic Park (opens 08:00), Old Karuizawa Ginza lunch, Megane Bridge, Usui Pass Railway Heritage Park (closes 17:00) and Oginoya Yokokawa before Hotel Grand Vert Kyukaruizawa (~152 km, ETC toll ¥1,200, ETC 30% Sat discount). Shiraito Falls & Kumano Kotai sit in optional so 17:00 Railway Park stays safe.",
+    "driveKm": 152,
     "tollYen": 1200,
     "extras": [
      "karuizawa-kumoba",
@@ -3331,72 +3566,275 @@
     ]
    }
   ],
-  "shizuoka": [
-   {
-    "title": "Tokyo after dropping JZ",
-    "places": [],
-    "note": "Ben and YR rest in Tokyo. JZ has no onward plan here.",
-    "driveKm": 0,
-    "tollYen": 0
-   },
-   {
-    "title": "Utsunoya and Yaizu Port",
-    "places": [
-     "yaizu-meiji-utsunoya-tunnel",
-     "yaizu-port"
-    ],
-    "note": "Drive 204 km via Meiji Utsunoya Tunnel then Yaizu Port, planning estimate (saving ~55 km of backtracking). Horai Bridge sits in optional for tomorrow morning on the way to Senzu. ETC toll ¥5,540 for the car. Laundry night in Yaizu.",
-    "driveKm": 204,
-    "tollYen": 5540,
-    "extras": [
-     "yaizu-shimada-horaibashi",
-     "yaizu-uogashi-shokudo",
-     "yaizu-nagisa",
-     "shimizu-nihondaira",
-     "shimizu-kunozan",
-     "shimizu-miho"
-    ]
-   },
-   {
-    "title": "Ryogoku bridge and Ikawa Line",
-    "places": [
-     "senzu-station",
-     "ryogoku-tsuribashi",
-     "okuoikojo-station"
-    ],
-    "note": "Drive 155 km, about 2 h 25 min from the Yaizu hotel to Senzu to Mishima (OSRM plus 25 percent, 13 Dec 2026). Expressway Shimada-Kanaya to Nagaizumi-Numazu at the end, ETC toll ¥2,520 for the car. At Senzu, take the Ikawa tourist train to Okuoikojo and back. ¥3,500 per adult for each ride, booked ahead, so ¥7,000 there and back (official page, read 13 Dec 2026). The timetable on that page has Senzu departures at 9:15, 10:05, 12:20, 13:35 and 14:35, about 70 minutes to Okuoikojo. Check the 2027 timetable before booking. The Oigawa main line between Kawane-Onsen-Sasamado and Senzu is not running, so drive to Senzu.",
-    "driveKm": 155,
-    "tollYen": 2520,
-    "extras": [
-     "yaizu-shimada-horaibashi",
-     "shizuoka-ootoya-kakitagawa",
-     "fujieda-rairaitei",
-     "shizuoka-foret-chameikan",
-     "kawane-yume-tsuribashi"
-    ]
-   },
-   {
-    "title": "Mishima and Ito drop for YR",
-    "places": [
-     "ito-mishima-sakuraya",
-     "ito-nirayama-furnaces",
-     "ito-hotel-station"
-    ],
-    "note": "Drive 37 km, about 1 h 15 min on free roads from Mishima to Nirayama to Ito (OSRM plus 25 percent, 13 Dec 2026). Ben stays at Ito Station Hotel on Thu 3 June (Hatoya solo starts Fri 4 June) with 5 coin washers/dryers. Note: on the evening of 3 June, YR drives Ito to Narita (197 km, about 4 h 10 min, ETC toll ¥5,480), returns the car at Narita by 13:30 on 4 June and flies at 16:00. Airline and terminal unverified. Fuel in the budget counts both drives, 234 km.",
-    "driveKm": 234,
-    "tollYen": 5480,
-    "extras": [
-     "fujinomiya-jinba-falls",
-     "kawaguchiko-oshino-hakkai",
-     "mishima-skywalk",
-     "mishima-kakitagawa",
-     "izu-shuzenji",
-     "ito-tokaikan",
-     "ito-sweet-house-wakaba",
-     "ito-jogasaki"
-    ]
-   }
-  ],
+  "shizuoka": {
+   "main": [
+    {
+     "title": "Kofu Split (JZ Bus to Shinjuku), Mt. Fuji WHC and Obuchi Sasaba",
+     "places": [
+      "shizuoka-fujinomiya-whc",
+      "shizuoka-obuchi-sasaba",
+      "fujinomiya-jinba-falls"
+     ],
+     "note": "JZ departs Kofu Station South Exit Platform 6 by Chuo Highway Bus to Busta Shinjuku (~2 h 10 m, ¥2,300 online / ¥2,500 cash). Ben and YR drive Route 52/139 straight south from Kofu (zero Tokyo backtrack!) to Shigeru Ban's Mt. Fuji World Heritage Centre (open Mon!), Jinba Falls and Obuchi Sasaba tea terraces overlooking Mt. Fuji before Fujinomiya Fujikyu Hotel (~95 km, ¥0 toll).",
+     "driveKm": 95,
+     "tollYen": 0,
+     "extras": [
+      "yamanashi-shosenkyo",
+      "kawaguchiko-oshino-hakkai",
+      "mishima-kakitagawa"
+     ]
+    },
+    {
+     "title": "Nihondaira Yume Terrace, Utsunoya Tunnel and Yaizu Port",
+     "places": [
+      "shimizu-nihondaira",
+      "yaizu-meiji-utsunoya-tunnel",
+      "yaizu-uogashi-shokudo",
+      "yaizu-port"
+     ],
+     "note": "Morning Fuji panorama at Nihondaira Yume Terrace, walk Meiji Utsunoya Brick Tunnel, lunch at Kogawa Port Uogashi Shokudo (Tabelog 3.58) and stroll old Yaizu port before HOTEL nanvan Yaizu (free maguro breakfast, 125 free parking spaces, coin laundry, ~92 km on free Route 1 bypass, ¥0 toll).",
+     "driveKm": 92,
+     "tollYen": 0,
+     "extras": [
+      "shimizu-kunozan",
+      "shimizu-miho",
+      "yaizu-nagisa",
+      "mh-yaizu-assoc"
+     ]
+    },
+    {
+     "title": "Horai Bridge, KADODE OOIGAWA and Ikawa Line to Numazu",
+     "places": [
+      "yaizu-shimada-horaibashi",
+      "shizuoka-kadode-ooigawa",
+      "senzu-station",
+      "ryogoku-tsuribashi",
+      "okuoikojo-station"
+     ],
+     "note": "Walk longest wooden Horai Bridge, taste 16-temp green tea at KADODE OOIGAWA (open Wed!), then ride the Ikawa tourist rail from Senzu to Okuoikojo (~¥3,500 each way, or weekday free drive-in to the lookout to save ¥7,000!) before KOKO HOTEL Numazu Inter (140 free spaces, coin laundry, ~162 km, ETC toll ¥1,800).",
+     "driveKm": 162,
+     "tollYen": 1800,
+     "extras": [
+      "kawane-yume-tsuribashi",
+      "shizuoka-ootoya-kakitagawa",
+      "fujieda-rairaitei",
+      "shizuoka-foret-chameikan"
+     ]
+    },
+    {
+     "title": "Mishima Unagi Sakuraya, Nirayama Furnaces and Ito Drop",
+     "places": [
+      "ito-mishima-sakuraya",
+      "ito-nirayama-furnaces",
+      "ito-hotel-station"
+     ],
+     "note": "Unagi lunch at Michelin/Tabelog 3.72 Sakuraya (open Thu, free parking validation at Shinko Park!), UNESCO Nirayama Reverberatory Furnaces and coastal drop at Ito Station Hotel (~48 km, ¥0 toll, shared Ben+YR only). Note: YR separately drives Ito to Narita (197 km, ¥5,480) that evening for the car return by 13:30 Fri.",
+     "driveKm": 48,
+     "tollYen": 0,
+     "extras": [
+      "mishima-skywalk",
+      "mishima-kakitagawa",
+      "izu-shuzenji",
+      "izu-mt-omuro",
+      "ito-jogasaki",
+      "ito-tokaikan",
+      "ito-sweet-house-wakaba"
+     ]
+    }
+   ],
+   "izu": [
+    {
+     "title": "Kofu Split (JZ Bus to Shinjuku), Mt. Fuji WHC and Kakitagawa Springs to Numazu",
+     "places": [
+      "shizuoka-fujinomiya-whc",
+      "mishima-kakitagawa"
+     ],
+     "note": "JZ catches the Chuo Highway Bus from Kofu to Shinjuku (~¥2,300 online). Ben and YR drive Route 52/139 south to Mt. Fuji World Heritage Centre and Mishima Kakitagawa emerald springs before KOKO HOTEL Numazu Inter (~105 km, ¥0 toll).",
+     "driveKm": 105,
+     "tollYen": 0,
+     "extras": [
+      "shizuoka-obuchi-sasaba",
+      "kawaguchiko-oshino-hakkai"
+     ]
+    },
+    {
+     "title": "West Izu Cliffs: Dogashima Blue Grotto and Sawada Park Cliff Onsen",
+     "places": [
+      "izu-dogashima",
+      "izu-sawada-onsen"
+     ],
+     "note": "Scenic coastal highway down west Izu to Dogashima Blue Grotto cave cruise and open-air cliffside Sawada Park Onsen (open Tue!) before half-board stay in Shimoda (~108 km, ¥0 toll).",
+     "driveKm": 108,
+     "tollYen": 0,
+     "extras": [
+      "mh-numazu-station"
+     ]
+    },
+    {
+     "title": "South Izu Coast: Cape Irozaki Cliff Shrine and Ryugu Sea Cave",
+     "places": [
+      "izu-irozaki",
+      "izu-ryugu-cave"
+     ],
+     "note": "Relaxed southern cape loop along Cape Irozaki Ocean Park, cliffside Kumano Shrine and heart-shaped Ryugu Sea Cave skylight, second half-board night at Hanamisaki (~48 km, ¥0 toll).",
+     "driveKm": 48,
+     "tollYen": 0,
+     "extras": [
+      "mh-shimoda-minato"
+     ]
+    },
+    {
+     "title": "Kawazu Seven Waterfalls, Mt. Omuro Chairlift and Jogasaki to Ito",
+     "places": [
+      "izu-kawazu-nanadaru",
+      "izu-mt-omuro",
+      "ito-jogasaki",
+      "ito-hotel-station"
+     ],
+     "note": "Basalt gorge hike past Kawazu Seven Waterfalls + freshly grated wasabi rice bowl at Kadoya (open Thu!), Mt. Omuro crater chairlift and Jogasaki suspension bridge to Ito Station Hotel (~65 km, ¥0 toll). Note: YR separately returns the car Ito to Narita tonight.",
+     "driveKm": 65,
+     "tollYen": 0,
+     "extras": [
+      "izu-shuzenji",
+      "ito-tokaikan",
+      "ito-sweet-house-wakaba"
+     ]
+    }
+   ],
+   "fujiq": [
+    {
+     "title": "Kofu Split (JZ Bus to Shinjuku) and Quiet Weekday Fuji-Q Highland",
+     "places": [
+      "fujiq-highland"
+     ],
+     "note": "JZ boards the Kofu to Shinjuku highway bus (~¥2,300 online). Ben and YR drive 42 km to Fuji-Q Highland on Monday morning for shortest weekday coaster lines before HOTEL MYSTAYS Fuji Onsen Resort (~42 km, ¥0 toll, guest laundry).",
+     "driveKm": 42,
+     "tollYen": 0,
+     "extras": [
+      "kawaguchiko-oshino-hakkai",
+      "mh-kawaguchiko-katsuyama"
+     ]
+    },
+    {
+     "title": "Obuchi Sasaba Tea Terrace, Utsunoya Tunnel and Yaizu Port",
+     "places": [
+      "shizuoka-obuchi-sasaba",
+      "yaizu-meiji-utsunoya-tunnel",
+      "yaizu-uogashi-shokudo",
+      "yaizu-port"
+     ],
+     "note": "Morning tea-field Mt. Fuji view at Obuchi Sasaba, Meiji Utsunoya Tunnel, Kogawa Port Uogashi Shokudo and Yaizu Port before HOTEL nanvan Yaizu (free maguro breakfast, 125 free spots, ~115 km, ¥0 toll).",
+     "driveKm": 115,
+     "tollYen": 0,
+     "extras": [
+      "shimizu-nihondaira",
+      "shimizu-kunozan",
+      "yaizu-nagisa"
+     ]
+    },
+    {
+     "title": "Horai Bridge, KADODE OOIGAWA and Ikawa Line to Numazu",
+     "places": [
+      "yaizu-shimada-horaibashi",
+      "shizuoka-kadode-ooigawa",
+      "senzu-station",
+      "ryogoku-tsuribashi",
+      "okuoikojo-station"
+     ],
+     "note": "Horai Bridge, KADODE OOIGAWA and Oigawa Gorge / Ikawa Line to KOKO HOTEL Numazu Inter (~162 km, ETC toll ¥1,800). Free weekday drive-in to Okuoikojo lookout saves ¥7,000 if preferred.",
+     "driveKm": 162,
+     "tollYen": 1800,
+     "extras": [
+      "kawane-yume-tsuribashi",
+      "shizuoka-ootoya-kakitagawa",
+      "shizuoka-foret-chameikan"
+     ]
+    },
+    {
+     "title": "Mishima Unagi Sakuraya, Nirayama Furnaces and Ito Drop",
+     "places": [
+      "ito-mishima-sakuraya",
+      "ito-nirayama-furnaces",
+      "ito-hotel-station"
+     ],
+     "note": "Mishima Unagi Sakuraya (open Thu, free validated parking), UNESCO Nirayama Furnaces and drop at Ito Station Hotel (~48 km, ¥0 toll). YR separately drives Ito to Narita tonight.",
+     "driveKm": 48,
+     "tollYen": 0,
+     "extras": [
+      "mishima-skywalk",
+      "mishima-kakitagawa",
+      "izu-mt-omuro",
+      "ito-jogasaki"
+     ]
+    }
+   ],
+   "hamamatsu": [
+    {
+     "title": "Kofu Split (JZ Bus to Shinjuku), Obuchi Sasaba Tea and Yaizu Port",
+     "places": [
+      "shizuoka-obuchi-sasaba",
+      "yaizu-meiji-utsunoya-tunnel",
+      "yaizu-port"
+     ],
+     "note": "JZ rides Kofu to Shinjuku highway bus (~¥2,300 online). Ben and YR cross south via Obuchi Sasaba green tea slopes and Utsunoya Tunnel to HOTEL nanvan Yaizu (~128 km, ¥0 toll).",
+     "driveKm": 128,
+     "tollYen": 0,
+     "extras": [
+      "shizuoka-fujinomiya-whc",
+      "fujinomiya-jinba-falls",
+      "yaizu-uogashi-shokudo"
+     ]
+    },
+    {
+     "title": "Hamamatsu Motors Tuesday: Suzuki Plaza, Yamaha Plaza and JASDF Air Park",
+     "places": [
+      "yaizu-suzuki-plaza",
+      "yaizu-yamaha-cp",
+      "shizuoka-jasdf-airpark"
+     ],
+     "note": "All 3 engineering museums open on Tue 1 June! Book Suzuki Plaza free slot online, visit Yamaha Communication Plaza motorcycles and JASDF Fighter Jet Air Park (free!) before Hotel Concorde Hamamatsu (200 free spots, ~82 km, ¥0 toll).",
+     "driveKm": 82,
+     "tollYen": 0,
+     "extras": [
+      "yaizu-sakana-center",
+      "fujieda-gyokuro-no-sato"
+     ]
+    },
+    {
+     "title": "Horai Bridge, KADODE OOIGAWA and Nihondaira Terrace to Numazu",
+     "places": [
+      "yaizu-shimada-horaibashi",
+      "shizuoka-kadode-ooigawa",
+      "shimizu-nihondaira"
+     ],
+     "note": "Eastbound tea highway: Horai Wooden Bridge, KADODE OOIGAWA (open Wed!) and Nihondaira Mt. Fuji terrace before KOKO HOTEL Numazu Inter (~145 km, ETC toll ¥1,900).",
+     "driveKm": 145,
+     "tollYen": 1900,
+     "extras": [
+      "kawane-yume-tsuribashi",
+      "mishima-kakitagawa",
+      "shizuoka-ootoya-kakitagawa"
+     ]
+    },
+    {
+     "title": "Mishima Unagi Sakuraya, Nirayama Furnaces and Ito Drop",
+     "places": [
+      "ito-mishima-sakuraya",
+      "ito-nirayama-furnaces",
+      "ito-hotel-station"
+     ],
+     "note": "Mishima Unagi Sakuraya, Nirayama Furnaces and drop at Ito Station Hotel (~48 km, ¥0 toll). YR separately drives Ito to Narita tonight.",
+     "driveKm": 48,
+     "tollYen": 0,
+     "extras": [
+      "mishima-skywalk",
+      "izu-shuzenji",
+      "izu-mt-omuro",
+      "ito-jogasaki"
+     ]
+    }
+   ]
+  },
   "solo": {
    "a": [
     {
@@ -3493,9 +3931,8 @@
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Hakoshima Spring and Ikaho Stone Steps",
+     "title": "Bus via Nakanojo to Ikaho Stone Steps",
      "places": [
-      "gunma-hakoshima-spring",
       "gunma-ikaho-steps"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
@@ -3541,12 +3978,11 @@
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Hamamatsu Suzuki and Yamaha",
+     "title": "Hamamatsu Suzuki Plaza (Sun open, Yamaha Mon AM or skip)",
      "places": [
-      "yaizu-suzuki-plaza",
-      "yaizu-yamaha-cp"
+      "yaizu-suzuki-plaza"
      ],
-     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Suzuki Plaza is open Sundays with free advance online booking. Note: Yamaha Communication Plaza is closed Sundays, so visit Monday morning before heading north or spend longer around Hamamatsu Castle and gyoza shops."
     },
     {
      "title": "Train to Kiryu",
@@ -3615,10 +4051,10 @@
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Inujima and Seto Ohashi",
+     "title": "Inujima and Okayama Korakuen",
      "places": [
       "inujima-seirensho",
-      "seto-ohashi"
+      "okayama-korakuen"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
@@ -3646,10 +4082,10 @@
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     },
     {
-     "title": "Kure and Shimanami",
+     "title": "Kure Naval Museum and Onomichi Senkoji",
      "places": [
       "kure-yamato-museum",
-      "kurushima-kaikyo-bridge"
+      "onomichi-senkoji"
      ],
      "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
     }
@@ -3680,15 +4116,15 @@
       "nagasaki-glover",
       "nagasaki-peace-park"
      ],
-     "note": "Morning or afternoon Gunkanjima Battleship Island boat landing (book weeks ahead), paired with Dejima, Glover Garden and Peace Park by streetcar."
+     "note": "Morning or afternoon Gunkanjima Battleship Island boat landing (book weeks ahead), paired with Dejima, Glover Garden and Peace Park by streetcar (¥600 1-day pass)."
     },
     {
-     "title": "Unzen Jigoku and Ocean Arrow Ferry to Kumamoto",
+     "title": "Shimabara Railway to Omisaki Station and Ocean Arrow Ferry to Kumamoto",
      "places": [
-      "shimabara-unzen-jigoku",
+      "shimabara-omisaki-station",
       "shimabara-port"
      ],
-     "note": "Bus from Nagasaki across Shimabara Peninsula past steaming Unzen Jigoku to Shimabara Port, then 30-min Ocean Arrow high-speed ferry (~1,380 yen) to Kumamoto Port and Toyoko Inn Kumamoto Ekimae."
+     "note": "100% car-free scenic crossing: JR train Nagasaki to Isahaya (~25 m), yellow Shimabara Railway coastal train to Omisaki Seaside Station overlooking Ariake Sea, continue to Shimabara Station/Port, then 30-min Ocean Arrow high-speed ferry (¥1,600) to Kumamoto Port and shuttle bus to Kumamoto Station."
     },
     {
      "title": "Kumamoto Castle and Suizenji Garden",
@@ -3842,13 +4278,13 @@
    "note": "Local JR/Keikyu Ito to Haneda (~2,300 yen, or Odoriko ~5,200 yen) plus advance flight HND to NGS (~13,000 to 16,000 yen on Solaseed Air or JAL Japan Explorer Pass incl. checked bag) and airport bus to Nagasaki Station (~1,200 yen)."
   },
   "nagasaki>kumamoto": {
-   "label": "Unzen and Shimabara bus + Ocean Arrow ferry to Kumamoto",
+   "label": "Shimabara Railway + Ocean Arrow ferry to Kumamoto",
    "mode": "ferry",
-   "yen": 3600,
-   "min": 180,
+   "yen": 3850,
+   "min": 170,
    "firm": false,
    "status": "estimate",
-   "note": "Bus across Shimabara Peninsula plus 30 min Ocean Arrow high-speed ferry (~1,380 yen) to Kumamoto Port and local bus to Kumamoto Station."
+   "note": "JR + Shimabara Railway to Omisaki Station & Shimabara Port (~1,800 yen), 30 min Ocean Arrow high-speed ferry (1,600 yen) to Kumamoto Port and shuttle bus (~450 yen) to Kumamoto Station (or Unzen bus alternative)."
   },
   "kumamoto>kagoshima": {
    "label": "Kyushu Shinkansen Kumamoto to Kagoshima-Chuo",
@@ -4008,14 +4444,14 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "kofu>shizuoka-tokyo": {
+  "kofu>s2-fujinomiya": {
    "mode": "car",
    "yen": 0,
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "shizuoka-tokyo>yaizu": {
+  "s2-fujinomiya>yaizu": {
    "mode": "car",
    "yen": 0,
    "firm": false,
@@ -4169,6 +4605,62 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
+  "kofu>numazu": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "numazu>s2-shimoda": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "s2-shimoda>ito-base": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "kofu>s2-kawaguchiko": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "s2-kawaguchiko>yaizu": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "kofu>yaizu": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "yaizu>s2-hamamatsu": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "s2-hamamatsu>numazu": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
   "ichinoseki>hachinohe": {
    "mode": "car",
    "yen": 0,
@@ -4204,7 +4696,28 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "kawaguchiko>shizuoka-tokyo": {
+  "kawaguchiko>s2-fujinomiya": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "kawaguchiko>numazu": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "kawaguchiko>s2-kawaguchiko": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "kawaguchiko>yaizu": {
    "mode": "car",
    "yen": 0,
    "firm": false,
@@ -4274,7 +4787,28 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "zao>shizuoka-tokyo": {
+  "zao>s2-fujinomiya": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "zao>numazu": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "zao>s2-kawaguchiko": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "zao>yaizu": {
    "mode": "car",
    "yen": 0,
    "firm": false,
@@ -4288,7 +4822,28 @@
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
   },
-  "mito>shizuoka-tokyo": {
+  "mito>s2-fujinomiya": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "mito>numazu": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "mito>s2-kawaguchiko": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "mito>yaizu": {
    "mode": "car",
    "yen": 0,
    "firm": false,
@@ -4390,7 +4945,7 @@
    "fuelKmPerL": 17.5,
    "fuelYenPerL": 174,
    "fuelNote": "Planning estimate. Based on 15 to 20 km a litre and 169 to 179 yen a litre, midpoint 17.5 km a litre at 174 yen.",
-   "tollNote": "ETC tolls per car planning estimates, split 3 ways to 31 May and 2 ways from 1 June. Audited default Option bdoai ~¥15,450, Option b ~¥19,370, Option a ¥24,870. Shizuoka total ¥13,540."
+   "tollNote": "ETC tolls per car planning estimates, split 3 ways to 30 May and 2 ways from 31 May to 3 June (excl. YR solo Narita return). Sat/Sun NEXCO ETC 30% holiday discount lowers weekend expressway legs."
   },
   "luggageNote": "No forwarding is planned."
  },

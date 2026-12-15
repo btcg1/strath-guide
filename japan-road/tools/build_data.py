@@ -6,7 +6,7 @@ Writes data/research.js. Research files themselves stay out of the repo.
 import glob, json, os, re, sys
 
 KEEP_PLACE = ("id name ja block alsoBlocks town types fit isNew lat lng coordSource address mapsQuery mapsKind hours closed parking "
-              "fee feeYen time access effort special photoTip order backup hotel status sources notes chain").split()
+              "parkingLot fee feeYen time access effort special photoTip order backup hotel status sources notes chain tabelog tabelogNote blogNote closeMin openMin afterSixOk").split()
 PRIVATE = re.compile(r"passport|booking ref|reservation number|passenger name", re.I)
 
 
@@ -45,7 +45,7 @@ def plain_all(places):
         if isinstance(v, list):
             return [fix(x) for x in v]
         if isinstance(v, dict):
-            return {k: (x if k in ("id", "sources", "block", "alsoBlocks", "mapsQuery", "ja", "address") else fix(x)) for k, x in v.items()}
+            return {k: (x if k in ("id", "sources", "block", "alsoBlocks", "mapsQuery", "ja", "address", "parkingLot", "tabelog", "mapsUrl", "query") else fix(x)) for k, x in v.items()}
         return v
     for pid in list(places):
         places[pid] = fix(places[pid])
@@ -74,8 +74,12 @@ def main(rdir, centres_path):
         if "places" not in d:
             continue
         for s in d["sources"]:
+            if s["id"] in ("src-solo-seto-ohashi-1", "src-solo-kurushima-kaikyo-bridge-1"):
+                continue
             sources.setdefault(s["id"], s)
         for p in d["places"]:
+            if p.get("id") in ("seto-ohashi", "kurushima-kaikyo-bridge"):
+                continue
             p = {k: p[k] for k in KEEP_PLACE if k in p}
             old = places.get(p["id"])
             if old:  # same venue from two regions: keep the richer record, join sources and blocks
@@ -112,8 +116,15 @@ def main(rdir, centres_path):
                 if k in v:
                     places[pid][k] = v[k]
             places[pid]["sources"] = list(places[pid]["sources"]) + [x for x in v["sources"] if x not in places[pid]["sources"]]
+    # Verified public parking lots. Road site only.
+    road_parking_lots = os.path.join(rdir, "road", "parking-lots.json")
+    if os.path.exists(road_parking_lots):
+        rpl = json.load(open(road_parking_lots, encoding="utf-8"))
+        for pid, v in (rpl.get("places") or {}).items():
+            if pid in places:
+                places[pid]["parkingLot"] = v
     plain_all(places)
-    photos = {p["id"]: p for p in json.load(open(os.path.join(rdir, "out", "photos.json"), encoding="utf-8"))["photos"]}
+    photos = {p["id"]: p for p in json.load(open(os.path.join(rdir, "out", "photos.json"), encoding="utf-8"))["photos"] if p["id"] not in ("seto-ohashi", "kurushima-kaikyo-bridge")}
     centres = json.load(open(centres_path, encoding="utf-8"))
     out = {"built": __import__("datetime").date.today().isoformat(), "places": list(places.values()), "legs": list(legs.values()),
            "sources": list(sources.values()), "notes": notes, "photos": photos, "centres": centres}
