@@ -873,17 +873,18 @@
   }
   function parkingMapsUrl(p) {
     if (!p) return '';
-    if (p.parkingLot && p.parkingLot.query) {
-      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.parkingLot.query);
+    if (p.parkingLot) {
+      if (p.parkingLot.url) return p.parkingLot.url;
+      if (p.parkingLot.lat != null && p.parkingLot.lng != null) return 'https://www.google.com/maps/search/?api=1&query=' + p.parkingLot.lat + ',' + p.parkingLot.lng;
+      if (p.parkingLot.query) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.parkingLot.query);
     }
-    var q = p.lat != null && p.lng != null ? ('public parking near ' + (p.ja || p.name || '').trim() + ' ' + p.lat.toFixed(4) + ',' + p.lng.toFixed(4)) : (((p.ja || p.name || '').trim()) + ' \u99d0\u8eca\u5834');
-    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+    return p.mapsKind === 'coords' || p.lat == null ? (p.lat != null ? 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng : '') : N.mapsUrl(p);
   }
   function parkingInfo(id, p, isCarDay, isBed) {
     if (!p) {
       return isCarDay === false
         ? { kind: 'none', cls: 'ds-pk-none', short: 'Train or walk', detail: 'No car planned on this day. Check nearby coin parking if driving.', extraDelay: false, mapsUrl: '' }
-        : { kind: 'unk', cls: 'ds-pk-unk', short: 'Verify public lot', detail: 'Custom stop. Search public parking in Google Maps before arriving.', extraDelay: true, mapsUrl: '' };
+        : { kind: 'unk', cls: 'ds-pk-unk', short: 'Verify public lot', detail: 'Custom stop. Check exact lot on Google Maps before arriving.', extraDelay: true, mapsUrl: '' };
     }
     if (p.parkingLot && p.parkingLot.name) {
       var pl = p.parkingLot;
@@ -891,7 +892,7 @@
       var kind0 = pl.warn && !pl.free ? 'warn' : pl.free ? 'free' : 'paid';
       var sh0 = (pl.fee || (pl.free ? 'Free' : 'Paid')) + ' \u00b7 ' + pl.name + (pl.walk ? ' (' + pl.walk + ')' : '');
       var det0 = pl.name + (pl.ja ? ' (' + pl.ja + ')' : '') + '. ' + (pl.fee || '') + (pl.walk ? ', ' + pl.walk : '') + (pl.warn ? '. ' + pl.warn : '');
-      return { kind: kind0, cls: cls0, short: sh0, detail: det0, extraDelay: !!pl.warn || !pl.free, verified: true, mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(pl.query || pl.ja || pl.name) };
+      return { kind: kind0, cls: cls0, short: sh0, detail: det0, extraDelay: !!pl.warn || !pl.free, verified: true, mapsUrl: parkingMapsUrl(p) };
     }
     var raw = (p.parking || (p.hotel && p.hotel.parking) || '').trim();
     if (!raw) {
