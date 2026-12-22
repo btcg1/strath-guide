@@ -3157,17 +3157,27 @@
    "days": [
     {
      "id": "tokyo-yanaka",
-     "title": "Daikanyama Morning Cruise, Yanaka and Ueno modernism",
+     "title": "Daikanyama Morning Cruise, Yanaka and unagi in Asakusa",
      "places": [
       "tokyo-daikanyama-tsite",
       "tokyo-yanaka",
       "tokyo-hakusan-hydrangea",
-      "tokyo-nmwa",
       "tokyo-unatetsu"
      ],
      "walk": "about 9 km",
      "pace": "medium",
-     "note": "Start early (07:00 to 09:00) at Daikanyama T-SITE Morning Cruise car meet (second Sunday of the month, 2027 schedule to confirm), then head to Yanaka and Ueno. National Museum of Western Art is closed Mondays. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028. Hakusan hydrangea dates for 2027 not out. Dinner: Asakusa Unatetsu, about 2 km from Ueno (map pins). Eel grilled over binchotan, with bone crackers (hone senbei, ¥630). Hours not checked. It takes online bookings."
+     "note": "Start early (07:00 to 09:00) at the Daikanyama T-SITE Morning Cruise car meet, on the second Sunday of the month. The 2027 schedule is not confirmed. Then walk Yanaka and see the hydrangeas in Hakusan. Rest in the afternoon before dinner in Asakusa.",
+     "pause": {
+      "tokyo-unatetsu": {
+       "prev": "tokyo-hakusan-hydrangea",
+       "min": 120,
+       "text": "Rest at the hotel",
+       "note": "You were up early. Go back out for dinner."
+      }
+     },
+     "eat": {
+      "tokyo-yanaka": "Snacks and lunch here"
+     }
     },
     {
      "id": "tokyo-east",
@@ -3202,14 +3212,15 @@
     },
     {
      "id": "tokyo-west",
-     "title": "Koenji streets and St Mary's Cathedral",
+     "title": "Koenji streets, St Mary's Cathedral and the Western Art museum",
      "places": [
       "tokyo-koenji",
-      "tokyo-st-marys"
+      "tokyo-st-marys",
+      "tokyo-nmwa"
      ],
      "walk": "about 8 km",
      "pace": "medium",
-     "note": ""
+     "note": "Three quiet buildings and streets, with lunch between them. The museum is by Le Corbusier and stays open until 17:30 on a Wednesday. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028."
     },
     {
      "id": "tokyo-bay",
@@ -3284,16 +3295,15 @@
  "daily": {
   "bdoai": [
    {
-    "title": "Toho Shrine, Sawara, Kashima Jingu and Melon-no-Mori",
+    "title": "Toho Shrine, Sawara and Kashima Jingu",
     "places": [
      "narita-t1",
      "narita-toho-shrine",
      "narita-niconico",
      "sawara-ono-canal",
-     "kashima-jingu",
-     "hokota-melon-no-mori"
+     "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. With all your stops you reach Melon-no-Mori at about 17:45, after the last picking entry at 17:00, so it is a soft serve stop. To pick melons, leave Sawara by 15:20 and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -3310,6 +3320,7 @@
      "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
     ],
     "extras": [
+     "hokota-melon-no-mori",
      "mito-art-tower"
     ]
    },
@@ -3336,6 +3347,9 @@
      "hitachi-oiwa-shrine": 45,
      "hitachi-ryujin-bridge": 40,
      "hitachi-fukuroda-falls": 45
+    },
+    "eat": {
+     "nakaminato-market": "Early lunch here"
     },
     "extras": [
      "hitachi-izumi-shrine",
@@ -3511,29 +3525,39 @@
     ]
    },
    {
-    "title": "Hijiori market, Sankyo Warehouse, Kamo Aquarium and the Tsuruoka festival",
+    "title": "Hijiori market, Sankyo Warehouse and the Tsuruoka festival",
     "places": [
      "hijiori-onsen-market",
      "sakata-sankyo",
-     "tsuruoka-kamo-aquarium",
      "tsuruoka-tenjin",
      "niigata-bandai-curry"
     ],
-    "note": "See the morning market from 05:30, have breakfast and leave Hijiori at about 07:15. Park outside the closed streets for the Tenjin festival. The 2027 festival timetable is not out yet.",
+    "note": "See the morning market from 05:30, then have breakfast at the ryokan and leave Hijiori at about 08:05. You get two and a half hours at the festival, with lunch from the stalls. Park outside the closed streets for the Tenjin festival. The 2027 festival timetable is not out yet.",
     "driveKm": 226,
     "tollYen": 1450,
     "startAt": "05:30",
     "stayMin": {
      "hijiori-onsen-market": 105,
-     "sakata-sankyo": 45,
-     "tsuruoka-kamo-aquarium": 70,
-     "tsuruoka-tenjin": 120
+     "sakata-sankyo": 60,
+     "tsuruoka-tenjin": 155
+    },
+    "pause": {
+     "sakata-sankyo": {
+      "prev": "hijiori-onsen-market",
+      "min": 45,
+      "text": "Breakfast at the ryokan",
+      "note": "Ask the ryokan for the time the evening before."
+     }
     },
     "moved": [
-     "Kamo Aquarium was optional in your file. It fills the gap before the festival, so it is on the plan."
+     "Kamo Aquarium is optional, as in your file. It takes about 1 hour 40 minutes with the detour, out of your festival time."
     ],
     "rain": "The aquarium is indoors. Check the festival page before you drive into Tsuruoka.",
+    "eat": {
+     "tsuruoka-tenjin": "Lunch from the stalls"
+    },
     "extras": [
+     "tsuruoka-kamo-aquarium",
      "sakata-somaro",
      "niigata-ootoya-meike",
      "niigata-ponshukan",
@@ -3557,6 +3581,7 @@
     "driveKm": 92,
     "tollYen": 0,
     "ferry": "niigata",
+    "startAt": "08:00",
     "stayMin": {
      "ryotsu-futatsugame": 30,
      "sado-onogame": 20,
@@ -3566,6 +3591,9 @@
     "moved": [
      "Donden is optional. It would push the hotel to about 19:25, and the opening date of the ridge road for 2027 is not checked."
     ],
+    "eat": {
+     "niigata-port-terminal": "Buy lunch before you board and eat it on the ferry"
+    },
     "extras": [
      "sado-donden",
      "sado-kyomachi",
@@ -3632,6 +3660,9 @@
      "Hoshitoge is optional. It is best at dawn, and you pass in the afternoon.",
      "You sleep in Numata. Ikaho would mean check-in at about 19:40, after most inns stop serving dinner."
     ],
+    "eat": {
+     "sado-ogi-port": "Buy lunch before you board and eat it on the ferry"
+    },
     "extras": [
      "tsutsuishi-station",
      "matsunoyama-misashima-station",
@@ -3715,16 +3746,15 @@
   ],
   "b": [
    {
-    "title": "Toho Shrine, Sawara, Kashima Jingu and Melon-no-Mori",
+    "title": "Toho Shrine, Sawara and Kashima Jingu",
     "places": [
      "narita-t1",
      "narita-toho-shrine",
      "narita-niconico",
      "sawara-ono-canal",
-     "kashima-jingu",
-     "hokota-melon-no-mori"
+     "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. With all your stops you reach Melon-no-Mori at about 17:45, after the last picking entry at 17:00, so it is a soft serve stop. To pick melons, leave Sawara by 15:20 and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -3741,6 +3771,7 @@
      "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
     ],
     "extras": [
+     "hokota-melon-no-mori",
      "mito-art-tower"
     ]
    },
@@ -3767,6 +3798,9 @@
      "hitachi-oiwa-shrine": 45,
      "hitachi-ryujin-bridge": 40,
      "hitachi-fukuroda-falls": 45
+    },
+    "eat": {
+     "nakaminato-market": "Early lunch here"
     },
     "extras": [
      "hitachi-izumi-shrine",
@@ -3942,29 +3976,39 @@
     ]
    },
    {
-    "title": "Hijiori market, Sankyo Warehouse, Kamo Aquarium and the Tsuruoka festival",
+    "title": "Hijiori market, Sankyo Warehouse and the Tsuruoka festival",
     "places": [
      "hijiori-onsen-market",
      "sakata-sankyo",
-     "tsuruoka-kamo-aquarium",
      "tsuruoka-tenjin",
      "niigata-bandai-curry"
     ],
-    "note": "See the morning market from 05:30, have breakfast and leave Hijiori at about 07:15. Park outside the closed streets for the Tenjin festival. The 2027 festival timetable is not out yet.",
+    "note": "See the morning market from 05:30, then have breakfast at the ryokan and leave Hijiori at about 08:05. You get two and a half hours at the festival, with lunch from the stalls. Park outside the closed streets for the Tenjin festival. The 2027 festival timetable is not out yet.",
     "driveKm": 226,
     "tollYen": 1450,
     "startAt": "05:30",
     "stayMin": {
      "hijiori-onsen-market": 105,
-     "sakata-sankyo": 45,
-     "tsuruoka-kamo-aquarium": 70,
-     "tsuruoka-tenjin": 120
+     "sakata-sankyo": 60,
+     "tsuruoka-tenjin": 155
+    },
+    "pause": {
+     "sakata-sankyo": {
+      "prev": "hijiori-onsen-market",
+      "min": 45,
+      "text": "Breakfast at the ryokan",
+      "note": "Ask the ryokan for the time the evening before."
+     }
     },
     "moved": [
-     "Kamo Aquarium was optional in your file. It fills the gap before the festival, so it is on the plan."
+     "Kamo Aquarium is optional, as in your file. It takes about 1 hour 40 minutes with the detour, out of your festival time."
     ],
     "rain": "The aquarium is indoors. Check the festival page before you drive into Tsuruoka.",
+    "eat": {
+     "tsuruoka-tenjin": "Lunch from the stalls"
+    },
     "extras": [
+     "tsuruoka-kamo-aquarium",
      "sakata-somaro",
      "niigata-ootoya-meike",
      "niigata-ponshukan",
@@ -3988,6 +4032,7 @@
     "driveKm": 92,
     "tollYen": 0,
     "ferry": "niigata",
+    "startAt": "08:00",
     "stayMin": {
      "ryotsu-futatsugame": 30,
      "sado-onogame": 20,
@@ -3997,6 +4042,9 @@
     "moved": [
      "Donden is optional. It would push the hotel to about 19:25, and the opening date of the ridge road for 2027 is not checked."
     ],
+    "eat": {
+     "niigata-port-terminal": "Buy lunch before you board and eat it on the ferry"
+    },
     "extras": [
      "sado-donden",
      "sado-kyomachi",
@@ -4063,6 +4111,9 @@
      "Hoshitoge is optional. It is best at dawn, and you pass in the afternoon.",
      "You sleep in Numata. Ikaho would mean check-in at about 19:40, after most inns stop serving dinner."
     ],
+    "eat": {
+     "sado-ogi-port": "Buy lunch before you board and eat it on the ferry"
+    },
     "extras": [
      "tsutsuishi-station",
      "matsunoyama-misashima-station",
@@ -4132,16 +4183,15 @@
   ],
   "a": [
    {
-    "title": "Toho Shrine, Sawara, Kashima Jingu and Melon-no-Mori",
+    "title": "Toho Shrine, Sawara and Kashima Jingu",
     "places": [
      "narita-t1",
      "narita-toho-shrine",
      "narita-niconico",
      "sawara-ono-canal",
-     "kashima-jingu",
-     "hokota-melon-no-mori"
+     "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. With all your stops you reach Melon-no-Mori at about 17:45, after the last picking entry at 17:00, so it is a soft serve stop. To pick melons, leave Sawara by 15:20 and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -4158,6 +4208,7 @@
      "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
     ],
     "extras": [
+     "hokota-melon-no-mori",
      "mito-art-tower"
     ]
    },
@@ -4184,6 +4235,9 @@
      "hitachi-oiwa-shrine": 45,
      "hitachi-ryujin-bridge": 40,
      "hitachi-fukuroda-falls": 45
+    },
+    "eat": {
+     "nakaminato-market": "Early lunch here"
     },
     "extras": [
      "hitachi-izumi-shrine",
@@ -4301,10 +4355,9 @@
     "title": "Akita dogs and Juniko",
     "places": [
      "akita-inu-no-sato",
-     "juniko-aoike",
-     "juniko-furofushi-onsen"
+     "juniko-aoike"
     ],
-    "note": "Drive 167 km, planning estimate.",
+    "note": "Drive 167 km, planning estimate. You sleep at the seaside onsen, so use its baths as a guest. The guest hours are not checked.",
     "driveKm": 167,
     "tollYen": 0,
     "extras": [
@@ -4329,13 +4382,13 @@
    {
     "title": "Oirase and Hiraizumi",
     "places": [
-     "oirase-gorge-walk",
-     "hiraizumi-chusonji"
+     "oirase-gorge-walk"
     ],
     "note": "Drive 262 km, planning estimate. ETC toll ¥2,150 for the car (Morioka-Minami to Hiraizumi-Maesawa).",
     "driveKm": 262,
     "tollYen": 2150,
     "extras": [
+     "hiraizumi-chusonji",
      "oirase-hakkoda-ropeway",
      "oirase-towada-shrine",
      "ichinoseki-genbikei-kakko"
@@ -4361,16 +4414,15 @@
   ],
   "grand": [
    {
-    "title": "Toho Shrine, Sawara, Kashima Jingu and Melon-no-Mori",
+    "title": "Toho Shrine, Sawara and Kashima Jingu",
     "places": [
      "narita-t1",
      "narita-toho-shrine",
      "narita-niconico",
      "sawara-ono-canal",
-     "kashima-jingu",
-     "hokota-melon-no-mori"
+     "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. With all your stops you reach Melon-no-Mori at about 17:45, after the last picking entry at 17:00, so it is a soft serve stop. To pick melons, leave Sawara by 15:20 and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -4387,6 +4439,7 @@
      "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
     ],
     "extras": [
+     "hokota-melon-no-mori",
      "mito-art-tower"
     ]
    },
@@ -4413,6 +4466,9 @@
      "hitachi-oiwa-shrine": 45,
      "hitachi-ryujin-bridge": 40,
      "hitachi-fukuroda-falls": 45
+    },
+    "eat": {
+     "nakaminato-market": "Early lunch here"
     },
     "extras": [
      "hitachi-sakatsura-shrine",
@@ -4485,14 +4541,14 @@
     "places": [
      "ichinoseki-genbikei-kakko",
      "hiraizumi-chusonji",
-     "oshu-gyusho-ogata",
-     "morioka-azumaya-ekimae",
-     "hachimantai-matsuo-mine"
+     "oshu-gyusho-ogata"
     ],
     "note": "From Toyoko Inn Ichinoseki Ekimae, Genbikei flying dango, Chusonji, Maesawa Beef (Ogata), Morioka Azumaya Wanko Soba (4,500 yen 100-bowl cert, or swap for optional Marukan Restaurant in Hanamaki, open Sat 11:00 to 18:30) and Matsuo Mine before sleeping in Hachinohe for tomorrow dawn market (~248 km, ~4 h 25 m, ETC toll ¥3,200).",
     "driveKm": 248,
     "tollYen": 3200,
     "extras": [
+     "morioka-azumaya-ekimae",
+     "hachimantai-matsuo-mine",
      "iwate-kanazawa-shimizu",
      "michi-hiraizumi",
      "osawa-marukan-shokudo",
@@ -4506,13 +4562,13 @@
      "oirase-gorge-walk",
      "oirase-kankodai",
      "oirase-hakka-pass",
-     "nyuto-kata-bunko",
      "nyuto-kyukamura"
     ],
     "note": "Sun 23 May: Tatehana Wharf Morning Market (06:00 to 09:00, free 500-car lot), Oirase Gorge stream walk, Lake Towada Kankodai and Hakka Pass, Kata Branch School and Nyuto Onsen (~223 km, ETC toll ¥1,200, coin laundry). Osarizawa Mine ended walk-in entry and closes Sundays, so it stays in optional.",
     "driveKm": 223,
     "tollYen": 1200,
     "extras": [
+     "nyuto-kata-bunko",
      "oirase-osarizawa-mine",
      "oirase-towada-shrine",
      "oirase-garlic-center-takko",
@@ -4541,33 +4597,42 @@
     ]
    },
    {
-    "title": "Hijiori market, Sankyo Warehouse, Kamo Aquarium and the Tsuruoka festival",
+    "title": "Hijiori market, Sankyo Warehouse and the Tsuruoka festival",
     "places": [
      "hijiori-onsen-market",
      "sakata-sankyo",
-     "tsuruoka-kamo-aquarium",
      "tsuruoka-tenjin",
      "niigata-bandai-curry"
     ],
-    "note": "See the morning market from 05:30, have breakfast and leave Hijiori at about 07:15. Park outside the closed streets for the Tenjin festival. The 2027 festival timetable is not out yet.",
+    "note": "See the morning market from 05:30, then have breakfast at the ryokan and leave Hijiori at about 08:05. You get two and a half hours at the festival, with lunch from the stalls. Park outside the closed streets for the Tenjin festival. The 2027 festival timetable is not out yet.",
     "driveKm": 226,
     "tollYen": 1450,
     "startAt": "05:30",
     "stayMin": {
      "hijiori-onsen-market": 105,
-     "sakata-sankyo": 45,
-     "tsuruoka-kamo-aquarium": 70,
-     "tsuruoka-tenjin": 120
+     "sakata-sankyo": 60,
+     "tsuruoka-tenjin": 155
+    },
+    "pause": {
+     "sakata-sankyo": {
+      "prev": "hijiori-onsen-market",
+      "min": 45,
+      "text": "Breakfast at the ryokan",
+      "note": "Ask the ryokan for the time the evening before."
+     }
     },
     "moved": [
-     "Kamo Aquarium was optional in your file. It fills the gap before the festival, so it is on the plan."
+     "Kamo Aquarium is optional, as in your file. It takes about 1 hour 40 minutes with the detour, out of your festival time."
     ],
     "rain": "The aquarium is indoors. Check the festival page before you drive into Tsuruoka.",
+    "eat": {
+     "tsuruoka-tenjin": "Lunch from the stalls"
+    },
     "extras": [
+     "tsuruoka-kamo-aquarium",
      "niigata-ponshukan",
      "mh-sakata-station",
      "tsuruoka-haguro",
-     "tsuruoka-kamo-aquarium",
      "mh-niigata-furumachi",
      "niigata-bandai-bridge"
     ]
@@ -4648,6 +4713,9 @@
      "Hoshitoge is optional. It is best at dawn, and you pass in the afternoon.",
      "You sleep in Numata. Ikaho would mean check-in at about 19:40, after most inns stop serving dinner."
     ],
+    "eat": {
+     "sado-ogi-port": "Buy lunch before you board and eat it on the ferry"
+    },
     "extras": [
      "niigata-ryugakubo",
      "matsunoyama-uonuma-sato",
@@ -4725,6 +4793,7 @@
     "driveKm": 230,
     "tollYen": 4900,
     "extras": [
+     "hokota-melon-no-mori",
      "kawaguchiko-oshino-hakkai",
      "fujinomiya-jinba-falls",
      "tabayama-roller-slide"
@@ -4798,13 +4867,13 @@
      "sado-aikawa-detention",
      "sado-benkei-rock",
      "ryotsu-iwakubi-tanada",
-     "sado-shukunegi",
-     "sado-tarai-yajima"
+     "sado-shukunegi"
     ],
     "note": "Full Day 2 driving Sado south and east coasts before staying in Ogi (in-room washer).",
     "driveKm": 95,
     "tollYen": 0,
     "extras": [
+     "sado-tarai-yajima",
      "sado-dragon-cave",
      "sado-coffee-hiyoriyama",
      "ogi-pillow-lava"
@@ -4864,7 +4933,6 @@
    {
     "title": "Hachimantai Dragon Eye, Matsuo Mine and Hirosaki",
     "places": [
-     "hachimantai-dragon-eye",
      "hachimantai-matsuo-mine",
      "takayama-inari"
     ],
@@ -4872,12 +4940,14 @@
     "driveKm": 314,
     "tollYen": 1130,
     "extras": [
+     "hachimantai-dragon-eye",
      "oirase-osarizawa-mine",
      "hachimantai-matsukawa-geothermal",
      "tsugaru-tsuru-no-maihashi",
      "hirosaki-castle",
      "hirosaki-tomita-shimizu"
-    ]
+    ],
+    "startAt": "07:30"
    },
    {
     "title": "Aomori ASPAM, Lake Towada and Oirase",
@@ -4979,7 +5049,7 @@
       "okuoikojo-station",
       "shimizu-nihondaira"
      ],
-     "note": "Your 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the lookout above Okuoikojo Station, so you do not need the train. Nihondaira is open on this Tuesday.",
+     "note": "Your 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Nihondaira is open on this Tuesday.",
      "driveKm": 209,
      "tollYen": 1010,
      "startAt": "08:00",
@@ -5079,7 +5149,8 @@
       "shimizu-miho",
       "yaizu-nagisa",
       "mh-yaizu-assoc"
-     ]
+     ],
+     "startAt": "08:10"
     },
     {
      "title": "Horai Bridge, KADODE OOIGAWA and Ikawa Line to Numazu",
@@ -5209,7 +5280,11 @@
       "shimizu-nihondaira",
       "shimizu-kunozan",
       "yaizu-nagisa"
-     ]
+     ],
+     "startAt": "07:20",
+     "stayMin": {
+      "shizuoka-obuchi-sasaba": 35
+     }
     },
     {
      "title": "Horai Bridge, KADODE OOIGAWA and Ikawa Line to Numazu",
@@ -5268,13 +5343,13 @@
      "title": "Hamamatsu Motors Tuesday: Suzuki Plaza, Yamaha Plaza and JASDF Air Park",
      "places": [
       "yaizu-suzuki-plaza",
-      "yaizu-yamaha-cp",
-      "shizuoka-jasdf-airpark"
+      "yaizu-yamaha-cp"
      ],
      "note": "All 3 engineering museums open on Tue 1 June! Book Suzuki Plaza free slot online, visit Yamaha Communication Plaza motorcycles and JASDF Fighter Jet Air Park (free!) before Hotel Concorde Hamamatsu (200 free spots, ~82 km, ¥0 toll).",
      "driveKm": 82,
      "tollYen": 0,
      "extras": [
+      "shizuoka-jasdf-airpark",
       "yaizu-sakana-center",
       "fujieda-gyokuro-no-sato"
      ]
@@ -5336,7 +5411,26 @@
      "note": "Train from Ito to Haneda, then fly to Nagasaki. Drop the bag at the hotel, eat in Chinatown and take the ropeway up Mt. Inasa for the night view. The ropeway stops in bad weather.",
      "extras": [
       "nagasaki-dejima"
-     ]
+     ],
+     "startAt": "08:30",
+     "timed": {
+      "nagasaki-shinchi": {
+       "prev": "bed",
+       "pre": 195,
+       "segs": [
+        {
+         "mode": "flight",
+         "service": "Flight",
+         "from": "Haneda Airport",
+         "to": "Nagasaki Airport",
+         "dep": "12:30",
+         "arr": "14:25",
+         "note": "JAL 609, on sale on 22 Dec 2026. ANA at 10:55 and Solaseed at 12:50 also fit."
+        }
+       ],
+       "after": 60
+      }
+     }
     },
     {
      "title": "Gunkanjima, Oura Cathedral, Glover Garden and Dejima",
@@ -5429,7 +5523,8 @@
      "places": [
       "kumamoto-suizenji"
      ],
-     "note": "Train from Ito to Haneda, then fly to Kumamoto. If you land early enough, see Suizenji Garden before its last entry at 16:30."
+     "note": "Train from Ito to Haneda, then fly to Kumamoto. If you land early enough, see Suizenji Garden before its last entry at 16:30.",
+     "startAt": "08:30"
     },
     {
      "title": "Kumamoto Castle and the city",
@@ -5521,7 +5616,26 @@
      "note": "Train from Ito to Haneda, then fly to Nagasaki. Eat in Chinatown and take the ropeway up Mt. Inasa for the night view.",
      "extras": [
       "nagasaki-megane-bridge"
-     ]
+     ],
+     "startAt": "08:30",
+     "timed": {
+      "nagasaki-shinchi": {
+       "prev": "bed",
+       "pre": 195,
+       "segs": [
+        {
+         "mode": "flight",
+         "service": "Flight",
+         "from": "Haneda Airport",
+         "to": "Nagasaki Airport",
+         "dep": "12:30",
+         "arr": "14:25",
+         "note": "JAL 609, on sale on 22 Dec 2026. ANA at 10:55 and Solaseed at 12:50 also fit."
+        }
+       ],
+       "after": 60
+      }
+     }
     },
     {
      "title": "Gunkanjima, Oura Cathedral, Glover Garden and Dejima",
@@ -5802,10 +5916,12 @@
     {
      "title": "Train to Kobe",
      "places": [
-      "kobe-sannomiya",
-      "kobe-maritime-museum"
+      "kobe-sannomiya"
      ],
-     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Train fares, times and access are unverified. Planning estimate, not researched yet.",
+     "extras": [
+      "kobe-maritime-museum"
+     ]
     },
     {
      "title": "Akashi Kaikyo Bridge",
@@ -5876,32 +5992,133 @@
      "extras": [
       "nagasaki-dejima",
       "nagasaki-megane-bridge"
-     ]
+     ],
+     "startAt": "08:30",
+     "timed": {
+      "nagasaki-shinchi": {
+       "prev": "bed",
+       "pre": 195,
+       "segs": [
+        {
+         "mode": "flight",
+         "service": "Flight",
+         "from": "Haneda Airport",
+         "to": "Nagasaki Airport",
+         "dep": "12:30",
+         "arr": "14:25",
+         "note": "JAL 609, on sale on 22 Dec 2026. ANA at 10:55 and Solaseed at 12:50 also fit."
+        }
+       ],
+       "after": 60
+      }
+     }
     },
     {
-     "title": "Nagasaki: Gunkanjima, Dejima, Glover Garden and Peace Park",
+     "title": "Nagasaki: Gunkanjima, Glover Garden and the Atomic Bomb Museum",
      "places": [
       "nagasaki-gunkanjima-port",
-      "nagasaki-dejima",
       "nagasaki-glover",
       "nagasaki-peace-park"
      ],
-     "note": "Morning or afternoon Gunkanjima Battleship Island boat landing (book weeks ahead), paired with Dejima, Glover Garden and Peace Park by streetcar (¥600 1-day pass).",
+     "note": "Take the morning Gunkanjima landing cruise and book it weeks ahead. Glover Garden is close to the pier. Then ride the tram to the Atomic Bomb Museum and Peace Park. See the museum first, because it closes at 18:30 in June. Dejima is open until 21:00, so keep it for the evening if you still have energy.",
      "extras": [
+      "nagasaki-dejima",
       "nagasaki-oura-cathedral",
       "nagasaki-megane-bridge",
       "nagasaki-art-museum"
-     ]
+     ],
+     "stayMin": {
+      "nagasaki-glover": 70,
+      "nagasaki-peace-park": 90
+     }
     },
     {
      "title": "Shimabara Railway, Omisaki Station, castle, carp street and the ferry to Kumamoto",
      "places": [
       "shimabara-omisaki-station",
       "shimabara-castle",
+      "shimabara-himematsuya",
       "shimabara-carp-street",
       "shimabara-port"
      ],
-     "note": "A scenic crossing with no car: JR train Nagasaki to Isahaya (~25 m), yellow Shimabara Railway coastal train to Omisaki Seaside Station overlooking Ariake Sea, get off in Shimabara for the castle and the street with carp in the water, then take the 30-min Ocean Arrow high-speed ferry (¥1,600) to Kumamoto Port and shuttle bus to Kumamoto Station."
+     "note": "Take the yellow Shimabara Railway along the sea and stop at Omisaki, the station on the shore. Then see the castle, eat guzoni soup in front of it and walk the street with carp in the water. There is free time before the ferry to Kumamoto.",
+     "startAt": "08:00",
+     "stayMin": {
+      "shimabara-omisaki-station": 30,
+      "shimabara-castle": 70,
+      "shimabara-himematsuya": 45,
+      "shimabara-carp-street": 60,
+      "shimabara-port": 25
+     },
+     "timed": {
+      "shimabara-omisaki-station": {
+       "prev": "bed",
+       "pre": 40,
+       "segs": [
+        {
+         "mode": "train",
+         "service": "Shimabara Railway",
+         "from": "Isahaya Station",
+         "to": "Omisaki Station",
+         "dep": "08:47",
+         "arr": "09:49",
+         "note": "First take the JR train from Nagasaki to Isahaya."
+        }
+       ]
+      },
+      "shimabara-castle": {
+       "prev": "shimabara-omisaki-station",
+       "segs": [
+        {
+         "mode": "train",
+         "service": "Shimabara Railway",
+         "from": "Omisaki Station",
+         "to": "Shimabara Station",
+         "dep": "10:23",
+         "arr": "10:34"
+        }
+       ],
+       "after": 10
+      },
+      "shimabara-port": {
+       "prev": "shimabara-carp-street",
+       "pre": 15,
+       "segs": [
+        {
+         "mode": "train",
+         "service": "Shimabara Railway",
+         "from": "Shimabara Station",
+         "to": "Shimabarako Station",
+         "dep": "15:00",
+         "arr": "15:10",
+         "note": "Trains leave every hour. The 13:00 train also makes the 13:50 ferry."
+        }
+       ],
+       "after": 5
+      },
+      "stay": {
+       "prev": "shimabara-port",
+       "segs": [
+        {
+         "mode": "ferry",
+         "service": "Ocean Arrow",
+         "from": "Shimabara Port",
+         "to": "Kumamoto Port",
+         "dep": "15:45",
+         "arr": "16:15",
+         "note": "The next one is 17:30."
+        },
+        {
+         "mode": "bus",
+         "service": "Bus",
+         "from": "Kumamoto Port",
+         "to": "Kumamoto Station",
+         "min": 45,
+         "note": "About 45 min with the wait is a planning estimate."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Kumamoto Castle and Suizenji Garden",
@@ -5916,7 +6133,10 @@
       "aso-shrine",
       "misumi-west-port",
       "arao-manda-pit"
-     ]
+     ],
+     "eat": {
+      "kumamoto-suizenji": "Lunch after this, then a free afternoon"
+     }
     },
     {
      "title": "Kyushu Shinkansen to Kagoshima, Sengan-en, the aquarium and Shiroyama",
@@ -5925,30 +6145,170 @@
       "kagoshima-aquarium",
       "kagoshima-shiroyama"
      ],
-     "note": "~45 min Kyushu Shinkansen south to Kagoshima-Chuo. Leave the bag at the hotel, then see Sengan-en for the volcano view. The aquarium is by the ferry port and has its last entry at 17:00. End at Shiroyama for the view over the city."
+     "note": "~45 min Kyushu Shinkansen south to Kagoshima-Chuo. Leave the bag at the hotel, then see Sengan-en for the volcano view. The aquarium is by the ferry port and has its last entry at 17:00. End at Shiroyama for the view over the city.",
+     "startAt": "09:00",
+     "timed": {
+      "kagoshima-senganen": {
+       "prev": "bed",
+       "pre": 20,
+       "segs": [
+        {
+         "mode": "train",
+         "service": "Kyushu Shinkansen",
+         "from": "Kumamoto Station",
+         "to": "Kagoshima-Chuo Station",
+         "min": 50,
+         "note": "43 to 57 min by train type (evening trains on the 23 Dec 2026 timetable)."
+        },
+        {
+         "mode": "train",
+         "service": "JR Nippo Line",
+         "from": "Kagoshima-Chuo Station",
+         "to": "Sengan-en Station",
+         "min": 45,
+         "note": "Leave your bag at the hotel by the station first. The ride is about 10 min, about two trains an hour."
+        }
+       ],
+       "after": 5
+      }
+     }
     },
     {
-     "title": "Sakurajima volcano, the lava trail and the Yunohira lookout",
+     "title": "Sakurajima: Yunohira lookout, the lava trail and a free afternoon",
      "places": [
-      "kagoshima-sakurajima",
-      "kagoshima-yunohira"
+      "kagoshima-yunohira",
+      "kagoshima-megumikan",
+      "kagoshima-sakurajima"
      ],
-     "note": "15-min ferry across Kinko Bay to the visitor centre and the lava trail. Then take the loop bus to the Yunohira lookout. Buses run from 9:30 to 16:30, every 30 minutes. The rest of the day is free.",
+     "note": "Ride the loop bus up to the Yunohira lookout first, while the air is clear. Then have lunch at the roadside station by the port and walk the lava trail. The rest of the day is free.",
      "extras": [
       "kagoshima-aquarium",
       "kagoshima-senganen"
-     ]
+     ],
+     "stayMin": {
+      "kagoshima-megumikan": 45,
+      "kagoshima-yunohira": 45,
+      "kagoshima-sakurajima": 100
+     },
+     "timed": {
+      "kagoshima-yunohira": {
+       "prev": "bed",
+       "pre": 55,
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Sakurajima Island View bus",
+         "from": "Sakurajima Port",
+         "to": "Yunohira Observatory",
+         "dep": "10:00",
+         "arr": "10:25",
+         "note": "First take the tram and the 15 min ferry."
+        }
+       ]
+      },
+      "kagoshima-megumikan": {
+       "prev": "kagoshima-yunohira",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Sakurajima Island View bus",
+         "from": "Yunohira Observatory",
+         "to": "Sakurajima Port",
+         "dep": "11:10",
+         "arr": "11:25",
+         "note": "The bus runs every 30 min."
+        }
+       ],
+       "after": 5
+      },
+      "stay": {
+       "prev": "kagoshima-sakurajima",
+       "segs": [
+        {
+         "mode": "ferry",
+         "service": "Sakurajima Ferry",
+         "from": "Sakurajima Port",
+         "to": "Kagoshima Port",
+         "min": 60,
+         "note": "The ferry takes 15 min. One hour with the wait and the tram is a planning estimate."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Ibusuki sand bath and Nishi-Oyama, the southern station",
      "places": [
       "ibusuki-saraku",
+      "ibusuki-aoba",
       "ibusuki-nishi-oyama"
      ],
-     "note": "Coastal train to Ibusuki for a warm black sand bath, then the local line to Nishi-Oyama Station with its view of Mt. Kaimon. Few trains go that far, so check the timetable first. Fly back to Tokyo on Sat 12 June.",
+     "note": "Train to Ibusuki for a warm black sand bath. The bath closes from 12:00 to 13:00 on weekdays, so go in the morning. After lunch the local line goes to Nishi-Oyama, with its view of Mt. Kaimon. Check the train times again in May 2027, because timetables change each March.",
      "extras": [
       "chiran-samurai"
-     ]
+     ],
+     "startAt": "08:20",
+     "stayMin": {
+      "ibusuki-aoba": 50,
+      "ibusuki-saraku": 80,
+      "ibusuki-nishi-oyama": 45
+     },
+     "timed": {
+      "ibusuki-saraku": {
+       "prev": "bed",
+       "pre": 10,
+       "segs": [
+        {
+         "mode": "train",
+         "service": "JR Ibusuki Makurazaki Line",
+         "from": "Kagoshima-Chuo Station",
+         "to": "Ibusuki Station",
+         "dep": "08:40",
+         "arr": "10:03"
+        }
+       ],
+       "after": 20
+      },
+      "ibusuki-nishi-oyama": {
+       "prev": "ibusuki-aoba",
+       "pre": 10,
+       "segs": [
+        {
+         "mode": "train",
+         "service": "JR Ibusuki Makurazaki Line",
+         "from": "Ibusuki Station",
+         "to": "Nishi-Oyama Station",
+         "dep": "13:27",
+         "arr": "13:45",
+         "note": "Only a few trains a day go this far."
+        }
+       ]
+      },
+      "stay": {
+       "prev": "ibusuki-nishi-oyama",
+       "segs": [
+        {
+         "mode": "train",
+         "service": "JR Ibusuki Makurazaki Line",
+         "from": "Nishi-Oyama Station",
+         "to": "Ibusuki Station",
+         "dep": "14:34",
+         "arr": "14:52",
+         "note": "Do not miss this one. The next is 16:59."
+        },
+        {
+         "mode": "train",
+         "service": "Ibusuki no Tamatebako express",
+         "from": "Ibusuki Station",
+         "to": "Kagoshima-Chuo Station",
+         "dep": "15:07",
+         "arr": "16:00",
+         "note": "Sightseeing train, book a seat. If it is full, the local at 15:53 arrives at 17:10."
+        }
+       ],
+       "after": 10
+      }
+     }
     }
    ],
    "f": [
@@ -5971,7 +6331,8 @@
      "note": "Direct Fuji Dream Airlines FSZ to KOJ (12:05 to 13:55) or Haneda ANA/JAL/Solaseed/Skymark to KOJ, airport bus to Kagoshima-Chuo and sunset Sakurajima view from Shiroyama.",
      "extras": [
       "kagoshima-aquarium"
-     ]
+     ],
+     "startAt": "08:30"
     },
     {
      "title": "Sakurajima volcano, Yunohira lookout and Sengan-en",
@@ -6095,10 +6456,10 @@
    "label": "Train to Haneda (HND) + flight to Nagasaki (NGS)",
    "mode": "flight",
    "yen": 19000,
-   "min": 300,
+   "min": 390,
    "firm": false,
    "status": "estimate",
-   "note": "Flight ¥15,510 one way for Sat 5 June 2027 on ANA or JAL (SlickTrip, read 22 Dec 2026, 1 h 55 min). The train from Ito to Haneda (about ¥2,300) and the airport bus into Nagasaki (about ¥1,200) are planning estimates. Fares change."
+   "note": "Flight ¥15,510 one way for Sat 5 June 2027 on ANA or JAL (SlickTrip, read 22 Dec 2026, 1 h 55 min). The train from Ito to Haneda (about ¥2,300) and the airport bus into Nagasaki (about ¥1,200) are planning estimates. Fares change. Direct flights on sale for that day on 22 Dec 2026 leave at 9:35, 10:05, 10:55, 12:30, 12:50 and 13:30."
   },
   "nagasaki>kumamoto": {
    "label": "Train to Shimabara + Ocean Arrow ferry to Kumamoto",
@@ -6113,7 +6474,7 @@
    "label": "Kyushu Shinkansen Kumamoto to Kagoshima-Chuo",
    "mode": "rail",
    "yen": 7440,
-   "min": 60,
+   "min": 80,
    "firm": false,
    "status": "estimate",
    "note": "Non-reserved seat ¥7,440 (Ekitan, read 22 Dec 2026). About 45 minutes on the fastest trains and about an hour on the Tsubame."
@@ -6122,16 +6483,16 @@
    "label": "Domestic flight Kagoshima (KOJ) to Tokyo Haneda (HND)",
    "mode": "flight",
    "yen": 16500,
-   "min": 210,
+   "min": 290,
    "firm": false,
    "status": "estimate",
-   "note": "Airport bus from Kagoshima-Chuo (~1,400 yen), advance domestic flight KOJ to HND (~13,000 to 16,000 yen on Solaseed, Skymark or JAL Explorer Pass, ~1 h 50 m) and Keikyu/Monorail into Tokyo."
+   "note": "The time is door to door: 40 min bus, 75 min at the airport, 105 min flight, 25 min to leave the plane and 45 min by train. Airport bus from Kagoshima-Chuo (1,500 yen, about 40 min, read 23 Dec 2026), advance domestic flight KOJ to HND (~13,000 to 16,000 yen on Solaseed, Skymark or JAL Explorer Pass, ~1 h 50 m) and Keikyu/Monorail into Tokyo. Direct flights on sale for Sat 12 June on 22 Dec 2026 leave at 9:10, 10:10, 10:55, 12:05, 12:50 and 14:15."
   },
   "ito>kagoshima": {
    "label": "Train to Shizuoka (FSZ) or Haneda (HND) + flight to Kagoshima (KOJ)",
    "mode": "flight",
    "yen": 18500,
-   "min": 290,
+   "min": 390,
    "firm": false,
    "status": "estimate",
    "note": "Direct Fuji Dream Airlines FSZ to KOJ (12:05 to 13:55) or Haneda ANA/JAL/Solaseed/Skymark to KOJ (~13,000 to 16,000 yen advance fare plus ~2,300 to 3,500 yen rail/bus)."
@@ -6149,7 +6510,7 @@
    "label": "Train to Haneda (HND) + flight to Kumamoto (KMJ)",
    "mode": "flight",
    "yen": 18900,
-   "min": 300,
+   "min": 400,
    "firm": false,
    "status": "estimate",
    "note": "Flight ¥15,348 one way for Sat 5 June 2027 on JAL, ANA or Solaseed Air (SlickTrip, read 22 Dec 2026, 1 h 45 min). The train from Ito to Haneda (about ¥2,300) and the airport bus into Kumamoto (about ¥1,200) are planning estimates. Fares change."
@@ -6176,7 +6537,7 @@
    "label": "Flight Kumamoto (KMJ) to Tokyo Haneda (HND)",
    "mode": "flight",
    "yen": 17000,
-   "min": 210,
+   "min": 300,
    "firm": false,
    "status": "estimate",
    "note": "Flight ¥15,348 one way for Sat 12 June 2027 on JAL or ANA (SlickTrip, read 22 Dec 2026, 1 h 40 min). The airport bus and the train into Tokyo (about ¥1,700) are planning estimates. Fares change."
@@ -6185,7 +6546,7 @@
    "label": "Flight Miyazaki (KMI) to Tokyo Haneda (HND)",
    "mode": "flight",
    "yen": 15600,
-   "min": 200,
+   "min": 260,
    "firm": false,
    "status": "estimate",
    "note": "Flight ¥14,702 one way for Sat 12 June 2027 on JAL, ANA or Solaseed Air (SlickTrip, read 22 Dec 2026, 1 h 40 min). The trains at both ends (about ¥900) are planning estimates. Fares change."
@@ -6895,6 +7256,16 @@
    "url": "https://developers.google.com/maps/documentation/urls/get-started",
    "applied": "Venue links use the search action with the full Japanese name and address. Piers and trailheads use coordinates. Area links are labelled as areas."
   }
- ]
+ ],
+ "backups": {
+  "zao-okama": "Cloud can hide the crater. If the top is covered, skip the road up and go to the hotel early.",
+  "niigata-port-terminal": "If the ferry is cancelled, stay one more night in Niigata and call the Sado hotel the same morning. Then do Sado as a one night trip.",
+  "sado-ogi-port": "If this ferry is cancelled, the other way off the island is Ryotsu to Niigata. Skip Kiyotsu Gorge that day and drive straight to the hotel.",
+  "sado-tarai-rikiya": "Tub boats can stop in strong wind. Ask before you pay, and have a slow coffee at the port if they are not running.",
+  "nagasaki-gunkanjima-port": "Rough sea can stop the landing or the whole cruise. Then do Glover Garden first and add Dejima. Read the refund rule when you book.",
+  "shimabara-port": "If the ferry stops for bad weather, ride the same railway back to Isahaya and take JR trains to Kumamoto. It is a longer way, so check the ferry site in the morning.",
+  "kagoshima-yunohira": "If ash or cloud hides the volcano, go to the aquarium by the port first, or swap this day with the Ibusuki day.",
+  "ibusuki-nishi-oyama": "If you miss the 13:27 train, skip Nishi-Oyama and take an earlier train back to Kagoshima."
+ }
 };
 })();

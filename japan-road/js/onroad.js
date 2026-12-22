@@ -200,7 +200,7 @@ window.NBR = function (C) {
   var SEC = [['rd-now', 'Now'], ['rd-near', 'Near me'], ['rd-say', 'Japanese'], ['rd-wx', 'Weather'], ['rd-yen', 'Yen'], ['rd-pack', 'Packing'], ['rd-help', 'Help'], ['rd-take', 'Files']];
   function view() {
     if (wxDays().length) setTimeout(wxFetch, 50);
-    return '<h2>On the road</h2><nav class="rd-jump" aria-label="On this page">' + SEC.map(function (s) { return '<button class="btn small" data-rd="go" data-t="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</nav><div class="rd-grid">' + nowCard() + nearView() + sayView() + wxView() + yenView() + packView() + helpView() + takeView() + '</div>';
+    return '<h2>On the road</h2><nav class="rd-jump" aria-label="On this page">' + SEC.map(function (s) { return '<button class="btn small" data-rd="go" data-t="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</nav><div class="rd-grid">' + nowCard() + C.costs() + nearView() + sayView() + wxView() + yenView() + packView() + helpView() + takeView() + '</div>';
   }
   function homePanel() {
     if (dayOf(C.todayIso())) return nowCard(true);

@@ -517,7 +517,7 @@
         }
         else routeDay = M.daily.solo[solo][+dt.slice(8) - 4];
         if (routeDay) {
-          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note, extras: routeDay.extras || [], startAt: routeDay.startAt || null, driveIn: !!routeDay.driveIn, stayMin: routeDay.stayMin || null, moved: routeDay.moved || null, rain: routeDay.rain || null};
+          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note, extras: routeDay.extras || [], startAt: routeDay.startAt || null, driveIn: !!routeDay.driveIn, stayMin: routeDay.stayMin || null, timed: routeDay.timed || null, pause: routeDay.pause || null, eat: routeDay.eat || null, moved: routeDay.moved || null, rain: routeDay.rain || null};
           day.driveKm = routeDay.driveKm;
           day.tollYen = routeDay.tollYen || 0;
           day.ferry = routeDay.ferry || null;
@@ -969,7 +969,7 @@
         if (last) seq.push({ p: station(last.to), how: 'train' });
       }
       var carStops = stops;
-      if (carStops.some(function (p) { return p.id === 'senzu-station' || p.id === 'ryogoku-tsuribashi' || p.id === 'okuoikojo-station'; })) {
+      if (!(x.plan && x.plan.driveIn) && carStops.some(function (p) { return p.id === 'senzu-station' || p.id === 'ryogoku-tsuribashi' || p.id === 'okuoikojo-station'; })) {
         var senzuIdx = carStops.findIndex(function (p) { return p.id === 'senzu-station' || p.id === 'ryogoku-tsuribashi' || p.id === 'okuoikojo-station'; });
         var hasRyogoku = carStops.some(function (p) { return p.id === 'ryogoku-tsuribashi'; });
         var hasOkuoi = carStops.some(function (p) { return p.id === 'okuoikojo-station'; });

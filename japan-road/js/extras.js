@@ -108,8 +108,8 @@ window.NBX = function (C) {
     return '<section class="atlas" aria-label="Trip atlas"><svg class="at-map" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Map of the whole trip. Each dot is a place you sleep and opens that day.">' + d.svg + '</svg>' +
       '<div class="at-head"><p class="at-when">Tue 18 May to Thu 17 June 2027 <span>' + when + '</span></p><h2>North to ' + esc(short(d.north.name)) + ', south to ' + esc(short(d.south.name)) + '</h2>' +
       '<p class="at-sub">' + T.nights + ' nights in ' + d.n + ' places. ' + T.km.toLocaleString('en-US') + ' km by car with YR and JZ, then Ben alone.</p>' +
-      '<div class="row">' + (on ? '<a class="btn at-go" href="#/itinerary/days/' + td + '">Open today</a>' : cta) + '<button type="button" class="btn at-ghost" data-act="poster">Trip poster</button></div></div>' +
-      (next ? '<a class="at-next" href="' + next.href + '"><span>Next to do</span><b>' + esc(next.title) + '</b><small>' + esc(next.when) + '</small></a>' : '') +
+      '<div class="row">' + (on ? '<a class="btn at-go" href="#/itinerary/days/' + td + '">Open today</a>' : cta) + (C.wide() ? '<button type="button" class="btn at-ghost" data-act="poster">Trip poster</button>' : '<a class="btn at-ghost" href="#/route/r1">Choose the route</a>') + '</div></div>' +
+      (next ? '<a class="at-next" href="' + next.href + '"><span>Next to do</span><b>' + esc(next.title) + '</b><small>' + esc(next.when) + '</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' : '') +
       '<ul class="at-key" aria-hidden="true"><li class="k-car">Car</li><li class="k-ferry">Ferry</li><li class="k-train">Train</li><li class="k-plane">Flight</li></ul><output class="at-tip" hidden></output></section>';
   }
   function bindTip(root) {
@@ -121,7 +121,7 @@ window.NBX = function (C) {
   function posterSvg() {
     var W = 1200, H = 1700, d = draw(W, H, { x: 90, y: 330, w: 1020, h: 1020 }, { fs: 22, r: 8, plain: true, keep: [0, 0, 760, 300] }), T = totals();
     var t = function (x, y, s, f, w, o, a) { return '<text x="' + x + '" y="' + y + '" font-family="' + f + '" font-size="' + s + '" font-weight="' + w + '" fill="#F4EFE6"' + (o ? ' fill-opacity="' + o + '"' : '') + (a ? ' text-anchor="' + a + '"' : '') + '>'; };
-    var bod = "'Bodoni Moda', Didot, Georgia, serif", jost = "Jost, Futura, sans-serif";
+    var bod = "'Source Serif 4', Georgia, serif", jost = "Jost, Futura, sans-serif";
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '"><style>' + POSTER_CSS + '</style><rect width="' + W + '" height="' + H + '" fill="#1C2C4A"/>' + d.svg +
       t(84, 178, 118, bod, 600) + 'Northbound</text>' + t(88, 238, 32, jost, 400, .82) + '18 May to 17 June 2027</text>' +
       '<rect x="1034" y="84" width="82" height="82" rx="6" fill="#B8372A"/>' + t(1075, 146, 56, "'Shippori Mincho B1','Yu Mincho',serif", 800, 0, 'middle') + '\u5317</text>' +
@@ -184,31 +184,6 @@ window.NBX = function (C) {
     return '<section class="panel"><p class="lede">Every stop from your 22 Dec file, and where it is now on the route you have chosen.</p><p class="bl-sum"><span><b>' + n.on + '</b> on the plan</span><span><b>' + n.moved + '</b> on another day</span><span><b>' + n.opt + '</b> optional</span><span><b>' + n.out + '</b> not on this route</span></p>' + h + '</ul></section>';
   }
 
-  /* ---------- who paid what ---------- */
-  var SK = 'northbound-split-v1', WHO3 = ['Ben', 'YR', 'JZ'];
-  function load() { try { var a = JSON.parse(C.lsGet(SK) || '[]'); return Array.isArray(a) ? a.filter(function (e) { return e && e.yen > 0 && WHO3.indexOf(e.by) >= 0 && Array.isArray(e.for) && e.for.length; }) : []; } catch (e) { return []; } }
-  function store(a) { C.lsSet(SK, JSON.stringify(a)); }
-  function settle(a) {
-    var bal = { Ben: 0, YR: 0, JZ: 0 }; a.forEach(function (e) { bal[e.by] += e.yen; e.for.forEach(function (w) { bal[w] -= e.yen / e.for.length; }); });
-    var pay = [], owe = WHO3.filter(function (w) { return bal[w] < -.5; }).sort(function (p, q) { return bal[p] - bal[q]; }), get = WHO3.filter(function (w) { return bal[w] > .5; }).sort(function (p, q) { return bal[q] - bal[p]; }), b = Object.assign({}, bal);
-    owe.forEach(function (o) { get.forEach(function (g) { var v = Math.min(-b[o], b[g]); if (v > .5) { pay.push({ from: o, to: g, yen: Math.round(v) }); b[o] += v; b[g] -= v; } }); });
-    return { bal: bal, pay: pay };
-  }
-  function splitText() { var a = load(), s = settle(a), t = 0; a.forEach(function (e) { t += e.yen; }); return 'Northbound costs so far: ' + N.yen(t) + '\n' + (s.pay.length ? s.pay.map(function (p) { return p.from + ' pays ' + p.to + ' ' + N.yen(p.yen); }).join('\n') : 'All square'); }
-  function splitView() {
-    var a = load(), s = settle(a), td = C.todayIso(), fx = (C.state().budget || {}).fx || 120, t = 0; a.forEach(function (e) { t += e.yen; });
-    return '<section class="panel"><h3>Split the shared costs</h3><p class="lede">Add what each person paid for fuel, tolls, rooms or food. The planner works out who pays whom.</p>' +
-      '<form class="split-f" data-split><label class="f">What<input name="what" type="text" required maxlength="60" list="split-w" placeholder="Fuel at Aizu"></label><datalist id="split-w"><option>Fuel</option><option>ETC tolls</option><option>Parking</option><option>Car ferry</option><option>Room</option><option>Dinner</option></datalist><label class="f">Yen<input name="yen" type="number" min="1" step="1" required inputmode="numeric"></label><label class="f">Date<input name="date" type="date" value="' + (td >= '2027-05-18' ? td : '2027-05-18') + '" min="2027-01-01" max="2027-06-30"></label><label class="f">Paid by<select name="by">' + WHO3.map(function (w) { return '<option>' + w + '</option>'; }).join('') + '</select></label><fieldset><legend>Shared by</legend>' + WHO3.map(function (w) { return '<label><input type="checkbox" name="for" value="' + w + '" checked> ' + w + '</label>'; }).join('') + '</fieldset><button class="btn primary">Add cost</button></form>' +
-      (a.length ? '<div class="split-r">' + (s.pay.length ? s.pay.map(function (p) { return '<p><b>' + p.from + '</b> pays <b>' + p.to + '</b> <span class="num">' + N.yen(p.yen) + '</span> <small class="muted">' + N.sgd(p.yen / fx) + '</small></p>'; }).join('') : '<p><b>All square.</b></p>') + '</div><table class="t"><thead><tr><th>Date</th><th>What</th><th>Paid by</th><th class="num">Yen</th><th><span class="vh">Remove</span></th></tr></thead><tbody>' + a.slice().sort(function (p, q) { return p.date < q.date ? -1 : 1; }).map(function (e) { return '<tr><td>' + esc(N.fmt(e.date)) + '</td><td>' + esc(e.what) + (e.for.length < 3 ? ' <small class="muted">for ' + esc(e.for.join(' and ')) + '</small>' : '') + '</td><td>' + esc(e.by) + '</td><td class="num">' + N.yen(e.yen) + '</td><td><button class="btn small" data-act="split-rm" data-id="' + esc(e.id) + '" aria-label="Remove ' + esc(e.what) + '">Remove</button></td></tr>'; }).join('') + '</tbody><tfoot><tr><th colspan="3">Total</th><td class="num">' + N.yen(t) + '</td><td></td></tr></tfoot></table><div class="row"><button class="btn" data-act="split-copy">Copy for the group chat</button></div>' : '<p class="muted">Nothing added yet. The car itself is already paid, so leave that out.</p>') +
-      '<p class="small muted">Saved in this browser only. It is not synced and does not change the budget.</p></section>';
-  }
-  function splitAdd(f) {
-    var d = new FormData(f), who = d.getAll('for').filter(function (w) { return WHO3.indexOf(w) >= 0; }), y = Math.round(+d.get('yen'));
-    if (!who.length) { C.toast('Pick at least one person to share it.'); return false; } if (!(y > 0)) return false;
-    var a = load(); a.push({ id: 'c' + Date.now().toString(36), what: String(d.get('what')).slice(0, 60), yen: y, date: /^\d{4}-\d\d-\d\d$/.test(d.get('date')) ? d.get('date') : '2027-05-18', by: WHO3.indexOf(d.get('by')) >= 0 ? d.get('by') : 'Ben', for: who }); store(a); return true;
-  }
-  function splitRemove(id) { store(load().filter(function (e) { return e.id !== id; })); }
-
   /* ---------- offline copy ---------- */
   var canSw = 'serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search));
   function startOffline() { if (canSw) navigator.serviceWorker.register('sw.js').catch(function () { /* the planner still works online */ }); }
@@ -223,5 +198,5 @@ window.NBX = function (C) {
     var on = C.lsGet('northbound-offline');
     return '<section class="panel offline quiet"><h3>Use it without signal</h3><p>Sado, Oirase and the mountain roads have weak spots. Save a copy before you drive. Days, bookings and photos then open offline. The street map and Google links still need signal.</p><div class="row"><button class="btn" data-act="offline">' + (on ? 'Refresh the offline copy' : 'Save for offline') + '</button>' + (on ? '<span class="small muted">Last saved ' + esc(N.fmt(on)) + '</span>' : '') + '</div></section>';
   }
-  return { hero: hero, bindTip: bindTip, posterSheet: posterSheet, posterPng: posterPng, posterSvg: posterSvg, sun: sun, rainHtml: rainHtml, listView: listView, listRows: listRows, splitView: splitView, splitAdd: splitAdd, splitRemove: splitRemove, splitText: splitText, settle: settle, startOffline: startOffline, saveOffline: saveOffline, offlinePanel: offlinePanel };
+  return { hero: hero, bindTip: bindTip, posterSheet: posterSheet, posterPng: posterPng, posterSvg: posterSvg, sun: sun, rainHtml: rainHtml, listView: listView, listRows: listRows, startOffline: startOffline, saveOffline: saveOffline, offlinePanel: offlinePanel };
 };
