@@ -32,7 +32,7 @@ function allHops(NB) {
   let combos = [[]]; stages.forEach(s => { combos = combos.flatMap(c => s.options.map(o => c.concat([[s.id, o.id]]))); });
   const hops = new Map(), walks = new Map(), ferries = new Map(); let days = 0;
   const pt = p => ({ id: p.id, name: p.name, lat: p.lat, lng: p.lng });
-  const put = (a, b) => { const d = NB.km(a.lat, a.lng, b.lat, b.lng); if (d < 0.05) return; const key = NB.driveKey(a, b), m = d <= 1.2 ? walks : hops; if (!m.has(key)) m.set(key, { a, b }); };
+  const put = (a, b) => { const d = NB.km(a.lat, a.lng, b.lat, b.lng); if (d < 0.05) return; const key = NB.driveKey(a, b), ms = d <= 0.8 ? [walks] : d <= 1.2 ? [walks, hops] : [hops]; ms.forEach(m => { if (!m.has(key)) m.set(key, { a, b }); }); };
   const putCar = (a, b) => { const d = NB.km(a.lat, a.lng, b.lat, b.lng); if (d < 0.05) return; const key = NB.driveKey(a, b); if (!hops.has(key)) hops.set(key, { a, b }); };
   const take = r => {
     const dp = {}; NB.drivePath(r, null, PINS).forEach(d => { days++; dp[d.date] = d; d.hops.forEach(h => { if (h.k === 'car') putCar(h.a, h.b); else if (h.k === 'walk') put(h.a, h.b); if (h.k === 'ferry') { const fk = NB.driveKey(h.a, h.b); if (!ferries.has(fk)) ferries.set(fk, { a: h.a, b: h.b }); } }); });

@@ -1,0 +1,31 @@
+{
+ "name": "Northbound with Ben",
+ "short_name": "Northbound",
+ "id": "./?for=friends#/start",
+ "start_url": "./?for=friends#/start",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F4EFE6",
+ "theme_color": "#1C2C4A",
+ "lang": "en-GB",
+ "icons": [
+  {
+   "src": "photos/icon/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "photos/icon/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "photos/icon/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

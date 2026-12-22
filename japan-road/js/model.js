@@ -3293,7 +3293,7 @@
      "kashima-jingu",
      "hokota-melon-no-mori"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. If Sawara runs past 15:20, skip Kashima Jingu so you reach Melon-no-Mori before it closes at 18:00.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. With all your stops you reach Melon-no-Mori at about 17:45, after the last picking entry at 17:00, so it is a soft serve stop. To pick melons, leave Sawara by 15:20 and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -3558,8 +3558,8 @@
     "tollYen": 0,
     "ferry": "niigata",
     "stayMin": {
-     "ryotsu-futatsugame": 35,
-     "sado-onogame": 25,
+     "ryotsu-futatsugame": 30,
+     "sado-onogame": 20,
      "sado-benkei-rock": 15,
      "sado-senjojiki": 15
     },
@@ -3655,7 +3655,7 @@
     "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:00.",
     "driveKm": 125,
     "tollYen": 0,
-    "startAt": "08:00",
+    "startAt": "07:45",
     "stayMin": {
      "karuizawa-onioshidashi": 40,
      "karuizawa-shiraito-falls": 20,
@@ -3724,7 +3724,7 @@
      "kashima-jingu",
      "hokota-melon-no-mori"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. If Sawara runs past 15:20, skip Kashima Jingu so you reach Melon-no-Mori before it closes at 18:00.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. With all your stops you reach Melon-no-Mori at about 17:45, after the last picking entry at 17:00, so it is a soft serve stop. To pick melons, leave Sawara by 15:20 and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -3989,8 +3989,8 @@
     "tollYen": 0,
     "ferry": "niigata",
     "stayMin": {
-     "ryotsu-futatsugame": 35,
-     "sado-onogame": 25,
+     "ryotsu-futatsugame": 30,
+     "sado-onogame": 20,
      "sado-benkei-rock": 15,
      "sado-senjojiki": 15
     },
@@ -4086,7 +4086,7 @@
     "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:00.",
     "driveKm": 125,
     "tollYen": 0,
-    "startAt": "08:00",
+    "startAt": "07:45",
     "stayMin": {
      "karuizawa-onioshidashi": 40,
      "karuizawa-shiraito-falls": 20,
@@ -4141,7 +4141,7 @@
      "kashima-jingu",
      "hokota-melon-no-mori"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. If Sawara runs past 15:20, skip Kashima Jingu so you reach Melon-no-Mori before it closes at 18:00.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. With all your stops you reach Melon-no-Mori at about 17:45, after the last picking entry at 17:00, so it is a soft serve stop. To pick melons, leave Sawara by 15:20 and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -4370,7 +4370,7 @@
      "kashima-jingu",
      "hokota-melon-no-mori"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. If Sawara runs past 15:20, skip Kashima Jingu so you reach Melon-no-Mori before it closes at 18:00.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. With all your stops you reach Melon-no-Mori at about 17:45, after the last picking entry at 17:00, so it is a soft serve stop. To pick melons, leave Sawara by 15:20 and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -4668,7 +4668,7 @@
     "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:00.",
     "driveKm": 125,
     "tollYen": 0,
-    "startAt": "08:00",
+    "startAt": "07:45",
     "stayMin": {
      "karuizawa-onioshidashi": 40,
      "karuizawa-shiraito-falls": 20,
@@ -5317,13 +5317,15 @@
   "solo": {
    "g": [
     {
-     "title": "Hatoya Hotel in Ito (solo begins)",
+     "title": "Komuroyama lift, lunch in Ito and Hatoya Hotel (solo begins)",
      "places": [
-      "ito-tokaikan",
+      "ito-komuroyama-misora",
+      "ito-marugen-uzuwa",
+      "ito-matsukawa",
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
     },
     {
      "title": "Fly to Nagasaki, Shinchi Chinatown and Mt. Inasa at night",
@@ -5412,13 +5414,15 @@
    ],
    "h": [
     {
-     "title": "Hatoya Hotel in Ito (solo begins)",
+     "title": "Komuroyama lift, lunch in Ito and Hatoya Hotel (solo begins)",
      "places": [
-      "ito-tokaikan",
+      "ito-komuroyama-misora",
+      "ito-marugen-uzuwa",
+      "ito-matsukawa",
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
     },
     {
      "title": "Fly to Kumamoto",
@@ -5498,13 +5502,15 @@
    ],
    "i": [
     {
-     "title": "Hatoya Hotel in Ito (solo begins)",
+     "title": "Komuroyama lift, lunch in Ito and Hatoya Hotel (solo begins)",
      "places": [
-      "ito-tokaikan",
+      "ito-komuroyama-misora",
+      "ito-marugen-uzuwa",
+      "ito-matsukawa",
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
     },
     {
      "title": "Fly to Nagasaki, Shinchi Chinatown and Mt. Inasa at night",
@@ -5588,13 +5594,15 @@
    ],
    "a": [
     {
-     "title": "Hatoya Hotel in Ito (solo begins)",
+     "title": "Komuroyama lift, lunch in Ito and Hatoya Hotel (solo begins)",
      "places": [
-      "ito-tokaikan",
+      "ito-komuroyama-misora",
+      "ito-marugen-uzuwa",
+      "ito-matsukawa",
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
     },
     {
      "title": "Train to Shimoda",
@@ -5650,13 +5658,15 @@
    ],
    "b": [
     {
-     "title": "Hatoya Hotel in Ito (solo begins)",
+     "title": "Komuroyama lift, lunch in Ito and Hatoya Hotel (solo begins)",
      "places": [
-      "ito-tokaikan",
+      "ito-komuroyama-misora",
+      "ito-marugen-uzuwa",
+      "ito-matsukawa",
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
     },
     {
      "title": "Train to Kiryu",
@@ -5712,13 +5722,15 @@
    ],
    "c": [
     {
-     "title": "Hatoya Hotel in Ito (solo begins)",
+     "title": "Komuroyama lift, lunch in Ito and Hatoya Hotel (solo begins)",
      "places": [
-      "ito-tokaikan",
+      "ito-komuroyama-misora",
+      "ito-marugen-uzuwa",
+      "ito-matsukawa",
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
     },
     {
      "title": "Train to Hamamatsu",
@@ -5777,13 +5789,15 @@
    ],
    "d": [
     {
-     "title": "Hatoya Hotel in Ito (solo begins)",
+     "title": "Komuroyama lift, lunch in Ito and Hatoya Hotel (solo begins)",
      "places": [
-      "ito-tokaikan",
+      "ito-komuroyama-misora",
+      "ito-marugen-uzuwa",
+      "ito-matsukawa",
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
     },
     {
      "title": "Train to Kobe",
@@ -5842,13 +5856,15 @@
    ],
    "e": [
     {
-     "title": "Hatoya Hotel in Ito (solo begins)",
+     "title": "Komuroyama lift, lunch in Ito and Hatoya Hotel (solo begins)",
      "places": [
-      "ito-tokaikan",
+      "ito-komuroyama-misora",
+      "ito-marugen-uzuwa",
+      "ito-matsukawa",
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
     },
     {
      "title": "Train to Haneda and fly HND to Nagasaki (NGS)",
@@ -5937,13 +5953,15 @@
    ],
    "f": [
     {
-     "title": "Hatoya Hotel in Ito (solo begins)",
+     "title": "Komuroyama lift, lunch in Ito and Hatoya Hotel (solo begins)",
      "places": [
-      "ito-tokaikan",
+      "ito-komuroyama-misora",
+      "ito-marugen-uzuwa",
+      "ito-matsukawa",
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). Train fares, times and access are unverified. Planning estimate, not researched yet."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
     },
     {
      "title": "Fly Shizuoka (FSZ) or Haneda (HND) direct to Kagoshima (KOJ)",
@@ -6043,6 +6061,8 @@
   "yunohama>ryotsu": {
    "label": "Car ferry Niigata to Ryotsu",
    "mode": "ferry",
+   "dep": "09:25",
+   "arr": "11:55",
    "yen": 9873,
    "min": 150,
    "firm": true,
@@ -6052,6 +6072,8 @@
   "niigata>ryotsu": {
    "label": "Car ferry Niigata to Ryotsu",
    "mode": "ferry",
+   "dep": "09:25",
+   "arr": "11:55",
    "yen": 9873,
    "min": 150,
    "firm": true,
@@ -6061,6 +6083,8 @@
   "niigata>aikawa": {
    "label": "Car ferry Niigata to Ryotsu",
    "mode": "ferry",
+   "dep": "09:25",
+   "arr": "11:55",
    "yen": 9873,
    "min": 150,
    "firm": true,
@@ -6169,6 +6193,8 @@
   "ogi>matsunoyama": {
    "label": "Car ferry Ogi to Naoetsu",
    "mode": "ferry",
+   "dep": "10:35",
+   "arr": "13:15",
    "yen": 10573,
    "min": 160,
    "firm": true,
@@ -6178,6 +6204,8 @@
   "ogi>minakami": {
    "label": "Car ferry Ogi to Naoetsu",
    "mode": "ferry",
+   "dep": "10:35",
+   "arr": "13:15",
    "yen": 10573,
    "min": 160,
    "firm": true,
@@ -6187,6 +6215,8 @@
   "ogi>tsuruoka": {
    "label": "Car ferry Ogi to Naoetsu",
    "mode": "ferry",
+   "dep": "10:35",
+   "arr": "13:15",
    "yen": 10573,
    "min": 160,
    "firm": true,

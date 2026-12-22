@@ -112,10 +112,11 @@
     var key = from + '>' + to, t = M.transfers[key];
     var leg = t && t.leg ? LEG[t.leg] : null;
     if (!leg) R.legs.forEach(function (l) { if (!leg && l.pair === key) leg = l; });
+    if (t && t.mode === 'car') leg = null; // a day by car never shows the public bus steps
     if (!t && !leg) return { key: key, label: name(from) + ' to ' + name(to), missing: true };
     t = t || {};
     var min = t.legPlusYen && t.min ? t.min : (leg && leg.totalMin ? leg.totalMin : t.min), yenV = t.mode === 'ferry' && t.yen != null ? t.yen : t.firm && leg && leg.fareYen ? leg.fareYen + (t.legPlusYen || 0) : (t.yen != null ? t.yen : leg && leg.fareYen);
-    return { key: key, label: t.label || (name(from) + ' to ' + name(to)), customLabel: !!t.label, mode: t.mode || (leg && leg.steps[0].mode), min: min, yen: yenV, jr: !!t.jr, leg: leg,
+    return { key: key, dep: t.dep || null, arr: t.arr || null, label: t.label || (name(from) + ' to ' + name(to)), customLabel: !!t.label, mode: t.mode || (leg && leg.steps[0].mode), min: min, yen: yenV, jr: !!t.jr, leg: leg,
       status: t.firm ? (t.status || (leg ? leg.status : 'judgement')) : 'judgement', estNote: t.note || '', firm: !!t.firm };
   }
   function name(b) { return b === 'narita' ? 'Narita Airport' : (M.blocks[b] ? M.blocks[b].name : b); }
@@ -881,6 +882,16 @@
       var fo = addMonths(x.date, -2);
       out.push({ id: 'ferry:' + t.key, kind: 'Ferry', title: (t.customLabel ? 'Sado Kisen: ' + t.label : 'Sado Kisen car ferry, ' + t.label) + ', ' + fmt(x.date), when: 'Booking opens two months ahead, about ' + fmt(fo, true) + '.', date: fo, note: 'Check rental permission first. ' + t.estNote, status: t.status, url: 'https://www.sadokisen.co.jp/' });
     });
+    r.days.forEach(function (x) {
+      var t = x.transfer; if (!t || t.missing || t.mode !== 'flight') return;
+      out.push({ id: 'flight:' + t.key, kind: 'Flight', title: t.label + ', ' + fmt(x.date), when: 'Seats for this date were already on sale on 22 Dec 2026. Compare fares early.', note: t.estNote || '', status: t.status });
+    });
+    var dayWith = function (id) { return r.days.filter(function (x) { return x.places.indexOf(id) >= 0; })[0]; };
+    var ml = dayWith('hokota-melon-no-mori'), tk = dayWith('yonezawa-beef-tokiwa');
+    if (ml) out.push({ id: 'melon', kind: 'Activity', title: 'Melon picking at Melon-no-Mori, ' + fmt(ml.date), when: 'Once your landing time is fixed. The park asks for a booking in advance.', note: 'Only needed if you want to pick melons. The last picking entry is 17:00. The park itself is free to enter.', status: 'judgement' });
+    if (tk) out.push({ id: 'tokiwa', kind: 'Meal', title: 'Yonezawa beef at Tokiwa, ' + fmt(tk.date), when: 'Check in early May 2027 that it is open that day.', note: 'Its website was being rebuilt on 13 Dec 2026, so the dining hours and closed days are not checked.', status: 'judgement' });
+    var gk = r.days.filter(function (x) { return x.places.indexOf('nagasaki-gunkanjima-port') >= 0; })[0];
+    if (gk) out.push({ id: 'gunkanjima', kind: 'Activity', title: 'Gunkanjima landing cruise, ' + fmt(gk.date), when: 'Book as soon as June 2027 dates open. The opening date is not checked.', note: 'Seats are limited and landing depends on the sea. Keep the afternoon flexible in case the morning trip is moved.', status: 'judgement' });
     var hasIk = r.days.filter(hasIkawaRail)[0];
     if (hasIk) out.push({ id: 'ikawa', kind: 'Activity', title: 'Ikawa Line tourist train, ' + fmt(hasIk.date), when: 'Booking opens 90 days ahead, about 4 March 2027.', date: '2027-03-04', note: '¥3,500 per adult per trip. Book Senzu to Okuoikojo and the return (or skip and drive free weekday road to the Okuoikojo lookout).', status: 'official-latest', url: 'https://daitetsu.jp/abt' });
     var fq = r.days.filter(function (x) { return x.places.indexOf('fujiq-highland') >= 0; })[0];
@@ -958,8 +969,8 @@
         if (last) seq.push({ p: station(last.to), how: 'train' });
       }
       var carStops = stops;
-      if (x.date === '2027-06-02') {
-        var senzuIdx = carStops.findIndex(function (p) { return p.id === 'senzu-station'; });
+      if (carStops.some(function (p) { return p.id === 'senzu-station' || p.id === 'ryogoku-tsuribashi' || p.id === 'okuoikojo-station'; })) {
+        var senzuIdx = carStops.findIndex(function (p) { return p.id === 'senzu-station' || p.id === 'ryogoku-tsuribashi' || p.id === 'okuoikojo-station'; });
         var hasRyogoku = carStops.some(function (p) { return p.id === 'ryogoku-tsuribashi'; });
         var hasOkuoi = carStops.some(function (p) { return p.id === 'okuoikojo-station'; });
         carStops.forEach(function (p, idx) {
@@ -994,7 +1005,7 @@
           return;
         }
         if (a) {
-          var d = km(a.lat, a.lng, q.p.lat, q.p.lng), k = q.how || (FERRY[a.id] === q.p.id ? 'ferry' : a.kind === 'airport' ? 'car' : d <= 1.2 ? 'walk' : 'car');
+          var d = km(a.lat, a.lng, q.p.lat, q.p.lng), k = q.how || (FERRY[a.id] === q.p.id ? 'ferry' : a.kind === 'airport' ? (x.places.indexOf('narita-niconico') > 0 && q.p.id !== 'narita-niconico' ? 'bus' : 'car') : d <= 0.8 ? 'walk' : 'car');
           hops.push({ k: k, a: a, b: q.p, km: d, key: k === 'car' ? driveKey(a, q.p) : null });
         }
         pts.push(q.p);

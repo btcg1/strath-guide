@@ -181,7 +181,7 @@ window.NBX = function (C) {
       if (r.b.date !== cur) { h += (cur ? '</ul>' : '') + '<h4><a href="#/itinerary/days/' + r.b.date + '">' + N.fmt(r.b.date) + '</a></h4><ul class="plain bl">'; cur = r.b.date; }
       h += '<li><span class="bl-s bl-' + r.st + '">' + ST[r.st] + (r.st === 'moved' || (r.st === 'opt' && r.date !== r.b.date) ? ' ' + N.fmt(r.date) : '') + '</span><span class="bl-n">' + (r.id ? '<button class="link-btn" data-act="place" data-id="' + esc(r.id) + '">' + esc(plain(r.b.name)) + '</button>' : esc(plain(r.b.name))) + (r.b.opt ? '<span class="small muted bl-w">You marked this optional</span>' : '') + (r.b.why ? '<span class="small muted bl-w">' + esc(r.b.why) + '</span>' : '') + '</span></li>';
     });
-    return '<section class="panel"><h3>Your list against this plan</h3><p class="lede">Every stop from your 22 Dec file, and where it is now on the route you have chosen.</p><p class="bl-sum"><span><b>' + n.on + '</b> on the plan</span><span><b>' + n.moved + '</b> on another day</span><span><b>' + n.opt + '</b> optional</span><span><b>' + n.out + '</b> not on this route</span></p>' + h + '</ul></section>';
+    return '<section class="panel"><p class="lede">Every stop from your 22 Dec file, and where it is now on the route you have chosen.</p><p class="bl-sum"><span><b>' + n.on + '</b> on the plan</span><span><b>' + n.moved + '</b> on another day</span><span><b>' + n.opt + '</b> optional</span><span><b>' + n.out + '</b> not on this route</span></p>' + h + '</ul></section>';
   }
 
   /* ---------- who paid what ---------- */
@@ -221,7 +221,7 @@ window.NBX = function (C) {
   }
   function offlinePanel() {
     var on = C.lsGet('northbound-offline');
-    return '<section class="panel offline"><h3>Use it without signal</h3><p>Sado, Oirase and the mountain roads have weak spots. Save a copy before you drive. Days, bookings and photos then open offline. The street map and Google links still need signal.</p><div class="row"><button class="btn" data-act="offline">' + (on ? 'Refresh the offline copy' : 'Save for offline') + '</button>' + (on ? '<span class="small muted">Last saved ' + esc(N.fmt(on)) + '</span>' : '') + '</div></section>';
+    return '<section class="panel offline quiet"><h3>Use it without signal</h3><p>Sado, Oirase and the mountain roads have weak spots. Save a copy before you drive. Days, bookings and photos then open offline. The street map and Google links still need signal.</p><div class="row"><button class="btn" data-act="offline">' + (on ? 'Refresh the offline copy' : 'Save for offline') + '</button>' + (on ? '<span class="small muted">Last saved ' + esc(N.fmt(on)) + '</span>' : '') + '</div></section>';
   }
   return { hero: hero, bindTip: bindTip, posterSheet: posterSheet, posterPng: posterPng, posterSvg: posterSvg, sun: sun, rainHtml: rainHtml, listView: listView, listRows: listRows, splitView: splitView, splitAdd: splitAdd, splitRemove: splitRemove, splitText: splitText, settle: settle, startOffline: startOffline, saveOffline: saveOffline, offlinePanel: offlinePanel };
 };
