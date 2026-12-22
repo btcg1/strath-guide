@@ -3,7 +3,7 @@
   var M = window.NB_MODEL, R = window.NB_RESEARCH;
   var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var STATUS_LABEL = { pub2027: 'Published 2027', 'official-latest': 'Latest official (other period)', dated: 'Dated estimate', unverified: 'Unverified', judgement: 'Judgement', actual: 'Actual', quoted: 'Quoted', estimate: 'Estimate', unknown: 'Unknown', booked: 'Booked and paid' };
+  var STATUS_LABEL = { pub2027: 'Published 2027', 'official-latest': 'Official, 2027 not out yet', dated: 'Dated estimate', unverified: 'Unverified', judgement: 'Judgement', actual: 'Actual', quoted: 'Quoted', estimate: 'Estimate', unknown: 'Unknown', booked: 'Booked and paid' };
 
   var P = {}, LEG = {}, SRC = {};
   R.places.forEach(function (p) {
@@ -516,7 +516,7 @@
         }
         else routeDay = M.daily.solo[solo][+dt.slice(8) - 4];
         if (routeDay) {
-          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note, extras: routeDay.extras || []};
+          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note, extras: routeDay.extras || [], startAt: routeDay.startAt || null, driveIn: !!routeDay.driveIn, stayMin: routeDay.stayMin || null, moved: routeDay.moved || null, rain: routeDay.rain || null};
           day.driveKm = routeDay.driveKm;
           day.tollYen = routeDay.tollYen || 0;
           day.ferry = routeDay.ferry || null;
@@ -716,7 +716,7 @@
   function stayLaundry(s) { return facLabel(s.washer) + (s.service && s.washer !== 'inroom' ? ' and a hotel laundry service' : ''); }
   function facLabel(f) { return { inroom: 'in-room washer', service: 'hotel laundry service', coin: 'shared coin laundry', none: 'no laundry', unknown: 'laundry not checked' }[f] || f; }
 
-  function hasIkawaRail(x) { return x && x.places && (x.places.indexOf('okuoikojo-station') >= 0 || x.places.indexOf('senzu-station') >= 0); }
+  function hasIkawaRail(x) { return x && x.places && (x.places.indexOf('senzu-station') >= 0 || (x.places.indexOf('okuoikojo-station') >= 0 && !(x.plan && x.plan.driveIn))); }
   function isLocalTransitDay(x) { return x && x.date > '2027-06-03'; }
   function budget(r, state, o) {
     var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, lines = [], nd = (o && o.days) || 31;
