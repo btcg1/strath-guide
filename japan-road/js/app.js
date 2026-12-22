@@ -1323,8 +1323,8 @@
     if (!p) { document.title = baseTitle; return '<section class="stack"><p class="flag warn">No place with this link. It may have been renamed.</p><p><a class="btn" href="#/discover">Explore places</a></p></section>'; }
     var ps = N.placeState(id, route, state), days = (ps.scheduled || []).slice().sort(), ph = Object.prototype.hasOwnProperty.call(R.photos, id) ? R.photos[id] : null;
     var first = days[0], sy = first ? (stayOn(first) || lastStay(first)) : null, base = sy ? basePt(sy.block) : basePt(p.block);
-    /* On a day you change hotel, start from whichever of the two hotels is nearer to this stop. */
-    if (first && base && p.lat != null) { var bi = route.days.findIndex(function (x) { return x.date === first; }), pv = bi > 0 && route.days[bi - 1].night, b0 = pv && basePt(pv.block); if (b0 && b0.lat != null && N.km(b0.lat, b0.lng, p.lat, p.lng) < N.km(base.lat, base.lng, p.lat, p.lng)) base = b0; }
+    /* On a day you change hotel, start from the new hotel only for stops within 20 km of it. Everything else is reached from last night's hotel. */
+    if (first && base && p.lat != null) { var bi = route.days.findIndex(function (x) { return x.date === first; }), pv = bi > 0 && route.days[bi - 1].night, b0 = pv && basePt(pv.block); if (b0 && b0.lat != null && (N.km(base.lat, base.lng, p.lat, p.lng) > 20 || N.km(b0.lat, b0.lng, p.lat, p.lng) < N.km(base.lat, base.lng, p.lat, p.lng))) base = b0; }
     var carDay = first ? first <= '2027-06-03' : carBlocks().indexOf(p.block) >= 0, mode = carDay ? 'driving' : 'transit';
     var near = R.places.filter(function (q) { return q.id !== id && !q.hotel && q.lat != null && p.lat != null; }).map(function (q) { return { id: q.id, km: N.km(p.lat, p.lng, q.lat, q.lng) }; })
       .filter(function (x) { return x.km <= 15; }).sort(function (a, b) { return a.km - b.km; }).slice(0, 14)
