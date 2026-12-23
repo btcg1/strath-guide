@@ -34,7 +34,7 @@
   var SLOTS = [['morning', 'Morning'], ['lunch', 'Lunch'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['any', 'Any time']];
   function defaultState() {
     return { v: 1, choice: {}, status: {}, nights: {}, places: {}, custom: [], notes: {}, dayPlan: {}, karuizawa: null,
-      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: { car: { done: true } }, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, stopStatus: {}, dayStart: {}, stopDur: {}, paceBuf: 'generous', dayMeals: {}, stopCat: {}, hotel: {}, customHotel: {}, friendNote: '' };
+      budget: { flightSgd: M.budget.flightSgd, fx: M.budget.fx, actual: {} }, wash: {}, bookings: { car: { done: true } }, centre: {}, privateExport: false, seen: {}, dayEdit: {}, done: {}, dayNote: {}, stopStatus: {}, dayStart: {}, stopDur: {}, paceBuf: 'generous', dayMeals: {}, stopCat: {}, hotel: {}, customHotel: {}, friendNote: '', decided: {}, decWas: {}, yr: {} };
   }
 
   function option(stage, id) { for (var i = 0; i < stage.options.length; i++) if (stage.options[i].id === id) return stage.options[i]; return null; }
@@ -48,6 +48,17 @@
     return { opt: rec, draft: s.options.length > 1 };
   }
 
+  /* A day choice from the Your choices page can swap the stops of a day. Then the title, note and start follow the choice. */
+  function decideDays(days, state) {
+    var w = state.decided || {};
+    (M.decide || []).forEach(function (d) {
+      var o = d.opts.filter(function (q) { return q.id === w[d.id] && q.items; })[0], x = o && days.filter(function (q) { return q.date === d.d; })[0];
+      if (!x || !x.edited) return;
+      var b = x.plan.places || [], has = x.items.filter(function (i) { return P[i.id]; }).map(function (i) { return i.id; }), own = o.items.filter(function (id) { return b.indexOf(id) < 0; });
+      if (own.length ? !has.some(function (id) { return own.indexOf(id) >= 0; }) : has.some(function (id) { return b.indexOf(id) >= 0; })) return;
+      x.plan = Object.assign({}, x.plan, { title: o.title, short: o.short, note: o.note || '', startAt: o.startAt || null, stayMin: Object.assign({}, x.plan.stayMin, o.stayMin), pause: null, timed: null, eat: null, moved: null });
+    });
+  }
   function buildRoute(state) {
     var stays = [], conflicts = [], notes = [];
     M.stages.forEach(function (s) {
@@ -83,6 +94,7 @@
     if (STAGE.s2 && STAGE.s3 && gw.port !== sado.entry) conflicts.push({ kind: 'port', level: 'problem', text: 'Gateway "' + gw.label + '" reaches ' + portName(gw.port) + ' but the Sado option enters from ' + portName(sado.entry) + '.', fix: { stage: 's2', to: gatewayFor(sado.entry) } });
     var r = { stays: stays, total: total, balance: balance, conflicts: conflicts, notes: notes, gateway: gw, sado: sado };
     r.days = buildDays(r, state);
+    decideDays(r.days, state);
     r.tokyoFull = r.days.filter(function (x) { return x.type === 'tokyo'; }).length;
     if (r.tokyoFull < 3) conflicts.push({ kind: 'tokyo', level: 'problem', text: 'Only ' + r.tokyoFull + ' full Tokyo day' + (r.tokyoFull === 1 ? '' : 's') + '. The aim is at least three.' });
     M.events.forEach(function (ev) {

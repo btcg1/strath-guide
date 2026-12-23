@@ -13,7 +13,7 @@
      Ben sees the whole trip. YR and JZ see the shared loop and Shizuoka days and their own share of the costs.
      Ben's link carries his route choices only. Notes, booking ticks and budget figures never leave his browser. */
   var SPLIT = '2027-06-04', FR = 'YR and JZ', WHOKEY = 'nb-road-who';
-  var SHARE_KEYS = ['choice', 'status', 'nights', 'places', 'custom', 'dayPlan', 'karuizawa', 'hotel', 'customHotel', 'wash', 'dayEdit', 'stopStatus', 'dayStart', 'stopDur', 'paceBuf', 'dayMeals', 'stopCat', 'friendNote'];
+  var SHARE_KEYS = ['choice', 'status', 'nights', 'places', 'custom', 'dayPlan', 'karuizawa', 'hotel', 'customHotel', 'wash', 'dayEdit', 'stopStatus', 'dayStart', 'stopDur', 'paceBuf', 'dayMeals', 'stopCat', 'friendNote', 'decided'];
   var SYNC_URL = 'https://northbound-sync.btcg1.workers.dev';
   var SYNC_KEY_STORAGE = 'nb-road-sync-key', SYNC_REV_STORAGE = 'nb-road-sync-rev';
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -367,7 +367,7 @@
   }
   function hasLocalSharedEdits() {
     var def = N.defaultState(), cur = sharePayload();
-    return ['choice', 'status', 'nights', 'places', 'custom', 'dayPlan', 'karuizawa', 'hotel', 'customHotel', 'wash', 'dayEdit', 'stopStatus', 'dayStart', 'stopDur', 'paceBuf', 'dayMeals', 'stopCat', 'friendNote'].some(function (k) {
+    return ['choice', 'status', 'nights', 'places', 'custom', 'dayPlan', 'karuizawa', 'hotel', 'customHotel', 'wash', 'dayEdit', 'stopStatus', 'dayStart', 'stopDur', 'paceBuf', 'dayMeals', 'stopCat', 'friendNote', 'decided'].some(function (k) {
       return JSON.stringify(cur[k]) !== JSON.stringify(def[k]);
     });
   }
@@ -411,7 +411,9 @@
     }
     return o;
   }
-  function merge(s) { var d = N.defaultState(); Object.keys(d).forEach(function (k) { if (s[k] != null) d[k] = s[k]; }); d.budget = Object.assign(N.defaultState().budget, s.budget || {}); d.hotel = cleanHotel(s.hotel); d.customHotel = cleanCustomHotel(s.customHotel); d.custom = cleanCustom(d.custom); return d; }
+  function merge(s) { var d = N.defaultState(); Object.keys(d).forEach(function (k) { if (s[k] != null) d[k] = s[k]; }); d.budget = Object.assign(N.defaultState().budget, s.budget || {}); d.hotel = cleanHotel(s.hotel); d.customHotel = cleanCustomHotel(s.customHotel); d.custom = cleanCustom(d.custom); d.decided = cleanPlain(d.decided, 80); d.yr = cleanPlain(d.yr, 40); if (!d.decWas || typeof d.decWas !== 'object' || Array.isArray(d.decWas)) d.decWas = {}; d.dayEdit = cleanEdit(d.dayEdit); return d; }
+  function cleanEdit(h) { var o = {}; if (h && typeof h === 'object') Object.keys(h).forEach(function (k) { var e = h[k]; if (/^\d{4}-\d\d-\d\d$/.test(k) && e && Array.isArray(e.items)) { e.items = e.items.filter(function (it) { return it && typeof it.id === 'string'; }); o[k] = e; } }); return o; }
+  function cleanPlain(h, n) { var o = {}; if (h && typeof h === 'object' && !Array.isArray(h)) Object.keys(h).slice(0, 300).forEach(function (k) { if (/^[\w:.-]{1,80}$/.test(k) && k !== '__proto__' && typeof h[k] === 'string') o[k] = h[k].slice(0, n); }); return o; }
   /* Shared links can carry any text, so only http and https links are kept or shown. */
   function okUrl(u) { return /^https?:\/\//i.test(String(u || '')); }
   function eu(u) { return okUrl(u) ? String(u).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }) : '#'; }
@@ -523,6 +525,7 @@
   function render() {
     route = N.buildRoute(state); if (isF()) route = friendRoute(route);
     document.body.classList.toggle('for-friends', isF());
+    var chTab = document.querySelector('.tabs [data-tab="route"]'); if (chTab) chTab.setAttribute('href', isF() ? '#/route' : '#/decide');
     document.querySelectorAll('[data-act="who"]').forEach(function (x) { if (x.closest('.who')) x.setAttribute('aria-pressed', String(x.dataset.w === WHO)); });
     CTX.start = isF() ? 'Road trip with Ben' : 'Start here';
     var h = hashParts();
@@ -581,8 +584,8 @@
 
   /* ---------- look: hero crossfade, kanji font subset, ink filter ---------- */
   var heroT = null, heroPaused = false, jumpTo = null;
-  var CTX = { start: 'Start here', road: 'On the road', move: 'Move your plan', list: 'Your list against the plan', route: 'Step 1: choose your route', options: 'All choices on one page', itinerary: 'Step 2: check each day', book: 'Step 3: book and budget', drive: 'The whole drive', dates: 'Important dates', discover: 'Explore places', research: 'Research and sources', place: 'Place' };
-  var TABOF = { start: 'start', road: 'drive', move: 'start', route: 'route', options: 'route', itinerary: 'itinerary', book: 'book', drive: 'drive', dates: 'dates', discover: 'discover', research: 'discover', place: 'discover', split: 'book' };
+  var CTX = { start: 'Start here', road: 'On the road', move: 'Move your plan', list: 'Your list against the plan', decide: 'Your choices', route: 'Step 1: choose your route', options: 'All choices on one page', itinerary: 'Step 2: check each day', book: 'Step 3: book and budget', drive: 'The whole drive', dates: 'Important dates', discover: 'Explore places', research: 'Research and sources', place: 'Place' };
+  var TABOF = { start: 'start', road: 'drive', move: 'start', route: 'route', decide: 'route', options: 'route', itinerary: 'itinerary', book: 'book', drive: 'drive', dates: 'dates', discover: 'discover', research: 'discover', place: 'discover', split: 'book' };
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function wide() { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : false; }
   /* On wide screens the station sign hangs off the photo. A long sign is taller, so lift the title above it. */
@@ -770,7 +773,6 @@
   function optTags(sid, o) {
     var c = N.chosen(state, sid), t = [];
     if (c.opt.id === o.id) t.push(c.draft ? '<span class="tag draft">In route, working draft</span>' : '<span class="tag inroute">In route, your choice</span>');
-    if (o.rec) t.push('<span class="tag rec">Recommended</span>');
     if (o.conditional) t.push('<span class="tag cond">Conditional</span>');
     var s = optStatus(sid, o.id);
     if (s === 'short') t.push('<span class="tag short">Shortlisted</span>');
@@ -1394,6 +1396,17 @@
         return '<li><a href="#/itinerary/days/' + x.d + '"><span><b>' + N.fmt(x.d) + '</b><small>' + x.ids.map(function (id) { return esc(P[id].name.replace(/\s*\(.*$/, '')); }).join(' and ') + '. ' + esc(x.why) + '</small></span><span class="num">' + (x.from != null && x.to != null && x.from - x.to <= 20 ? 'More rest' : x.from != null && x.to != null ? '<s>' + fmtClock(x.from) + '</s> ' + fmtClock(x.to) : '') + '</span></a></li>';
       }).join('') + '</ul><p class="small muted">The times are when you reach the hotel. You can switch back at any time.</p></details></section>';
   }
+  /* js/decide.js: every open decision in one place */
+  var NBDI = null;
+  function DC() {
+    return NBDI || (NBDI = window.NBD({ N: N, M: M, P: P, R: R, esc: esc, isF: isF, yrAway: yrAway, state: function () { return state; }, route: function () { return route; }, commit: commit, render: render, dayOf: dayOf, seed: seedItems, pimg: pimg, icon: icon,
+      hotelSelect: hotelSelect, easyKeys: easyKeys, easyData: easyData, use: startUse, key: function () { return TL().key(); }, stageNums: glanceData, listRows: function () { return X().listRows(); }, fmtClock: fmtClock, fmtDur: fmtDur,
+      simDay: function (D, fn) { var was = state, wr = route, x; try { state = JSON.parse(JSON.stringify(state)); fn(state); route = N.buildRoute(state); x = dayOf(D); return x ? dayPlan(x) : null; } finally { state = was; route = wr; } } }));
+  }
+  function yrLeave() { return isF() ? '07:00' : DC().yr().leave || '07:00'; }
+  function yrFly() { return isF() ? '16:00' : DC().yr().fly; }
+  function setEasy(on) { DC().setEasy(on); }
+  VIEWS.decide = function (h) { return isF() ? '<h2>Your choices</h2><p>This page is only in Ben\'s view.</p>' : DC().view(h); };
   VIEWS.road = function () { return RD().view(); };
   VIEWS.move = function (h) { return RD().moveView(h); };
   function placeHref(id) { return '#/place/' + encodeURIComponent(id); }
@@ -1471,6 +1484,7 @@
     if (vis(h.arg)) state.stage = h.arg;
     var stage = N.STAGE[sid], c = N.chosen(state, sid), html = '';
     html += stepBar(1);
+    if (!isF()) html += '<p class="dc-back"><a class="btn quiet small" href="#/decide">All your choices</a></p>';
     html += rail(sid);
     if (h.arg === 'issues' || route.conflicts.some(function (x) { return x.level === 'problem'; })) html += issuesPanel();
     html += stageHero(stage);
@@ -1555,7 +1569,7 @@
       ['Best for you if', function (o) { return esc(o.bestIf); }], ['Nights', function (o) { return esc(basesText(o)); }],
       ['Cost', function (o) { return esc(o.cost); }], ['Extra time', function (o) { return esc(o.time); }], ['Hotel moves', function (o) { return String(o.moves); }],
       ['Weakest link', function (o) { return o.weak ? esc(o.weak) : 'Not specified'; }], ['Later stages', function (o) { return esc(o.later); }]];
-    return '<p class="small muted">Your route is shaded. Differences are highlighted.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison of ' + esc(stage.title) + ' options"><table class="cmp"><thead><tr><th scope="col">Stage ' + stage.n + '</th>' + os.map(function (o) { return '<th scope="col" class="' + (o.id === c.opt.id ? 'cur' : '') + '">' + esc(o.label) + (o.id === c.opt.id ? '<br><span class="tag inroute">In route</span>' : '') + (o.rec ? ' <span class="tag rec">Recommended</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    return '<p class="small muted">Your route is shaded. Differences are highlighted.</p><div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison of ' + esc(stage.title) + ' options"><table class="cmp"><thead><tr><th scope="col">Stage ' + stage.n + '</th>' + os.map(function (o) { return '<th scope="col" class="' + (o.id === c.opt.id ? 'cur' : '') + '">' + esc(o.label) + (o.id === c.opt.id ? '<br><span class="tag inroute">In route</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.filter(function (r) { return os.some(function (o) { return r[1](o); }); }).map(function (r) { var base = r[1](c.opt); return '<tr><th scope="row">' + r[0] + '</th>' + os.map(function (o) { var v = r[1](o); return '<td class="' + (o.id === c.opt.id ? 'cur' : (v !== base ? 'diff' : '')) + '">' + v + '</td>'; }).join('') + '</tr>'; }).join('') +
       '<tr><th scope="row">Status</th>' + os.map(function (o) { return '<td class="' + (o.id === c.opt.id ? 'cur' : '') + '"><button class="btn small" data-act="opt" data-s="' + stage.id + '" data-o="' + o.id + '">Open</button></td>'; }).join('') + '</tr></tbody></table></div>';
   }
@@ -1600,7 +1614,7 @@
     return { dec: dec, nst: STG().length, bk: bk, bkDone: bkDone, dDone: dDone, nd: route.days.length };
   }
   function stepBar(n) {
-    var g = progress(), items = [[1, 'Choose', '#/route', g.dec + '/' + g.nst], [2, 'Days', '#/itinerary/days', g.dDone + '/' + g.nd], [3, 'Book', '#/book', g.bkDone + '/' + g.bk.length]];
+    var g = progress(), dc = isF() ? null : DC().count(), items = [[1, 'Choose', dc ? '#/decide' : '#/route', dc ? dc.done + '/' + dc.n : g.dec + '/' + g.nst], [2, 'Days', '#/itinerary/days', g.dDone + '/' + g.nd], [3, 'Book', '#/book', g.bkDone + '/' + g.bk.length]];
     return '<nav class="steps3" aria-label="Planning steps">' + items.map(function (x) {
       return '<a href="' + x[2] + '"' + (x[0] === n ? ' aria-current="step"' : '') + '><span class="n">' + x[0] + '</span><span class="l">' + x[1] + '</span><span class="c">' + x[3] + '</span></a>';
     }).join('<span class="sep" aria-hidden="true"></span>') + '</nav>';
@@ -1617,6 +1631,7 @@
       '<a href="#/drive"><span>Driving</span><b>' + (kmT ? Math.round(kmT).toLocaleString('en-US') + ' km' : 'None') + '</b><small>' + (drv ? hm(drv).trim() + ' over ' + D.length + ' days' : '') + '</small></a>' +
       '<a href="#/itinerary/days"><span>Days checked</span><b>' + g.dDone + ' of ' + g.nd + '</b><small>' + route.stays.length + ' places to sleep</small></a>' +
       '<a href="#/book"><span>Bookings</span><b>' + g.bkDone + ' of ' + g.bk.length + '</b><small>ticked as booked</small></a></nav>';
+    html += DC().panel();
     html += TL().view();
     html += easyPanel();
     html += RD().homePanel();
@@ -1624,7 +1639,7 @@
     html += '<div class="start2"><section class="panel"><h3>' + (todo.length > 1 ? 'After that' : 'Do next') + '</h3>' + (todo.length ? '<ul class="plain todo">' + (soon.length ? soon : todo).slice(todo.length > 1 ? 1 : 0, 5).map(function (b) { return '<li><b>' + esc(b.title) + '</b><span class="small muted">' + esc(b.when) + '</span></li>'; }).join('') + '</ul>' : '<p>Everything is booked.</p>') +
       '<div class="row"><a class="btn primary" href="#/book">Open bookings</a><a class="btn quiet" href="#/dates">Important dates</a></div></section>' +
       '<section class="panel"><h3>Your route</h3><ol class="choices">' + STG().map(function (s) { var c = N.chosen(state, s.id), oph = c.opt.photo && R.photos[c.opt.photo];
-        return '<li><a href="#/route/' + s.id + '">' + (oph ? '<span class="c-th">' + pimg(oph, { sizes: '56px', alt: '' }) + '</span>' : '<span class="c-th" lang="ja" aria-hidden="true">' + esc(s.ja.slice(0, 1)) + '</span>') + '<span class="ct">' + esc(s.title) + ', ' + s.options.length + (s.options.length === 1 ? ' plan' : ' plans') + '</span><span class="cv">' + esc(c.opt.label) + '</span><span class="tag ' + (c.draft ? 'draft' : 'inroute') + '">' + (c.draft ? 'Recommended' : 'Your choice') + '</span></a></li>'; }).join('') + '</ol>' +
+        return '<li><a href="#/route/' + s.id + '">' + (oph ? '<span class="c-th">' + pimg(oph, { sizes: '56px', alt: '' }) + '</span>' : '<span class="c-th" lang="ja" aria-hidden="true">' + esc(s.ja.slice(0, 1)) + '</span>') + '<span class="ct">' + esc(s.title) + ', ' + s.options.length + (s.options.length === 1 ? ' plan' : ' plans') + '</span><span class="cv">' + esc(c.opt.label) + '</span><span class="tag ' + (c.draft ? 'draft' : 'inroute') + '">' + (c.draft ? 'Not chosen yet' : 'Your choice') + '</span></a></li>'; }).join('') + '</ol>' +
       '<div class="row"><a class="btn quiet" href="#/options">Shortlist and hidden options</a></div></section></div>';
     var LR = X().listRows(), Ln = { on: 0, moved: 0, opt: 0, out: 0 }; LR.forEach(function (q) { Ln[q.st]++; });
     if (LR.length) html += '<section class="panel"><h3>Your 22 December file</h3><p>' + (Ln.on + Ln.moved) + ' of your ' + LR.length + ' stops are on the plan. ' + (Ln.opt ? Ln.opt + ' more are optional on their day. ' : '') + 'Each day says what moved and why.</p><div class="row"><a class="btn" href="#/list">Check the full list</a></div></section>';
@@ -2158,7 +2173,7 @@
         var p2 = R.photos[o.photo], nn = o.blocks.reduce(function (a, b) { return a + b[1]; }, 0), cur = c.opt.id === o.id;
         return '<li class="rc' + (cur ? ' cur' : '') + '" style="--r:' + n + '"' + (n > 2 ? ' data-more hidden' : '') + '><button class="rcb" data-act="opt" data-s="' + s.id + '" data-o="' + o.id + '">' +
           '<span class="rph">' + (p2 ? pimg(p2, { sizes: '(min-width: 900px) 240px, 100vw', alt: '' }) : '<span lang="ja">' + esc(o.ja) + '</span>') +
-          (cur ? '<span class="tag ' + (c.draft ? 'draft' : 'inroute') + '">' + (c.draft ? 'In route, draft' : 'In route') + '</span>' : o.rec ? '<span class="tag rec">Recommended</span>' : '') + '</span>' +
+          (cur ? '<span class="tag ' + (c.draft ? 'draft' : 'inroute') + '">' + (c.draft ? 'Shown now' : 'Your choice') + '</span>' : '') + '</span>' +
           '<span class="rnm">' + esc(o.label) + '</span><span class="rfacts"><span class="rk">Nights</span><span>' + nn + (o.balance ? ', route rebalances' : '') + '</span><span class="rk">Where</span><span>' + esc(basesText(o)) + '</span><span class="rk">Travel</span><span>' + esc(o.time) + '</span></span></button></li>';
       }).join('') + '</ul>' + (os.length > 3 ? '<button class="btn rmore" data-act="rmore">Show all ' + os.length + ' options</button>' : '') + '</div>';
     }).join('');
@@ -3583,7 +3598,7 @@
       d.km = kmT; d.drive = minT ? Math.round(minT * 1.25 / 5) * 5 : 0; d.miss = miss; d.modes = modes;
       d.ferryTxt = ferry ? 'Car ferry ' + ferry.from + ' ' + ferry.dep + ' to ' + ferry.to + ' ' + ferry.arr + '.' : (x && x.transfer && x.transfer.mode === 'ferry' && x.transfer.label ? x.transfer.label + '.' : '');
       d.trainTxt = !d.carAM && rail.length && rail[0].dep && rail[rail.length - 1].arr ? 'Train from ' + rail[0].from + ' ' + rail[0].dep + ', at ' + rail[rail.length - 1].to + ' ' + rail[rail.length - 1].arr + ', then the car.' : '';
-      d.backTxt = x && x.date === '2027-06-03' ? (yrAway() ? 'After the Ito drop, YR drives the car to Narita (about 197 km and 4 h 10 min) and returns it there by 13:30 on 4 June.' : 'YR leaves Ito by 07:00 on 4 June and returns the car at Narita by 13:30. It is about 197 km and 4 h 10 min.') : !d.carPM ? 'The car goes back at ' + (d.pts.filter(function (p) { return p.kind === 'station'; }).pop() || { name: 'the station' }).name + (x && x.night ? ', then the train on to ' + N.name(x.night.block) + '.' : '.') : '';
+      d.backTxt = x && x.date === '2027-06-03' ? (yrAway() ? 'After the Ito drop, YR drives the car to Narita (about 197 km and 4 h 10 min) and returns it there by 13:30 on 4 June.' : 'YR leaves Ito by ' + yrLeave() + ' on 4 June and returns the car at Narita by 13:30. It is about 197 km and 4 h 10 min.') : !d.carPM ? 'The car goes back at ' + (d.pts.filter(function (p) { return p.kind === 'station'; }).pop() || { name: 'the station' }).name + (x && x.night ? ', then the train on to ' + N.name(x.night.block) + '.' : '.') : '';
       return d;
     });
   }
@@ -3658,7 +3673,7 @@
       out.push({ id: 'fly-out', d: o.date, t: o.dep, k: 'On the trip', title: 'Fly out: ' + o.flight + ', ' + o.from + ' to ' + o.to, lines: ['Leaves ' + o.dep + ' on ' + N.fmt(o.date) + ', which is the night of ' + N.fmt(N.add(o.date, -1)) + '. Lands ' + o.arr + '.'] });
       out.push({ id: 'fly-home', d: rt.date, t: rt.dep, k: 'On the trip', title: 'Fly home: ' + rt.flight + ', ' + rt.from.replace(/\s*\(.*\)/, '') + ' to ' + rt.to, lines: [M.trip.airport] });
     }
-    out.push({ id: 'car-return', d: '2027-06-04', t: '13:30 JST', k: 'On the trip', title: 'YR returns the car at Narita', lines: [yrAway() ? 'YR leaves Ito on 3 June and flies at 16:00 on 4 June.' : 'YR leaves Ito by 07:00 on 4 June and flies at 16:00.'] });
+    out.push({ id: 'car-return', d: '2027-06-04', t: '13:30 JST', k: 'On the trip', title: 'YR returns the car at Narita', lines: [yrAway() ? 'YR leaves Ito on 3 June and flies at ' + yrFly() + ' on 4 June.' : 'YR leaves Ito by ' + yrLeave() + ' on 4 June and flies at ' + yrFly() + '.'] });
     route.days.forEach(function (x) {
       var t = x.transfer, fs = t && !t.missing && t.leg ? t.leg.steps.filter(function (s) { return s.mode === 'ferry'; })[0] : null;
       if (fs && x.date <= T1) out.push({ id: 'ferry-day:' + x.date, d: x.date, t: fs.dep + ' JST', k: 'On the trip', title: 'Ferry ' + fs.dep + ', ' + fs.from + ' to ' + fs.to, lines: [fs.service + '.'], href: '#/itinerary/days/' + x.date, hrefT: 'The day card' });
@@ -4130,7 +4145,7 @@
       case 'dl-json': download('northbound-2027-backup.json', JSON.stringify(state, null, 1), 'application/json'); break;
       case 'undo': doUndo(); break;
       case 'more-t': { var lp = b.previousElementSibling, lon = !lp.classList.contains('open'); lp.classList.toggle('open', lon); b.setAttribute('aria-expanded', String(lon)); b.textContent = lon ? 'Less' : 'More'; openLong[longKey(lp)] = lon; if (!lon) lp.scrollIntoView({ block: 'nearest' }); break; }
-      case 'easy': { var ek = easyKeys(), on = d.v === '1'; if (!ek.length || easyData().on === on) break; commit(function (s) { s.stopStatus = s.stopStatus || {}; ek.forEach(function (q) { if (on) s.stopStatus[q.k] = 'skip'; else if (s.stopStatus[q.k] === 'skip') delete s.stopStatus[q.k]; }); }, on ? 'Easier version is on.' : 'Your full list is back.'); break; }
+      case 'easy': setEasy(d.v === '1'); break;
       case 'lighter': openSheet(function () { return lighterSheet(d.d); }); break;
       case 'lighter-skip': { var lk = d.d + ':' + d.id, was = (state.stopStatus || {})[lk]; commit(function (s) { s.stopStatus = s.stopStatus || {}; if (was === 'skip') delete s.stopStatus[lk]; else s.stopStatus[lk] = 'skip'; }, (was === 'skip' ? 'Back on the day: ' : 'Skipped: ') + P[d.id].name.replace(/\s*\(.*$/, '') + '.'); if (sheet.open) { var sy = sheet.scrollTop; sheet.innerHTML = lighterSheet(d.d); sheet.scrollTop = sy; var lf = sheet.querySelector('[data-id="' + d.id + '"]'); if (lf) lf.focus(); } break; }
       case 'meal-rand': { var ids = d.ids.split('|').filter(function (q) { return q !== d.cur; }), rid = ids[Math.floor(Math.random() * ids.length)]; if (!rid) break; commit(function (s) { s.dayMeals = s.dayMeals || {}; s.dayMeals[d.d] = s.dayMeals[d.d] || {}; s.dayMeals[d.d][d.slot] = rid; }, 'Picked a ' + d.slot + ' for you.'); break; }

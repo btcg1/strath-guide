@@ -8065,6 +8065,456 @@
    ],
    "why": "The tea fields and the Oi valley stay. It is 210 km with all four."
   }
+ ],
+ "decide": [
+  {
+   "id": "d0525",
+   "d": "2027-05-25",
+   "need": [
+    "tsuruoka-tenjin",
+    "hijiori-onsen-market"
+   ],
+   "q": "How long do you stay at the Tsuruoka festival?",
+   "opts": [
+    {
+     "id": "parade",
+     "base": 1,
+     "t": "Stay for the parade",
+     "s": "It started at 14:00 in 2026. The 2027 time is not out yet.",
+     "ph": "tsuruoka-tenjin"
+    },
+    {
+     "id": "short",
+     "t": "See the stalls, skip the parade",
+     "s": "One hour at the festival, then on to Niigata.",
+     "dur": {
+      "tsuruoka-tenjin": 60
+     },
+     "ph": "sakata-sankyo"
+    },
+    {
+     "id": "aqua",
+     "t": "Kamo Aquarium instead",
+     "s": "No festival. The last entry is 16:00.",
+     "items": [
+      "hijiori-onsen-market",
+      "sakata-sankyo",
+      "tsuruoka-kamo-aquarium",
+      "niigata-bandai-curry"
+     ],
+     "ph": "tsuruoka-kamo-aquarium",
+     "title": "Hijiori market, Sankyo Warehouse and Kamo Aquarium",
+     "short": "Kamo Aquarium",
+     "note": "You chose the aquarium over the festival. The last entry is 16:00.",
+     "startAt": "06:15",
+     "stayMin": {
+      "tsuruoka-kamo-aquarium": 120
+     }
+    }
+   ]
+  },
+  {
+   "id": "d0601",
+   "d": "2027-06-01",
+   "need": [
+    "oigawa-shikinosato"
+   ],
+   "q": "Do you stop for soba on 1 June?",
+   "opts": [
+    {
+     "id": "soba",
+     "base": 1,
+     "t": "Soba at Shiki no Sato",
+     "s": "A farm shop by the river. The soba can sell out.",
+     "ph": "oigawa-shiogo-bridge"
+    },
+    {
+     "id": "none",
+     "t": "Skip the soba stop",
+     "s": "Buy lunch on the way and get to the hotel sooner.",
+     "skip": [
+      "oigawa-shikinosato"
+     ],
+     "ph": "okuoikojo-station"
+    }
+   ]
+  },
+  {
+   "id": "d0604",
+   "d": "2027-06-04",
+   "need": [
+    "ito-komuroyama-misora"
+   ],
+   "q": "How do you start 4 June?",
+   "opts": [
+    {
+     "id": "lift",
+     "base": 1,
+     "t": "Komuroyama lift and ridge walk",
+     "s": "About two hours on the hill, then lunch in town.",
+     "ph": "ito-komuroyama-misora"
+    },
+    {
+     "id": "slow",
+     "t": "Sleep in, then lunch in Ito",
+     "s": "No lift. The day starts with lunch near the station.",
+     "skip": [
+      "ito-komuroyama-misora"
+     ],
+     "start": "11:00",
+     "ph": "ito-matsukawa"
+    }
+   ]
+  },
+  {
+   "id": "d0606",
+   "d": "2027-06-06",
+   "need": [
+    "nagasaki-gunkanjima-port"
+   ],
+   "q": "Do you take the boat to Gunkanjima?",
+   "opts": [
+    {
+     "id": "boat",
+     "base": 1,
+     "t": "Take the boat",
+     "s": "It needs a booking and good weather.",
+     "ph": "nagasaki-gunkanjima-port"
+    },
+    {
+     "id": "city",
+     "t": "Stay in the city",
+     "s": "Dejima, the Spectacles Bridge and Oura Cathedral fill the morning.",
+     "items": [
+      "nagasaki-dejima",
+      "nagasaki-megane-bridge",
+      "nagasaki-oura-cathedral",
+      "nagasaki-glover",
+      "nagasaki-peace-park"
+     ],
+     "ph": "nagasaki-dejima",
+     "title": "Nagasaki: Dejima, Oura Cathedral, Glover Garden and the Atomic Bomb Museum",
+     "short": "Nagasaki city day",
+     "note": "You chose the city over the Gunkanjima boat, so rain does not matter much today.",
+     "startAt": "09:00"
+    }
+   ]
+  },
+  {
+   "id": "d0608",
+   "d": "2027-06-08",
+   "need": [
+    "kumamoto-castle",
+    "kumamoto-suizenji"
+   ],
+   "q": "What do you do with the day in Kumamoto?",
+   "opts": [
+    {
+     "id": "city",
+     "base": 1,
+     "t": "The castle and Suizenji Garden",
+     "s": "The easy day, all inside the city.",
+     "ph": "kumamoto-castle"
+    },
+    {
+     "id": "misumi",
+     "rough": 2,
+     "t": "The castle and Misumi West Port",
+     "s": "An old stone harbour. Take a train, then a bus for about 15 minutes.",
+     "items": [
+      "kumamoto-castle",
+      "misumi-west-port"
+     ],
+     "ph": "misumi-west-port",
+     "title": "Kumamoto Castle and Misumi West Port",
+     "short": "Kumamoto Castle and Misumi",
+     "note": "Train and bus times to Misumi are not checked yet. Look up the last bus back before you go.",
+     "startAt": "09:00"
+    },
+    {
+     "id": "yamaga",
+     "rough": 2,
+     "t": "The castle and Yachiyoza theatre",
+     "s": "A half day in Yamaga. The way there is not checked yet.",
+     "items": [
+      "kumamoto-castle",
+      "yamaga-yachiyoza"
+     ],
+     "ph": "yamaga-yachiyoza",
+     "title": "Kumamoto Castle and Yachiyoza theatre in Yamaga",
+     "short": "Kumamoto Castle and Yachiyoza",
+     "note": "How to get to Yamaga is not checked yet. The last entry to the theatre is 17:30.",
+     "startAt": "09:00"
+    },
+    {
+     "id": "aso",
+     "rough": 2,
+     "t": "Mount Aso instead",
+     "s": "Grassland and Aso Shrine. A long day, and the times are not checked yet.",
+     "items": [
+      "aso-kusasenri",
+      "aso-shrine"
+     ],
+     "ph": "aso-kusasenri",
+     "title": "Kusasenri and Aso Shrine",
+     "short": "Mount Aso",
+     "note": "Train and bus times to Aso are not checked yet. The crater itself is shut.",
+     "startAt": "08:00"
+    }
+   ]
+  },
+  {
+   "id": "d0609",
+   "d": "2027-06-09",
+   "need": [
+    "kagoshima-kawakyu"
+   ],
+   "q": "Do you have lunch at Kawakyu on 9 June?",
+   "opts": [
+    {
+     "id": "yes",
+     "base": 1,
+     "t": "Lunch at Kawakyu first",
+     "s": "Then Sengan-en, the aquarium and Shiroyama.",
+     "ph": "kagoshima-senganen"
+    },
+    {
+     "id": "no",
+     "t": "Go straight to Sengan-en",
+     "s": "Eat lunch where you like on the way.",
+     "skip": [
+      "kagoshima-kawakyu"
+     ],
+     "ph": "kagoshima-shiroyama"
+    }
+   ]
+  },
+  {
+   "id": "d0612",
+   "d": "2027-06-12",
+   "need": [
+    "tokyo-monzen-nakacho"
+   ],
+   "q": "What do you do on your first evening in Tokyo?",
+   "opts": [
+    {
+     "id": "walk",
+     "base": 1,
+     "t": "Walk around Monzen-nakacho",
+     "s": "Old streets and small places to eat.",
+     "ph": "tokyo-monzen-nakacho"
+    },
+    {
+     "id": "rest",
+     "t": "Stay in and sleep early",
+     "s": "The car meet the next morning starts early.",
+     "skip": [
+      "tokyo-monzen-nakacho"
+     ],
+     "ph": "tokyo-daikanyama-tsite"
+    }
+   ]
+  },
+  {
+   "id": "d0613",
+   "d": "2027-06-13",
+   "need": [
+    "tokyo-hakusan-hydrangea"
+   ],
+   "q": "Do you see the hydrangeas on 13 June?",
+   "opts": [
+    {
+     "id": "yes",
+     "base": 1,
+     "t": "Rest, then the Hakusan hydrangeas",
+     "s": "One hour at the shrine before the unagi dinner.",
+     "ph": "tokyo-hakusan-hydrangea"
+    },
+    {
+     "id": "no",
+     "t": "Skip the hydrangeas",
+     "s": "A longer rest at the hotel before dinner.",
+     "skip": [
+      "tokyo-hakusan-hydrangea"
+     ],
+     "ph": "tokyo-unatetsu"
+    }
+   ]
+  },
+  {
+   "id": "d0614",
+   "d": "2027-06-14",
+   "need": [
+    "tokyo-tsurumi-line"
+   ],
+   "q": "Where do you go on Monday 14 June?",
+   "opts": [
+    {
+     "id": "tsurumi",
+     "base": 1,
+     "t": "The Tsurumi Line and the port tower",
+     "s": "Small trains through the factories and a view over the port.",
+     "ph": "tokyo-tsurumi-line"
+    },
+    {
+     "id": "fukagawa",
+     "rough": 1,
+     "t": "Fukagawa, Kiyosumi and Tateishi",
+     "s": "Old streets near the hotel. Check what closes on Mondays.",
+     "items": [
+      "tokyo-monzen-nakacho",
+      "tokyo-kiyosumi",
+      "tokyo-tateishi"
+     ],
+     "ph": "tokyo-kiyosumi",
+     "title": "Fukagawa, Kiyosumi and Tateishi",
+     "short": "Fukagawa and Tateishi",
+     "note": "Check what closes on Mondays before you go. Tateishi is being rebuilt, so some of its arcades may be gone.",
+     "startAt": "10:00"
+    },
+    {
+     "id": "kamakura",
+     "rough": 1,
+     "t": "Kamakura for the hydrangeas",
+     "s": "A half day trip. They were at their best on 11 June in 2026.",
+     "items": [
+      "tokyo-event-kamakura-meigetsuin"
+     ],
+     "ph": "tokyo-event-kamakura-meigetsuin",
+     "title": "Hydrangeas in Kamakura",
+     "short": "Kamakura hydrangeas",
+     "note": "The June opening hours at Meigetsuin can change, so check them the week before. Go early, because the temple gets busy.",
+     "startAt": "07:30"
+    },
+    {
+     "id": "sarushima",
+     "rough": 1,
+     "t": "Sarushima, the island fort",
+     "s": "Brick tunnels and gun batteries. No ferry in bad weather.",
+     "items": [
+      "tokyo-sarushima"
+     ],
+     "ph": "tokyo-sarushima",
+     "title": "Sarushima island fort",
+     "short": "Sarushima island",
+     "note": "The ferry from Mikasa Pier runs every day from March to October, but not in bad weather. The last boat back is at 17:00.",
+     "startAt": "08:30"
+    },
+    {
+     "id": "free",
+     "t": "Keep the day free",
+     "s": "Nothing planned. Decide in the morning.",
+     "items": [],
+     "title": "A free day in Tokyo",
+     "short": "Free day",
+     "note": "You kept this day free.",
+     "startAt": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "d0615",
+   "d": "2027-06-15",
+   "need": [
+    "tokyo-jinbocho",
+    "tokyo-kachidoki"
+   ],
+   "q": "What do you see on Tuesday 15 June?",
+   "opts": [
+    {
+     "id": "bridge",
+     "base": 1,
+     "t": "Old books, water and the bridge",
+     "s": "Jinbocho, the waterworks museum and the Kachidoki Bridge museum.",
+     "ph": "tokyo-jinbocho"
+    },
+    {
+     "id": "light",
+     "t": "The same day without the bridge",
+     "s": "One stop fewer and more time in the cafes.",
+     "skip": [
+      "tokyo-kachidoki"
+     ],
+     "ph": "tokyo-waterworks-museum"
+    },
+    {
+     "id": "sanno",
+     "rough": 1,
+     "t": "The Hie Shrine festival",
+     "s": "The yearly rite is listed for 15 June at 11:00. The 2027 plan is not out yet.",
+     "items": [
+      "tokyo-event-sanno-reitaisai",
+      "tokyo-jinbocho",
+      "tokyo-shimbashi-ekimae",
+      "tokyo-biryani-osawa"
+     ],
+     "ph": "tokyo-event-sanno-reitaisai",
+     "title": "Hie Shrine festival, Jinbocho and Biryani Osawa",
+     "short": "Hie Shrine and Jinbocho",
+     "note": "The rite is listed for 11:00. The 2027 plan is not out yet, and a large street procession is unlikely in 2027.",
+     "startAt": "10:15"
+    }
+   ]
+  },
+  {
+   "id": "d0616",
+   "d": "2027-06-16",
+   "need": [
+    "tokyo-koenji",
+    "tokyo-st-marys"
+   ],
+   "q": "How do you spend your last full day?",
+   "opts": [
+    {
+     "id": "koenji",
+     "base": 1,
+     "t": "Koenji, St Mary's and the art museum",
+     "s": "Side streets, then two famous concrete buildings.",
+     "ph": "tokyo-koenji"
+    },
+    {
+     "id": "rail",
+     "rough": 1,
+     "t": "Trains and an iris garden",
+     "s": "The Tobu Museum and Horikiri in east Tokyo. Neither closes on Wednesdays.",
+     "items": [
+      "tokyo-tobu-museum",
+      "tokyo-horikiri-shobuen"
+     ],
+     "ph": "tokyo-horikiri-shobuen",
+     "title": "The Tobu Museum and Horikiri iris garden",
+     "short": "Trains and irises",
+     "note": "The museum closes on Mondays and lets the last people in at 16:00. The garden is free. How late the irises last in 2027 is not known.",
+     "startAt": "10:00"
+    },
+    {
+     "id": "bath",
+     "rough": 1,
+     "t": "Old houses, then a 1933 bath",
+     "s": "The open air house museum, Koenji and Kosugiyu. The museum closes on Mondays only.",
+     "items": [
+      "tokyo-edo-tatemono",
+      "tokyo-koenji",
+      "tokyo-kosugiyu"
+     ],
+     "ph": "tokyo-edo-tatemono",
+     "title": "Edo-Tokyo Open Air Architectural Museum, Koenji and Kosugiyu",
+     "short": "Old houses and a bath",
+     "note": "The museum closes on Mondays, so a Wednesday works. Kosugiyu opens at 14:00 on weekdays.",
+     "startAt": "09:00"
+    },
+    {
+     "id": "free",
+     "t": "Keep the day free",
+     "s": "Shop, pack and go back to a place you liked.",
+     "items": [],
+     "title": "A free last day in Tokyo",
+     "short": "Free day",
+     "note": "You kept this day free.",
+     "startAt": "10:00"
+    }
+   ]
+  }
  ]
 };
 })();
