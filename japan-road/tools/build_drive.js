@@ -32,10 +32,18 @@ function allHops(NB) {
   let combos = [[]]; stages.forEach(s => { combos = combos.flatMap(c => s.options.map(o => c.concat([[s.id, o.id]]))); });
   const hops = new Map(), walks = new Map(), ferries = new Map(); let days = 0;
   const pt = p => ({ id: p.id, name: p.name, lat: p.lat, lng: p.lng });
-  const put = (a, b) => { const d = NB.km(a.lat, a.lng, b.lat, b.lng); if (d < 0.05) return; const key = NB.driveKey(a, b), ms = d <= 0.8 ? [walks] : d <= 1.2 ? [walks, hops] : [hops]; ms.forEach(m => { if (!m.has(key)) m.set(key, { a, b }); }); };
-  const putCar = (a, b) => { const d = NB.km(a.lat, a.lng, b.lat, b.lng); if (d < 0.05) return; const key = NB.driveKey(a, b); if (!hops.has(key)) hops.set(key, { a, b }); };
+  const put = (a, b) => { const d = NB.km(a.lat, a.lng, b.lat, b.lng); if (d < 0.05) return; const key = NB.driveKey(a, b), ms = d <= 0.8 ? [walks] : d <= 1.2 ? [walks, hops] : [hops]; ms.forEach(m => { if (!m.has(key) || m.get(key).lite) m.set(key, { a, b }); }); };
+  const putCar = (a, b) => { const d = NB.km(a.lat, a.lng, b.lat, b.lng); if (d < 0.05) return; const key = NB.driveKey(a, b); if (!hops.has(key) || hops.get(key).lite) hops.set(key, { a, b }); };
+  const putLite = (a, b) => { const key = NB.driveKey(a, b); if (!hops.has(key)) hops.set(key, { a, b, lite: true }); };
   const take = r => {
     const dp = {}; NB.drivePath(r, null, PINS).forEach(d => { days++; dp[d.date] = d; d.hops.forEach(h => { if (h.k === 'car') putCar(h.a, h.b); else if (h.k === 'walk') put(h.a, h.b); if (h.k === 'ferry') { const fk = NB.driveKey(h.a, h.b); if (!ferries.has(fk)) ferries.set(fk, { a: h.a, b: h.b }); } }); });
+    /* Roads for a day with one or two stops skipped, so the Lighter tool uses real times too. */
+    Object.keys(dp).forEach(dt => {
+      let chain = [];
+      const flush = () => { for (let gap = 2; gap <= 3; gap++) for (let i = 0; i + gap < chain.length; i++) { const p = chain[i], q = chain[i + gap]; if (NB.km(p.lat, p.lng, q.lat, q.lng) > 0.8) putLite(p, q); } chain = []; };
+      dp[dt].hops.forEach(h => { if (h.k !== 'car' && h.k !== 'walk') return flush(); if (!chain.length) chain.push(h.a); chain.push(h.b); });
+      flush();
+    });
     r.days.forEach(x => {
       const stops = (x.places || []).map(id => P[id]).filter(p => p && p.lat != null).map(pt), d = dp[x.date];
       const t = x.transfer && !x.transfer.missing ? x.transfer : null, longT = t && !/car|driv/i.test(t.mode || '');
@@ -113,7 +121,7 @@ if (process.env.DRY) { const NB = loadNB(), x = allHops(NB); console.log('car', 
     const ck = (foot ? 'w:' : map === ferries ? 'f:' : '') + key;
     if (cache[ck] && !cache[ck].error) continue;
     const r = await osrm(h.a, h.b, foot); fetched++;
-    if (r && !r.error) cache[ck] = { km: +(r.distance / 1000).toFixed(2), min: Math.max(1, Math.round(r.duration / 60)), g: r.geometry.coordinates.map(c => [+c[1].toFixed(5), +c[0].toFixed(5)]), on: '2026-12-12' };
+    if (r && !r.error) cache[ck] = { km: +(r.distance / 1000).toFixed(2), min: Math.max(1, Math.round(r.duration / 60)), g: r.geometry.coordinates.map(c => [+c[1].toFixed(5), +c[0].toFixed(5)]), on: new Date().toISOString().slice(0, 10) };
     else { failed.push((foot ? 'walk ' : 'car ') + key + ' ' + (h.a.name || '') + ' > ' + (h.b.name || '') + ' ' + (r ? r.error : 'no reply')); }
     if (fetched % 20 === 0) fs.writeFileSync(CACHE, JSON.stringify(cache));
     await sleep(1100);
@@ -125,10 +133,10 @@ if (process.env.DRY) { const NB = loadNB(), x = allHops(NB); console.log('car', 
   /* a routed line far longer than the straight line means the pin snapped to a road or path that does not connect: drop it */
   const rejected = [];
   const sane = (h, c, foot) => { const st = NB.km(h.a.lat, h.a.lng, h.b.lat, h.b.lng); const ok = foot ? c.km <= Math.max(1, 3 * st) : c.km <= 5 * st + 30; if (!ok) rejected.push((foot ? 'walk ' : 'car ') + (h.a.name || '') + ' > ' + (h.b.name || '') + ' ' + c.km + ' km vs ' + st.toFixed(2)); return ok; };
-  for (const [key, h] of hops) { const c = cache[key]; if (!c || c.error || !sane(h, c, false)) continue; const s = simplify(c.g, 35); pts += s.length; seg[key] = { g: encode(s), km: +c.km.toFixed(1), min: c.min }; }
+  for (const [key, h] of hops) { const c = cache[key]; if (!c || c.error || !sane(h, c, false)) continue; const s = simplify(c.g, h.lite ? 150 : 35); pts += s.length; seg[key] = { g: encode(s), km: +c.km.toFixed(1), min: c.min }; }
   for (const [key, h] of walks) { const c = cache['w:' + key]; if (!c || c.error || !sane(h, c, true)) continue; const s = simplify(c.g, 8); pts += s.length; walk[key] = { g: encode(s), km: c.km, min: c.min }; }
   const pins = {}; Object.keys(PINS).forEach(k => { pins[k] = typeof PINS[k] === 'string' ? PINS[k] : Object.assign({ src: PIN_SRC }, PINS[k]); });
-  const body = { built: '2026-12-12', src: 'Road shapes and times: OSRM route service (router.project-osrm.org), walking shapes and times: FOSSGIS foot router (routing.openstreetmap.de), both on OpenStreetMap data, fetched 12 Dec 2026. Driving times are wheels turning only.', pins, seg, walk, ferry };
+  const body = { built: new Date().toISOString().slice(0, 10), src: 'Road shapes and times: OSRM route service (router.project-osrm.org), walking shapes and times: FOSSGIS foot router (routing.openstreetmap.de), both on OpenStreetMap data, fetched 12 to 23 Dec 2026. Driving times are wheels turning only.', pins, seg, walk, ferry };
   fs.writeFileSync(OUT, '/* Built by japan-road/tools/build_drive.js. Do not edit by hand. */\nwindow.NB_DRIVE = ' + JSON.stringify(body) + ';\n');
   console.log('combos', combos, 'car days seen', days, 'car hops', hops.size, 'walk hops', walks.size, 'fetched', fetched, 'stored', Object.keys(seg).length + '+' + Object.keys(walk).length, 'points', pts, 'bytes', fs.statSync(OUT).size);
   if (failed.length) console.log('FAILED\n' + failed.join('\n'));

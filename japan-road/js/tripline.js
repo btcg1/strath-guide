@@ -13,7 +13,7 @@ window.NBT = function (C) {
     memo.v = days.map(function (x) {
       var p = null; try { p = C.dayPlan(x); } catch (e) { p = null; }
       var ok = p && p.eta != null && p.leave != null && p.eta > p.leave, out = ok ? p.eta - p.leave - (p.idle || 0) : null, dr = drv[x.date], dm = dr ? dr.drive : 0;
-      return { d: x.date, t: (x.plan && x.plan.title) || x.title, out: out, leave: ok ? p.leave : null, eta: ok ? p.eta : null, drive: dm, km: dr ? dr.km : 0, stay: p && p.stay ? p.stay.name : '', town: x.night ? N.name(x.night.block) : '', from: x.night ? x.night.checkIn : '', photo: C.photo(x), load: out == null ? 'steady' : out > 630 || dm > 300 ? 'full' : out <= 480 && dm < 180 ? 'chill' : 'steady' };
+      return { d: x.date, t: (x.plan && (x.plan.short || x.plan.title)) || x.title, st: x.night ? x.night.stage : '', out: out, leave: ok ? p.leave : null, eta: ok ? p.eta : null, drive: dm, km: dr ? dr.km : 0, stay: p && p.stay ? p.stay.name : '', town: x.night ? N.name(x.night.block) : '', from: x.night ? x.night.checkIn : '', photo: C.photo(x), load: out == null ? 'steady' : out > 630 || dm > 300 ? 'full' : out <= 480 && dm < 180 ? 'chill' : 'steady' };
     });
     memo.k = k; return memo.v;
   }
@@ -49,5 +49,5 @@ window.NBT = function (C) {
   /* A finger on the bars works too. */
   function pick(e) { var s = e.target.closest && e.target.closest('#tl-strip'); if (!s || (e.type === 'pointermove' && !e.buttons)) return; var r = s.getBoundingClientRect(), n = s.children.length; set(Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n)))); }
   document.addEventListener('pointerdown', pick); document.addEventListener('pointermove', pick);
-  return { view: view, data: data };
+  return { view: view, data: data, key: C.key };
 };

@@ -1841,6 +1841,69 @@
      "time": "~2,700 km across 14 drive days into Tokyo",
      "moves": 13,
      "weak": "Day 1 after 13:30 pickup and Day 11 after the 13:15 Naoetsu ferry remain tight if morning stops overrun.",
+     "later": "",
+     "short": "Ben's loop"
+    },
+    {
+     "id": "slow",
+     "ja": "ゆっくり周遊",
+     "label": "Slower loop: two nights each in Aizu, Ichinoseki, Hijiori and Sado",
+     "short": "Slower loop",
+     "blocks": [
+      [
+       "mito",
+       1
+      ],
+      [
+       "aizu",
+       2
+      ],
+      [
+       "ichinoseki",
+       2
+      ],
+      [
+       "hijiori",
+       2
+      ],
+      [
+       "niigata",
+       1
+      ],
+      [
+       "aikawa",
+       2
+      ],
+      [
+       "minakami",
+       1
+      ],
+      [
+       "karuizawa",
+       1
+      ],
+      [
+       "kofu",
+       1
+      ]
+     ],
+     "photo": "geibikei",
+     "verdict": "Nine hotels instead of thirteen, and four days when you do not pack. It gives up Aomori and Akita for the Geibikei boat, Ginzan Onsen, a free day in Hijiori and Kitazawa lit up at night.",
+     "rec": false,
+     "gains": [
+      "Four hotels fewer to pack and check in to",
+      "Geibikei Gorge boat, the old crushed stone factory, Ginzan Onsen and Kitazawa at night",
+      "A free day in Hijiori after the morning market"
+     ],
+     "loses": [
+      "Akita dogs, Hirosaki, Matsuo Mine and the udon machine",
+      "The sunset bath at Furofushi and the tub boat at Ogi"
+     ],
+     "bestIf": "You want fewer hotel moves and shorter drives, and you can leave Aomori and Akita for another trip.",
+     "cost": "See the budget. The second night in Hijiori is a ryokan night.",
+     "time": "About 1,670 km of driving, against about 2,260 km for the full loop",
+     "moves": 9,
+     "weak": "The Sado ferries and 21 May over Zao depend on the weather.",
      "later": ""
     },
     {
@@ -1914,7 +1977,8 @@
      "time": "Similar distance (~2,950 km), swaps Sea of Japan coast for Pacific side",
      "moves": 13,
      "weak": "Early 05:30-06:00 start needed in Hachinohe plus higher Nyuto half-board room rate.",
-     "later": ""
+     "later": "",
+     "short": "Hachinohe loop"
     },
     {
      "id": "fujiqstart",
@@ -1987,7 +2051,8 @@
      "time": "Long final expressway push (~403 km) on 31 May",
      "moves": 13,
      "weak": "31 May return from Zao/Yonezawa to Tokyo to drop JZ has little buffer for delays.",
-     "later": ""
+     "later": "",
+     "short": "Fuji-Q first"
     },
     {
      "id": "b",
@@ -2060,7 +2125,8 @@
      "time": "Saves ~200 km and ~3 h driving at the end of May",
      "moves": 13,
      "weak": "Drops Ben's Fuji-Q coaster day unless moved separately from Tokyo.",
-     "later": ""
+     "later": "",
+     "short": "Mito finish"
     },
     {
      "id": "a",
@@ -2129,7 +2195,8 @@
      "time": "~3,100+ km with a 6.3 h final drive",
      "moves": 12,
      "weak": "05:30 Ryotsu ferry departure and uncomfortably long 30 May transfer to Mito.",
-     "later": ""
+     "later": "",
+     "short": "West first"
     }
    ]
   },
@@ -2179,7 +2246,45 @@
      "time": "4 days and about 500 km for Ben and YR",
      "moves": 4,
      "weak": "1 June is a long day of about 210 km on narrow valley roads. YR must leave Ito by 07:00 on 4 June.",
-     "later": ""
+     "later": "",
+     "short": "Fuji, tea and Izu"
+    },
+    {
+     "id": "fujiito",
+     "label": "The same Fuji and Izu stops, with two nights in Ito",
+     "blocks": [
+      [
+       "s2-fujinomiya",
+       1
+      ],
+      [
+       "s2-shizuoka",
+       1
+      ],
+      [
+       "ito-twin",
+       2
+      ]
+     ],
+     "photo": "ito-jogasaki",
+     "verdict": "The same stops as your own version. You sleep in Ito on 2 and 3 June, so you do not drive up to Atami and back down the coast.",
+     "rec": false,
+     "gains": [
+      "One hotel fewer",
+      "Less driving on 2 and 3 June",
+      "One evening to walk the Matsukawa river in Ito"
+     ],
+     "loses": [
+      "No evening in Atami",
+      "No Yaizu fish port and no Ikawa Line train ride"
+     ],
+     "bestIf": "You want the same stops with one hotel move fewer.",
+     "cost": "See the budget. Rates for other dates are marked.",
+     "time": "4 days, with less driving than the Atami version",
+     "moves": 3,
+     "weak": "1 June is a long day of about 210 km on narrow valley roads. YR must leave Ito by 07:00 on 4 June.",
+     "later": "",
+     "short": "Two nights in Ito"
     },
     {
      "id": "main",
@@ -2217,7 +2322,8 @@
      "time": "4 days from Kofu (~397 km shared, zero Tokyo backtrack)",
      "moves": 4,
      "weak": "Oigawa Ikawa Line round-trip (¥7,000) is an optional paid rail leg; weekday drive-in to Okuoikojo saves ¥7,000 if preferred.",
-     "later": ""
+     "later": "",
+     "short": "Yaizu and Shizuoka"
     },
     {
      "id": "izu",
@@ -2251,7 +2357,8 @@
      "time": "4 days (~326 km total coastal driving, ¥0 ETC tolls)",
      "moves": 3,
      "weak": "Winding cliff roads in west/south Izu take longer per km than expressways.",
-     "later": ""
+     "later": "",
+     "short": "Izu coast"
     },
     {
      "id": "fujiq",
@@ -2288,7 +2395,8 @@
      "time": "4 days (~367 km shared, ¥1,800 ETC toll)",
      "moves": 4,
      "weak": "Outdoor coasters close in high winds or rain; swap to Fujinomiya tea/waterfalls if forecast turns wet.",
-     "later": ""
+     "later": "",
+     "short": "With Fuji-Q"
     },
     {
      "id": "hamamatsu",
@@ -2326,7 +2434,8 @@
      "time": "4 days (~403 km shared, ¥1,900 ETC toll)",
      "moves": 4,
      "weak": "Suzuki Plaza requires a free online reservation ahead of Tue 1 June.",
-     "later": ""
+     "later": "",
+     "short": "Hamamatsu"
     }
    ]
   },
@@ -2375,7 +2484,8 @@
      "time": "8 nights total, ~1 h 45 m domestic flights plus short ferry and Shinkansen hops",
      "moves": 4,
      "weak": "Flight times, Ocean Arrow ferry and Gunkanjima cruise require advance booking for Saturday 5 June departures.",
-     "later": ""
+     "later": "",
+     "short": "Nagasaki to Kagoshima"
     },
     {
      "id": "f",
@@ -2409,7 +2519,8 @@
      "time": "8 nights total, minimal airport backtrack when flying FSZ to KOJ and KMI to HND",
      "moves": 3,
      "weak": "Nichinan coast buses from Miyazaki to Udo Jingu run infrequently, check 1-day coastal bus pass timetables.",
-     "later": ""
+     "later": "",
+     "short": "Kagoshima and Miyazaki"
     },
     {
      "id": "g",
@@ -2453,7 +2564,8 @@
      "time": "8 nights, two flights and three train legs",
      "moves": 5,
      "weak": "The most moving around of the Kyushu plans. A cancelled Gunkanjima cruise has no spare day.",
-     "later": ""
+     "later": "",
+     "short": "All four cities"
     },
     {
      "id": "h",
@@ -2493,7 +2605,8 @@
      "time": "8 nights, two flights, one mountain bus day",
      "moves": 4,
      "weak": "The rainy season normally starts around 30 May in southern Kyushu and 4 June in northern Kyushu (Japan Meteorological Agency). Rain can stop the gorge boats and the open-top train, and the Aso crater edge was closed in December 2026.",
-     "later": ""
+     "later": "",
+     "short": "Takachiho and Miyazaki"
     },
     {
      "id": "i",
@@ -2528,7 +2641,8 @@
      "time": "8 nights, two flights and one ferry",
      "moves": 3,
      "weak": "The Ikeshima coal mine tour closes for good on 1 April 2027, so it is not in the plan. Some buses to the mines and towers are not checked.",
-     "later": ""
+     "later": "",
+     "short": "Mines and Nagasaki"
     },
     {
      "id": "a",
@@ -2569,7 +2683,8 @@
      "time": "8 nights total, moderate rail hops (2 to 3 h max)",
      "moves": 5,
      "weak": "Train times, rural Chichibu buses and Tomioka connections are unverified estimates.",
-     "later": ""
+     "later": "",
+     "short": "Izu to Chichibu"
     },
     {
      "id": "b",
@@ -2610,7 +2725,8 @@
      "time": "8 nights, mix of JR local lines, Watarase railway and spa buses",
      "moves": 5,
      "weak": "Mountain bus schedules and Hakoshima Spring public transit access are not yet verified.",
-     "later": ""
+     "later": "",
+     "short": "Gunma onsen"
     },
     {
      "id": "c",
@@ -2651,7 +2767,8 @@
      "time": "8 nights with one longer cross-Kanto rail transfer day",
      "moves": 5,
      "weak": "Local branch-line timetables and Choshi Electric Railway headways are unverified.",
-     "later": ""
+     "later": "",
+     "short": "Hamamatsu to Choshi"
     },
     {
      "id": "d",
@@ -2688,7 +2805,8 @@
      "time": "8 nights with expensive long-distance Shinkansen legs",
      "moves": 4,
      "weak": "Highest rail cost in the solo week and unverified ferry timings.",
-     "later": ""
+     "later": "",
+     "short": "Kobe to Kure"
     }
    ]
   },
@@ -3167,17 +3285,69 @@
      "walk": "about 9 km",
      "pace": "medium",
      "note": "Start early (07:00 to 09:00) at the Daikanyama T-SITE Morning Cruise car meet, on the second Sunday of the month. The 2027 schedule is not confirmed. Then walk Yanaka and see the hydrangeas in Hakusan. Rest in the afternoon before dinner in Asakusa.",
+     "stayMin": {
+      "tokyo-hakusan-hydrangea": 60
+     },
      "pause": {
       "tokyo-unatetsu": {
-       "prev": "tokyo-hakusan-hydrangea",
-       "min": 120,
+       "prev": [
+        "tokyo-hakusan-hydrangea",
+        "tokyo-yanaka"
+       ],
+       "min": 200,
        "text": "Rest at the hotel",
-       "note": "You were up early. Go back out for dinner."
+       "note": "You were up early. The time includes the ride back to the hotel."
       }
      },
      "eat": {
       "tokyo-yanaka": "Snacks and lunch here"
-     }
+     },
+     "short": "Morning cars, Yanaka and unagi"
+    },
+    {
+     "id": "tokyo-bay",
+     "title": "The Tsurumi Line and the Kawasaki port tower",
+     "places": [
+      "tokyo-tsurumi-line",
+      "kawasaki-marien"
+     ],
+     "walk": "about 5 km",
+     "pace": "medium",
+     "note": "A slow day on the factory coast. Ride the branch line to the platform over the water, then go up the port tower. Look up the train times the evening before, as few trains go to the last station outside the rush hours. Do not take photos towards the factory gate."
+    },
+    {
+     "id": "tokyo-biryani",
+     "title": "Jinbocho, the waterworks museum, Kachidoki Bridge and Biryani Osawa",
+     "places": [
+      "tokyo-jinbocho",
+      "tokyo-waterworks-museum",
+      "tokyo-shimbashi-ekimae",
+      "tokyo-kachidoki",
+      "tokyo-biryani-osawa"
+     ],
+     "walk": "about 6 km",
+     "pace": "medium",
+     "needs": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "note": "Dinner is dine-in, Tuesday to Friday. Booking opens 7 days ahead at 00:00 JST. The Kachidoki Bridge museum is open on Tuesdays. The hotel is a short ride away, so rest there before dinner.",
+     "short": "Jinbocho and Biryani Osawa"
+    },
+    {
+     "id": "tokyo-west",
+     "title": "Koenji streets, St Mary's Cathedral and the Western Art museum",
+     "places": [
+      "tokyo-koenji",
+      "tokyo-st-marys",
+      "tokyo-nmwa"
+     ],
+     "walk": "about 8 km",
+     "pace": "medium",
+     "note": "Three quiet buildings and streets, with lunch between them. The museum is by Le Corbusier and stays open until 17:30 on a Wednesday. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028.",
+     "short": "Koenji and the Western Art museum"
     },
     {
      "id": "tokyo-east",
@@ -3190,47 +3360,6 @@
      "walk": "about 8 km",
      "pace": "medium",
      "note": "Kachidoki Bridge museum fits only a Tue, Thu, Fri or Sat."
-    },
-    {
-     "id": "tokyo-biryani",
-     "title": "Jinbocho kissaten, waterworks museum, Biryani Osawa dinner",
-     "places": [
-      "tokyo-jinbocho",
-      "tokyo-waterworks-museum",
-      "tokyo-shimbashi-ekimae",
-      "tokyo-biryani-osawa"
-     ],
-     "walk": "about 6 km",
-     "pace": "medium",
-     "needs": [
-      2,
-      3,
-      4,
-      5
-     ],
-     "note": "Dine-in dinner Tue to Fri. Booking opens 7 days ahead at 00:00 JST."
-    },
-    {
-     "id": "tokyo-west",
-     "title": "Koenji streets, St Mary's Cathedral and the Western Art museum",
-     "places": [
-      "tokyo-koenji",
-      "tokyo-st-marys",
-      "tokyo-nmwa"
-     ],
-     "walk": "about 8 km",
-     "pace": "medium",
-     "note": "Three quiet buildings and streets, with lunch between them. The museum is by Le Corbusier and stays open until 17:30 on a Wednesday. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028."
-    },
-    {
-     "id": "tokyo-bay",
-     "title": "Tsurumi Line and Kawasaki Marien",
-     "places": [
-      "tokyo-tsurumi-line",
-      "kawasaki-marien"
-     ],
-     "walk": "about 5 km",
-     "pace": "medium"
     },
     {
      "id": "tokyo-gcans",
@@ -3257,7 +3386,8 @@
       4,
       5
      ],
-     "note": "Engine Museum weekdays 10:00 to 16:00 (last entry 15:30), free, about 17 min walk from Shin-Koyasu. Then the HQ Gallery by Yokohama Station, weekdays to 18:00. In central Tokyo, NISSAN CROSSING in Ginza and SUBARU STAR SQUARE in Ebisu are open daily."
+     "note": "Engine Museum weekdays 10:00 to 16:00 (last entry 15:30), free, about 17 min walk from Shin-Koyasu. Then the HQ Gallery by Yokohama Station, weekdays to 18:00. In central Tokyo, NISSAN CROSSING in Ginza and SUBARU STAR SQUARE in Ebisu are open daily.",
+     "short": "Nissan in Yokohama"
     },
     {
      "id": "tokyo-nissan-zama",
@@ -3274,7 +3404,8 @@
       4,
       5
      ],
-     "note": "Both need bookings. Heritage tour check-in 9:30 from Minami-Rinkan by bus. Then south on the same Odakyu Enoshima Line to Shonandai and the free Isuzu shuttle. Isuzu last entry 15:30, closed Sundays and Mondays."
+     "note": "Both need bookings. Heritage tour check-in 9:30 from Minami-Rinkan by bus. Then south on the same Odakyu Enoshima Line to Shonandai and the free Isuzu shuttle. Isuzu last entry 15:30, closed Sundays and Mondays.",
+     "short": "Nissan Heritage and Isuzu Plaza"
     },
     {
      "id": "tokyo-kachidoki",
@@ -3349,7 +3480,7 @@
      "hitachi-fukuroda-falls": 45
     },
     "eat": {
-     "nakaminato-market": "Early lunch here"
+     "hitachi-station": "Lunch at Sea Birds Cafe"
     },
     "extras": [
      "hitachi-izumi-shrine",
@@ -3359,7 +3490,8 @@
      "michi-okukuji-daigo",
      "hitachi-seaside-park",
      "mh-hitachi-city"
-    ]
+    ],
+    "short": "The Ibaraki coast and Fukuroda Falls"
    },
    {
     "title": "Nasu CHEESE GARDEN, Minamigaoka Dairy, To-no-Hetsuri and Ouchijuku",
@@ -3386,7 +3518,8 @@
      "aizu-nasu-buggy-park",
      "michi-aizu-yugawa",
      "mh-aizu-cityhall"
-    ]
+    ],
+    "short": "Nasu farms and Ouchijuku"
    },
    {
     "title": "Sazaedo, Tsuruga-jo, Showa museum, Yonezawa Beef and Zao Okama",
@@ -3421,7 +3554,8 @@
      "michi-inawashiro",
      "michi-tendo-onsen",
      "mh-yamagata-zao"
-    ]
+    ],
+    "short": "Aizu, Yonezawa beef and the Zao crater"
    },
    {
     "title": "Chusonji, Genbikei, Marukan, Daiji Spring, Matsuo Mine and Kazuno Antler",
@@ -3456,7 +3590,8 @@
      "oshu-gyusho-ogata",
      "hachimantai-shin-tamagawa",
      "hachimantai-dragon-eye"
-    ]
+    ],
+    "short": "Chusonji, flying dango and Matsuo Mine"
    },
    {
     "title": "Akita dogs, Hakka Pass, Hirosaki and Tsuru no Maihashi to Furofushi",
@@ -3468,7 +3603,7 @@
      "hirosaki-apple-park",
      "tsugaru-tsuru-no-maihashi"
     ],
-    "note": "You reach Koganezaki Furofushi Onsen at about 18:25. Book a room with dinner and tell them your arrival time, or eat in Hirosaki first. There is very little open near the hotel at night.",
+    "note": "You reach Koganezaki Furofushi Onsen at about 18:35, some 20 minutes before sunset. Skip the Apple Park if you want time in the bath by the sea. Book a room with dinner and tell them your arrival time, or eat in Hirosaki first. There is very little open near the hotel at night.",
     "driveKm": 208,
     "tollYen": 0,
     "startAt": "09:00",
@@ -3492,7 +3627,8 @@
      "oirase-towada-shrine",
      "michi-namioka-apple",
      "juniko-aoike"
-    ]
+    ],
+    "short": "Akita dogs, Hirosaki and the sea onsen"
    },
    {
     "title": "Akitako and Kata Branch School to Hijiori Onsen",
@@ -3500,7 +3636,7 @@
      "tsuchizaki-selion",
      "nyuto-kata-bunko"
     ],
-    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 16:50, in time for a bath before dinner. Swap drivers at each stop.",
+    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop.",
     "driveKm": 362,
     "tollYen": 400,
     "startAt": "08:15",
@@ -3522,7 +3658,8 @@
      "michi-chokai-flat",
      "chokai-dohara-falls",
      "mh-oga-ogare"
-    ]
+    ],
+    "short": "The long drive down to Hijiori"
    },
    {
     "title": "Hijiori market, Sankyo Warehouse and the Tsuruoka festival",
@@ -3532,14 +3669,14 @@
      "tsuruoka-tenjin",
      "niigata-bandai-curry"
     ],
-    "note": "See the morning market from 05:30, then have breakfast at the ryokan and leave Hijiori at about 08:05. You get two and a half hours at the festival, with lunch from the stalls. Park outside the closed streets for the Tenjin festival. The 2027 festival timetable is not out yet.",
+    "note": "The market opens at 05:30, and an hour from 06:20 is enough. Have breakfast at the ryokan, then leave. Stay at the festival for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
     "driveKm": 226,
     "tollYen": 1450,
-    "startAt": "05:30",
+    "startAt": "06:15",
     "stayMin": {
-     "hijiori-onsen-market": 105,
+     "hijiori-onsen-market": 60,
      "sakata-sankyo": 60,
-     "tsuruoka-tenjin": 155
+     "tsuruoka-tenjin": 215
     },
     "pause": {
      "sakata-sankyo": {
@@ -3547,6 +3684,12 @@
       "min": 45,
       "text": "Breakfast at the ryokan",
       "note": "Ask the ryokan for the time the evening before."
+     },
+     "tsuruoka-tenjin": {
+      "prev": "hijiori-onsen-market",
+      "min": 150,
+      "text": "Breakfast and a slow morning at the ryokan",
+      "note": "Ask the ryokan for the breakfast and check-out times the evening before."
      }
     },
     "moved": [
@@ -3565,7 +3708,8 @@
      "tsuruoka-haguro",
      "mh-niigata-furumachi",
      "niigata-bandai-bridge"
-    ]
+    ],
+    "short": "Morning market and the Tsuruoka festival"
    },
    {
     "title": "Ferry to Sado, Futatsugame, Onogame, Benkei Rock and Senjojiki",
@@ -3577,7 +3721,7 @@
      "sado-benkei-rock",
      "sado-senjojiki"
     ],
-    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west, so it is a good place for the sunset after you check in.",
+    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west, so it is a good place for the sunset. After dinner, see Kitazawa lit up in the same town. In 2026 the lights were on from 19:00 to 22:00, April to September.",
     "driveKm": 92,
     "tollYen": 0,
     "ferry": "niigata",
@@ -3592,7 +3736,7 @@
      "Donden is optional. It would push the hotel to about 19:25, and the opening date of the ridge road for 2027 is not checked."
     ],
     "eat": {
-     "niigata-port-terminal": "Buy lunch before you board and eat it on the ferry"
+     "niigata-port-terminal": "Join the car queue first. Then buy lunch to eat on the ferry"
     },
     "extras": [
      "sado-donden",
@@ -3601,7 +3745,8 @@
      "niigata-ponshukan",
      "sado-kamo-lake",
      "sado-shikisai-ajiyoshi"
-    ]
+    ],
+    "short": "Ferry to Sado and the north coast"
    },
    {
     "title": "Sado Full Day 2: Gold Mine, Old Prison, Kitazawa, Ogi Folk Museum and Shukunegi",
@@ -3633,7 +3778,8 @@
      "ryotsu-iwakubi-tanada",
      "sado-dragon-cave",
      "ogi-pillow-lava"
-    ]
+    ],
+    "short": "Sado gold mine and port towns"
    },
    {
     "title": "Ogi ferry, Kiyotsu Gorge and Doai Station",
@@ -3651,7 +3797,7 @@
     "stayMin": {
      "sado-tarai-rikiya": 20,
      "matsunoyama-kiyotsu-gorge": 50,
-     "doai-station": 70
+     "doai-station": 85
     },
     "moved": [
      "Doai Station is back on this day, as in your file. It is on the way to Numata.",
@@ -3671,7 +3817,8 @@
      "niigata-ryugakubo",
      "matsunoyama-uonuma-sato",
      "matsunoyama-bijinbayashi"
-    ]
+    ],
+    "short": "Ferry back, Kiyotsu Gorge and Doai"
    },
    {
     "title": "Onioshidashi, Shiraito Falls, Karuizawa, Megane Bridge and the railway park",
@@ -3707,7 +3854,8 @@
      "karuizawa-kumoba",
      "karuizawa-kyu-mikasa",
      "minakami-hoshi-onsen"
-    ]
+    ],
+    "short": "Karuizawa and the railway park"
    },
    {
     "title": "Makiba Park, Seisen-ryo, Fruit Park and Hottarakashi Onsen to Kofu",
@@ -3728,7 +3876,8 @@
      "yamanashi-higashizawa-bridge",
      "yamanashi-moegi-village",
      "yamanashi-shosenkyo"
-    ]
+    ],
+    "short": "Yamanashi highlands to Kofu"
    },
    {
     "title": "JZ takes Kofu to Shinjuku Bus, and Ben and YR start Shizuoka from Kofu",
@@ -3800,7 +3949,7 @@
      "hitachi-fukuroda-falls": 45
     },
     "eat": {
-     "nakaminato-market": "Early lunch here"
+     "hitachi-station": "Lunch at Sea Birds Cafe"
     },
     "extras": [
      "hitachi-izumi-shrine",
@@ -3919,7 +4068,7 @@
      "hirosaki-apple-park",
      "tsugaru-tsuru-no-maihashi"
     ],
-    "note": "You reach Koganezaki Furofushi Onsen at about 18:25. Book a room with dinner and tell them your arrival time, or eat in Hirosaki first. There is very little open near the hotel at night.",
+    "note": "You reach Koganezaki Furofushi Onsen at about 18:35, some 20 minutes before sunset. Skip the Apple Park if you want time in the bath by the sea. Book a room with dinner and tell them your arrival time, or eat in Hirosaki first. There is very little open near the hotel at night.",
     "driveKm": 208,
     "tollYen": 0,
     "startAt": "09:00",
@@ -3951,7 +4100,7 @@
      "tsuchizaki-selion",
      "nyuto-kata-bunko"
     ],
-    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 16:50, in time for a bath before dinner. Swap drivers at each stop.",
+    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop.",
     "driveKm": 362,
     "tollYen": 400,
     "startAt": "08:15",
@@ -3983,14 +4132,14 @@
      "tsuruoka-tenjin",
      "niigata-bandai-curry"
     ],
-    "note": "See the morning market from 05:30, then have breakfast at the ryokan and leave Hijiori at about 08:05. You get two and a half hours at the festival, with lunch from the stalls. Park outside the closed streets for the Tenjin festival. The 2027 festival timetable is not out yet.",
+    "note": "The market opens at 05:30, and an hour from 06:20 is enough. Have breakfast at the ryokan, then leave. Stay at the festival for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
     "driveKm": 226,
     "tollYen": 1450,
-    "startAt": "05:30",
+    "startAt": "06:15",
     "stayMin": {
-     "hijiori-onsen-market": 105,
+     "hijiori-onsen-market": 60,
      "sakata-sankyo": 60,
-     "tsuruoka-tenjin": 155
+     "tsuruoka-tenjin": 215
     },
     "pause": {
      "sakata-sankyo": {
@@ -3998,6 +4147,12 @@
       "min": 45,
       "text": "Breakfast at the ryokan",
       "note": "Ask the ryokan for the time the evening before."
+     },
+     "tsuruoka-tenjin": {
+      "prev": "hijiori-onsen-market",
+      "min": 150,
+      "text": "Breakfast and a slow morning at the ryokan",
+      "note": "Ask the ryokan for the breakfast and check-out times the evening before."
      }
     },
     "moved": [
@@ -4028,7 +4183,7 @@
      "sado-benkei-rock",
      "sado-senjojiki"
     ],
-    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west, so it is a good place for the sunset after you check in.",
+    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west, so it is a good place for the sunset. After dinner, see Kitazawa lit up in the same town. In 2026 the lights were on from 19:00 to 22:00, April to September.",
     "driveKm": 92,
     "tollYen": 0,
     "ferry": "niigata",
@@ -4043,7 +4198,7 @@
      "Donden is optional. It would push the hotel to about 19:25, and the opening date of the ridge road for 2027 is not checked."
     ],
     "eat": {
-     "niigata-port-terminal": "Buy lunch before you board and eat it on the ferry"
+     "niigata-port-terminal": "Join the car queue first. Then buy lunch to eat on the ferry"
     },
     "extras": [
      "sado-donden",
@@ -4102,7 +4257,7 @@
     "stayMin": {
      "sado-tarai-rikiya": 20,
      "matsunoyama-kiyotsu-gorge": 50,
-     "doai-station": 70
+     "doai-station": 85
     },
     "moved": [
      "Doai Station is back on this day, as in your file. It is on the way to Numata.",
@@ -4237,7 +4392,7 @@
      "hitachi-fukuroda-falls": 45
     },
     "eat": {
-     "nakaminato-market": "Early lunch here"
+     "hitachi-station": "Lunch at Sea Birds Cafe"
     },
     "extras": [
      "hitachi-izumi-shrine",
@@ -4328,7 +4483,7 @@
      "niigata-port-terminal",
      "tsuruoka-tenjin"
     ],
-    "note": "Drive 171 km, planning estimate. Ferry 05:30 to 08:00, published 2027 timetable. Vehicle space and check-in unverified. ETC toll ¥1,450 for the car (Atsumi-Onsen to Niigata-Chuo, other direction).",
+    "note": "Drive 171 km, planning estimate. Ferry 05:30 to 08:00, published 2027 timetable. Vehicle space and check-in unverified. ETC toll ¥1,450 for the car (Atsumi-Onsen to Niigata-Chuo, other direction). The parade started at 14:00 in 2026, so on this route you may only see the end of it. The 2027 timetable is not out yet.",
     "driveKm": 171,
     "tollYen": 1450,
     "ferry": "ryotsu",
@@ -4468,7 +4623,7 @@
      "hitachi-fukuroda-falls": 45
     },
     "eat": {
-     "nakaminato-market": "Early lunch here"
+     "hitachi-station": "Lunch at Sea Birds Cafe"
     },
     "extras": [
      "hitachi-sakatsura-shrine",
@@ -4604,14 +4759,14 @@
      "tsuruoka-tenjin",
      "niigata-bandai-curry"
     ],
-    "note": "See the morning market from 05:30, then have breakfast at the ryokan and leave Hijiori at about 08:05. You get two and a half hours at the festival, with lunch from the stalls. Park outside the closed streets for the Tenjin festival. The 2027 festival timetable is not out yet.",
+    "note": "The market opens at 05:30, and an hour from 06:20 is enough. Have breakfast at the ryokan, then leave. Stay at the festival for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
     "driveKm": 226,
     "tollYen": 1450,
-    "startAt": "05:30",
+    "startAt": "06:15",
     "stayMin": {
-     "hijiori-onsen-market": 105,
+     "hijiori-onsen-market": 60,
      "sakata-sankyo": 60,
-     "tsuruoka-tenjin": 155
+     "tsuruoka-tenjin": 215
     },
     "pause": {
      "sakata-sankyo": {
@@ -4619,6 +4774,12 @@
       "min": 45,
       "text": "Breakfast at the ryokan",
       "note": "Ask the ryokan for the time the evening before."
+     },
+     "tsuruoka-tenjin": {
+      "prev": "hijiori-onsen-market",
+      "min": 150,
+      "text": "Breakfast and a slow morning at the ryokan",
+      "note": "Ask the ryokan for the breakfast and check-out times the evening before."
      }
     },
     "moved": [
@@ -4704,7 +4865,7 @@
     "stayMin": {
      "sado-tarai-rikiya": 20,
      "matsunoyama-kiyotsu-gorge": 50,
-     "doai-station": 70
+     "doai-station": 85
     },
     "moved": [
      "Doai Station is back on this day, as in your file. It is on the way to Numata.",
@@ -4901,7 +5062,7 @@
      "tsuruoka-tenjin",
      "sakata-sankyo"
     ],
-    "note": "Catch Tsuruoka Tenjin Matsuri on 25 May (park away from parade streets), Sakata Sankyo, then north to Akita City (in-room washer).",
+    "note": "A late start. Stay at the festival for the parade, which started at 14:00 in 2026, then see the rice warehouses in Sakata before they close at 17:00. Park outside the closed streets. The 2027 timetable is not out yet.",
     "driveKm": 135,
     "tollYen": 0,
     "extras": [
@@ -4912,7 +5073,15 @@
      "chokai-dohara-falls",
      "hijiori-mototaki",
      "sakata-maruike-sama"
-    ]
+    ],
+    "startAt": "10:30",
+    "stayMin": {
+     "tsuruoka-tenjin": 260,
+     "sakata-sankyo": 40
+    },
+    "eat": {
+     "tsuruoka-tenjin": "Lunch from the stalls"
+    }
    },
    {
     "title": "Selion, Kata School, Dakigaeri and Nyuto (Onsen 2)",
@@ -5039,12 +5208,14 @@
       "kawaguchiko-oshino-hakkai",
       "shizuoka-fujinomiya-whc",
       "fujinomiya-jinba-falls"
-     ]
+     ],
+     "short": "JZ leaves, then the Fuji lakes"
     },
     {
      "title": "Obuchi Sasaba tea fields, Shiogo Bridge, Okuoikojo Station and Nihondaira",
      "places": [
       "shizuoka-obuchi-sasaba",
+      "oigawa-shikinosato",
       "oigawa-shiogo-bridge",
       "okuoikojo-station",
       "shimizu-nihondaira"
@@ -5054,8 +5225,12 @@
      "tollYen": 1010,
      "startAt": "08:00",
      "driveIn": true,
+     "eat": {
+      "oigawa-shikinosato": "Lunch: soba made here, about ¥1,000. It can sell out."
+     },
      "stayMin": {
       "shizuoka-obuchi-sasaba": 35,
+      "oigawa-shikinosato": 45,
       "oigawa-shiogo-bridge": 20,
       "okuoikojo-station": 50,
       "shimizu-nihondaira": 45
@@ -5067,7 +5242,8 @@
       "kawane-yume-tsuribashi",
       "shimizu-miho",
       "shimizu-kunozan"
-     ]
+     ],
+     "short": "Tea fields, the Oi valley and Nihondaira"
     },
     {
      "title": "Kakitagawa springs, Mentai Park, Nirayama and Joren Falls to Atami",
@@ -5091,7 +5267,8 @@
       "mishima-skywalk",
       "izu-shuzenji",
       "shimizu-kunozan"
-     ]
+     ],
+     "short": "Springs, Nirayama and Joren Falls"
     },
     {
      "title": "Mt. Omuro, the Jogasaki coast and Tokaikan in Ito",
@@ -5113,7 +5290,8 @@
      "extras": [
       "izu-kawazu-nanadaru",
       "ito-sweet-house-wakaba"
-     ]
+     ],
+     "short": "Mt. Omuro and the Jogasaki coast"
     }
    ],
    "main": [
@@ -5387,6 +5565,119 @@
       "ito-jogasaki"
      ]
     }
+   ],
+   "fujiito": [
+    {
+     "title": "JZ takes the bus. Misaka Pass, Lake Saiko, Makaino Farm and Shiraito Falls",
+     "places": [
+      "fuji-tenka-chaya",
+      "saiko-nemba-village",
+      "saiko-nenba-hama",
+      "fujinomiya-makaino",
+      "fujinomiya-shiraito-falls"
+     ],
+     "note": "JZ takes the Chuo Highway Bus from Kofu Station to Shinjuku. It costs ¥2,300 to ¥2,500 and takes about 2 hours to 2 hours 10 minutes, with a bus about every 30 minutes. Ben and YR then drive around the west side of Mt. Fuji. The first view is from Tenka Chaya, the old tea house on Misaka Pass.",
+     "driveKm": 100,
+     "tollYen": 0,
+     "startAt": "08:45",
+     "stayMin": {
+      "fuji-tenka-chaya": 40,
+      "saiko-nemba-village": 70,
+      "saiko-nenba-hama": 20,
+      "fujinomiya-makaino": 75,
+      "fujinomiya-shiraito-falls": 40
+     },
+     "rain": "Mt. Fuji hides in cloud. The World Heritage Centre in Fujinomiya is indoors and close to the hotel.",
+     "extras": [
+      "yamanashi-shingen-mochi",
+      "kawaguchiko-oshino-hakkai",
+      "shizuoka-fujinomiya-whc",
+      "fujinomiya-jinba-falls"
+     ],
+     "short": "JZ leaves, then the Fuji lakes"
+    },
+    {
+     "title": "Obuchi Sasaba tea fields, Shiogo Bridge, Okuoikojo Station and Nihondaira",
+     "places": [
+      "shizuoka-obuchi-sasaba",
+      "oigawa-shikinosato",
+      "oigawa-shiogo-bridge",
+      "okuoikojo-station",
+      "shimizu-nihondaira"
+     ],
+     "note": "Your 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Nihondaira is open on this Tuesday.",
+     "driveKm": 209,
+     "tollYen": 1010,
+     "startAt": "08:00",
+     "driveIn": true,
+     "eat": {
+      "oigawa-shikinosato": "Lunch: soba made here, about ¥1,000. It can sell out."
+     },
+     "stayMin": {
+      "shizuoka-obuchi-sasaba": 35,
+      "oigawa-shikinosato": 45,
+      "oigawa-shiogo-bridge": 20,
+      "okuoikojo-station": 50,
+      "shimizu-nihondaira": 45
+     },
+     "rain": "Drop the two Oi valley stops. The World Heritage Centre in Fujinomiya is indoors and next to the hotel.",
+     "extras": [
+      "yaizu-shimada-horaibashi",
+      "shizuoka-fujinomiya-whc",
+      "kawane-yume-tsuribashi",
+      "shimizu-miho",
+      "shimizu-kunozan"
+     ],
+     "short": "Tea fields, the Oi valley and Nihondaira"
+    },
+    {
+     "title": "Kakitagawa springs, Mentai Park, Nirayama and Joren Falls to Ito",
+     "places": [
+      "mishima-kakitagawa",
+      "ito-mentai-park-izu",
+      "ito-nirayama-furnaces",
+      "izu-joren-falls"
+     ],
+     "note": "An easy day into Izu with four short stops and the first of two nights in Ito. Lunch is at Mentai Park. Sakuraya, the eel restaurant in Mishima, is closed on Wednesdays, so it is not on this day.",
+     "driveKm": 143,
+     "tollYen": 700,
+     "startAt": "09:00",
+     "stayMin": {
+      "mishima-kakitagawa": 35,
+      "ito-mentai-park-izu": 50,
+      "ito-nirayama-furnaces": 45,
+      "izu-joren-falls": 35
+     },
+     "extras": [
+      "mishima-skywalk",
+      "izu-shuzenji",
+      "shimizu-kunozan"
+     ],
+     "short": "Springs, Nirayama and Joren Falls"
+    },
+    {
+     "title": "Mt. Omuro, the Jogasaki coast and Tokaikan in Ito",
+     "places": [
+      "izu-mt-omuro",
+      "ito-jogasaki",
+      "ito-tokaikan"
+     ],
+     "note": "The last day with YR. The Mt. Omuro lift closes for its yearly check on some days in June, so look at the notices first. Take the chairlift up, walk the Jogasaki cliffs and see the old wooden Tokaikan inn. Both sleep in Ito. YR leaves by 07:00 on 4 June. It is about 197 km to the Nico Nico office and the car is due at 13:30.",
+     "driveKm": 49,
+     "tollYen": 0,
+     "startAt": "09:00",
+     "stayMin": {
+      "izu-mt-omuro": 60,
+      "ito-jogasaki": 60,
+      "ito-tokaikan": 45
+     },
+     "rain": "The Mt. Omuro lift can stop for wind. Go to Tokaikan and the hotel bath early.",
+     "extras": [
+      "izu-kawazu-nanadaru",
+      "ito-sweet-house-wakaba"
+     ],
+     "short": "Mt. Omuro and the Jogasaki coast"
+    }
    ]
   },
   "solo": {
@@ -5425,7 +5716,7 @@
          "to": "Nagasaki Airport",
          "dep": "12:30",
          "arr": "14:25",
-         "note": "JAL 609, on sale on 22 Dec 2026. ANA at 10:55 and Solaseed at 12:50 also fit."
+         "note": "JAL 609, on sale on 22 Dec 2026. Solaseed at 12:50 also fits. ANA at 10:55 needs a much earlier start from Ito."
         }
        ],
        "after": 60
@@ -5630,7 +5921,7 @@
          "to": "Nagasaki Airport",
          "dep": "12:30",
          "arr": "14:25",
-         "note": "JAL 609, on sale on 22 Dec 2026. ANA at 10:55 and Solaseed at 12:50 also fit."
+         "note": "JAL 609, on sale on 22 Dec 2026. Solaseed at 12:50 also fits. ANA at 10:55 needs a much earlier start from Ito."
         }
        ],
        "after": 60
@@ -5980,7 +6271,8 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early.",
+     "short": "YR leaves, then Hatoya Hotel"
     },
     {
      "title": "Train to Haneda and fly HND to Nagasaki (NGS)",
@@ -6006,12 +6298,13 @@
          "to": "Nagasaki Airport",
          "dep": "12:30",
          "arr": "14:25",
-         "note": "JAL 609, on sale on 22 Dec 2026. ANA at 10:55 and Solaseed at 12:50 also fit."
+         "note": "JAL 609, on sale on 22 Dec 2026. Solaseed at 12:50 also fits. ANA at 10:55 needs a much earlier start from Ito."
         }
        ],
        "after": 60
       }
-     }
+     },
+     "short": "Fly to Nagasaki"
     },
     {
      "title": "Nagasaki: Gunkanjima, Glover Garden and the Atomic Bomb Museum",
@@ -6030,7 +6323,8 @@
      "stayMin": {
       "nagasaki-glover": 70,
       "nagasaki-peace-park": 90
-     }
+     },
+     "short": "Gunkanjima and Nagasaki"
     },
     {
      "title": "Shimabara Railway, Omisaki Station, castle, carp street and the ferry to Kumamoto",
@@ -6042,6 +6336,9 @@
       "shimabara-port"
      ],
      "note": "Take the yellow Shimabara Railway along the sea and stop at Omisaki, the station on the shore. Then see the castle, eat guzoni soup in front of it and walk the street with carp in the water. There is free time before the ferry to Kumamoto.",
+     "eat": {
+      "shimabara-castle": "Leave your bag at Shimabara Station first, 400 yen, open 6:25 to 19:50"
+     },
      "startAt": "08:00",
      "stayMin": {
       "shimabara-omisaki-station": 30,
@@ -6118,7 +6415,8 @@
         }
        ]
       }
-     }
+     },
+     "short": "Sea railway and the ferry to Kumamoto"
     },
     {
      "title": "Kumamoto Castle and Suizenji Garden",
@@ -6141,14 +6439,15 @@
     {
      "title": "Kyushu Shinkansen to Kagoshima, Sengan-en, the aquarium and Shiroyama",
      "places": [
+      "kagoshima-kawakyu",
       "kagoshima-senganen",
       "kagoshima-aquarium",
       "kagoshima-shiroyama"
      ],
-     "note": "~45 min Kyushu Shinkansen south to Kagoshima-Chuo. Leave the bag at the hotel, then see Sengan-en for the volcano view. The aquarium is by the ferry port and has its last entry at 17:00. End at Shiroyama for the view over the city.",
-     "startAt": "09:00",
+     "note": "The Kyushu Shinkansen takes about 45 minutes to Kagoshima-Chuo. Leave the bag at the hotel by the station and have lunch close by. Then see Sengan-en for the volcano view. The aquarium is by the ferry port and has its last entry at 17:00. End at Shiroyama for the view over the city.",
+     "startAt": "10:00",
      "timed": {
-      "kagoshima-senganen": {
+      "kagoshima-kawakyu": {
        "prev": "bed",
        "pre": 20,
        "segs": [
@@ -6159,18 +6458,32 @@
          "to": "Kagoshima-Chuo Station",
          "min": 50,
          "note": "43 to 57 min by train type (evening trains on the 23 Dec 2026 timetable)."
-        },
+        }
+       ],
+       "after": 25
+      },
+      "kagoshima-senganen": {
+       "prev": "kagoshima-kawakyu",
+       "pre": 20,
+       "segs": [
         {
          "mode": "train",
          "service": "JR Nippo Line",
          "from": "Kagoshima-Chuo Station",
          "to": "Sengan-en Station",
-         "min": 45,
-         "note": "Leave your bag at the hotel by the station first. The ride is about 10 min, about two trains an hour."
+         "min": 10,
+         "note": "The ride is about 10 min, about two trains an hour."
         }
        ],
        "after": 5
       }
+     },
+     "short": "Kagoshima and Sengan-en",
+     "stayMin": {
+      "kagoshima-kawakyu": 50
+     },
+     "eat": {
+      "kagoshima-kawakyu": "Lunch: Kagoshima black pork cutlet"
      }
     },
     {
@@ -6234,7 +6547,8 @@
         }
        ]
       }
-     }
+     },
+     "short": "Sakurajima volcano"
     },
     {
      "title": "Ibusuki sand bath and Nishi-Oyama, the southern station",
@@ -6308,7 +6622,8 @@
        ],
        "after": 10
       }
-     }
+     },
+     "short": "Sand bath and the southern station"
     }
    ],
    "f": [
@@ -6394,7 +6709,392 @@
      ]
     }
    ]
-  }
+  },
+  "slow": [
+   {
+    "title": "Toho Shrine, Sawara and Kashima Jingu",
+    "places": [
+     "narita-t1",
+     "narita-toho-shrine",
+     "narita-niconico",
+     "sawara-ono-canal",
+     "kashima-jingu"
+    ],
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "driveKm": 128,
+    "tollYen": 2000,
+    "startAt": "12:25",
+    "stayMin": {
+     "narita-toho-shrine": 15,
+     "narita-niconico": 15,
+     "sawara-ono-canal": 50,
+     "kashima-jingu": 30,
+     "hokota-melon-no-mori": 15
+    },
+    "moved": [
+     "Toho Shrine is before the car pick-up. It is about 10 minutes on foot from the Nico Nico office.",
+     "Kamiiso-no-Torii moves to the next morning. It faces east, and tonight you would reach it after sunset, at about 18:55. It is 10 minutes from Nakaminato market, so it fits there.",
+     "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
+    ],
+    "extras": [
+     "hokota-melon-no-mori",
+     "mito-art-tower"
+    ]
+   },
+   {
+    "title": "Kamiiso-no-Torii, Nakaminato market and Fukuroda Falls to Aizu",
+    "short": "Sea torii, market and Fukuroda Falls",
+    "places": [
+     "oarai-isosaki",
+     "nakaminato-market",
+     "hitachi-fukuroda-falls"
+    ],
+    "note": "See the torii in the sea, then eat early at the fish market. Fukuroda Falls is on the way inland. The rest of the day is the drive to Aizu, where you stay two nights.",
+    "driveKm": 0,
+    "tollYen": 0,
+    "extras": [
+     "hitachi-station",
+     "mito-kairakuen"
+    ],
+    "startAt": "08:45",
+    "stayMin": {
+     "oarai-isosaki": 20,
+     "nakaminato-market": 70,
+     "hitachi-fukuroda-falls": 60
+    },
+    "eat": {
+     "nakaminato-market": "Early lunch here"
+    },
+    "rain": "The falls have a covered tunnel to the viewing platform."
+   },
+   {
+    "title": "Aizu without packing: To-no-Hetsuri, Ouchijuku, the castle and Sazaedo",
+    "short": "Ouchijuku, the castle and Sazaedo",
+    "places": [
+     "yunokami-to-no-hetsuri",
+     "yunokami-ouchijuku",
+     "yunokami-tsuruga-castle",
+     "aizu-sazaedo"
+    ],
+    "note": "You sleep in the same hotel tonight, so leave your bags. Go south to the cliffs and the thatched village first, then come back to the castle. The last entry at the castle is 16:30.",
+    "driveKm": 0,
+    "tollYen": 0,
+    "extras": [
+     "aizu-showa-nostalgia",
+     "aizu-yunokami-station",
+     "aizu-nanokamachi"
+    ],
+    "startAt": "09:00",
+    "stayMin": {
+     "yunokami-to-no-hetsuri": 35,
+     "yunokami-ouchijuku": 100,
+     "yunokami-tsuruga-castle": 60,
+     "aizu-sazaedo": 30
+    },
+    "eat": {
+     "yunokami-ouchijuku": "Lunch here"
+    }
+   },
+   {
+    "title": "Yonezawa beef and the Zao crater to Ichinoseki",
+    "places": [
+     "yonezawa-beef-tokiwa",
+     "zao-okama"
+    ],
+    "note": "The longest drive of this version, with only two stops. Book lunch at Tokiwa. Look at the Zao live camera before you drive up. If the crater is in cloud, skip it and go straight to Ichinoseki.",
+    "driveKm": 292,
+    "tollYen": 3400,
+    "startAt": "09:45",
+    "stayMin": {
+     "yonezawa-beef-tokiwa": 70,
+     "zao-okama": 40
+    },
+    "moved": null,
+    "rain": "Skip Okama. In cloud you see nothing from the top.",
+    "extras": [
+     "aizu-mitsutaya",
+     "yunokami-goshikinuma",
+     "yonezawa-shirakawa-submerged",
+     "aizu-shingu-nagatoko",
+     "yonezawa-uiwari-sekitei",
+     "michi-inawashiro",
+     "michi-tendo-onsen",
+     "mh-yamagata-zao"
+    ],
+    "short": "Yonezawa beef and the Zao crater"
+   },
+   {
+    "title": "Ichinoseki without packing: the Geibikei boat, the old stone factory, Genbikei and Chusonji",
+    "short": "Geibikei boat, flying dango and Chusonji",
+    "places": [
+     "geibikei",
+     "tohoku-saiseki",
+     "ichinoseki-genbikei-kakko",
+     "hiraizumi-chusonji"
+    ],
+    "note": "Take the pole boat in Geibikei Gorge in the morning. Boats left on the hour in 2026, and the 2027 times are not checked. The old crushed stone factory is close by. The last entry there is 16:30. Then see the flying dango and the golden hall.",
+    "driveKm": 0,
+    "tollYen": 0,
+    "extras": [
+     "hiraizumi-takkoku-iwaya",
+     "geibikei-resthouse",
+     "ichinoseki-numata-residence"
+    ],
+    "startAt": "09:15",
+    "stayMin": {
+     "geibikei": 110,
+     "tohoku-saiseki": 50,
+     "ichinoseki-genbikei-kakko": 40,
+     "hiraizumi-chusonji": 75
+    },
+    "rain": "The boats have a roof in rain, but high water can stop them. The stone factory is indoors."
+   },
+   {
+    "title": "Takkoku no Iwaya and Ginzan Onsen to Hijiori",
+    "short": "Cliff temple and Ginzan Onsen",
+    "places": [
+     "hiraizumi-takkoku-iwaya",
+     "hijiori-ginzan-onsen"
+    ],
+    "note": "A short day over the mountains. See the temple in the cliff, then walk the old onsen street in Ginzan. You reach Hijiori in the afternoon and stay two nights.",
+    "driveKm": 0,
+    "tollYen": 0,
+    "extras": [
+     "hijiori-shinjo-issaan"
+    ],
+    "startAt": "09:30",
+    "stayMin": {
+     "hiraizumi-takkoku-iwaya": 35,
+     "hijiori-ginzan-onsen": 90
+    },
+    "eat": {
+     "hijiori-ginzan-onsen": "Lunch on the old street"
+    }
+   },
+   {
+    "title": "A free day in Hijiori: morning market, the caldera and baths",
+    "short": "A free day in Hijiori",
+    "places": [
+     "hijiori-onsen-market",
+     "hijiori-caldera-dam"
+    ],
+    "note": "The morning market is outside the inns. Go back for breakfast, then walk to the dam and the big bridge. The rest of the day is yours for baths and a nap. The boat on the Mogami River is the choice if you want to go out.",
+    "driveKm": 0,
+    "tollYen": 0,
+    "extras": [
+     "hijiori-mogami-boat",
+     "hijiori-shinjo-issaan"
+    ],
+    "startAt": "06:15",
+    "stayMin": {
+     "hijiori-onsen-market": 60,
+     "hijiori-caldera-dam": 60
+    },
+    "pause": {
+     "hijiori-caldera-dam": {
+      "prev": "hijiori-onsen-market",
+      "min": 60,
+      "text": "Breakfast at the ryokan",
+      "note": "Ask the ryokan for the time the evening before."
+     }
+    }
+   },
+   {
+    "title": "The Tsuruoka festival and on to Niigata",
+    "places": [
+     "tsuruoka-tenjin",
+     "niigata-bandai-curry"
+    ],
+    "note": "You saw the market yesterday, so there is no early start. Have lunch from the stalls and stay for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
+    "driveKm": 226,
+    "tollYen": 1450,
+    "startAt": "09:45",
+    "stayMin": {
+     "tsuruoka-tenjin": 235
+    },
+    "pause": null,
+    "moved": null,
+    "rain": "The aquarium is indoors. Check the festival page before you drive into Tsuruoka.",
+    "eat": {
+     "tsuruoka-tenjin": "Lunch from the stalls"
+    },
+    "extras": [
+     "sakata-sankyo",
+     "tsuruoka-kamo-aquarium",
+     "sakata-somaro",
+     "niigata-ootoya-meike",
+     "niigata-ponshukan",
+     "mh-sakata-station",
+     "tsuruoka-haguro",
+     "mh-niigata-furumachi",
+     "niigata-bandai-bridge"
+    ],
+    "short": "The Tsuruoka festival"
+   },
+   {
+    "title": "Ferry to Sado, Futatsugame and Senjojiki",
+    "places": [
+     "niigata-port-terminal",
+     "sado-ryotsu-port",
+     "ryotsu-futatsugame",
+     "sado-senjojiki"
+    ],
+    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west, so it is a good place for the sunset. After dinner, see Kitazawa lit up in the same town. In 2026 the lights were on from 19:00 to 22:00, April to September.",
+    "driveKm": 92,
+    "tollYen": 0,
+    "ferry": "niigata",
+    "startAt": "08:00",
+    "stayMin": {
+     "ryotsu-futatsugame": 40,
+     "sado-senjojiki": 20
+    },
+    "moved": null,
+    "eat": {
+     "niigata-port-terminal": "Join the car queue first. Then buy lunch to eat on the ferry"
+    },
+    "extras": [
+     "sado-onogame",
+     "sado-benkei-rock",
+     "sado-donden",
+     "sado-kyomachi",
+     "sado-senkaku",
+     "niigata-ponshukan",
+     "sado-kamo-lake",
+     "sado-shikisai-ajiyoshi"
+    ],
+    "short": "Ferry to Sado and the north coast"
+   },
+   {
+    "title": "Sado without packing: the gold mine, the old prison, Kyomachi and Kitazawa",
+    "short": "The gold mine and Kitazawa at night",
+    "places": [
+     "sado-gold-mine",
+     "sado-kyomachi",
+     "sado-aikawa-detention",
+     "sado-kitazawa"
+    ],
+    "note": "Everything is close to the hotel, so the afternoon is free. Go back to Kitazawa after dinner. In 2026 the light-up was 19:00 to 22:00 from April to September. The 2027 dates are not checked.",
+    "driveKm": 0,
+    "tollYen": 0,
+    "extras": [
+     "sado-toki-park",
+     "ryotsu-iwakubi-tanada",
+     "sado-tarai-shukunegi",
+     "sado-ogi-folk-museum"
+    ],
+    "startAt": "09:00",
+    "stayMin": {
+     "sado-gold-mine": 100,
+     "sado-kyomachi": 30,
+     "sado-aikawa-detention": 25,
+     "sado-kitazawa": 45
+    }
+   },
+   {
+    "title": "Ogi ferry, Kiyotsu Gorge and Doai Station",
+    "places": [
+     "sado-ogi-port",
+     "naoetsu-port",
+     "matsunoyama-kiyotsu-gorge",
+     "doai-station"
+    ],
+    "note": "You drive down from Aikawa to the 10:35 ferry in Ogi, so leave at 08:15. The ferry leaves Ogi at 10:35 and lands at Naoetsu at 13:15, so the afternoon is short. The last entry at Kiyotsu Gorge is 16:30. Doai Station is the deep one with the long stairs. It has no car park. Park at the Tanigawadake ropeway base and walk about 1.5 km on the narrow pavement.",
+    "driveKm": 153,
+    "tollYen": 1410,
+    "ferry": "ogi",
+    "stayMin": {
+     "matsunoyama-kiyotsu-gorge": 50,
+     "doai-station": 85
+    },
+    "moved": null,
+    "eat": {
+     "sado-ogi-port": "Buy lunch before you board and eat it on the ferry"
+    },
+    "extras": [
+     "tsutsuishi-station",
+     "matsunoyama-misashima-station",
+     "matsunoyama-hoshitoge",
+     "gunma-ikaho-toy-museum",
+     "niigata-ryugakubo",
+     "matsunoyama-uonuma-sato",
+     "matsunoyama-bijinbayashi"
+    ],
+    "short": "Ferry back, Kiyotsu Gorge and Doai",
+    "startAt": "08:15"
+   },
+   {
+    "title": "Onioshidashi, Shiraito Falls, Karuizawa, Megane Bridge and the railway park",
+    "places": [
+     "karuizawa-onioshidashi",
+     "karuizawa-shiraito-falls",
+     "karuizawa-ginza",
+     "karuizawa-megane-bridge",
+     "karuizawa-oginoya-yokokawa",
+     "gunma-usui-railway-park"
+    ],
+    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:00.",
+    "driveKm": 125,
+    "tollYen": 0,
+    "startAt": "07:45",
+    "stayMin": {
+     "karuizawa-onioshidashi": 40,
+     "karuizawa-shiraito-falls": 20,
+     "karuizawa-ginza": 60,
+     "karuizawa-megane-bridge": 15,
+     "karuizawa-oginoya-yokokawa": 20,
+     "gunma-usui-railway-park": 75
+    },
+    "moved": [
+     "The order is reversed. Numata is in the north, so Onioshidashi comes first and the railway park last.",
+     "The Agattan rail bikes are optional. Opening days and booking are not checked."
+    ],
+    "extras": [
+     "gunma-agattan-railbike",
+     "karuizawa-kumano-kotai",
+     "gunma-ikaho-toy-museum",
+     "gunma-hakoshima-spring",
+     "karuizawa-kumoba",
+     "karuizawa-kyu-mikasa",
+     "minakami-hoshi-onsen"
+    ],
+    "short": "Karuizawa and the railway park"
+   },
+   {
+    "title": "Makiba Park, Seisen-ryo, Fruit Park and Hottarakashi Onsen to Kofu",
+    "places": [
+     "yamanashi-makiba-park",
+     "yamanashi-seisen-ryo",
+     "yamanashi-fuefukigawa-fruit",
+     "yamanashi-hottarakashi"
+    ],
+    "note": "All four of your stops fit. The Fruit Park domes close at 18:00. End with a bath at Hottarakashi Onsen, high above the Kofu valley. Stay until after sunset at about 19:00 if you want the city lights. This is the last night with JZ.",
+    "driveKm": 122,
+    "tollYen": 0,
+    "startAt": "08:30",
+    "extras": [
+     "yamanashi-sanbuichi-yusui",
+     "fujiq-highland",
+     "yamanashi-jr-highest",
+     "yamanashi-higashizawa-bridge",
+     "yamanashi-moegi-village",
+     "yamanashi-shosenkyo"
+    ],
+    "short": "Yamanashi highlands to Kofu"
+   },
+   {
+    "title": "JZ takes Kofu to Shinjuku Bus, and Ben and YR start Shizuoka from Kofu",
+    "places": [],
+    "note": "JZ catches the morning Chuo Highway Bus from Kofu Station South Exit Platform 6 to Busta Shinjuku (~2 h 10 m, ¥2,300 online / ¥2,500 cash). Ben and YR keep the car and drive straight south from Kofu (zero Tokyo backtrack tolls or hotel!).",
+    "driveKm": 0,
+    "tollYen": 0,
+    "extras": [
+     "yamanashi-shosenkyo",
+     "kawaguchiko-oshino-hakkai",
+     "tabayama-roller-slide",
+     "okutama-ogouchi-dam"
+    ]
+   }
+  ]
  },
  "transfers": {
   "tokyo>narita": {
@@ -7159,6 +7859,38 @@
    "firm": false,
    "status": "estimate",
    "note": "Planning estimate, not researched yet."
+  },
+  "mito>aizu": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "ichinoseki>hijiori": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
+  },
+  "aikawa>minakami": {
+   "label": "Car ferry Ogi to Naoetsu",
+   "mode": "ferry",
+   "dep": "10:35",
+   "arr": "13:15",
+   "yen": 10573,
+   "min": 160,
+   "firm": true,
+   "status": "dated",
+   "note": "Car ferry Ogi to Naoetsu. Car 4 m to under 5 m with the driver, 2 more adults in 2nd class and the fuel surcharge (car 1,210 yen, adult 340 yen), from the Sado Kisen October to December 2026 tables, checked 13 Dec 2026. Divided by three. Not a May 2027 quote. Recheck the fare, the car length and rental permission."
+  },
+  "s2-shizuoka>ito-twin": {
+   "mode": "car",
+   "yen": 0,
+   "firm": false,
+   "status": "estimate",
+   "note": "Planning estimate, not researched yet."
   }
  },
  "budget": {
@@ -7266,6 +7998,73 @@
   "shimabara-port": "If the ferry stops for bad weather, ride the same railway back to Isahaya and take JR trains to Kumamoto. It is a longer way, so check the ferry site in the morning.",
   "kagoshima-yunohira": "If ash or cloud hides the volcano, go to the aquarium by the port first, or swap this day with the Ibusuki day.",
   "ibusuki-nishi-oyama": "If you miss the 13:27 train, skip Nishi-Oyama and take an earlier train back to Kagoshima."
- }
+ },
+ "easy": [
+  {
+   "d": "2027-05-19",
+   "skip": [
+    "hitachi-oiwa-shrine"
+   ],
+   "why": "The coast, the glass station and the big waterfall stay."
+  },
+  {
+   "d": "2027-05-21",
+   "skip": [
+    "aizu-showa-nostalgia"
+   ],
+   "why": "Sazaedo, the castle, the beef lunch and the crater stay."
+  },
+  {
+   "d": "2027-05-22",
+   "skip": [
+    "morioka-daiji-shimizu",
+    "michi-kazuno-antler"
+   ],
+   "why": "Two short stops. The temple, the flying dango and the mine stay."
+  },
+  {
+   "d": "2027-05-23",
+   "skip": [
+    "hirosaki-apple-park"
+   ],
+   "why": "You get more than an hour at the sea bath before sunset."
+  },
+  {
+   "d": "2027-05-24",
+   "skip": [
+    "nyuto-kata-bunko"
+   ],
+   "why": "It is a long way inland. This is the longest drive of the trip."
+  },
+  {
+   "d": "2027-05-25",
+   "skip": [
+    "sakata-sankyo"
+   ],
+   "why": "You get a slow morning at the ryokan and still see the parade."
+  },
+  {
+   "d": "2027-05-26",
+   "skip": [
+    "sado-onogame",
+    "sado-benkei-rock"
+   ],
+   "why": "You still drive the whole coast and see it from the car."
+  },
+  {
+   "d": "2027-05-28",
+   "skip": [
+    "sado-tarai-rikiya"
+   ],
+   "why": "You take a tub boat at Shukunegi the day before, so this morning is only for the ferry."
+  },
+  {
+   "d": "2027-06-01",
+   "skip": [
+    "shimizu-nihondaira"
+   ],
+   "why": "The tea fields and the Oi valley stay. It is 210 km with all four."
+  }
+ ]
 };
 })();

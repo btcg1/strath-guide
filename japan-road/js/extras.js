@@ -77,14 +77,14 @@ window.NBX = function (C) {
     var r = o.r || 4.5, used = B.map(function (b) { return [X(b.lng) - r - 1, Y(b.lat) - r - 1, X(b.lng) + r + 1, Y(b.lat) + r + 1]; }), labels = '';
     var north = B.slice().sort(function (p, q) { return q.lat - p.lat; })[0], south = B.slice().sort(function (p, q) { return p.lat - q.lat; })[0];
     B.slice().sort(function (p, q) { var w = function (b) { return (b === north || b === south ? 9 : 0) + b.n; }; return w(q) - w(p); }).forEach(function (b) {
-      var w = b.name.length * fs * .53, cx = X(b.lng), cy = Y(b.lat);
+      var nm = o.brief ? short(b.name) : b.name, w = nm.length * fs * .53, cx = X(b.lng), cy = Y(b.lat);
       var tries = [[cx + r + 5, cy + fs * .35, 'start'], [cx - r - 5, cy + fs * .35, 'end'], [cx, cy - r - 5, 'middle'], [cx, cy + r + fs + 1, 'middle']];
       for (var i = 0; i < tries.length; i++) {
         var t = tries[i], x0 = t[2] === 'start' ? t[0] : t[2] === 'end' ? t[0] - w : t[0] - w / 2, q = [x0 - 2, t[1] - fs, x0 + w + 2, t[1] + 3];
         if (q[0] < 4 || q[2] > W - 4 || q[1] < 4 || q[3] > H - 4) continue;
         if ((o.keep || []).some(function (u) { return q[0] < u[2] && q[2] > u[0] && q[1] < u[3] && q[3] > u[1]; })) continue;
         if (used.some(function (u) { return q[0] < u[2] && q[2] > u[0] && q[1] < u[3] && q[3] > u[1]; })) continue;
-        used.push(q); labels += '<text class="at-name" x="' + t[0].toFixed(1) + '" y="' + t[1].toFixed(1) + '" text-anchor="' + t[2] + '" font-size="' + fs + '">' + esc(b.name) + '</text>'; break;
+        used.push(q); labels += '<text class="at-name" x="' + t[0].toFixed(1) + '" y="' + t[1].toFixed(1) + '" text-anchor="' + t[2] + '" font-size="' + fs + '">' + esc(nm) + '</text>'; break;
       }
     });
     s += labels + B.map(function (b) {
@@ -102,14 +102,14 @@ window.NBX = function (C) {
   function short(n) { return String(n).split(/ and |,| \(/)[0]; }
   function hero(next, cta) {
     var wide = C.wide(), W = wide ? 1060 : 380, H = wide ? 600 : 400;
-    var d = draw(W, H, wide ? { x: 400, y: 34, w: 600, h: 532 } : { x: 14, y: 18, w: 352, h: 364 }, wide ? { keep: [[0, 0, 470, 330], [0, 462, 408, 600]] } : { fs: 11, r: 4 });
+    var d = draw(W, H, wide ? { x: 400, y: 34, w: 600, h: 532 } : { x: 14, y: 18, w: 352, h: 364 }, wide ? { keep: [[0, 0, 470, 330], [0, 462, 408, 600]] } : { fs: 14, r: 4, brief: true });
     var T = totals(), td = C.todayIso(), first = C.route().days[0].date, last = C.route().days[C.route().days.length - 1].date, left = N.diff(td, first), on = td >= first && td <= last;
     var when = on ? 'Day ' + (N.diff(first, td) + 1) + ' of ' + C.route().days.length : left > 0 ? left + ' days to go' : 'Trip finished';
     return '<section class="atlas" aria-label="Trip atlas"><svg class="at-map" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Map of the whole trip. Each dot is a place you sleep and opens that day.">' + d.svg + '</svg>' +
       '<div class="at-head"><p class="at-when">Tue 18 May to Thu 17 June 2027 <span>' + when + '</span></p><h2>North to ' + esc(short(d.north.name)) + ', south to ' + esc(short(d.south.name)) + '</h2>' +
       '<p class="at-sub">' + T.nights + ' nights in ' + d.n + ' places. ' + T.km.toLocaleString('en-US') + ' km by car with YR and JZ, then Ben alone.</p>' +
       '<div class="row">' + (on ? '<a class="btn at-go" href="#/itinerary/days/' + td + '">Open today</a>' : cta) + (C.wide() ? '<button type="button" class="btn at-ghost" data-act="poster">Trip poster</button>' : '<a class="btn at-ghost" href="#/route/r1">Choose the route</a>') + '</div></div>' +
-      (next ? '<a class="at-next" href="' + next.href + '"><span>Next to do</span><b>' + esc(next.title) + '</b><small>' + esc(next.when) + '</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' : '') +
+      (next ? '<a class="at-next' + (on ? '' : ' lead') + '" href="' + next.href + '"><span>Next to do</span><b>' + esc(next.title) + '</b><small>' + esc(next.when) + '</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' : '') +
       '<ul class="at-key" aria-hidden="true"><li class="k-car">Car</li><li class="k-ferry">Ferry</li><li class="k-train">Train</li><li class="k-plane">Flight</li></ul><output class="at-tip" hidden></output></section>';
   }
   function bindTip(root) {

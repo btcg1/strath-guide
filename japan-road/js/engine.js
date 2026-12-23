@@ -517,7 +517,7 @@
         }
         else routeDay = M.daily.solo[solo][+dt.slice(8) - 4];
         if (routeDay) {
-          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note, extras: routeDay.extras || [], startAt: routeDay.startAt || null, driveIn: !!routeDay.driveIn, stayMin: routeDay.stayMin || null, timed: routeDay.timed || null, pause: routeDay.pause || null, eat: routeDay.eat || null, moved: routeDay.moved || null, rain: routeDay.rain || null};
+          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note, extras: routeDay.extras || [], startAt: routeDay.startAt || null, driveIn: !!routeDay.driveIn, stayMin: routeDay.stayMin || null, timed: routeDay.timed || null, pause: routeDay.pause || null, eat: routeDay.eat || null, short: routeDay.short || null, moved: routeDay.moved || null, rain: routeDay.rain || null};
           day.driveKm = routeDay.driveKm;
           day.tollYen = routeDay.tollYen || 0;
           day.ferry = routeDay.ferry || null;
