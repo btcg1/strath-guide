@@ -95,9 +95,9 @@ window.NBD = function (C) {
 
   /* ---------- extra stops from Ben's own file ---------- */
   function extraList() {
-    var seen = {};
+    var seen = {}, added = function (r) { var x = r.date && C.dayOf(r.date); return !!x && (x.places || []).indexOf(r.id) >= 0 && (x.plan && x.plan.places || []).indexOf(r.id) < 0; };
     return C.listRows().filter(function (r) {
-      if (!r.id || seen[r.id] || !(r.st === 'opt' || dec()['x:' + r.id])) return false;
+      if (!r.id || seen[r.id] || !(r.st === 'opt' || dec()['x:' + r.id] || added(r))) return false;
       seen[r.id] = 1; return true;
     }).map(function (r) {
       var x = C.dayOf(r.date || r.b.date), on = !!x && (x.places || []).indexOf(r.id) >= 0, w = dec()['x:' + r.id];
@@ -109,7 +109,9 @@ window.NBD = function (C) {
       var x = C.dayOf(D); s.decided = s.decided || {}; s.dayEdit = s.dayEdit || {};
       if (!x) return;
       var on = (x.places || []).indexOf(id) >= 0, ed = s.dayEdit[D];
-      if (add !== on) {
+      var pl = (s.places || {})[id];
+      if (!add && pl && pl.date === D) { delete pl.date; if (pl.st === 'pick') delete pl.st; if (!pl.st && !pl.note) delete s.places[id]; }
+      if (add !== on && (add || ed)) {
         if (!ed || ed.ctx !== x.ctx) ed = s.dayEdit[D] = { ctx: x.ctx, items: C.seed(x) };
         if (add) {
           var cur = ed.items.filter(function (i) { return P[i.id]; }).map(function (i) { return i.id; }), at = N.bestInsertIndex(cur, id, null, null);

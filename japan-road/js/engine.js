@@ -52,9 +52,12 @@
   function decideDays(days, state) {
     var w = state.decided || {};
     (M.decide || []).forEach(function (d) {
-      var o = d.opts.filter(function (q) { return q.id === w[d.id] && q.items; })[0], x = o && days.filter(function (q) { return q.date === d.d; })[0];
-      if (!x || !x.edited) return;
-      var b = x.plan.places || [], has = x.items.filter(function (i) { return P[i.id]; }).map(function (i) { return i.id; }), own = o.items.filter(function (id) { return b.indexOf(id) < 0; });
+      var x = days.filter(function (q) { return q.date === d.d; })[0]; if (!x || !x.edited) return;
+      var b = x.plan.places || [], has = x.items.filter(function (i) { return P[i.id]; }).map(function (i) { return i.id; });
+      /* A synced plan can hold the stops of an option without the note that it was chosen. */
+      var o = d.opts.filter(function (q) { return q.id === w[d.id] && q.items; })[0] || d.opts.filter(function (q) { return q.items && q.items.length && q.items.join() === has.join(); })[0];
+      if (!o || !d.need.every(function (id) { return b.indexOf(id) >= 0; })) return;
+      var own = o.items.filter(function (id) { return b.indexOf(id) < 0; });
       if (own.length ? !has.some(function (id) { return own.indexOf(id) >= 0; }) : has.some(function (id) { return b.indexOf(id) >= 0; })) return;
       x.plan = Object.assign({}, x.plan, { title: o.title, short: o.short, note: o.note || '', startAt: o.startAt || null, stayMin: Object.assign({}, x.plan.stayMin, o.stayMin), pause: null, timed: null, eat: null, moved: null });
     });
