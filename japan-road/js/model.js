@@ -3317,10 +3317,10 @@
     },
     {
      "id": "tokyo-biryani",
-     "title": "Jinbocho, the waterworks museum, Kachidoki Bridge and Biryani Osawa",
+     "title": "The waterworks museum, Jinbocho, Kachidoki Bridge and Biryani Osawa",
      "places": [
-      "tokyo-jinbocho",
       "tokyo-waterworks-museum",
+      "tokyo-jinbocho",
       "tokyo-shimbashi-ekimae",
       "tokyo-kachidoki",
       "tokyo-biryani-osawa"
@@ -3333,20 +3333,24 @@
       4,
       5
      ],
-     "note": "Dinner is dine-in, Tuesday to Friday. Booking opens 7 days ahead at 00:00 JST. The Kachidoki Bridge museum is open on Tuesdays. The hotel is a short ride away, so rest there before dinner.",
+     "note": "Dinner is dine-in, Tuesday to Friday. Booking opens 7 days ahead at 00:00 JST. The Kachidoki Bridge museum is open on Tuesdays. The hotel is a short ride away, so rest there before dinner. You go in at 18:00, the food comes at 18:45 and the round ends at 19:45. The museum comes first in the morning because Sabouru in Jinbocho opens at 11:00.",
+     "stayMin": {
+      "tokyo-jinbocho": 75,
+      "tokyo-biryani-osawa": 105
+     },
      "short": "Jinbocho and Biryani Osawa"
     },
     {
      "id": "tokyo-west",
-     "title": "Koenji streets, St Mary's Cathedral and the Western Art museum",
+     "title": "St Mary's Cathedral, Koenji streets and the Western Art museum",
      "places": [
-      "tokyo-koenji",
       "tokyo-st-marys",
+      "tokyo-koenji",
       "tokyo-nmwa"
      ],
      "walk": "about 8 km",
      "pace": "medium",
-     "note": "Three quiet buildings and streets, with lunch between them. The museum is by Le Corbusier and stays open until 17:30 on a Wednesday. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028.",
+     "note": "Three quiet buildings and streets, with lunch in Koenji. The church comes first because many Koenji shops open around 11:00 or later. The museum is by Le Corbusier and stays open until 17:30 on a Wednesday. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028.",
      "short": "Koenji and the Western Art museum"
     },
     {
@@ -3754,11 +3758,11 @@
      "sado-gold-mine",
      "sado-aikawa-detention",
      "sado-kitazawa",
+     "sado-coffee-hiyoriyama",
      "sado-ogi-folk-museum",
-     "sado-tarai-shukunegi",
-     "sado-coffee-hiyoriyama"
+     "sado-tarai-shukunegi"
     ],
-    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Take the tub boat at Shukunegi while the sea is calm. Coffee Hiyoriyama closes at 17:00. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
+    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
     "driveKm": 92,
     "tollYen": 0,
     "startAt": "08:00",
@@ -4215,11 +4219,11 @@
      "sado-gold-mine",
      "sado-aikawa-detention",
      "sado-kitazawa",
+     "sado-coffee-hiyoriyama",
      "sado-ogi-folk-museum",
-     "sado-tarai-shukunegi",
-     "sado-coffee-hiyoriyama"
+     "sado-tarai-shukunegi"
     ],
-    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Take the tub boat at Shukunegi while the sea is calm. Coffee Hiyoriyama closes at 17:00. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
+    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
     "driveKm": 92,
     "tollYen": 0,
     "startAt": "08:00",
@@ -4824,11 +4828,11 @@
      "sado-gold-mine",
      "sado-aikawa-detention",
      "sado-kitazawa",
+     "sado-coffee-hiyoriyama",
      "sado-ogi-folk-museum",
-     "sado-tarai-shukunegi",
-     "sado-coffee-hiyoriyama"
+     "sado-tarai-shukunegi"
     ],
-    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Take the tub boat at Shukunegi while the sea is calm. Coffee Hiyoriyama closes at 17:00. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
+    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
     "driveKm": 92,
     "tollYen": 0,
     "startAt": "08:00",
@@ -5191,7 +5195,7 @@
       "fujinomiya-makaino",
       "fujinomiya-shiraito-falls"
      ],
-     "note": "JZ takes the Chuo Highway Bus from Kofu Station to Shinjuku. It costs ¥2,300 to ¥2,500 and takes about 2 hours to 2 hours 10 minutes, with a bus about every 30 minutes. Ben and YR then drive around the west side of Mt. Fuji. The first view is from Tenka Chaya, the old tea house on Misaka Pass.",
+     "note": "JZ takes the Chuo Highway Bus from Kofu Station to Shinjuku. It costs ¥2,300 to ¥2,500 and takes about 2 hours to 2 hours 10 minutes, with a bus about every 30 minutes. Ben and YR then drive around the west side of Mt. Fuji. The first view is from Tenka Chaya, the old tea house on Misaka Pass. Be at Shiraito Falls before 16:30, when the city car park closes.",
      "driveKm": 100,
      "tollYen": 0,
      "startAt": "08:45",
@@ -5199,8 +5203,8 @@
       "fuji-tenka-chaya": 40,
       "saiko-nemba-village": 70,
       "saiko-nenba-hama": 20,
-      "fujinomiya-makaino": 75,
-      "fujinomiya-shiraito-falls": 40
+      "fujinomiya-makaino": 60,
+      "fujinomiya-shiraito-falls": 35
      },
      "rain": "Mt. Fuji hides in cloud. The World Heritage Centre in Fujinomiya is indoors and close to the hotel.",
      "extras": [
@@ -5576,7 +5580,7 @@
       "fujinomiya-makaino",
       "fujinomiya-shiraito-falls"
      ],
-     "note": "JZ takes the Chuo Highway Bus from Kofu Station to Shinjuku. It costs ¥2,300 to ¥2,500 and takes about 2 hours to 2 hours 10 minutes, with a bus about every 30 minutes. Ben and YR then drive around the west side of Mt. Fuji. The first view is from Tenka Chaya, the old tea house on Misaka Pass.",
+     "note": "JZ takes the Chuo Highway Bus from Kofu Station to Shinjuku. It costs ¥2,300 to ¥2,500 and takes about 2 hours to 2 hours 10 minutes, with a bus about every 30 minutes. Ben and YR then drive around the west side of Mt. Fuji. The first view is from Tenka Chaya, the old tea house on Misaka Pass. Be at Shiraito Falls before 16:30, when the city car park closes.",
      "driveKm": 100,
      "tollYen": 0,
      "startAt": "08:45",
@@ -5584,8 +5588,8 @@
       "fuji-tenka-chaya": 40,
       "saiko-nemba-village": 70,
       "saiko-nenba-hama": 20,
-      "fujinomiya-makaino": 75,
-      "fujinomiya-shiraito-falls": 40
+      "fujinomiya-makaino": 60,
+      "fujinomiya-shiraito-falls": 35
      },
      "rain": "Mt. Fuji hides in cloud. The World Heritage Centre in Fujinomiya is indoors and close to the hotel.",
      "extras": [
@@ -7999,6 +8003,87 @@
   "kagoshima-yunohira": "If ash or cloud hides the volcano, go to the aquarium by the port first, or swap this day with the Ibusuki day.",
   "ibusuki-nishi-oyama": "If you miss the 13:27 train, skip Nishi-Oyama and take an earlier train back to Kagoshima."
  },
+ "stayRules": {
+  "JR East Hotel Mets Mito": {
+   "c": 2,
+   "now": 1,
+   "p": "Parking is ¥800 a night. Reserve it."
+  },
+  "Hotel Okukujikan (Itoen Hotels)": {
+   "c": 8,
+   "now": 1,
+   "p": "Free parking for about 75 cars."
+  },
+  "Hotel Route-Inn Aizuwakamatsu": {
+   "c": 4,
+   "now": 1,
+   "p": "Free parking for 93 cars."
+  },
+  "Toyoko Inn Ichinoseki Ekimae": {
+   "c": 0,
+   "now": 1,
+   "p": "Parking is ¥500 a night. The parking tower takes cars up to 2 m high."
+  },
+  "Hotel Route-Inn Odate Eki Minami": {
+   "c": 4,
+   "now": 1,
+   "p": "Free parking for 95 cars."
+  },
+  "Maruya Ryokan, Hijiori Onsen": {
+   "c": 31,
+   "p": "After that you pay 10 percent, and 100 percent from two days before."
+  },
+  "Toyoko Inn Niigata Ekimae": {
+   "c": 0,
+   "now": 1,
+   "p": "Parking is ¥1,100 a night. One car park only takes cars up to 1.53 m high, the other up to 2 m."
+  },
+  "Portside House Mame": {
+   "p": "Check in between 15:00 and 18:00."
+  },
+  "Hotel Route-Inn Numata": {
+   "c": 4,
+   "now": 1,
+   "p": "Free parking for 148 cars."
+  },
+  "Hotel Grand Vert Kyukaruizawa": {
+   "c": 4,
+   "now": 1,
+   "p": "It has no coin laundry."
+  },
+  "Fujinomiya Fujikyu Hotel": {
+   "c": 2,
+   "p": "Parking is ¥600 a night."
+  },
+  "Toyoko Inn Shizuoka-eki Kita-guchi": {
+   "c": 0,
+   "now": 1,
+   "p": "Parking is ¥1,500 a night, first come, up to 2.1 m high."
+  },
+  "Toyoko Inn Atami Ekimae": {
+   "c": 0,
+   "now": 1,
+   "p": "Parking is ¥1,500 a night, first come, up to 2 m high."
+  },
+  "Ito Station Hotel": {
+   "p": "Last check-in is 22:00."
+  },
+  "Hatoya Hotel": {
+   "p": "The plan for one person starts at ¥15,700 with breakfast or ¥20,100 with dinner too."
+  },
+  "Toyoko Inn Kumamoto Ekimae": {
+   "c": 0,
+   "now": 1,
+   "p": "Kumamoto city adds a hotel tax."
+  },
+  "JR Kyushu Hotel Kagoshima": {
+   "c": 4
+  },
+  "Tokyu Stay Monzen-nakacho": {
+   "c": 3,
+   "now": 1
+  }
+ },
  "easy": [
   {
    "d": "2027-05-19",
@@ -8344,7 +8429,7 @@
      "id": "misumi",
      "rough": 2,
      "t": "The castle and Misumi West Port",
-     "s": "An old stone harbour. Take a train, then a bus for about 15 minutes.",
+     "s": "An old stone harbour. Take a train, then a bus for about 15 minutes. The old houses are closed on Tuesdays, so you see them from outside.",
      "items": [
       "kumamoto-castle",
       "misumi-west-port"
@@ -8593,7 +8678,7 @@
      "id": "koenji",
      "base": 1,
      "t": "Koenji, St Mary's and the art museum",
-     "s": "Side streets, then two famous concrete buildings.",
+     "s": "A famous concrete church, Koenji side streets, then the art museum.",
      "ph": "tokyo-koenji"
     },
     {

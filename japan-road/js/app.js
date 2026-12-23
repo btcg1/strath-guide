@@ -41,6 +41,8 @@
     if (p.stopStatus) p.stopStatus = filterDateMapF(p.stopStatus);
     if (p.stopDur) p.stopDur = filterDateMapF(p.stopDur);
     if (Array.isArray(p.custom)) p.custom = p.custom.filter(function (c) { return !c || !c.date || c.date < SPLIT; });
+    /* Friends only get the marks for the shared days, hotels and routes. */
+    if (p.decided) { var dc = {}; Object.keys(p.decided).forEach(function (k) { var d = /^d(\d{2})(\d{2})/.exec(k); if (d ? '2027-' + d[1] + '-' + d[2] < SPLIT : k.indexOf('h:') === 0 ? !SOLO_BLOCKS_F[k.slice(2)] : k === 'r:r1' || k === 'r:shizuoka') dc[k] = p.decided[k]; }); p.decided = dc; }
     if (p.places) { var pl = {}; Object.keys(p.places).forEach(function (id) { var v = p.places[id]; if (v && (!v.date || v.date < SPLIT)) pl[id] = v; }); p.places = pl; }
     return p;
   }
@@ -3520,16 +3522,25 @@
     return h;
   };
   var bkFilter = 'all';
+  /* What the hotel page says about booking and cancelling. Only shown while that hotel is the one chosen. */
+  function bkStay(b) { return b.id.indexOf('stay:') === 0 && route.stays.filter(function (q) { return 'stay:' + q.block === b.id; })[0] || null; }
+  function bkRule(b) { var s = bkStay(b), h = s && N.stayOf(s.block, state); return h && (M.stayRules || {})[h.name] || null; }
+  function bkRuleHtml(b) {
+    var s = bkStay(b), r = b.done ? null : bkRule(b), t = ''; if (!r) return '';
+    if (r.c === 0) t = 'Free to cancel until <b>12:00 on ' + N.fmt(s.checkIn) + '</b>. ';
+    else if (r.c) { var d = new Date(s.checkIn + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - r.c); t = 'Free to cancel until <b>' + N.fmt(d.toISOString().slice(0, 10)) + '</b>. '; }
+    return '<p class="bk-rule">' + t + esc(r.p || '') + ' <span class="muted">Hotel page, 23 Dec 2026. Check your plan too.</span></p>';
+  }
   /* The heading a booking sits under: open now, the month it opens, or done. */
   function bkGroup(b) {
-    var d = b.opens || b.date; if (b.done) return 'Done'; if (!d) return 'Any time'; if (d <= todayIso()) return 'Open now';
+    var d = b.opens || b.date; if (b.done) return 'Done'; if (!d) return (bkRule(b) || {}).now ? 'Open now' : 'Any time'; if (d <= todayIso()) return 'Open now';
     return 'Opens in ' + MONS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4);
   }
   function bkFace(b) {
     var est = '', s = b.id.indexOf('stay:') === 0 && route.stays.filter(function (q) { return 'stay:' + q.block === b.id; })[0];
     if (s && !b.price) { var so = N.stayOf(s.block, state); if (so && so.rateYen) est = 'About ' + N.yen(so.rateYen * s.nights) + ' each'; }
-    var by = b.done || !(b.opens || b.date) ? '' : (b.opens || b.date) <= todayIso() ? 'Open now' : 'Book from ' + N.fmt(b.opens || b.date);
-    return est || b.url || by ? '<p class="bk-face">' + (by || est ? '<span>' + (by ? '<b class="bk-by">' + by + '</b>' : '') + (by && est ? '<br>' : '') + est + '</span>' : '') + (b.url ? '<a class="btn small" href="' + esc(b.url) + '" target="_blank" rel="noopener">Official page \u2197</a>' : '') + '</p>' : '';
+    var by = b.done ? '' : !(b.opens || b.date) ? ((bkRule(b) || {}).now ? 'Open now' : '') : (b.opens || b.date) <= todayIso() ? 'Open now' : 'Book from ' + N.fmt(b.opens || b.date);
+    return est || b.url || by ? '<p class="bk-face">' + (by || est ? '<span>' + (by ? '<b class="bk-by">' + by + '</b>' : '') + (by && est ? '<br>' : '') + est + '</span>' : '') + (b.url ? '<a class="btn small" href="' + esc(b.url) + '" target="_blank" rel="noopener">Official page \u2197</a>' : '') + '</p>' + bkRuleHtml(b) : bkRuleHtml(b);
   }
   IT.bookings = function () {
     var allBk = myBookings(), doneN = allBk.filter(function (b) { return b.done; }).length, pct = allBk.length ? Math.round(doneN / allBk.length * 100) : 0;
@@ -3541,7 +3552,7 @@
       if (bkFilter === 'act') return /^(Activity|Restaurant|Luggage)$/.test(b.kind);
       return true;
     };
-    var bk = allBk.filter(matchesFilter).map(function (b, i) { return { b: b, i: i, k: (b.done ? '9' : '1') + (b.opens || b.date || '8') }; }).sort(function (p, q) { return p.k < q.k ? -1 : p.k > q.k ? 1 : p.i - q.i; }).map(function (q) { return q.b; });
+    var bk = allBk.filter(matchesFilter).map(function (b, i) { return { b: b, i: i, k: (b.done ? '9' : '1') + (b.opens || b.date || ((bkRule(b) || {}).now ? '0' : '8')) }; }).sort(function (p, q) { return p.k < q.k ? -1 : p.k > q.k ? 1 : p.i - q.i; }).map(function (q) { return q.b; });
     var bChips = [
       ['all', 'All (' + allBk.length + ')'],
       ['todo', 'To book (' + (allBk.length - doneN) + ')'],
