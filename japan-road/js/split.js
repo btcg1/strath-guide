@@ -182,7 +182,7 @@ window.NBS = function (C) {
   /* ---------- pages ---------- */
   function inner() {
     if (!F) F = fresh(); var a = load(), s = settle(a);
-    return '<p class="sp-msg" role="status"' + (msg ? '' : ' hidden') + '><span>' + esc(msg) + '</span>' + (undo ? '<button class="btn small" data-sp="undo">Undo</button>' : '') + '</p>' + '<div class="sp-grid' + (a.length ? '' : ' one') + '"><div>' + answer(a, s) + form() + '</div><div>' + history(a) + totals(a, s) + '</div></div><p class="small muted">Costs stay in this browser. Move them to another phone with the backup on the On the road page. Nothing here changes the budget.</p>';
+    return '<p class="sp-msg" role="status"' + (msg ? '' : ' hidden') + '><span>' + esc(msg) + '</span>' + (undo ? '<button class="btn small" data-sp="undo">Undo</button>' : '') + '</p>' + '<div class="sp-grid' + (a.length ? '' : ' one') + '"><div>' + answer(a, s) + form() + '</div><div>' + history(a) + totals(a, s) + '</div></div><p class="small muted">Costs stay in this browser. The backup on the On the road page moves them to another phone.</p>';
   }
   function view() { return '<div id="split">' + inner() + '</div>'; }
   function shared(data, friends) {

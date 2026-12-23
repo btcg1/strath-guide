@@ -24,17 +24,17 @@ window.NBD = function (C) {
     (s.decWas[id] = Array.isArray(s.decWas[id]) ? s.decWas[id] : []).push({ s: st, k: k, had: had, was: had ? JSON.parse(JSON.stringify(o[k])) : null, set: v });
     if (v === undefined) delete o[k]; else o[k] = v;
   }
-  function back(s, id, still) {
+  function back(s, id, still, D) {
     var L = s.decWas && s.decWas[id]; if (!Array.isArray(L)) return false;
     L.slice().reverse().forEach(function (e) {
       if (!e || STORES.indexOf(e.s) < 0 || !/^[\w:.-]{1,120}$/.test(e.k) || e.k === '__proto__') return;
       var o = s[e.s] = s[e.s] || {};
-      if (e.s === 'dayEdit' && e.set !== undefined ? !(still && still(o[e.k])) : JSON.stringify(o[e.k]) !== JSON.stringify(e.set)) return;
+      if (e.s === 'dayEdit' && e.set !== undefined && e.k === D ? !(still && still(o[e.k])) : JSON.stringify(o[e.k]) !== JSON.stringify(e.set)) return;
       if (e.had) o[e.k] = e.was; else delete o[e.k];
     });
     delete s.decWas[id]; return true;
   }
-  function backDay(s, d) { var o = d.opts.filter(function (q) { return q.id === (s.decided || {})[d.id]; })[0]; return back(s, d.id, function (e) { return !!(e && o && o.items && madeBy(d, o, e.items)); }); }
+  function backDay(s, d) { var o = d.opts.filter(function (q) { return q.id === (s.decided || {})[d.id]; })[0]; return back(s, d.id, function (e) { return !!(e && o && o.items && madeBy(d, o, e.items)); }, d.d); }
   function dayList() {
     return (M.decide || []).filter(function (d) { var x = C.dayOf(d.d), b = x && x.plan && x.plan.places || []; return x && d.need.every(function (id) { return b.indexOf(id) >= 0; }); });
   }
@@ -43,6 +43,7 @@ window.NBD = function (C) {
     if (o.items) return !!(x && x.edited && (idsOf(x.items) === o.items.join() || (dec()[d.id] === o.id && madeBy(d, o, x.items))));
     (o.skip || []).forEach(function (id) { any = true; if ((s.stopStatus || {})[d.d + ':' + id] !== 'skip') ok = false; });
     Object.keys(o.dur || {}).forEach(function (id) { any = true; if ((s.stopDur || {})[d.d + ':' + id] !== o.dur[id]) ok = false; });
+    if (o.also) { var y = C.dayOf(o.also.d); if (!y || (y.places || []).indexOf(o.also.id) < 0) ok = false; }
     return any && ok;
   }
   /* The version the day shows now. null means the day was changed by hand. */
@@ -64,6 +65,8 @@ window.NBD = function (C) {
     });
     if (o.items) {
       var mine = (s.custom || []).filter(function (c) { return c.date === D; }).map(function (c) { return { id: c.id, slot: 'any' }; });
+      /* A stop that another choice moved to this day stays. */
+      (M.decide || []).forEach(function (q) { q.opts.forEach(function (z) { if (z.also && z.also.d === D && s.decided[q.id] === z.id && o.items.indexOf(z.also.id) < 0) mine.push({ id: z.also.id, slot: 'evening' }); }); });
       put(s, d.id, 'dayEdit', D, { ctx: x.ctx, items: o.items.map(function (id, i) { return { id: id, slot: slotOf(id, i, o.items.length) }; }).concat(mine) });
     } else {
       /* Extra stops stay. A day that lost a stop of the first version goes back to that version. */
@@ -73,6 +76,11 @@ window.NBD = function (C) {
     (o.skip || []).forEach(function (id) { put(s, d.id, 'stopStatus', key(id), 'skip'); });
     Object.keys(o.dur || {}).forEach(function (id) { put(s, d.id, 'stopDur', key(id), o.dur[id]); });
     if (o.start) put(s, d.id, 'dayStart', D, o.start);
+    var y = o.also && C.dayOf(o.also.d);
+    if (y) {
+      var ye = editOf(s, o.also.d), yi = JSON.parse(JSON.stringify(ye ? ye.items : C.seed(y)));
+      if (!yi.some(function (i) { return i.id === o.also.id; })) put(s, d.id, 'dayEdit', o.also.d, { ctx: y.ctx, items: yi.concat([{ id: o.also.id, slot: 'evening' }]) });
+    }
     s.decided[d.id] = o.id;
   }
   function setEasy(on, D) {
@@ -104,8 +112,12 @@ window.NBD = function (C) {
       return { id: r.id, d: x ? x.date : r.b.date, on: on, done: on || w === 'no' };
     });
   }
-  function setExtra(id, D, add) {
-    C.commit(function (s) {
+  /* A day with confirmed stops only counts the confirmed ones, so an added stop has to be confirmed there too. */
+  function countIt(s, id, D) {
+    var st = s.stopStatus = s.stopStatus || {};
+    if (Object.keys(st).some(function (q) { return q.indexOf(D + ':') === 0 && st[q] === 'confirmed'; })) st[D + ':' + id] = 'confirmed'; else delete st[D + ':' + id];
+  }
+  function putExtra(s, id, D, add) {
       var x = C.dayOf(D); s.decided = s.decided || {}; s.dayEdit = s.dayEdit || {};
       if (!x) return;
       var on = (x.places || []).indexOf(id) >= 0, ed = s.dayEdit[D];
@@ -117,14 +129,16 @@ window.NBD = function (C) {
           var cur = ed.items.filter(function (i) { return P[i.id]; }).map(function (i) { return i.id; }), at = N.bestInsertIndex(cur, id, null, null);
           var k = at < cur.length ? ed.items.findIndex(function (i) { return i.id === cur[at]; }) : ed.items.length;
           ed.items.splice(k, 0, { id: id, slot: (ed.items[Math.min(k, ed.items.length - 1)] || {}).slot || 'any' });
-          if (s.stopStatus && s.stopStatus[D + ':' + id] === 'skip') delete s.stopStatus[D + ':' + id];
+          countIt(s, id, D);
         } else {
           ed.items = ed.items.filter(function (i) { return i.id !== id; });
           if (idsOf(ed.items) === (x.plan && x.plan.places || []).join() && !ed.items.some(function (i) { return !P[i.id]; })) delete s.dayEdit[D];
         }
       }
       s.decided['x:' + id] = add ? 'add' : 'no';
-    }, add ? 'Added to ' + N.fmt(D) + ': ' + short(id) + '.' : 'Left out: ' + short(id) + '.');
+  }
+  function setExtra(id, D, add) {
+    C.commit(function (s) { putExtra(s, id, D, add); }, add ? 'Added to ' + N.fmt(D) + ': ' + short(id) + '.' : 'Left out: ' + short(id) + '.');
   }
 
   /* ---------- YR's last day ---------- */
@@ -143,12 +157,12 @@ window.NBD = function (C) {
     return g;
   }
   function tally(L) { return { done: L.filter(function (q) { return q.done; }).length, n: L.length }; }
-  function count(g) { g = g || groups(); return tally(TABS.reduce(function (a, t) { return a.concat(g[t[0]]); }, [])); }
+  function count(g) { g = g || groups(); return tally(TABS.reduce(function (a, t) { return t[0] === 'extra' ? a : a.concat(g[t[0]]); }, [])); }
 
   /* ---------- drawing ---------- */
   function pic(id) { var ph = id && R.photos[id], p = id && P[id]; return '<span class="dc-ph">' + (ph ? C.pimg(ph, { sizes: '72px', alt: '' }) : '<i lang="ja" aria-hidden="true">' + esc(((p && p.ja) || '\u5317').slice(0, 1)) + '</i>') + '</span>'; }
   function row(id, o) {
-    return '<li class="dc-o' + (o.on ? ' on' : '') + (o.ph ? '' : ' dc-np') + '">' + (o.ph ? pic(o.ph) : '') + '<div class="dc-tx"><b>' + esc(o.t) + '</b>' + (o.n != null ? '<span class="dc-n" data-dc-n="' + esc(o.nk) + '">' + (o.n || '\u00a0') + '</span>' : '') + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + (o.more || '') + '</div>' +
+    return '<li class="dc-o' + (o.on ? ' on' : '') + (o.picked ? ' got' : '') + (o.ph ? '' : ' dc-np') + '">' + (o.ph ? pic(o.ph) : '') + '<div class="dc-tx"><b>' + esc(o.t) + '</b>' + (o.n != null ? '<span class="dc-n" data-dc-n="' + esc(o.nk) + '">' + (o.n || '\u00a0') + '</span>' : '') + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + (o.more || '') + '</div>' +
       '<div class="dc-go"><button type="button" class="btn small" ' + o.act + ' data-k="dc-' + esc(id) + '" aria-pressed="' + !!o.picked + '">' + (o.picked ? 'Chosen' : 'Choose') + '<span class="vh"> ' + esc(o.t) + '</span></button>' + (o.on && !o.picked ? '<em>Shown now</em>' : '') + '</div></li>';
   }
   function card(id, q, when, done, answer, body, foot, fixed) {
@@ -213,7 +227,7 @@ window.NBD = function (C) {
     h += '<section class="panel dc" id="dc-yr-fly"><div class="dc-h"><p>Fri 4 June</p><span class="tag ' + (y.air && y.term ? 'inroute' : 'draft') + '">' + (y.air && y.term ? 'Filled in' : 'Not filled in yet') + '</span></div><h3>Which flight does YR take home?</h3><div class="dc-form">' +
       '<div><label class="f" for="dy-air">Airline</label><input type="text" id="dy-air" maxlength="40" autocomplete="off" data-dc-yr="air" value="' + esc(y.air) + '"></div>' +
       '<div><label class="f" for="dy-term">Terminal</label><select id="dy-term" data-dc-yr="term"><option value="">Not known yet</option>' + ['1', '2', '3'].map(function (t) { return '<option value="' + t + '"' + (y.term === t ? ' selected' : '') + '>Terminal ' + t + '</option>'; }).join('') + '</select></div>' +
-      '<div><label class="f" for="dy-fly">Leaves at</label><input type="time" id="dy-fly" data-dc-yr="fly" value="' + esc(y.fly) + '"></div></div><p class="small muted">Saved in this browser only. Do not type a booking reference here.</p></section>';
+      '<div><label class="f" for="dy-fly">Leaves at</label><input type="time" id="dy-fly" data-dc-yr="fly" value="' + esc(y.fly) + '"></div></div><p class="small muted">Saved in this browser only. No booking numbers here.</p><p class="small">The car shop is open from 9:00 to 18:00. Its free shuttle stops at Terminals 1 and 2. For Terminal 3, change to the free link bus at Terminal 2. <a href="https://www.2525r.com/contents/data/dnr/narita/pop_narita.html" target="_blank" rel="noopener">Shuttle page</a></p></section>';
     return h;
   }
   function extraTab() {
@@ -222,17 +236,35 @@ window.NBD = function (C) {
     L.forEach(function (e) {
       if (e.d !== cur) { h += (cur ? '</ul></section>' : '') + '<section class="panel dc"><h3><a href="#/itinerary/days/' + e.d + '">' + N.fmt(e.d) + '</a><span class="dc-end" data-dc-n="e|' + e.d + '">' + (num['e|' + e.d + '|' + C.key()] || '\u00a0') + '</span></h3><ul class="plain dc-ez">'; cur = e.d; }
       var b = function (v, t, on) { return '<button type="button" data-dc="extra" data-id="' + esc(e.id) + '" data-d="' + e.d + '" data-v="' + v + '" data-k="x' + v + esc(e.id) + '" aria-pressed="' + on + '">' + t + '<span class="vh"> ' + esc(short(e.id)) + '</span></button>'; };
-      h += '<li><span><button type="button" class="link-btn" data-act="place" data-id="' + esc(e.id) + '">' + esc(short(e.id)) + '</button></span><span class="dc-two" role="group" aria-label="' + esc(short(e.id)) + '">' + b(1, 'Add', e.on) + b(0, 'Leave out', !e.on && dec()['x:' + e.id] === 'no') + '</span></li>';
+      h += '<li><span><button type="button" class="link-btn" data-act="place" data-id="' + esc(e.id) + '">' + esc(short(e.id)) + '</button><small data-dc-n="x|' + esc(e.id) + '|' + e.d + '|' + (e.on ? 1 : 0) + '">' + (num['x|' + e.id + '|' + C.key()] || '\u00a0') + '</small></span><span class="dc-two dc-xb" role="group" aria-label="' + esc(short(e.id)) + '">' + b(1, e.on ? 'Added' : 'Add', e.on) + b(0, 'Leave out', !e.on && dec()['x:' + e.id] === 'no') + '</span></li>';
     });
-    return '<p class="muted">Your file marks these as optional. The time by each date is when you reach the hotel, so you can see what a stop costs.</p>' + h + '</ul></section>';
+    return '<p class="muted">Your file marks these as optional. They do not count as open choices.</p>' + h + '</ul></section>';
   }
   function bar(c) { return '<div class="dc-p"><p><b>' + c.done + ' of ' + c.n + '</b> chosen</p><span class="dc-bar" aria-hidden="true"><i style="width:' + (c.n ? Math.round(c.done / c.n * 100) : 0) + '%"></i></span></div>'; }
+  /* One tap for a tab he agrees with. Each choice can still be changed or undone on its own. */
+  function keepBar(t, c) {
+    var n = c.n - c.done; if (n < 2 || t === 'yr' || t === 'extra') return '';
+    return '<section class="panel dc-keep"><p>Happy with what is shown? This marks the ' + n + ' open choices on this tab as yours. You can still change each one.</p><button type="button" class="btn" data-dc="all" data-t="' + t + '" data-k="dc-all">Keep all ' + n + ' as shown</button></section>';
+  }
+  function keepAll(t) {
+    var n = 0;
+    C.commit(function (s) {
+      s.decided = s.decided || {}; s.decWas = s.decWas || {};
+      var set = function (id, v) { s.decided[id] = v; s.decWas[id] = []; n++; };
+      if (t === 'route') {
+        M.stages.forEach(function (q) { var c = q.options.length > 1 && N.chosen(S(), q.id); if (c && c.draft) { s.choice = s.choice || {}; s.choice[q.id] = c.opt.id; n++; } });
+        if (C.easyKeys().length && !dec().easy) { var K = C.easyKeys(), off = K.filter(function (q) { return (S().stopStatus || {})[q.k] === 'skip'; }).length; set('easy', C.easyData().on ? 'light' : off ? 'mix' : 'full'); }
+        if (!dec().pace) { var p = PACE[S().paceBuf] ? S().paceBuf : 'generous'; s.decided.pace = p; s.decWas.pace = [{ was: S().paceBuf }]; n++; }
+      } else if (t === 'days') dayList().forEach(function (d) { var o = !dayDone(d) && shown(d); if (o) set(d.id, o.id); });
+      else if (t === 'sleep') sleepList().forEach(function (z) { if (!z.done && z.h.name) { s.decided['h:' + z.b] = z.h.name; n++; } });
+    }, 'Kept as shown.');
+  }
   function view(h) {
     var g = groups(), t = TABS.some(function (q) { return q[0] === h.arg; }) ? h.arg : 'route', c = tally(g[t]), nx = TABS.filter(function (q) { return q[0] !== t && g[q[0]].some(function (z) { return !z.done; }); })[0];
     clearTimeout(fillT); fillT = setTimeout(fill, 60);
-    return '<h2>Your choices</h2><p class="lede">Nothing is settled until you choose it. Until then the site shows one version, so every page still works.</p>' + bar(count(g)) +
+    return '<h2>Your choices</h2><p class="lede">The site shows one version until you choose.</p>' + bar(count(g)) +
       '<nav class="seg dc-tabs" aria-label="Kinds of choices">' + TABS.map(function (q) { var k = tally(g[q[0]]); return '<a href="#/decide/' + q[0] + '"' + (q[0] === t ? ' aria-current="page"' : '') + '>' + q[1] + '<small>' + k.done + '/' + k.n + '</small></a>'; }).join('') + '</nav>' +
-      { route: routeTab, days: daysTab, sleep: sleepTab, yr: yrTab, extra: extraTab }[t]() +
+      { route: routeTab, days: daysTab, sleep: sleepTab, yr: yrTab, extra: extraTab }[t]() + keepBar(t, c) +
       (c.done === c.n && nx ? '<p class="dc-next"><a class="btn primary" href="#/decide/' + nx[0] + '">Next: ' + nx[1] + '</a></p>' : '');
   }
   function panel() {
@@ -247,6 +279,11 @@ window.NBD = function (C) {
     els.some(function (el) {
       var a = el.dataset.dcN.split('|'); if (!a[0]) return false;
       if (a[0] === 'e') { if (num['e|' + a[1] + '|' + k] == null) { job = function () { var v = C.simDay(a[1], function () {}); num['e|' + a[1] + '|' + k] = v && v.eta != null ? 'Hotel by ' + C.fmtClock(v.eta) : ''; }; return true; } el.textContent = num['e|' + a[1] + '|' + k] || '\u00a0'; return false; }
+      if (a[0] === 'x') {
+        var xk = 'x|' + a[1] + '|' + k, ek = 'e|' + a[2] + '|' + k;
+        if (num[xk] == null) { job = function () { var on = a[3] === '1', w = C.simDay(a[2], function (s) { putExtra(s, a[1], a[2], !on); }), b = C.simDay(a[2], function (s) { if (on) countIt(s, a[1], a[2]); }), m = w && b && w.eta != null && b.eta != null ? Math.round((on ? b.eta - w.eta : w.eta - b.eta) / 5) * 5 : null; num[xk] = m == null ? '' : m > 0 ? 'About ' + C.fmtDur(m) + ' more' : 'No extra time'; }; return true; }
+        el.textContent = num[xk] || '\u00a0'; return false;
+      }
       if (N.STAGE[a[0]]) { var sk = stageKey(a[0]); if (!num[sk]) { job = function () { num[sk] = C.stageNums(N.STAGE[a[0]]); }; return true; } var q = num[sk][a[1]], bl = N.option(N.STAGE[a[0]], a[1]).blocks.length; if (q) el.textContent = bl + ' hotel' + (bl === 1 ? '' : 's') + ', ' + kmTxt(q); return false; }
       var d = (M.decide || []).filter(function (z) { return z.id === a[0]; })[0], o = d && d.opts.filter(function (z) { return z.id === a[1]; })[0]; if (!o) return false;
       var dk = dayKey(d, o); if (!num[dk]) { job = function () { num[dk] = C.simDay(d.d, function (s) { apply(s, d, o); }) || {}; }; return true; }
@@ -281,6 +318,7 @@ window.NBD = function (C) {
     else if (k === 'day') { var d = M.decide.filter(function (z) { return z.id === id; })[0], o = d.opts.filter(function (z) { return z.id === b.dataset.o; })[0]; delete open[id]; C.commit(function (s) { apply(s, d, o); }, 'Chosen: ' + o.t + '.'); }
     else if (k === 'keep') { delete open['h:' + id]; C.commit(function (s) { s.decided = s.decided || {}; s.decided['h:' + id] = N.stayOf(id, s).name; }, 'Hotel chosen for ' + N.name(id) + '. Book it on the Book page.'); }
     else if (k === 'yleave') { delete open['yr-leave']; C.commit(function (s) { s.yr = s.yr || {}; s.yr.leave = v; }, 'YR leaves Ito at ' + v + '.'); }
+    else if (k === 'all') keepAll(b.dataset.t);
     else if (k === 'extra') setExtra(id, b.dataset.d, v === '1');
   });
   document.addEventListener('change', function (ev) {

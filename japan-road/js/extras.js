@@ -108,7 +108,7 @@ window.NBX = function (C) {
     return '<section class="atlas" aria-label="Trip atlas"><svg class="at-map" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Map of the whole trip. Each dot is a place you sleep and opens that day.">' + d.svg + '</svg>' +
       '<div class="at-head"><p class="at-when">Tue 18 May to Thu 17 June 2027 <span>' + when + '</span></p><h2>North to ' + esc(short(d.north.name)) + ', south to ' + esc(short(d.south.name)) + '</h2>' +
       '<p class="at-sub">' + T.nights + ' nights in ' + d.n + ' places. ' + T.km.toLocaleString('en-US') + ' km by car with YR and JZ, then Ben alone.</p>' +
-      '<div class="row">' + (on ? '<a class="btn at-go" href="#/itinerary/days/' + td + '">Open today</a>' : cta) + (C.wide() ? '<button type="button" class="btn at-ghost" data-act="poster">Trip poster</button>' : '<a class="btn at-ghost" href="#/route/r1">Choose the route</a>') + '</div></div>' +
+      '<div class="row">' + (on ? '<a class="btn at-go" href="#/itinerary/days/' + td + '">Open today</a>' : cta) + (C.wide() ? '<button type="button" class="btn at-ghost" data-act="poster">Trip poster</button>' : /#\/decide/.test(cta) ? '' : '<a class="btn at-ghost" href="#/route/r1">Choose the route</a>') + '</div></div>' +
       (next ? '<a class="at-next' + (on ? '' : ' lead') + '" href="' + next.href + '"><span>Next to do</span><b>' + esc(next.title) + '</b><small>' + esc(next.when) + '</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' : '') +
       '<ul class="at-key" aria-hidden="true"><li class="k-car">Car</li><li class="k-ferry">Ferry</li><li class="k-train">Train</li><li class="k-plane">Flight</li></ul><output class="at-tip" hidden></output></section>';
   }

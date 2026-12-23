@@ -3434,7 +3434,7 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -3830,7 +3830,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:00.",
+    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -3903,7 +3903,7 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -4289,7 +4289,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:00.",
+    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -4346,7 +4346,7 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -4577,7 +4577,7 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -4894,7 +4894,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:00.",
+    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -5277,7 +5277,7 @@
       "ito-jogasaki",
       "ito-tokaikan"
      ],
-     "note": "The last day with YR. The Mt. Omuro lift closes for its yearly check on some days in June, so look at the notices first. Take the chairlift up, walk the Jogasaki cliffs and see the old wooden Tokaikan inn. Both sleep in Ito. YR leaves by 07:00 on 4 June. It is about 197 km to the Nico Nico office and the car is due at 13:30.",
+     "note": "The last day with YR. The Mt. Omuro lift closes for its yearly check on some days in June, so look at the notices first. In 2026 it was shut from 15 to 25 June. Take the chairlift up, walk the Jogasaki cliffs and see the old wooden Tokaikan inn. Both sleep in Ito. YR leaves by 07:00 on 4 June. It is about 197 km to the Nico Nico office and the car is due at 13:30.",
      "driveKm": 49,
      "tollYen": 0,
      "startAt": "09:00",
@@ -5662,7 +5662,7 @@
       "ito-jogasaki",
       "ito-tokaikan"
      ],
-     "note": "The last day with YR. The Mt. Omuro lift closes for its yearly check on some days in June, so look at the notices first. Take the chairlift up, walk the Jogasaki cliffs and see the old wooden Tokaikan inn. Both sleep in Ito. YR leaves by 07:00 on 4 June. It is about 197 km to the Nico Nico office and the car is due at 13:30.",
+     "note": "The last day with YR. The Mt. Omuro lift closes for its yearly check on some days in June, so look at the notices first. In 2026 it was shut from 15 to 25 June. Take the chairlift up, walk the Jogasaki cliffs and see the old wooden Tokaikan inn. Both sleep in Ito. YR leaves by 07:00 on 4 June. It is about 197 km to the Nico Nico office and the car is due at 13:30.",
      "driveKm": 49,
      "tollYen": 0,
      "startAt": "09:00",
@@ -6720,7 +6720,7 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
@@ -7032,7 +7032,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:00.",
+    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -8068,6 +8068,33 @@
  ],
  "decide": [
   {
+   "id": "d0524",
+   "d": "2027-05-24",
+   "need": [
+    "tsuchizaki-selion",
+    "nyuto-kata-bunko"
+   ],
+   "q": "Do you stop at the port tower on 24 May?",
+   "opts": [
+    {
+     "id": "see",
+     "base": 1,
+     "t": "Stop at Port Tower Selion",
+     "s": "Half an hour in Akita, with the old udon machine next door.",
+     "ph": "tsuchizaki-selion"
+    },
+    {
+     "id": "pass",
+     "t": "Drive past it",
+     "s": "It is the longest drive of the trip, so this gives you a calmer day.",
+     "skip": [
+      "tsuchizaki-selion"
+     ],
+     "ph": "nyuto-kata-bunko"
+    }
+   ]
+  },
+  {
    "id": "d0525",
    "d": "2027-05-25",
    "need": [
@@ -8110,6 +8137,63 @@
      "stayMin": {
       "tsuruoka-kamo-aquarium": 120
      }
+    }
+   ]
+  },
+  {
+   "id": "d0528",
+   "d": "2027-05-28",
+   "need": [
+    "doai-station",
+    "matsunoyama-kiyotsu-gorge"
+   ],
+   "q": "Do you go to Doai Station on the evening of 28 May?",
+   "opts": [
+    {
+     "id": "doai",
+     "base": 1,
+     "t": "Walk down to the platform",
+     "s": "The deep station at the end of a long day.",
+     "ph": "doai-station"
+    },
+    {
+     "id": "hotel",
+     "t": "Go straight to the hotel",
+     "s": "You have the evening free in Numata.",
+     "skip": [
+      "doai-station"
+     ],
+     "ph": "matsunoyama-kiyotsu-gorge"
+    }
+   ]
+  },
+  {
+   "id": "d0529",
+   "d": "2027-05-29",
+   "need": [
+    "karuizawa-ginza",
+    "gunma-usui-railway-park"
+   ],
+   "q": "Old Karuizawa, or more time with the trains?",
+   "opts": [
+    {
+     "id": "lunch",
+     "base": 1,
+     "t": "Lunch in old Karuizawa",
+     "s": "It is a Saturday, so the street will be busy. 75 minutes at the railway park.",
+     "ph": "karuizawa-ginza"
+    },
+    {
+     "id": "trains",
+     "t": "Skip it and stay longer at the railway park",
+     "s": "Two hours at the park. Eat lunch at Oginoya on the way.",
+     "skip": [
+      "karuizawa-ginza"
+     ],
+     "dur": {
+      "gunma-usui-railway-park": 120
+     },
+     "ph": "gunma-usui-railway-park"
     }
    ]
   },
@@ -8167,6 +8251,46 @@
    ]
   },
   {
+   "id": "d0605",
+   "d": "2027-06-05",
+   "need": [
+    "nagasaki-inasa",
+    "nagasaki-shinchi"
+   ],
+   "q": "When do you go up Mt. Inasa for the night view?",
+   "opts": [
+    {
+     "id": "sat",
+     "base": 1,
+     "t": "On Saturday, the day you arrive",
+     "s": "You leave Ito at 08:30, so it is a long day.",
+     "ph": "nagasaki-inasa"
+    },
+    {
+     "id": "sun",
+     "t": "On Sunday night instead",
+     "s": "Only Chinatown on the first evening. Mt. Inasa moves to 6 June.",
+     "skip": [
+      "nagasaki-inasa"
+     ],
+     "also": {
+      "d": "2027-06-06",
+      "id": "nagasaki-inasa"
+     },
+     "ph": "nagasaki-shinchi"
+    },
+    {
+     "id": "rest",
+     "t": "Skip it",
+     "s": "Dinner in Chinatown, then bed.",
+     "skip": [
+      "nagasaki-inasa"
+     ],
+     "ph": "nagasaki-dejima"
+    }
+   ]
+  },
+  {
    "id": "d0606",
    "d": "2027-06-06",
    "need": [
@@ -8178,7 +8302,7 @@
      "id": "boat",
      "base": 1,
      "t": "Take the boat",
-     "s": "It needs a booking and good weather.",
+     "s": "It needs good weather and a booking. One company already sells June 2027.",
      "ph": "nagasaki-gunkanjima-port"
     },
     {
@@ -8228,14 +8352,14 @@
      "ph": "misumi-west-port",
      "title": "Kumamoto Castle and Misumi West Port",
      "short": "Kumamoto Castle and Misumi",
-     "note": "Train and bus times to Misumi are not checked yet. Look up the last bus back before you go.",
+     "note": "Weekday trains to Misumi left Kumamoto at 9:55, 11:30, 12:39 and 13:38 in November 2026. The bus from there costs ¥270. The last bus back is not checked yet.",
      "startAt": "09:00"
     },
     {
      "id": "yamaga",
      "rough": 2,
      "t": "The castle and Yachiyoza theatre",
-     "s": "A half day in Yamaga. The way there is not checked yet.",
+     "s": "An old wooden theatre. The bus times are not checked yet.",
      "items": [
       "kumamoto-castle",
       "yamaga-yachiyoza"
@@ -8243,14 +8367,14 @@
      "ph": "yamaga-yachiyoza",
      "title": "Kumamoto Castle and Yachiyoza theatre in Yamaga",
      "short": "Kumamoto Castle and Yachiyoza",
-     "note": "How to get to Yamaga is not checked yet. The last entry to the theatre is 17:30.",
+     "note": "The theatre closes on the second Wednesday of the month, so Tuesday 8 June fits. The last entry is 17:30. A show can stop visits, so check its calendar. The bus times are not checked yet.",
      "startAt": "09:00"
     },
     {
      "id": "aso",
      "rough": 2,
      "t": "Mount Aso instead",
-     "s": "Grassland and Aso Shrine. A long day, and the times are not checked yet.",
+     "s": "Grassland and Aso Shrine. A long day, and the train times are not checked yet.",
      "items": [
       "aso-kusasenri",
       "aso-shrine"
@@ -8258,7 +8382,7 @@
      "ph": "aso-kusasenri",
      "title": "Kusasenri and Aso Shrine",
      "short": "Mount Aso",
-     "note": "Train and bus times to Aso are not checked yet. The crater itself is shut.",
+     "note": "Buses left Aso Station for Kusasenri at 9:40, 10:25, 11:50, 12:45 and 13:25 in the May 2026 timetable. The ride is 26 minutes and ¥1,000, and the last bus down left at 16:35. The crater is shut. The train times are not checked yet.",
      "startAt": "08:00"
     }
    ]
@@ -8383,7 +8507,7 @@
      "ph": "tokyo-event-kamakura-meigetsuin",
      "title": "Hydrangeas in Kamakura",
      "short": "Kamakura hydrangeas",
-     "note": "The June opening hours at Meigetsuin can change, so check them the week before. Go early, because the temple gets busy.",
+     "note": "In June the temple opens at 8:30 and lets the last people in at 16:30. It costs ¥500, and the inner garden is another ¥500. Go early, because it gets busy.",
      "startAt": "07:30"
     },
     {
@@ -8397,7 +8521,7 @@
      "ph": "tokyo-sarushima",
      "title": "Sarushima island fort",
      "short": "Sarushima island",
-     "note": "The ferry from Mikasa Pier runs every day from March to October, but not in bad weather. The last boat back is at 17:00.",
+     "note": "The ferry from Mikasa Pier runs every day from March to October, but not in bad weather. The last boat back is at 17:00. Boat and island cost ¥2,100 to ¥2,500 in all. Take ¥500 in cash for the island.",
      "startAt": "08:30"
     },
     {
@@ -8484,7 +8608,7 @@
      "ph": "tokyo-horikiri-shobuen",
      "title": "The Tobu Museum and Horikiri iris garden",
      "short": "Trains and irises",
-     "note": "The museum closes on Mondays and lets the last people in at 16:00. The garden is free. How late the irises last in 2027 is not known.",
+     "note": "The museum closes on Mondays and lets the last people in at 16:00. The garden is free. The city says the irises are best from late May to mid June, so you are near the end.",
      "startAt": "10:00"
     },
     {
@@ -8500,7 +8624,7 @@
      "ph": "tokyo-edo-tatemono",
      "title": "Edo-Tokyo Open Air Architectural Museum, Koenji and Kosugiyu",
      "short": "Old houses and a bath",
-     "note": "The museum closes on Mondays, so a Wednesday works. Kosugiyu opens at 14:00 on weekdays.",
+     "note": "The museum closes on Mondays, so a Wednesday works. Kosugiyu opens at 14:00 on weekdays, costs ¥600 and closes on Thursdays.",
      "startAt": "09:00"
     },
     {
