@@ -8085,7 +8085,8 @@
    "p": "Free parking for 95 cars."
   },
   "Koganezaki Furofushi Onsen": {
-   "l": 1140,
+   "l": 1260,
+   "ld": 1140,
    "p": "A booking page gives 19:00 as the last check-in with dinner, and 21:00 without. Call them if you run late."
   },
   "Maruya Ryokan, Hijiori Onsen": {
@@ -8251,17 +8252,26 @@
     [
      "Road",
      "Come to Hijiori from the north, through Shinjo. Route 458 south of Hijiori is shut until further notice.",
-     "https://www.pref.yamagata.jp/doro/"
+     "https://www.pref.yamagata.jp/doro/",
+     [
+      "@hijiori"
+     ]
     ],
     [
      "Fuel",
      "ENEOS by Lake Tazawa (生保内), 7:00 to 19:00 on a Monday.",
-     "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=230004"
+     "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=230004",
+     [
+      "nyuto-kata-bunko"
+     ]
     ],
     [
      "Stop",
      "Akita Port roadside station (あきた港), 9:00 to 21:00, in the port tower.",
-     "https://www.michi-no-eki.jp/stations/views/18996"
+     "https://www.michi-no-eki.jp/stations/views/18996",
+     [
+      "tsuchizaki-selion"
+     ]
     ]
    ]
   },
@@ -8280,7 +8290,10 @@
     [
      "Road",
      "The streets around Tsuruoka Park are closed during the festival. Park outside them.",
-     "https://www.tsuruokakanko.com/spot/2066"
+     "https://www.tsuruokakanko.com/spot/2066",
+     [
+      "tsuruoka-tenjin"
+     ]
     ]
    ]
   },
@@ -8383,7 +8396,10 @@
     [
      "Road",
      "Do not stop on Prefectural Route 388 by the lake. Parking is banned there.",
-     "https://oi-river.com/blog/7857"
+     "https://oi-river.com/blog/7857",
+     [
+      "okuoikojo-station"
+     ]
     ],
     [
      "Stop",
@@ -8412,7 +8428,10 @@
     [
      "Stop",
      "Amagi-goe roadside station (天城越え), 8:30 to 16:30, near Joren Falls.",
-     "https://www.michi-no-eki.jp/stations/views/19344"
+     "https://www.michi-no-eki.jp/stations/views/19344",
+     [
+      "izu-joren-falls"
+     ]
     ]
    ]
   },
@@ -8467,11 +8486,12 @@
     "Eat",
     "Marucho ramen",
     "らーめん 丸長 一関",
-    "Two minutes from the hotel. Evenings from 17:45 until the soup runs out.",
+    "Evenings from 17:45 until the soup runs out.",
     "https://matineta.com/ichinoseki-marucho-ramen/",
     [
      0
-    ]
+    ],
+    "Two minutes from the hotel."
    ]
   ],
   "odate": [
@@ -8479,11 +8499,12 @@
     "Eat",
     "Akita Hinaiya",
     "秋田比内や 大館本店",
-    "Chicken and egg on rice and kiritanpo, by the hotel. 17:00 to 22:00, last order 21:00. Book by phone.",
+    "Chicken and egg on rice and kiritanpo. 17:00 to 22:00, last order 21:00. Book by phone.",
     "https://akitahinaiya.co.jp/pages/honten",
     [
      3
-    ]
+    ],
+    "By the hotel."
    ],
    [
     "Buy",

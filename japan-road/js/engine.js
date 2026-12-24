@@ -54,8 +54,8 @@
     var own = o.items.filter(function (id) { return b.indexOf(id) < 0; });
     if (own.length) return has.some(function (id) { return own.indexOf(id) >= 0; });
     if (!o.items.length) return !has.some(function (id) { return b.indexOf(id) >= 0; });
-    var mine = has.filter(function (id) { return o.items.indexOf(id) >= 0; }).join(), first = b.filter(function (id) { return has.indexOf(id) >= 0; });
-    return !!mine && mine === o.items.filter(function (id) { return has.indexOf(id) >= 0; }).join() && (mine !== first.join() || first.length < b.length);
+    var both = function (L) { return L.filter(function (id) { return o.items.indexOf(id) >= 0 && has.indexOf(id) >= 0; }).join(); }, mine = both(has), drops = b.filter(function (id) { return o.items.indexOf(id) < 0; });
+    return !!mine && mine === both(o.items) && (mine !== both(b) || drops.length > 0 && !drops.some(function (id) { return has.indexOf(id) >= 0; }));
   }
   /* A day choice from the Your choices page can swap the stops of a day. Then the title, note and start follow the choice. */
   function decideDays(days, state) {

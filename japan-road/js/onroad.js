@@ -221,7 +221,7 @@ window.NBR = function (C) {
     else if (k === 'hotel') { var st = C.dayPlan(x).stay, hp = st && P[st.place]; C.openSheet(bigCard('Show the hotel', (hp && hp.ja) || (st && st.name) || '', (hp && hp.address) || '', st ? st.name + ', night of ' + N.fmt(x.date) : '')); }
     else if (k === 'place') placeCard(b.getAttribute('data-id'));
     else if (k === 'say') { var s = SAY[+b.getAttribute('data-g')][1][+b.getAttribute('data-n')]; C.openSheet(bigCard('Show this', s[0], '', s[2].replace(/\.$/, '') + (/[?!)]$/.test(s[2]) ? '' : '.') + ' Say: ' + s[1].replace(/\.$/, '') + (/[?!]$/.test(s[1]) ? '' : '.'), s[3] ? [s[3], s[4]] : null)); }
-    else if (k === 'mail') { var ml = M.say.mail.subject + '\n\n' + M.say.mail.body; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ml).then(function () { C.toast('Email copied. Put your name in before you send it.'); }, function () { C.toast('Could not copy. Select the text by hand.'); }); }
+    else if (k === 'mail') { var ml = M.say.mail.subject + '\n\n' + M.say.mail.body; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ml).then(function () { C.toast('Email copied. Put your name in before you send it.'); }, function () { C.toast('Could not copy. Select the text by hand.'); }); else C.toast('Could not copy. Select the text by hand.'); }
     else if (k === 'kind') { nearKind = b.getAttribute('data-k0'); C.render(); }
     else if (k === 'nearhotel') { gpsRun++; nearHotel(); C.render(); }
     else if (k === 'gps') {

@@ -6,7 +6,7 @@ window.NBD = function (C) {
   var TABS = [['route', 'Route'], ['days', 'Days'], ['sleep', 'Hotels'], ['yr', 'YR'], ['extra', 'Extras']];
   var QS = { r1: 'Which northern route do you take?', shizuoka: 'How do you spend the days with YR?', solo: 'Where do you go after YR leaves?' };
   var PACE = { normal: ['Standard', '10 minutes extra at each stop.'], generous: ['Generous', '15 minutes extra at each stop, plus some traffic.'], extra: ['Extra safe', '25 minutes extra at each stop, plus heavy traffic.'] };
-  var DRIVE = 250, REST = 30, LEAVE = ['06:00', '06:30', '07:00', '07:30'];
+  var DRIVE = 250, REST = 30, FUEL = 20, LEAVE = ['06:00', '06:30', '07:00', '07:30'];
   var open = {}, num = {}, fillT = null;
   var S = function () { return C.state(); }, dec = function () { return S().decided || {}; };
   var short = function (id) { return P[id] ? P[id].name.replace(/\s*\(.*$/, '') : id; };
@@ -28,7 +28,7 @@ window.NBD = function (C) {
     L.slice().reverse().forEach(function (e) {
       if (!e || STORES.indexOf(e.s) < 0 || !/^[\w:.-]{1,120}$/.test(e.k) || e.k === '__proto__') return;
       var o = s[e.s] = s[e.s] || {};
-      if (e.s === 'dayEdit' && e.set !== undefined && e.k === D ? !(still && still(o[e.k])) : JSON.stringify(o[e.k]) !== JSON.stringify(e.set)) return;
+      if (JSON.stringify(o[e.k]) !== JSON.stringify(e.set) && !(e.s === 'dayEdit' && e.set !== undefined && e.k === D && still && still(o[e.k]))) return;
       if (e.had) o[e.k] = e.was; else delete o[e.k];
     });
     delete s.decWas[id]; return true;
@@ -56,7 +56,7 @@ window.NBD = function (C) {
   function slotOf(id, i, n) { var t = P[id].types || []; return t.indexOf('bath') >= 0 ? 'evening' : t.indexOf('food') >= 0 ? 'lunch' : t.indexOf('cafe') >= 0 ? 'afternoon' : i < Math.ceil(n / 2) ? 'morning' : 'afternoon'; }
   function apply(s, d, o) {
     var D = d.d, x = C.dayOf(D), key = function (id) { return D + ':' + id; }, st = function (k) { return s[k] || {}; };
-    s.decided = s.decided || {}; backDay(s, d);
+    s.decided = s.decided || {}; var had = backDay(s, d);
     d.opts.forEach(function (q) {
       (q.skip || []).forEach(function (id) { if (st('stopStatus')[key(id)] === 'skip') put(s, d.id, 'stopStatus', key(id), undefined); });
       Object.keys(q.dur || {}).forEach(function (id) { if (st('stopDur')[key(id)] === q.dur[id]) put(s, d.id, 'stopDur', key(id), undefined); });
@@ -68,9 +68,14 @@ window.NBD = function (C) {
       (M.decide || []).forEach(function (q) { q.opts.forEach(function (z) { if (z.also && z.also.d === D && s.decided[q.id] === z.id && o.items.indexOf(z.also.id) < 0) mine.push({ id: z.also.id, slot: 'evening' }); }); });
       put(s, d.id, 'dayEdit', D, { ctx: x.ctx, items: o.items.map(function (id, i) { return { id: id, slot: slotOf(id, i, o.items.length) }; }).concat(mine) });
     } else {
-      /* Extra stops stay. A day that lost a stop of the first version goes back to that version. */
-      var e = editOf(s, D), has = e ? idsOf(e.items).split(',') : [];
-      if (e && !(x.plan.places || []).every(function (id) { return has.indexOf(id) >= 0; })) put(s, d.id, 'dayEdit', D, undefined);
+      /* Extra stops stay. A day that lost a stop of the first version goes back to that version. So does a day that still has the order of
+         another option, or a synced option that came without its undo notes. Those two keep the stops he added. */
+      var e = editOf(s, D), has = e ? idsOf(e.items).split(',') : [], first = x.plan.places || [];
+      var kept = !!e && d.opts.some(function (q) { return q.items && q.items.length && madeBy(d, q, e.items) && (q.items.every(function (id) { return first.indexOf(id) >= 0; }) || !had && s.decided[d.id] === q.id); });
+      if (e && (kept || !first.every(function (id) { return has.indexOf(id) >= 0; }))) {
+        var more = !kept ? [] : e.items.filter(function (it) { return P[it.id] && first.indexOf(it.id) < 0 && !d.opts.some(function (q) { return (q.items || []).indexOf(it.id) >= 0; }); });
+        put(s, d.id, 'dayEdit', D, more.length ? { ctx: x.ctx, items: first.map(function (id, i) { return { id: id, slot: slotOf(id, i, first.length) }; }).concat(more, e.items.filter(function (it) { return !P[it.id]; })) } : undefined);
+      }
     }
     (o.skip || []).forEach(function (id) { put(s, d.id, 'stopStatus', key(id), 'skip'); });
     Object.keys(o.dur || {}).forEach(function (id) { put(s, d.id, 'stopDur', key(id), o.dur[id]); });
@@ -141,7 +146,7 @@ window.NBD = function (C) {
   }
 
   /* ---------- YR's last day ---------- */
-  function yr() { var y = S().yr || {}; return { leave: y.leave || '', air: y.air || '', term: y.term || '', fly: y.fly || '16:00' }; }
+  function yr() { var y = S().yr || {}, l = dec()['yr-leave']; return { leave: LEAVE.indexOf(l) >= 0 ? l : '', air: y.air || '', term: y.term || '', fly: y.fly || '16:00' }; }
 
   /* ---------- counting ---------- */
   function groups() {
@@ -199,7 +204,7 @@ window.NBD = function (C) {
   function dayKey(d, o) { return 'd|' + d.id + '|' + o.id + '|' + C.key(); }
   /* A day that ends at a new hotel says so, and warns when it is after the last check-in on the hotel page. */
   function newBed(D) { var x = C.dayOf(D), p = C.dayOf(N.add(D, -1)); return !!(x && x.night && !(p && p.night && p.night.block === x.night.block)); }
-  function late(D, eta) { var x = C.dayOf(D), h = x && x.night && newBed(D) && N.stayOf(x.night.block, S()), r = h && (M.stayRules || {})[h.name]; return r && r.l && eta > r.l ? '. Last check-in is ' + C.fmtClock(r.l) : ''; }
+  function late(D, eta) { var x = C.dayOf(D), h = x && x.night && newBed(D) && N.stayOf(x.night.block, S()), r = h && (M.stayRules || {})[h.name]; return r && r.l && eta > r.l ? '. Last check-in is ' + C.fmtClock(r.l) : r && r.ld && eta > r.ld ? '. With dinner, check in by ' + C.fmtClock(r.ld) : ''; }
   function clock(v, o, D) { return o.rough === 2 ? 'Travel time not checked' : v && v.eta != null && o.rough ? 'Back by about ' + C.fmtClock(v.eta) + ', rough' : v && v.eta != null ? 'Leave ' + C.fmtClock(v.leave) + (newBed(D) ? ', hotel by ' : ', back by ') + C.fmtClock(v.eta) + late(D, v.eta) : '\u00a0'; }
   function daysTab() {
     var L = dayList(); if (!L.length) return '<p>No day choices on this route.</p>';
@@ -223,9 +228,9 @@ window.NBD = function (C) {
     var y = yr(), fl = mins(y.fly), h = '';
     if (C.yrAway()) h += '<section class="panel dc"><h3>YR drives to Narita on 3 June</h3><p>On this route YR drops you in Ito and sleeps near Narita. The car is due back by 13:30 on 4 June.</p></section>';
     else h += card('yr-leave', 'When does YR leave Ito on 4 June?', 'Fri 4 June', !!y.leave, 'Leave at ' + y.leave, '<ul class="plain dc-l">' + LEAVE.map(function (t) {
-      var at = mins(t) + DRIVE + REST, gap = fl - at;
-      return row('yr-leave', { t: 'Leave at ' + t, n: 'Narita at about ' + C.fmtClock(at), nk: '', s: gap > 0 ? C.fmtDur(gap) + ' between the car return and the flight.' : 'This is after the flight leaves.', ph: null, on: (y.leave || '07:00') === t, picked: y.leave === t, act: 'data-dc="yleave" data-v="' + t + '"' });
-    }).join('') + '</ul><p class="small muted">197 km and about 4 h 10 min, with one 30 minute stop. Allow 20 minutes more to fill the tank. Weekday traffic is not counted. The car is due by 13:30, so 07:30 is the latest safe start.</p>');
+      var at = mins(t) + DRIVE + REST + FUEL, gap = fl - at;
+      return row('yr-leave', { t: 'Leave at ' + t, n: 'Car back at about ' + C.fmtClock(at), nk: '', s: gap > 0 ? C.fmtDur(gap) + ' between the car return and the flight.' : 'This is after the flight leaves.', ph: null, on: (y.leave || '07:00') === t, picked: y.leave === t, act: 'data-dc="yleave" data-v="' + t + '"' });
+    }).join('') + '</ul><p class="small muted">197 km and about 4 h 10 min, with one 30 minute stop and 20 minutes to fill the tank. Weekday traffic is not counted. The car is due by 13:30, so 07:30 is the latest safe start.</p>');
     h += '<section class="panel dc" id="dc-yr-fly"><div class="dc-h"><p>Fri 4 June</p><span class="tag ' + (y.air && y.term ? 'inroute' : 'draft') + '">' + (y.air && y.term ? 'Filled in' : 'Not filled in yet') + '</span></div><h3>Which flight does YR take home?</h3><div class="dc-form">' +
       '<div><label class="f" for="dy-air">Airline</label><input type="text" id="dy-air" maxlength="40" autocomplete="off" data-dc-yr="air" value="' + esc(y.air) + '"></div>' +
       '<div><label class="f" for="dy-term">Terminal</label><select id="dy-term" data-dc-yr="term"><option value="">Not known yet</option>' + ['1', '2', '3'].map(function (t) { return '<option value="' + t + '"' + (y.term === t ? ' selected' : '') + '>Terminal ' + t + '</option>'; }).join('') + '</select></div>' +
@@ -300,7 +305,6 @@ window.NBD = function (C) {
       s.decided = s.decided || {};
       if (id.indexOf('r:') === 0) { var sid = id.slice(2); delete s.choice[sid]; Object.keys(s.status || {}).forEach(function (k) { if (k.indexOf(sid + ':') === 0 && s.status[k] === 'use') delete s.status[k]; }); }
       else if (id.indexOf('h:') === 0) { var b = id.slice(2); if (s.hotel) delete s.hotel[b]; }
-      else if (id === 'yr-leave') { s.yr = s.yr || {}; delete s.yr.leave; }
       else if (id === 'easy') { if (!back(s, 'easy')) C.easyKeys().forEach(function (q) { if ((s.stopStatus || {})[q.k] === 'skip') delete s.stopStatus[q.k]; }); }
       else if (id === 'pace') { var pw = s.decWas && s.decWas.pace && s.decWas.pace[0]; s.paceBuf = pw && PACE[pw.was] ? pw.was : 'generous'; }
       else if (d && !backDay(s, d) && shown(d)) apply(s, d, d.opts.filter(function (o) { return o.base; })[0]);
@@ -319,7 +323,7 @@ window.NBD = function (C) {
     else if (k === 'pace') { delete open.pace; C.commit(function (s) { s.decWas = s.decWas || {}; if (!s.decided || !s.decided.pace) s.decWas.pace = [{ was: s.paceBuf }]; s.paceBuf = v; s.decided = s.decided || {}; s.decided.pace = v; }, 'Spare time: ' + PACE[v][0] + '.'); }
     else if (k === 'day') { var d = M.decide.filter(function (z) { return z.id === id; })[0], o = d.opts.filter(function (z) { return z.id === b.dataset.o; })[0]; delete open[id]; C.commit(function (s) { apply(s, d, o); }, 'Chosen: ' + o.t + '.'); }
     else if (k === 'keep') { delete open['h:' + id]; C.commit(function (s) { s.decided = s.decided || {}; s.decided['h:' + id] = N.stayOf(id, s).name; }, 'Hotel chosen for ' + N.name(id) + '. Book it on the Book page.'); }
-    else if (k === 'yleave') { delete open['yr-leave']; C.commit(function (s) { s.yr = s.yr || {}; s.yr.leave = v; }, 'YR leaves Ito at ' + v + '.'); }
+    else if (k === 'yleave') { delete open['yr-leave']; C.commit(function (s) { s.decided = s.decided || {}; s.decided['yr-leave'] = v; }, 'YR leaves Ito at ' + v + '.'); }
     else if (k === 'all') keepAll(b.dataset.t);
     else if (k === 'extra') setExtra(id, b.dataset.d, v === '1');
   });
