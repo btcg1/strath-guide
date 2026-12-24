@@ -93,11 +93,17 @@ window.NBR = function (C) {
     ['Hotels and sights', [['\u30c1\u30a7\u30c3\u30af\u30a4\u30f3\u3092\u304a\u9858\u3044\u3057\u307e\u3059\u3002', 'Chekku-in o onegai shimasu', 'Check in, please'], ['\u8377\u7269\u3092\u9810\u304b\u3063\u3066\u3082\u3089\u3048\u307e\u3059\u304b\u3002', 'Nimotsu o azukatte moraemasu ka', 'Could you keep my bag?'], ['\u30b3\u30a4\u30f3\u30e9\u30f3\u30c9\u30ea\u30fc\u306f\u3042\u308a\u307e\u3059\u304b\u3002', 'Koin randorii wa arimasu ka', 'Is there a coin laundry?'], ['\u30c8\u30a4\u30ec\u306f\u3069\u3053\u3067\u3059\u304b\u3002', 'Toire wa doko desu ka', 'Where is the toilet?'], ['\u5199\u771f\u3092\u64ae\u3063\u3066\u3082\u3044\u3044\u3067\u3059\u304b\u3002', 'Shashin o totte mo ii desu ka', 'May I take a photo?']]],
     ['Trouble', [['\u52a9\u3051\u3066\u304f\u3060\u3055\u3044\u3002', 'Tasukete kudasai', 'Please help me'], ['\u6551\u6025\u8eca\u3092\u547c\u3093\u3067\u304f\u3060\u3055\u3044\u3002', 'Kyuukyuusha o yonde kudasai', 'Please call an ambulance'], ['\u8b66\u5bdf\u3092\u547c\u3093\u3067\u304f\u3060\u3055\u3044\u3002', 'Keisatsu o yonde kudasai', 'Please call the police'], ['\u8eca\u304c\u6545\u969c\u3057\u307e\u3057\u305f\u3002', 'Kuruma ga koshou shimashita', 'The car has broken down'], ['\u9053\u306b\u8ff7\u3044\u307e\u3057\u305f\u3002', 'Michi ni mayoimashita', 'I am lost'], ['\u82f1\u8a9e\u3092\u8a71\u305b\u308b\u4eba\u306f\u3044\u307e\u3059\u304b\u3002', 'Eigo o hanaseru hito wa imasu ka', 'Does anyone speak English?'], ['\u30d1\u30b9\u30dd\u30fc\u30c8\u3092\u306a\u304f\u3057\u307e\u3057\u305f\u3002', 'Pasupooto o nakushimashita', 'I lost my passport']]]
   ];
+  /* More phrases by situation, with a likely answer, and an email for the car shop that Ben sends himself. */
+  if (M.say && M.say.groups) SAY = SAY.concat(M.say.groups);
+  function mailView() {
+    var m = M.say && M.say.mail; if (!m || C.isF()) return '';
+    return '<details class="rd-say"><summary>Email to the car shop, not sent</summary><p class="small">' + esc(m.en) + '</p><p lang="ja"><b>' + esc(m.subject) + '</b></p><pre class="rd-mail" lang="ja">' + esc(m.body) + '</pre><div class="row"><button class="btn small" data-rd="mail">Copy the email</button></div></details>';
+  }
   function sayView() {
     return '<section class="panel" id="rd-say"><h3>Say it in Japanese</h3><p>Tap a line to show it in large letters.</p>' + SAY.map(function (g, i) {
-      return '<details class="rd-say"' + (i ? '' : ' open') + '><summary>' + g[0] + '</summary><ul class="plain">' + g[1].map(function (s, k) { return '<li><button data-rd="say" data-g="' + i + '" data-n="' + k + '"><b>' + esc(s[2]) + '</b><span lang="ja">' + s[0] + '</span><small>' + esc(s[1]) + '</small></button></li>'; }).join('') + '</ul></details>'; }).join('') + '</section>';
+      return '<details class="rd-say"' + (i ? '' : ' open') + '><summary>' + g[0] + '</summary><ul class="plain">' + g[1].map(function (s, k) { return '<li><button data-rd="say" data-g="' + i + '" data-n="' + k + '"><b>' + esc(s[2]) + '</b><span lang="ja">' + s[0] + '</span><small>' + esc(s[1]) + '</small></button></li>'; }).join('') + '</ul></details>'; }).join('') + mailView() + '</section>';
   }
-  function bigCard(title, ja, sub, foot) { return function () { return C.sheetHead(title) + '<div class="rd-big"><p class="rd-ja" lang="ja">' + esc(ja) + '</p>' + (sub ? '<p class="rd-addr" lang="ja">' + esc(sub) + '</p>' : '') + (foot ? '<p class="muted">' + esc(foot) + '</p>' : '') + '</div>'; }; }
+  function bigCard(title, ja, sub, foot, ans) { return function () { return C.sheetHead(title) + '<div class="rd-big"><p class="rd-ja" lang="ja">' + esc(ja) + '</p>' + (sub ? '<p class="rd-addr" lang="ja">' + esc(sub) + '</p>' : '') + (foot ? '<p class="muted">' + esc(foot) + '</p>' : '') + (ans ? '<p class="rd-ans"><small>They may answer</small><span lang="ja">' + esc(ans[0]) + '</span><span class="muted">' + esc(ans[1]) + '</span></p>' : '') + '</div>'; }; }
   function placeCard(id) { var p = P[id]; if (!p) return; C.openSheet(bigCard('Show this', p.ja || p.name, p.address || '', p.name)); }
 
   /* ---------- yen ---------- */
@@ -214,7 +220,8 @@ window.NBR = function (C) {
     else if (k === 'send') send(x);
     else if (k === 'hotel') { var st = C.dayPlan(x).stay, hp = st && P[st.place]; C.openSheet(bigCard('Show the hotel', (hp && hp.ja) || (st && st.name) || '', (hp && hp.address) || '', st ? st.name + ', night of ' + N.fmt(x.date) : '')); }
     else if (k === 'place') placeCard(b.getAttribute('data-id'));
-    else if (k === 'say') { var s = SAY[+b.getAttribute('data-g')][1][+b.getAttribute('data-n')]; C.openSheet(bigCard('Show this', s[0], '', s[2] + '. Say: ' + s[1] + '.')); }
+    else if (k === 'say') { var s = SAY[+b.getAttribute('data-g')][1][+b.getAttribute('data-n')]; C.openSheet(bigCard('Show this', s[0], '', s[2].replace(/\.$/, '') + (/[?!)]$/.test(s[2]) ? '' : '.') + ' Say: ' + s[1].replace(/\.$/, '') + (/[?!]$/.test(s[1]) ? '' : '.'), s[3] ? [s[3], s[4]] : null)); }
+    else if (k === 'mail') { var ml = M.say.mail.subject + '\n\n' + M.say.mail.body; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ml).then(function () { C.toast('Email copied. Put your name in before you send it.'); }, function () { C.toast('Could not copy. Select the text by hand.'); }); }
     else if (k === 'kind') { nearKind = b.getAttribute('data-k0'); C.render(); }
     else if (k === 'nearhotel') { gpsRun++; nearHotel(); C.render(); }
     else if (k === 'gps') {

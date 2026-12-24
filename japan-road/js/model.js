@@ -1901,7 +1901,7 @@
      ],
      "bestIf": "You want fewer hotel moves and shorter drives, and you can leave Aomori and Akita for another trip.",
      "cost": "See the budget. The second night in Hijiori is a ryokan night.",
-     "time": "About 1,670 km of driving, against about 2,260 km for the full loop",
+     "time": "Much less driving than the full loop",
      "moves": 9,
      "weak": "The Sado ferries and 21 May over Zao depend on the weather.",
      "later": ""
@@ -3275,24 +3275,28 @@
    "days": [
     {
      "id": "tokyo-yanaka",
-     "title": "Daikanyama Morning Cruise, Yanaka and unagi in Asakusa",
+     "title": "Daikanyama Morning Cruise, hydrangeas, Yanaka and unagi in Asakusa",
      "places": [
       "tokyo-daikanyama-tsite",
-      "tokyo-yanaka",
       "tokyo-hakusan-hydrangea",
+      "tokyo-yanaka",
       "tokyo-unatetsu"
      ],
      "walk": "about 9 km",
      "pace": "medium",
-     "note": "Start early (07:00 to 09:00) at the Daikanyama T-SITE Morning Cruise car meet, on the second Sunday of the month. The 2027 schedule is not confirmed. Then walk Yanaka and see the hydrangeas in Hakusan. Rest in the afternoon before dinner in Asakusa.",
+     "note": "Start early (07:00 to 09:00) at the Daikanyama T-SITE Morning Cruise car meet, on the second Sunday of the month. The 2027 schedule is not confirmed. Then see the hydrangeas in Hakusan and have lunch in Yanaka, which is close by. Rest in the afternoon before dinner in Asakusa.",
+     "extras": [
+      "tokyo-asakura-house",
+      "tokyo-asakura-choso"
+     ],
      "stayMin": {
       "tokyo-hakusan-hydrangea": 60
      },
      "pause": {
       "tokyo-unatetsu": {
        "prev": [
-        "tokyo-hakusan-hydrangea",
-        "tokyo-yanaka"
+        "tokyo-yanaka",
+        "tokyo-hakusan-hydrangea"
        ],
        "min": 200,
        "text": "Rest at the hotel",
@@ -3300,9 +3304,9 @@
       }
      },
      "eat": {
-      "tokyo-yanaka": "Snacks and lunch here"
+      "tokyo-yanaka": "Lunch and snacks here"
      },
-     "short": "Morning cars, Yanaka and unagi"
+     "short": "Morning cars, hydrangeas and unagi"
     },
     {
      "id": "tokyo-bay",
@@ -3313,7 +3317,10 @@
      ],
      "walk": "about 5 km",
      "pace": "medium",
-     "note": "A slow day on the factory coast. Ride the branch line to the platform over the water, then go up the port tower. Look up the train times the evening before, as few trains go to the last station outside the rush hours. Do not take photos towards the factory gate."
+     "note": "A slow day on the factory coast. Ride the branch line to the platform over the water, then go up the port tower. Look up the train times the evening before, as few trains go to the last station outside the rush hours. Do not take photos towards the factory gate.",
+     "extras": [
+      "tokyo-kokudo-station"
+     ]
     },
     {
      "id": "tokyo-biryani",
@@ -3338,20 +3345,28 @@
       "tokyo-jinbocho": 75,
       "tokyo-biryani-osawa": 105
      },
+     "extras": [
+      "tokyo-shimbashi-railway-hall"
+     ],
      "short": "Jinbocho and Biryani Osawa"
     },
     {
      "id": "tokyo-west",
-     "title": "St Mary's Cathedral, Koenji streets and the Western Art museum",
+     "title": "The Western Art museum, St Mary's Cathedral and Koenji streets",
      "places": [
+      "tokyo-nmwa",
       "tokyo-st-marys",
-      "tokyo-koenji",
-      "tokyo-nmwa"
+      "tokyo-koenji"
      ],
      "walk": "about 8 km",
      "pace": "medium",
-     "note": "Three quiet buildings and streets, with lunch in Koenji. The church comes first because many Koenji shops open around 11:00 or later. The museum is by Le Corbusier and stays open until 17:30 on a Wednesday. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028.",
-     "short": "Koenji and the Western Art museum"
+     "note": "Two famous buildings, then the side streets of Koenji. The museum is by Le Corbusier and opens at 9:30. Koenji comes last because many of its shops only open around midday, so you can stay as long as you like. Tokyo Bunka Kaikan opposite is closed for renovation until fiscal 2028.",
+     "startAt": "09:00",
+     "extras": [
+      "tokyo-iwasaki-garden",
+      "tokyo-higo-hosokawa"
+     ],
+     "short": "The Western Art museum and Koenji"
     },
     {
      "id": "tokyo-east",
@@ -3487,10 +3502,11 @@
      "hitachi-station": "Lunch at Sea Birds Cafe"
     },
     "extras": [
-     "hitachi-izumi-shrine",
-     "hitachi-kujiragaoka",
      "hitachi-sakatsura-shrine",
      "hitachi-hoshiimo-shrine",
+     "hitachi-nikko-kinenkan",
+     "hitachi-izumi-shrine",
+     "hitachi-kujiragaoka",
      "michi-okukuji-daigo",
      "hitachi-seaside-park",
      "mh-hitachi-city"
@@ -3534,7 +3550,7 @@
      "yonezawa-beef-tokiwa",
      "zao-okama"
     ],
-    "note": "A long day of about 290 km that ends after 19:00. Book lunch at Tokiwa. Look at the Zao live camera before you drive up. If the crater is in cloud, skip it and go straight to Ichinoseki. Zao Highline toll is ¥600 return.",
+    "note": "A long day of about 290 km that ends after 19:00. Book lunch at Tokiwa. Look at the Zao live camera before you drive up. If the crater is in cloud, skip it and go straight to Ichinoseki. Zao Highline costs ¥600 return and shuts at 17:00, so be parked at the top by 16:10.",
     "driveKm": 292,
     "tollYen": 3400,
     "startAt": "07:50",
@@ -3630,7 +3646,8 @@
      "hirosaki-starbucks-mansion",
      "oirase-towada-shrine",
      "michi-namioka-apple",
-     "juniko-aoike"
+     "juniko-aoike",
+     "hirosaki-old-library"
     ],
     "short": "Akita dogs, Hirosaki and the sea onsen"
    },
@@ -3640,7 +3657,7 @@
      "tsuchizaki-selion",
      "nyuto-kata-bunko"
     ],
-    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop.",
+    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop. Come in from the north through Shinjo, because the road south of Hijiori is shut.",
     "driveKm": 362,
     "tollYen": 400,
     "startAt": "08:15",
@@ -3661,7 +3678,8 @@
      "chokai-sanjin-water",
      "michi-chokai-flat",
      "chokai-dohara-falls",
-     "mh-oga-ogare"
+     "mh-oga-ogare",
+     "akita-tsuchizaki-denshokan"
     ],
     "short": "The long drive down to Hijiori"
    },
@@ -3748,7 +3766,8 @@
      "sado-senkaku",
      "niigata-ponshukan",
      "sado-kamo-lake",
-     "sado-shikisai-ajiyoshi"
+     "sado-shikisai-ajiyoshi",
+     "sado-kirarium"
     ],
     "short": "Ferry to Sado and the north coast"
    },
@@ -3762,7 +3781,7 @@
      "sado-ogi-folk-museum",
      "sado-tarai-shukunegi"
     ],
-    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
+    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Skip Kitazawa by day if you saw it lit up last night. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
     "driveKm": 92,
     "tollYen": 0,
     "startAt": "08:00",
@@ -3794,7 +3813,7 @@
      "matsunoyama-kiyotsu-gorge",
      "doai-station"
     ],
-    "note": "The ferry leaves Ogi at 10:35 and lands at Naoetsu at 13:15, so the afternoon is short. The last entry at Kiyotsu Gorge is 16:30. Doai Station is the deep one with the long stairs. It has no car park. Park at the Tanigawadake ropeway base and walk about 1.5 km on the narrow pavement.",
+    "note": "The ferry leaves Ogi at 10:35, so be in the car queue by 09:35. It lands at Naoetsu at 13:15, so the afternoon is short. The last entry at Kiyotsu Gorge is 16:30. Doai Station is the deep one with the long stairs. It has no car park. Park at the Tanigawadake ropeway base and walk about 1.5 km on the narrow pavement.",
     "driveKm": 153,
     "tollYen": 1410,
     "ferry": "ogi",
@@ -3834,7 +3853,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
+    "note": "Your list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -3869,17 +3888,18 @@
      "yamanashi-fuefukigawa-fruit",
      "yamanashi-hottarakashi"
     ],
-    "note": "All four of your stops fit. The Fruit Park domes close at 18:00. End with a bath at Hottarakashi Onsen, high above the Kofu valley. Stay until after sunset at about 19:00 if you want the city lights. This is the last night with JZ.",
+    "note": "All four of your stops fit. The Fruit Park domes close at 17:00, but the hill and its view stay open. End with a bath at Hottarakashi Onsen, high above the Kofu valley. It costs ¥900 and takes cash only. Stay until after sunset at about 19:00 if you want the city lights. This is the last night with JZ.",
     "driveKm": 122,
     "tollYen": 0,
     "startAt": "08:30",
     "extras": [
-     "yamanashi-sanbuichi-yusui",
-     "fujiq-highland",
      "yamanashi-jr-highest",
      "yamanashi-higashizawa-bridge",
      "yamanashi-moegi-village",
-     "yamanashi-shosenkyo"
+     "yamanashi-shosenkyo",
+     "yamanashi-sanbuichi-yusui",
+     "kofu-fujimura-hall",
+     "fujiq-highland"
     ],
     "short": "Yamanashi highlands to Kofu"
    },
@@ -3956,10 +3976,11 @@
      "hitachi-station": "Lunch at Sea Birds Cafe"
     },
     "extras": [
-     "hitachi-izumi-shrine",
-     "hitachi-kujiragaoka",
      "hitachi-sakatsura-shrine",
      "hitachi-hoshiimo-shrine",
+     "hitachi-nikko-kinenkan",
+     "hitachi-izumi-shrine",
+     "hitachi-kujiragaoka",
      "michi-okukuji-daigo",
      "hitachi-seaside-park",
      "mh-hitachi-city"
@@ -4001,7 +4022,7 @@
      "yonezawa-beef-tokiwa",
      "zao-okama"
     ],
-    "note": "A long day of about 290 km that ends after 19:00. Book lunch at Tokiwa. Look at the Zao live camera before you drive up. If the crater is in cloud, skip it and go straight to Ichinoseki. Zao Highline toll is ¥600 return.",
+    "note": "A long day of about 290 km that ends after 19:00. Book lunch at Tokiwa. Look at the Zao live camera before you drive up. If the crater is in cloud, skip it and go straight to Ichinoseki. Zao Highline costs ¥600 return and shuts at 17:00, so be parked at the top by 16:10.",
     "driveKm": 292,
     "tollYen": 3400,
     "startAt": "07:50",
@@ -4095,7 +4116,8 @@
      "hirosaki-starbucks-mansion",
      "oirase-towada-shrine",
      "michi-namioka-apple",
-     "juniko-aoike"
+     "juniko-aoike",
+     "hirosaki-old-library"
     ]
    },
    {
@@ -4104,7 +4126,7 @@
      "tsuchizaki-selion",
      "nyuto-kata-bunko"
     ],
-    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop.",
+    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop. Come in from the north through Shinjo, because the road south of Hijiori is shut.",
     "driveKm": 362,
     "tollYen": 400,
     "startAt": "08:15",
@@ -4125,7 +4147,8 @@
      "chokai-sanjin-water",
      "michi-chokai-flat",
      "chokai-dohara-falls",
-     "mh-oga-ogare"
+     "mh-oga-ogare",
+     "akita-tsuchizaki-denshokan"
     ]
    },
    {
@@ -4210,7 +4233,8 @@
      "sado-senkaku",
      "niigata-ponshukan",
      "sado-kamo-lake",
-     "sado-shikisai-ajiyoshi"
+     "sado-shikisai-ajiyoshi",
+     "sado-kirarium"
     ]
    },
    {
@@ -4223,7 +4247,7 @@
      "sado-ogi-folk-museum",
      "sado-tarai-shukunegi"
     ],
-    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
+    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Skip Kitazawa by day if you saw it lit up last night. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
     "driveKm": 92,
     "tollYen": 0,
     "startAt": "08:00",
@@ -4254,7 +4278,7 @@
      "matsunoyama-kiyotsu-gorge",
      "doai-station"
     ],
-    "note": "The ferry leaves Ogi at 10:35 and lands at Naoetsu at 13:15, so the afternoon is short. The last entry at Kiyotsu Gorge is 16:30. Doai Station is the deep one with the long stairs. It has no car park. Park at the Tanigawadake ropeway base and walk about 1.5 km on the narrow pavement.",
+    "note": "The ferry leaves Ogi at 10:35, so be in the car queue by 09:35. It lands at Naoetsu at 13:15, so the afternoon is short. The last entry at Kiyotsu Gorge is 16:30. Doai Station is the deep one with the long stairs. It has no car park. Park at the Tanigawadake ropeway base and walk about 1.5 km on the narrow pavement.",
     "driveKm": 153,
     "tollYen": 1410,
     "ferry": "ogi",
@@ -4293,7 +4317,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
+    "note": "Your list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -4399,10 +4423,11 @@
      "hitachi-station": "Lunch at Sea Birds Cafe"
     },
     "extras": [
-     "hitachi-izumi-shrine",
-     "hitachi-kujiragaoka",
      "hitachi-sakatsura-shrine",
      "hitachi-hoshiimo-shrine",
+     "hitachi-nikko-kinenkan",
+     "hitachi-izumi-shrine",
+     "hitachi-kujiragaoka",
      "michi-okukuji-daigo",
      "hitachi-seaside-park",
      "mh-hitachi-city"
@@ -4672,7 +4697,7 @@
      "yonezawa-beef-tokiwa",
      "zao-okama"
     ],
-    "note": "A long day of about 290 km that ends after 19:00. Book lunch at Tokiwa. Look at the Zao live camera before you drive up. If the crater is in cloud, skip it and go straight to Ichinoseki. Zao Highline toll is ¥600 return.",
+    "note": "A long day of about 290 km that ends after 19:00. Book lunch at Tokiwa. Look at the Zao live camera before you drive up. If the crater is in cloud, skip it and go straight to Ichinoseki. Zao Highline costs ¥600 return and shuts at 17:00, so be parked at the top by 16:10.",
     "driveKm": 292,
     "tollYen": 3400,
     "startAt": "07:50",
@@ -4832,7 +4857,7 @@
      "sado-ogi-folk-museum",
      "sado-tarai-shukunegi"
     ],
-    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
+    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Skip Kitazawa by day if you saw it lit up last night. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
     "driveKm": 92,
     "tollYen": 0,
     "startAt": "08:00",
@@ -4862,7 +4887,7 @@
      "matsunoyama-kiyotsu-gorge",
      "doai-station"
     ],
-    "note": "The ferry leaves Ogi at 10:35 and lands at Naoetsu at 13:15, so the afternoon is short. The last entry at Kiyotsu Gorge is 16:30. Doai Station is the deep one with the long stairs. It has no car park. Park at the Tanigawadake ropeway base and walk about 1.5 km on the narrow pavement.",
+    "note": "The ferry leaves Ogi at 10:35, so be in the car queue by 09:35. It lands at Naoetsu at 13:15, so the afternoon is short. The last entry at Kiyotsu Gorge is 16:30. Doai Station is the deep one with the long stairs. It has no car park. Park at the Tanigawadake ropeway base and walk about 1.5 km on the narrow pavement.",
     "driveKm": 153,
     "tollYen": 1410,
     "ferry": "ogi",
@@ -4898,7 +4923,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
+    "note": "Your list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -5195,7 +5220,7 @@
       "fujinomiya-makaino",
       "fujinomiya-shiraito-falls"
      ],
-     "note": "JZ takes the Chuo Highway Bus from Kofu Station to Shinjuku. It costs ¥2,300 to ¥2,500 and takes about 2 hours to 2 hours 10 minutes, with a bus about every 30 minutes. Ben and YR then drive around the west side of Mt. Fuji. The first view is from Tenka Chaya, the old tea house on Misaka Pass. Be at Shiraito Falls before 16:30, when the city car park closes.",
+     "note": "JZ takes the Chuo Highway Bus from Kofu Station to Shinjuku. It costs ¥2,300 to ¥2,500 and takes about 2 hours to 2 hours 10 minutes, with a bus about every 30 minutes. Ben and YR then drive around the west side of Mt. Fuji. The first view is from Tenka Chaya, the old tea house on Misaka Pass. Drive into the city car park at Shiraito Falls before 16:30. It shuts at 17:00.",
      "driveKm": 100,
      "tollYen": 0,
      "startAt": "08:45",
@@ -5224,10 +5249,10 @@
       "okuoikojo-station",
       "shimizu-nihondaira"
      ],
-     "note": "Your 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Nihondaira is open on this Tuesday.",
+     "note": "Your 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Leave Okuoikojo by 14:15, because the Nihondaira terrace has its last entry at 16:30 today.",
      "driveKm": 209,
      "tollYen": 1010,
-     "startAt": "08:00",
+     "startAt": "07:30",
      "driveIn": true,
      "eat": {
       "oigawa-shikinosato": "Lunch: soba made here, about ¥1,000. It can sell out."
@@ -5269,6 +5294,8 @@
      },
      "extras": [
       "mishima-skywalk",
+      "ito-mishima-taisha",
+      "ito-numazu-view-o",
       "izu-shuzenji",
       "shimizu-kunozan"
      ],
@@ -5292,6 +5319,8 @@
      },
      "rain": "The Mt. Omuro lift can stop for wind. Go to Tokaikan and the hotel bath early.",
      "extras": [
+      "atami-kinomiya",
+      "ito-ikeda-museum",
       "izu-kawazu-nanadaru",
       "ito-sweet-house-wakaba"
      ],
@@ -5580,7 +5609,7 @@
       "fujinomiya-makaino",
       "fujinomiya-shiraito-falls"
      ],
-     "note": "JZ takes the Chuo Highway Bus from Kofu Station to Shinjuku. It costs ¥2,300 to ¥2,500 and takes about 2 hours to 2 hours 10 minutes, with a bus about every 30 minutes. Ben and YR then drive around the west side of Mt. Fuji. The first view is from Tenka Chaya, the old tea house on Misaka Pass. Be at Shiraito Falls before 16:30, when the city car park closes.",
+     "note": "JZ takes the Chuo Highway Bus from Kofu Station to Shinjuku. It costs ¥2,300 to ¥2,500 and takes about 2 hours to 2 hours 10 minutes, with a bus about every 30 minutes. Ben and YR then drive around the west side of Mt. Fuji. The first view is from Tenka Chaya, the old tea house on Misaka Pass. Drive into the city car park at Shiraito Falls before 16:30. It shuts at 17:00.",
      "driveKm": 100,
      "tollYen": 0,
      "startAt": "08:45",
@@ -5609,10 +5638,10 @@
       "okuoikojo-station",
       "shimizu-nihondaira"
      ],
-     "note": "Your 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Nihondaira is open on this Tuesday.",
+     "note": "Your 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Leave Okuoikojo by 14:15, because the Nihondaira terrace has its last entry at 16:30 today.",
      "driveKm": 209,
      "tollYen": 1010,
-     "startAt": "08:00",
+     "startAt": "07:30",
      "driveIn": true,
      "eat": {
       "oigawa-shikinosato": "Lunch: soba made here, about ¥1,000. It can sell out."
@@ -5654,6 +5683,8 @@
      },
      "extras": [
       "mishima-skywalk",
+      "ito-mishima-taisha",
+      "ito-numazu-view-o",
       "izu-shuzenji",
       "shimizu-kunozan"
      ],
@@ -5677,6 +5708,8 @@
      },
      "rain": "The Mt. Omuro lift can stop for wind. Go to Tokaikan and the hotel bath early.",
      "extras": [
+      "atami-kinomiya",
+      "ito-ikeda-museum",
       "izu-kawazu-nanadaru",
       "ito-sweet-house-wakaba"
      ],
@@ -6276,6 +6309,11 @@
       "ito-hatoya"
      ],
      "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early.",
+     "extras": [
+      "ito-mokutaro-museum",
+      "ito-otonashi-shrine",
+      "ito-marine-town"
+     ],
      "short": "YR leaves, then Hatoya Hotel"
     },
     {
@@ -6321,7 +6359,10 @@
      "extras": [
       "nagasaki-dejima",
       "nagasaki-oura-cathedral",
+      "nagasaki-gunkanjima-museum",
       "nagasaki-megane-bridge",
+      "nagasaki-sofukuji",
+      "nagasaki-history-museum",
       "nagasaki-art-museum"
      ],
      "stayMin": {
@@ -6340,8 +6381,12 @@
       "shimabara-port"
      ],
      "note": "Take the yellow Shimabara Railway along the sea and stop at Omisaki, the station on the shore. Then see the castle, eat guzoni soup in front of it and walk the street with carp in the water. There is free time before the ferry to Kumamoto.",
+     "extras": [
+      "shimabara-shimeiso"
+     ],
      "eat": {
-      "shimabara-castle": "Leave your bag at Shimabara Station first, 400 yen, open 6:25 to 19:50"
+      "shimabara-castle": "Leave your bag at Shimabara Station first, 400 yen, open 6:25 to 19:50",
+      "shimabara-port": "Buy the ticket and board. There is no time for more here"
      },
      "startAt": "08:00",
      "stayMin": {
@@ -6430,6 +6475,9 @@
      ],
      "note": "An easy day by tram. The castle opens at 09:00. The afternoon is free, or add Yachiyoza theatre in Yamaga below. To see Mt. Aso instead, swap the whole day, because it is a full day trip.",
      "extras": [
+      "kumamoto-nagasakijiro",
+      "kumamoto-soseki-house",
+      "kumamoto-prefectural-art",
       "yamaga-yachiyoza",
       "aso-kusasenri",
       "aso-shrine",
@@ -6449,6 +6497,9 @@
       "kagoshima-shiroyama"
      ],
      "note": "The Kyushu Shinkansen takes about 45 minutes to Kagoshima-Chuo. Leave the bag at the hotel by the station and have lunch close by. Then see Sengan-en for the volcano view. The aquarium is by the ferry port and has its last entry at 17:00. End at Shiroyama for the view over the city.",
+     "extras": [
+      "kagoshima-ishin-museum"
+     ],
      "startAt": "10:00",
      "timed": {
       "kagoshima-kawakyu": {
@@ -6500,11 +6551,12 @@
      "note": "Ride the loop bus up to the Yunohira lookout first, while the air is clear. Then have lunch at the roadside station by the port and walk the lava trail. The rest of the day is free.",
      "extras": [
       "kagoshima-aquarium",
+      "kagoshima-kurokami-torii",
       "kagoshima-senganen"
      ],
      "stayMin": {
       "kagoshima-megumikan": 45,
-      "kagoshima-yunohira": 45,
+      "kagoshima-yunohira": 40,
       "kagoshima-sakurajima": 100
      },
      "timed": {
@@ -6563,6 +6615,7 @@
      ],
      "note": "Train to Ibusuki for a warm black sand bath. The bath closes from 12:00 to 13:00 on weekdays, so go in the morning. After lunch the local line goes to Nishi-Oyama, with its view of Mt. Kaimon. Check the train times again in May 2027, because timetables change each March.",
      "extras": [
+      "ibusuki-cocco",
       "chiran-samurai"
      ],
      "startAt": "08:20",
@@ -6964,7 +7017,8 @@
      "sado-senkaku",
      "niigata-ponshukan",
      "sado-kamo-lake",
-     "sado-shikisai-ajiyoshi"
+     "sado-shikisai-ajiyoshi",
+     "sado-kirarium"
     ],
     "short": "Ferry to Sado and the north coast"
    },
@@ -7002,7 +7056,7 @@
      "matsunoyama-kiyotsu-gorge",
      "doai-station"
     ],
-    "note": "You drive down from Aikawa to the 10:35 ferry in Ogi, so leave at 08:15. The ferry leaves Ogi at 10:35 and lands at Naoetsu at 13:15, so the afternoon is short. The last entry at Kiyotsu Gorge is 16:30. Doai Station is the deep one with the long stairs. It has no car park. Park at the Tanigawadake ropeway base and walk about 1.5 km on the narrow pavement.",
+    "note": "You drive down from Aikawa to the 10:35 ferry in Ogi, so leave at 08:15. The ferry leaves Ogi at 10:35, so be in the car queue by 09:35. It lands at Naoetsu at 13:15, so the afternoon is short. The last entry at Kiyotsu Gorge is 16:30. Doai Station is the deep one with the long stairs. It has no car park. Park at the Tanigawadake ropeway base and walk about 1.5 km on the narrow pavement.",
     "driveKm": 153,
     "tollYen": 1410,
     "ferry": "ogi",
@@ -7036,7 +7090,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order, so the day ends near the hotel. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
+    "note": "Your list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -7071,17 +7125,18 @@
      "yamanashi-fuefukigawa-fruit",
      "yamanashi-hottarakashi"
     ],
-    "note": "All four of your stops fit. The Fruit Park domes close at 18:00. End with a bath at Hottarakashi Onsen, high above the Kofu valley. Stay until after sunset at about 19:00 if you want the city lights. This is the last night with JZ.",
+    "note": "All four of your stops fit. The Fruit Park domes close at 17:00, but the hill and its view stay open. End with a bath at Hottarakashi Onsen, high above the Kofu valley. It costs ¥900 and takes cash only. Stay until after sunset at about 19:00 if you want the city lights. This is the last night with JZ.",
     "driveKm": 122,
     "tollYen": 0,
     "startAt": "08:30",
     "extras": [
-     "yamanashi-sanbuichi-yusui",
-     "fujiq-highland",
      "yamanashi-jr-highest",
      "yamanashi-higashizawa-bridge",
      "yamanashi-moegi-village",
-     "yamanashi-shosenkyo"
+     "yamanashi-shosenkyo",
+     "yamanashi-sanbuichi-yusui",
+     "kofu-fujimura-hall",
+     "fujiq-highland"
     ],
     "short": "Yamanashi highlands to Kofu"
    },
@@ -8029,9 +8084,14 @@
    "now": 1,
    "p": "Free parking for 95 cars."
   },
+  "Koganezaki Furofushi Onsen": {
+   "l": 1140,
+   "p": "A booking page gives 19:00 as the last check-in with dinner, and 21:00 without. Call them if you run late."
+  },
   "Maruya Ryokan, Hijiori Onsen": {
    "c": 31,
-   "p": "After that you pay 10 percent, and 100 percent from two days before."
+   "l": 1080,
+   "p": "After that you pay 10 percent, and 100 percent from two days before. Check in between 15:00 and 18:00. After 18:00 they add 10 to 20 percent."
   },
   "Toyoko Inn Niigata Ekimae": {
    "c": 0,
@@ -8039,6 +8099,7 @@
    "p": "Parking is ¥1,100 a night. One car park only takes cars up to 1.53 m high, the other up to 2 m."
   },
   "Portside House Mame": {
+   "l": 1080,
    "p": "Check in between 15:00 and 18:00."
   },
   "Hotel Route-Inn Numata": {
@@ -8066,6 +8127,7 @@
    "p": "Parking is ¥1,500 a night, first come, up to 2 m high."
   },
   "Ito Station Hotel": {
+   "l": 1320,
    "p": "Last check-in is 22:00."
   },
   "Hatoya Hotel": {
@@ -8082,6 +8144,1210 @@
   "Tokyu Stay Monzen-nakacho": {
    "c": 3,
    "now": 1
+  }
+ },
+ "road": [
+  {
+   "d": "2027-05-18",
+   "need": [
+    "sawara-ono-canal"
+   ],
+   "L": [
+    [
+     "Stop",
+     "Sawara roadside station (水の郷さわら). The shop is open 8:00 to 18:00 every day.",
+     "https://www.e-sawara.com/restaurant/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-19",
+   "need": [
+    "hitachi-fukuroda-falls"
+   ],
+   "L": [
+    [
+     "Stop",
+     "Okukuji Daigo roadside station (奥久慈だいご), 9:00 to 18:00. Grilled river fish until 16:00.",
+     "http://michinoeki-daigo.com/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-20",
+   "need": [
+    "yunokami-ouchijuku",
+    "yunokami-to-no-hetsuri"
+   ],
+   "L": [
+    [
+     "Fuel",
+     "ENEOS in Shimogo, 7:00 to 19:00 (Sundays to 18:00).",
+     "https://eneos-ss.com/search/ss/sp/detail.php?SCODE=007245"
+    ],
+    [
+     "Stop",
+     "Shimogo roadside station (しもごう), 8:00 to 18:00. They make soba by hand.",
+     "https://www.michi-no-eki.jp/stations/views/19032"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-21",
+   "need": [
+    "zao-okama"
+   ],
+   "L": [
+    [
+     "Road",
+     "The last road up to the crater, Zao Highline, is open 7:30 to 17:00. On a Friday car park 1 shuts at 17:00 too.",
+     "https://www.miyakou.co.jp/pickup/zao/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-22",
+   "need": [
+    "hachimantai-matsuo-mine"
+   ],
+   "L": [
+    [
+     "Fuel",
+     "ENEOS in Hachimantai (平舘), 8:00 to 19:00. Fill up before the mountain road.",
+     "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=210205"
+    ],
+    [
+     "Stop",
+     "Genbikei roadside station (厳美渓), 9:00 to 18:00, known for its rice cakes.",
+     "https://www.thr.mlit.go.jp/iwate/yakudati/michinoeki/24_geibikei.html"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-23",
+   "need": [
+    "oirase-hakka-pass"
+   ],
+   "L": [
+    [
+     "Fuel",
+     "ENEOS in Oyu (十和田大湯), Sundays 7:30 to 18:00. Fill up before Lake Towada.",
+     "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=230005"
+    ],
+    [
+     "Stop",
+     "Tsuruta roadside station (あるじゃ) near the crane bridge. The market is open 8:00 to 17:00.",
+     "https://www.tsurunosato-aruja.com/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-24",
+   "need": [
+    "nyuto-kata-bunko",
+    "tsuchizaki-selion"
+   ],
+   "L": [
+    [
+     "Road",
+     "Come to Hijiori from the north, through Shinjo. Route 458 south of Hijiori is shut until further notice.",
+     "https://www.pref.yamagata.jp/doro/"
+    ],
+    [
+     "Fuel",
+     "ENEOS by Lake Tazawa (生保内), 7:00 to 19:00 on a Monday.",
+     "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=230004"
+    ],
+    [
+     "Stop",
+     "Akita Port roadside station (あきた港), 9:00 to 21:00, in the port tower.",
+     "https://www.michi-no-eki.jp/stations/views/18996"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-25",
+   "need": [
+    "tsuruoka-tenjin",
+    "tsuruoka-kamo-aquarium"
+   ],
+   "L": [
+    [
+     "Road",
+     "The coast road between Yura and Kamo (Route 50) has been shut by a landslide since January 2026.",
+     "https://www.city.tsuruoka.lg.jp/seibi/doboku0120201225.html"
+    ],
+    [
+     "Road",
+     "The streets around Tsuruoka Park are closed during the festival. Park outside them.",
+     "https://www.tsuruokakanko.com/spot/2066"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-26",
+   "need": [
+    "sado-ryotsu-port"
+   ],
+   "L": [
+    [
+     "Stop",
+     "Ryotsu roadside station (あいぽーと佐渡), 8:30 to 17:30, close to the ferry.",
+     "https://www.michi-no-eki.jp/stations/views/19223"
+    ],
+    [
+     "Fuel",
+     "ENEOS in Aikawa (下戸町), 7:00 to 18:30.",
+     "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=470023"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-27",
+   "need": [
+    "sado-gold-mine"
+   ],
+   "L": [
+    [
+     "Fuel",
+     "ENEOS in Aikawa (下戸町), 7:00 to 18:30. Fill up before you go south.",
+     "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=470023"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-28",
+   "need": [
+    "matsunoyama-kiyotsu-gorge"
+   ],
+   "L": [
+    [
+     "Stop",
+     "Minamiuonuma roadside station (南魚沼), 9:00 to 18:00.",
+     "https://www.michi-no-eki.jp/stations/views/19233"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-29",
+   "need": [
+    "karuizawa-shiraito-falls"
+   ],
+   "L": [
+    [
+     "Road",
+     "Shiraito Highland Way is a toll road, ¥500 for a car.",
+     "https://karuizawa-shw.com/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-30",
+   "need": [
+    "yamanashi-seisen-ryo",
+    "yamanashi-makiba-park"
+   ],
+   "L": [
+    [
+     "Stop",
+     "Minami-Kiyosato roadside station (南きよさと). Lunch is served 11:00 to 15:30.",
+     "https://senior-wari.com/michinoeki/yamanashi/minamikiyosato/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-31",
+   "need": [
+    "fujinomiya-makaino"
+   ],
+   "L": [
+    [
+     "Fuel",
+     "ENEOS in Inokashira (猪之頭), 7:00 to 18:00.",
+     "https://eneos-ss.com/search/ss/pc/detail.php?SCODE=480110"
+    ],
+    [
+     "Stop",
+     "Asagiri Kogen roadside station (朝霧高原), 8:00 to 17:00.",
+     "https://fujinomiya-shiori.jp/spot-asagiri.html"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-01",
+   "need": [
+    "okuoikojo-station",
+    "oigawa-shiogo-bridge"
+   ],
+   "L": [
+    [
+     "Road",
+     "Do not stop on Prefectural Route 388 by the lake. Parking is banned there.",
+     "https://oi-river.com/blog/7857"
+    ],
+    [
+     "Stop",
+     "Two roadside stations in the valley are shut today. Kawane Onsen closes on the first and third Tuesday, Otogi-no-Sato every Tuesday.",
+     "https://www.michi-no-eki.jp/stations/views/19347"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-02",
+   "need": [
+    "mishima-kakitagawa",
+    "izu-joren-falls"
+   ],
+   "L": [
+    [
+     "Road",
+     "Atami Beach Line is a toll road, ¥600.",
+     "https://atami-beachline.com/"
+    ],
+    [
+     "Road",
+     "Izu Skyline is a toll road too. Keep cash for it.",
+     "https://siz-road.or.jp/price/"
+    ],
+    [
+     "Stop",
+     "Amagi-goe roadside station (天城越え), 8:30 to 16:30, near Joren Falls.",
+     "https://www.michi-no-eki.jp/stations/views/19344"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-03",
+   "need": [
+    "ito-jogasaki",
+    "izu-mt-omuro"
+   ],
+   "L": [
+    [
+     "Stop",
+     "Ito Marine Town (伊東マリンタウン). Shops 9:00 to 18:00, hot spring bath 5:00 to 21:00.",
+     "https://ito-marinetown.co.jp/restaurant/gourme/"
+    ]
+   ]
+  }
+ ],
+ "food": {
+  "mito": [
+   [
+    "Eat",
+    "Kura + Katsu",
+    "蔵＋かつ 水戸店",
+    "Cutlets of Ibaraki pork, in the station building. Dinner 16:00 to 20:30, last order 20:00.",
+    "https://gjhh501.gorp.jp/"
+   ]
+  ],
+  "daigo": [
+   [
+    "Eat",
+    "Okukuji shamo chicken on rice",
+    "道の駅 奥久慈だいご",
+    "The local chicken, at the roadside station. 11:00 to 18:00, last order 17:30.",
+    "https://www.daigo-kanko.jp/tokusan/shamo.html"
+   ]
+  ],
+  "aizu": [
+   [
+    "Eat",
+    "Medetaiya",
+    "めでたいや 会津若松",
+    "Aizu ramen and sauce cutlet on rice. Open from 11:00. It may stop at 19:00 on weekdays, so call first.",
+    "https://www.medetaiya.co.jp/",
+    [
+     2
+    ]
+   ]
+  ],
+  "ichinoseki": [
+   [
+    "Eat",
+    "Marucho ramen",
+    "らーめん 丸長 一関",
+    "Two minutes from the hotel. Evenings from 17:45 until the soup runs out.",
+    "https://matineta.com/ichinoseki-marucho-ramen/",
+    [
+     0
+    ]
+   ]
+  ],
+  "odate": [
+   [
+    "Eat",
+    "Akita Hinaiya",
+    "秋田比内や 大館本店",
+    "Chicken and egg on rice and kiritanpo, by the hotel. 17:00 to 22:00, last order 21:00. Book by phone.",
+    "https://akitahinaiya.co.jp/pages/honten",
+    [
+     3
+    ]
+   ],
+   [
+    "Buy",
+    "Torimeshi chicken rice box",
+    "花善 大館",
+    "The famous station lunch box, ¥1,070. Shop hours are not checked.",
+    "https://hanazen.co.jp/about/"
+   ]
+  ],
+  "juniko": [
+   [
+    "Eat",
+    "Kaiyaki miso",
+    "貝みそ焼き 深浦",
+    "An old dish of this coast, cooked in a scallop shell. Look for it in Fukaura.",
+    "https://fukadoko.jp/spot-1-15/index.html"
+   ]
+  ],
+  "hijiori": [
+   [
+    "Buy",
+    "Caldera tomato cider",
+    "カルデラトマトサイダー 肘折",
+    "Fizzy drink with tomato juice from the village.",
+    "https://yumegurance.goemonburo.com/We_Love_Hijiori_Onsen_4_karudera.htm"
+   ]
+  ],
+  "niigata": [
+   [
+    "Eat",
+    "Nagaoka Kojimaya",
+    "長岡小嶋屋 CoCoLo新潟店",
+    "Hegi soba, made with seaweed. In the station, 11:00 to 22:00, last order 21:00.",
+    "https://kojimaya-cocolo.owst.jp/"
+   ],
+   [
+    "Eat",
+    "Tonkatsu Taro",
+    "とんかつ太郎 CoCoLo新潟店",
+    "Thin cutlets in sweet soy sauce. In the station, 11:00 to 20:30, last order 20:00.",
+    "https://www.tonkatsutaro.com/company.html"
+   ],
+   [
+    "Eat",
+    "Suzakaya Soba",
+    "須坂屋そば 新潟駅前店",
+    "Hegi soba for a late arrival, open to midnight.",
+    "https://suzakayasobaekimae.com/"
+   ],
+   [
+    "Buy",
+    "Bus Center curry to take home",
+    "万代そば",
+    "Packs at ¥760, five for each person. The stand is open 8:00 to 19:00.",
+    "https://www.nvcb.or.jp/feature/bandaisoba"
+   ]
+  ],
+  "aikawa": [
+   [
+    "Eat",
+    "Takeya",
+    "板前の店 竹屋 佐渡",
+    "Grilled squid cooked with its insides, an island dish.",
+    "https://www.visitsado.com/feature/aikawa_gourmet/",
+    [
+     4
+    ]
+   ],
+   [
+    "Buy",
+    "Mumyoi pottery",
+    "無名異焼 相川",
+    "Red pots made with clay from the gold mine town.",
+    "https://www.visitsado.com/feature/aikawa_gourmet/"
+   ]
+  ],
+  "ogi": [
+   [
+    "Eat",
+    "Matsuhama",
+    "まつはま 小木",
+    "Set meals with fish from the island, 17:00 to 22:00. Cash only.",
+    "https://www.visitsado.com/spot/detail0393/"
+   ],
+   [
+    "Eat",
+    "Inayoshi",
+    "稲よし 小木",
+    "Eel, rice pots and cutlets, 17:00 to 23:00. Cash only. Its closing days vary.",
+    "https://www.visitsado.com/spot/detail0336/"
+   ]
+  ],
+  "minakami": [
+   [
+    "Eat",
+    "Yakiniku Aozora",
+    "うまい焼肉 あおぞら 沼田店",
+    "Grilled meat sets and ramen to 21:30, last order 21:00. The safe choice after a late drive.",
+    "https://www.yakinikuaozora.com/"
+   ],
+   [
+    "Eat",
+    "Tonkatsu Tomita",
+    "とんかつトミタ 沼田",
+    "Pork cutlets to 20:00. Call first if you are late.",
+    "https://tonkatsutomita.com/",
+    [
+     3
+    ]
+   ],
+   [
+    "Buy",
+    "Miso bread",
+    "フリアンパン洋菓子店 沼田",
+    "A Numata snack, ¥180. 9:00 to 17:00, and it can sell out.",
+    "https://tsplus.asahi.co.jp/spot/t5554",
+    [
+     3
+    ]
+   ]
+  ],
+  "karuizawa": [
+   [
+    "Eat",
+    "Kawakamian",
+    "軽井沢 川上庵 本店",
+    "Soba and tempura to 22:00, last order 21:00.",
+    "https://www.kawakamian.com/shops/karuizawa.php"
+   ],
+   [
+    "Eat",
+    "Sonmin Shokudo",
+    "村民食堂 軽井沢",
+    "Shinshu set meals, 11:30 to 21:30, last order 20:30. No bookings.",
+    "https://www.hoshino-area.jp/sonmin-shokudo/"
+   ]
+  ],
+  "kofu": [
+   [
+    "Eat",
+    "Kosaku",
+    "甲州ほうとう 小作 甲府駅前店",
+    "Hoto, thick noodles with pumpkin. To 22:00, on Sundays to 21:00 with last order 20:30.",
+    "https://www.kosaku.co.jp/tenpo-kofuekimae"
+   ],
+   [
+    "Buy",
+    "Shingen mochi",
+    "桔梗信玄餅",
+    "Rice cakes with black syrup, ¥471 for two.",
+    "https://honkan.kikyouya.co.jp/products/%E6%A1%94%E6%A2%97%E4%BF%A1%E7%8E%84%E9%A4%85/"
+   ]
+  ],
+  "s2-fujinomiya": [
+   [
+    "Eat",
+    "Nijiya Mimi",
+    "虹屋ミミ 富士宮",
+    "Fujinomiya fried noodles, ¥550 plain and ¥800 with everything. Evenings 16:30 to 19:00.",
+    "https://fujinomiya.gr.jp/guide/146/",
+    [
+     2
+    ]
+   ],
+   [
+    "Eat",
+    "Fujishige",
+    "お食事処 ふじしげ 富士宮",
+    "Set meals, 17:30 to 21:00, last order 19:30.",
+    "https://fuji-shige.com/",
+    [
+     2,
+     3
+    ]
+   ]
+  ],
+  "s2-shizuoka": [
+   [
+    "Eat",
+    "Mikawaya",
+    "しずおかおでん 三河屋",
+    "Black Shizuoka oden at a counter, 17:00 to 22:00.",
+    "https://www.oden-mikawaya.com/",
+    [
+     0
+    ]
+   ],
+   [
+    "Eat",
+    "Umibozu",
+    "海ぼうず アスティ店 静岡",
+    "Oden and raw fish in the station. Weekdays 11:00 to 22:30, last order 22:00.",
+    "https://umibose.net/column/izakaya/asty/"
+   ]
+  ],
+  "s2-atami": [
+   [
+    "Eat",
+    "Atami Ginza Osakana Shokudo",
+    "熱海銀座おさかな食堂",
+    "Fish bowls, 17:00 to 21:00, last food order 20:00. Its days off are mostly Wednesdays, so check first.",
+    "https://www.atami-biz.jp/activity/143/"
+   ],
+   [
+    "Buy",
+    "Cat tongue biscuits",
+    "三木製菓 熱海",
+    "Thin butter biscuits from an old shop, 9:30 to 16:00.",
+    "http://atami-a-plus.jp/item.php?id=1",
+    [
+     4
+    ]
+   ]
+  ],
+  "ito-twin": [
+   [
+    "Eat",
+    "Marugen",
+    "楽味家まるげん 伊東",
+    "Local fish set with sashimi, ¥1,690. Three minutes from the station.",
+    "https://ito-marugen.com/menu"
+   ]
+  ],
+  "ito": [
+   [
+    "Eat",
+    "Marugen",
+    "楽味家まるげん 伊東",
+    "The uzuwa set of chopped fish is ¥1,690. Three minutes from the station.",
+    "https://ito-marugen.com/menu"
+   ],
+   [
+    "Buy",
+    "Hole-in sweets",
+    "梅家 伊東店",
+    "Little cakes in the shape of a golf ball, ¥88 each.",
+    "https://itospa.com/gourmet/detail_54341.html",
+    [
+     3
+    ]
+   ]
+  ],
+  "nagasaki": [
+   [
+    "Eat",
+    "Soshurin champon",
+    "蘇州林 長崎街道かもめ市場",
+    "Champon noodles in Nagasaki Station, 11:00 to 21:15 every day.",
+    "https://sosyuurin.com/shops/"
+   ],
+   [
+    "Eat",
+    "Kairakuen",
+    "会楽園 長崎",
+    "Champon in Chinatown, ¥1,200 in a guide.",
+    "https://konomachi-note.jp/guides/eat-champon-nagasaki/"
+   ]
+  ],
+  "kumamoto": [
+   [
+    "Eat",
+    "Tengaiten",
+    "ラーメン天外天 熊本駅店",
+    "Garlic ramen at the station, 11:00 to 22:00, last order 21:30.",
+    "https://tabelog.com/tw/kumamoto/A4301/A430101/43013050/"
+   ],
+   [
+    "Eat",
+    "Suganoya",
+    "菅乃屋 熊本駅店",
+    "Five cuts of raw horse meat, ¥2,590 at dinner.",
+    "https://konomachi-note.jp/guides/eat-basashi-kumamoto-shi/"
+   ],
+   [
+    "Buy",
+    "Lotus root with mustard",
+    "森からし蓮根 城彩苑店",
+    "By the castle, 9:00 to 19:00. Keep it cool.",
+    "https://www.karashirenkon.co.jp/shop/"
+   ],
+   [
+    "Buy",
+    "Homare no Jindaiko",
+    "誉の陣太鼓",
+    "Red bean sweets in foil, ¥1,534 for six.",
+    "https://www.ikinaridango.com/view/item/000000000072"
+   ]
+  ],
+  "kagoshima": [
+   [
+    "Eat",
+    "Kurokatsutei",
+    "黒かつ亭 中央駅本店",
+    "Black pork cutlet. Dinner 17:00 to 22:30, last order 22:00.",
+    "https://www.kurokatutei.net/honten/honten.html"
+   ],
+   [
+    "Eat",
+    "Roppakutei",
+    "かごしま黒豚 六白亭",
+    "Black pork hot pot or cutlet, 17:30 to 22:30, last order 22:00.",
+    "https://www.roppakutei.com/"
+   ],
+   [
+    "Buy",
+    "Kasutadon cream cakes",
+    "薩摩蒸気屋 中央駅前店",
+    "By the station, 9:00 to 19:00 every day.",
+    "https://www.kagoshima-yokanavi.jp/souvenir/10327"
+   ],
+   [
+    "Buy",
+    "Satsuma-age fish cakes",
+    "揚立屋 天文館店",
+    "10:00 to 19:00. Keep them cool.",
+    "https://www.agetateya.com/f/shoplist"
+   ]
+  ],
+  "tokyo": [
+   [
+    "Eat",
+    "Fukagawajuku",
+    "深川宿 富岡八幡店",
+    "Clams on rice, ¥2,145. Weekday evenings 17:00 to 21:00, last order 20:30.",
+    "https://www.fukagawajuku.com/access_hachiman.html",
+    [
+     1,
+     0,
+     6
+    ]
+   ],
+   [
+    "Eat",
+    "Gyoza no Ohsho",
+    "餃子の王将 門前仲町店",
+    "Quick dumplings and fried rice, 11:00 to 22:30, last order 22:00.",
+    "https://map.ohsho.co.jp/b/ohsho/info/2145/"
+   ],
+   [
+    "Eat",
+    "Ganso New Tantanmen",
+    "元祖ニュータンタンメン本舗 門前仲町店",
+    "Hot noodles with egg and garlic. Open to 23:00 at the weekend.",
+    "https://job.tabelog.com/restaurants?id=13277201"
+   ]
+  ]
+ },
+ "say": {
+  "groups": [
+   [
+    "Picking up the car",
+    [
+     [
+      "パスポートと国際免許証です。",
+      "Pasupouto to kokusai menkyoshou desu",
+      "Here are my passport and International Driving Permit.",
+      "ありがとうございます。確認いたします。",
+      "Thank you. I will check them."
+     ],
+     [
+      "一番安心な補償プランをお願いします。",
+      "Ichiban anshin na hoshou puran o onegai shimasu",
+      "The fullest insurance cover, please."
+     ],
+     [
+      "ETCカードも借りたいです。",
+      "Iitiishii kaado mo karitai desu",
+      "I would like to rent an ETC card as well.",
+      "はい、ご用意いたします。車載器に差し込んでください。",
+      "Yes, I will prepare one. Please insert it into the car reader."
+     ],
+     [
+      "ここに小さな傷があります。記録してください。",
+      "Koko ni chiisana kizu ga arimasu. Kiroku shite kudasai",
+      "There is a small scratch here. Could you note it down?",
+      "確認しました。チェックシートに記入しますね。",
+      "Confirmed. I will mark it on the check sheet."
+     ],
+     [
+      "この車のガソリンはレギュラーですか？",
+      "Kono kuruma no gasorin wa regyuraa desu ka?",
+      "What type of fuel does this car take?",
+      "はい、レギュラーです。満タン返しでお願いします。",
+      "Yes, regular petrol. Please return it with a full tank."
+     ],
+     [
+      "返却前に一番近いガソリンスタンドはどこですか？",
+      "Henkyaku-mae ni ichiban chikai gasorin sutando wa doko desu ka?",
+      "Where is the nearest fuel station for returning the car?",
+      "こちらの地図に印をつけますね。レシートをお持ちください。",
+      "I will mark it on this map. Please bring the receipt."
+     ],
+     [
+      "何時までに、どこへ返却すればいいですか？",
+      "Nanji made ni, doko e henkyaku sureba ii desu ka?",
+      "What time do I need to return the car, and where do I drop it off?"
+     ]
+    ]
+   ],
+   [
+    "The ferry with the car",
+    [
+     [
+      "カーフェリーの予約があります。大人3人と車1台です。",
+      "Kaa ferii no yoyaku ga arimasu. Otona sannin to kuruma ichidai desu",
+      "I have a car ferry reservation for three adults and one car.",
+      "予約番号と車検証を見せていただけますか？",
+      "Could you show me your booking number and car registration paper?"
+     ],
+     [
+      "レンタカーの車検証です。",
+      "Rentakaa no shakenshou desu",
+      "Here is the rental car registration paper.",
+      "ありがとうございます。車の長さは5メートル未満ですね。",
+      "Thank you. The car length is under 5 metres, right?"
+     ],
+     [
+      "車は何番レーンに並べばいいですか？",
+      "Kuruma wa nanban reen ni narabeba ii desu ka?",
+      "Which lane should I wait in with the car?",
+      "3番レーンにお進みください。係員が案内します。",
+      "Please proceed to Lane 3. An attendant will guide you."
+     ],
+     [
+      "同乗者2人も車に乗ったまま乗船できますか？",
+      "Doujousha futari mo kuruma ni notta mama jousen dekimasu ka?",
+      "Can my two passengers stay in the car while boarding?",
+      "運転手の方のみお車で、同乗者様は旅客口からご乗船ください。",
+      "Only the driver boards in the car; passengers board via the foot-passenger gate."
+     ],
+     [
+      "車の乗船は何時から始まりますか？",
+      "Kuruma no jousen wa nanji kara hajimarimasu ka?",
+      "What time does vehicle boarding start?"
+     ],
+     [
+      "航海中、車両甲板に戻ることはできますか？",
+      "Koukaichuu, sharyou kanpan ni modoru koto wa dekimasu ka?",
+      "Can we return to the car deck during the crossing?",
+      "いいえ、安全のため航海中は立ち入り禁止です。必要な物はお持ちください。",
+      "No, entry is prohibited during sailing for safety. Please take what you need."
+     ],
+     [
+      "今日は風がありますが、フェリーは定刻通り出ますか？",
+      "Kyou wa kaze ga arimasu ga, ferii wa teikoku-douri demasu ka?",
+      "Is the ferry running on time today despite the wind?"
+     ],
+     [
+      "客室へ上がる階段かエレベーターはどこですか？",
+      "Kyakushitsu e agaru kaidan ka erebeetaa wa doko desu ka?",
+      "Where is the stairs or lift up to the passenger deck?",
+      "すぐ前の扉を出て左手にございます。",
+      "Go through the door right ahead and it is on your left."
+     ]
+    ]
+   ],
+   [
+    "At the inn",
+    [
+     [
+      "到着が遅くなってしまい、申し訳ありません。",
+      "Touchaku ga osoku natte shimai, moushiwake arimasen",
+      "I am very sorry for arriving late.",
+      "いえ、お疲れ様でした。まずはお部屋へご案内しますね。",
+      "Not at all, you must be tired. Let me show you to your room first."
+     ],
+     [
+      "夕食は何時からですか？場所はどこですか？",
+      "Yuushoku wa nanji kara desu ka? Basho wa doko desu ka?",
+      "What time is dinner, and where is it served?",
+      "18時30分から、2階のお食事処でご用意しております。",
+      "From 6:30 pm in the 2nd-floor dining hall."
+     ],
+     [
+      "温泉は何時まで入れますか？",
+      "Onsen wa nanji made hairemasu ka?",
+      "Until what time can we use the hot spring bath?"
+     ],
+     [
+      "男湯と女湯の入れ替えは何時ですか？",
+      "Otokoyu to onnayu no irekae wa nanji desu ka?",
+      "When do the men's and women's baths switch?"
+     ],
+     [
+      "今夜、車はどこに停めればいいですか？",
+      "Kon'ya, kuruma wa doko ni tomereba ii desu ka?",
+      "Where should I park my car for the night?",
+      "玄関の前の駐車スペースにお停めください。無料です。",
+      "Please park in the space in front of the entrance. It is free."
+     ],
+     [
+      "お会計は明日の朝ですか？クレジットカードは使えますか？",
+      "Okaikei wa ashita no asa desu ka? Kurejitto kaado wa tsukaemasu ka?",
+      "Can I pay at check-out tomorrow morning, and do you take credit cards?",
+      "はい、チェックアウト時にお願いします。カードもご利用いただけます。",
+      "Yes, please pay at check-out. Credit cards are accepted."
+     ]
+    ]
+   ],
+   [
+    "Fuel",
+    [
+     [
+      "レギュラー、満タンでお願いします。",
+      "Regyuraa, mantan de onegai shimasu",
+      "Regular fuel, full tank please.",
+      "かしこまりました！レギュラー満タンですね。",
+      "Got it! Regular, full tank."
+     ],
+     [
+      "クレジットカードで払います。",
+      "Kurejitto kaado de haraimasu",
+      "I will pay by credit card.",
+      "かしこまりました。カードをお預かりします。",
+      "Certainly. May I take your card?"
+     ],
+     [
+      "現金で払います。",
+      "Genkin de haraimasu",
+      "I will pay in cash.",
+      "はい、給油が終わりましたらお伺いします。",
+      "Yes, I will come collect it once fuelling is done."
+     ],
+     [
+      "レシートをください。",
+      "Reshiito o kudasai",
+      "May I have a receipt, please?",
+      "はい、こちらがレシートです。ありがとうございました。",
+      "Here is your receipt. Thank you very much."
+     ],
+     [
+      "すみません、このセルフ給油機の使い方を教えてください。",
+      "Sumimasen, kono serufu kyuuyuki no tsukaikata o oshiete kudasai",
+      "Excuse me, how do I use this self-service pump?",
+      "まず支払い方法を選んで、赤い「レギュラー」を押してください。",
+      "First select payment method, then press the red \"Regular\" button."
+     ],
+     [
+      "この機械は海外のクレジットカードが使えますか？",
+      "Kono kikai wa kaigai no kurejitto kaado ga tsukaemasu ka?",
+      "Does this self-service machine take foreign credit cards?",
+      "使えない場合は、こちらの現金ボタンでお支払いください。",
+      "If it does not work, please pay using the cash button here."
+     ],
+     [
+      "この小さなゴミを捨ててもいいですか？",
+      "Kono chiisana gomi o sutetemo ii desu ka?",
+      "Could I dispose of this small rubbish?",
+      "はい、お預かりしますよ。",
+      "Yes, I will take that for you."
+     ]
+    ]
+   ],
+   [
+    "Small restaurants",
+    [
+     [
+      "3人です。席はありますか？",
+      "San-nin desu. Seki wa arimasu ka?",
+      "Three people. Do you have a table?"
+     ],
+     [
+      "まだ食事できますか？ラストオーダーは何時ですか？",
+      "Mada shokuji dekimasu ka? Rasuto oudaa wa nanji desu ka?",
+      "Are you still open for food? What time is last order?",
+      "はい、大丈夫です。ラストオーダーは20時半です。",
+      "Yes, you are fine. Last order is at 8:30 pm."
+     ],
+     [
+      "これを一つお願いします。",
+      "Kore o hitotsu onegai shimasu",
+      "One of this, please. (Point at it.)",
+      "かしこまりました。少々お待ちください。",
+      "Certainly. Please wait a moment."
+     ],
+     [
+      "あっ、売り切れですか？他に何がおすすめですか？",
+      "A', urikire desu ka? Hoka ni nani ga osusume desu ka?",
+      "Oh, is that sold out? What else do you recommend?",
+      "すみません、今日は終わりました。こちらでしたらすぐ出せます。",
+      "Sorry, that is sold out today. We can serve this one right away."
+     ],
+     [
+      "お酒は飲みません。お水かお茶をお願いします。",
+      "Osake wa nomimasen. Omizu ka ocha o onegai shimasu",
+      "No alcohol for me, just water or tea please.",
+      "かしこまりました。温かいお茶をお持ちしますね。",
+      "Understood. I will bring you hot tea."
+     ],
+     [
+      "現金のみですか？はい、お願いします。",
+      "Genkin nomi desu ka? Hai, onegai shimasu",
+      "Is this cash only?",
+      "はい、現金のみでお願いしています。ちょうどいただきました。",
+      "Yes, cash only please. Exact change received, thank you."
+     ]
+    ]
+   ],
+   [
+    "Baths",
+    [
+     [
+      "大人1人お願いします。",
+      "Otona hitori onegai shimasu",
+      "One adult, please."
+     ],
+     [
+      "フェイスタオルとバスタオルを借りたいです。",
+      "Feisu taoru to basu taoru o karitai desu",
+      "I would like to borrow a small towel and a bath towel."
+     ],
+     [
+      "中に石鹸やシャンプーはありますか？",
+      "Naka ni sekken ya shanpuu wa arimasu ka?",
+      "Are soap and shampoo provided inside the bath?"
+     ],
+     [
+      "小さなタトゥーがあります。シールで隠せば入れますか？",
+      "Chiisana tatuu ga arimasu. Shiiru de kakuseba hairemasu ka?",
+      "I have a small tattoo. Is it okay if I cover it with a sticker?"
+     ],
+     [
+      "脱衣所のロッカーは100円玉が必要ですか？",
+      "Datsuijo no rokkaa wa hyakuen-dama ga hitsuyou desu ka?",
+      "Do the changing-room lockers need a 100-yen coin?",
+      "はい、100円リターン式です。両替もできますよ。",
+      "Yes, it is a 100-yen returnable locker. I can give you change too."
+     ],
+     [
+      "靴はどこに入れればいいですか？",
+      "Kutsu wa doko ni irereba ii desu ka?",
+      "Where should I put my shoes?",
+      "入口の右側にある下駄箱へどうぞ。鍵はお持ちください。",
+      "Please use the shoe lockers on the right of the entrance. Keep the key."
+     ],
+     [
+      "とてもいいお湯でした。ありがとうございました。",
+      "Totemo ii oyu deshita. Arigatou gozaimashita",
+      "That was a wonderful bath. Thank you!",
+      "ありがとうございました。お気をつけてお帰りください。",
+      "Thank you very much. Have a safe trip back."
+     ]
+    ]
+   ],
+   [
+    "Trains and buses",
+    [
+     [
+      "この電車は、この駅に行きますか？",
+      "Kono densha wa, kono eki ni ikimasu ka?",
+      "Does this train go to this station? (Point at the name.)",
+      "いいえ、反対側の2番ホームから出ますよ。",
+      "No, it leaves from Platform 2 on the opposite side."
+     ],
+     [
+      "この駅へ行く電車は何番線ですか？",
+      "Kono eki e iku densha wa nanbansen desu ka?",
+      "Which platform is it for this station? (Point at the name.)"
+     ],
+     [
+      "このバスでICカードは使えますか？",
+      "Kono basu de aishii kaado wa tsukaemasu ka?",
+      "Can I use a transit card on this bus?",
+      "はい、乗る時と降りる時にタッチしてください。",
+      "Yes, please tap when getting on and getting off."
+     ],
+     [
+      "このバスは乗る時に整理券を取りますか？",
+      "Kono basu wa noru toki ni seiriken o torimasu ka?",
+      "Do I take a numbered paper ticket when boarding this bus?",
+      "はい、後ろのドアから乗って、整理券を取ってください。",
+      "Yes, board through the rear door and take a numbered ticket."
+     ],
+     [
+      "この町へ戻る最終バスは何時ですか？",
+      "Kono machi e modoru saishuu basu wa nanji desu ka?",
+      "What time is the last bus back to this town? (Point at the name.)"
+     ],
+     [
+      "切符をなくしてしまいました。",
+      "Kippu o nakushite shimaimashita",
+      "I lost my ticket."
+     ],
+     [
+      "この電車は時間通りですか？遅れていますか？",
+      "Kono densha wa jikan-douri desu ka? Okurete imasu ka?",
+      "Is this train running on time, or is it delayed?"
+     ],
+     [
+      "この特急は指定席券が必要ですか？",
+      "Kono tokkyuu wa shiteiseki-ken ga hitsuyou desu ka?",
+      "Do I need a reserved seat ticket for this express train?",
+      "自由席車両もありますので、乗車券と自由席特急券で乗れます。",
+      "There are unreserved cars, so you can ride with a base ticket and unreserved express ticket."
+     ]
+    ]
+   ],
+   [
+    "Car trouble and feeling ill",
+    [
+     [
+      "レンタカーがパンクしました。ロードサービスを呼ぶのを手伝っていただけますか？",
+      "Rentakaa ga panku shimashita. Roudo saabisu o yobu no o tetsudatte itadakemasu ka?",
+      "My rental car has a flat tyre. Could you help me call road service?",
+      "大丈夫ですよ。レンタカー会社の連絡先を見せてください。",
+      "Sure. Please show me the rental company's contact number."
+     ],
+     [
+      "小さな接触事故を起こしました。けが人はいませんが、警察を呼んでください。",
+      "Chiisana sesshoku jiko o okoshimashita. Keganin wa imasen ga, keisatsu o yonde kudasai",
+      "I had a small car accident. Nobody is hurt, but please call the police.",
+      "わかりました、今110番します。安全な場所でお待ちください。",
+      "Understood, I am calling 110 now. Please wait in a safe place."
+     ],
+     [
+      "レンタカーの保険のため、事故証明書が必要です。",
+      "Rentakaa no hoken no tame, jiko shoumeisho ga hitsuyou desu",
+      "I need an accident certificate for the rental car insurance.",
+      "警察に届け出ましたので、レンタカー会社にもご連絡ください。",
+      "It has been reported to the police; please also notify the rental company."
+     ],
+     [
+      "スマホを忘れました。届いていますか？",
+      "Sumaho o wasuremashita. Todoite imasu ka?",
+      "I left my phone behind. Has anyone handed it in?",
+      "色と特徴を教えていただけますか？確認しますね。",
+      "Could you tell me the colour and features? I will check."
+     ],
+     [
+      "体調が悪いです。近くの病院か薬局を教えていただけますか？",
+      "Taichou ga warui desu. Chikaku no byouin ka yakkyoku o oshiete itadakemasu ka?",
+      "I am not feeling well. Could you tell me where a clinic or pharmacy is?",
+      "大丈夫ですか？すぐ近くに内科のクリニックがありますよ。",
+      "Are you okay? There is an internal medicine clinic right nearby."
+     ],
+     [
+      "お腹が痛くて熱があります。病院に行きたいです。",
+      "Onaka ga itakute netsu ga arimasu. Byouin ni ikitai desu",
+      "I have stomach pain and a fever. I want to see a doctor."
+     ],
+     [
+      "もう少しゆっくり話していただけますか？",
+      "Mou sukoshi yukkuri hanashite itadakemasu ka?",
+      "Can you speak a little more slowly, please?",
+      "すみません、ゆっくりお話ししますね。",
+      "Sorry, I will speak slowly."
+     ],
+     [
+      "紙に書いていただけますか？",
+      "Kami ni kaite itadakemasu ka?",
+      "Could you write that down for me, please?",
+      "はい、ここに住所と電話番号を書きますね。",
+      "Yes, I will write the address and phone number here."
+     ]
+    ]
+   ],
+   [
+    "On the phone",
+    [
+     [
+      "もしもし、本日予約している者です。",
+      "Moshimoshi, honjitsu yoyaku shite iru mono desu",
+      "Hello, I have a booking for today.",
+      "お電話ありがとうございます。ご予約を確認いたします。",
+      "Thank you for calling. Let me check your reservation."
+     ],
+     [
+      "すみません、渋滞で30分ほど遅れそうです。",
+      "Sumimasen, juutai de sanjuppun hodo okuresou desu",
+      "I am sorry, I am stuck in traffic and will be about 30 minutes late.",
+      "ご連絡ありがとうございます。お気をつけてお越しください。",
+      "Thank you for letting us know. Please come safely."
+     ],
+     [
+      "18時半ごろに着く予定です。夕食はまだ間に合いますか？",
+      "Juuhachi-ji han goro ni tsuku yotei desu. Yuushoku wa mada maniaimasu ka?",
+      "We will arrive at about 18:30. Is that still in time for dinner?"
+     ],
+     [
+      "予約の時間を1時間遅らせることはできますか？",
+      "Yoyaku no jikan o ichijikan okuraseru koto wa dekimasu ka?",
+      "Would it be possible to move my reservation to one hour later?"
+     ],
+     [
+      "大変申し訳ありませんが、本日の予約をキャンセルしたいです。",
+      "Taihen moushiwake arimasen ga, honjitsu no yoyaku o kyanseru shitai desu",
+      "I am very sorry, I need to cancel my reservation for today.",
+      "承知いたしました。お名前と電話番号をもう一度お願いします。",
+      "Understood. May I have your name and phone number once more?"
+     ],
+     [
+      "キャンセル料はかかりますか？",
+      "Kyanseru-ryou wa kakarimasu ka?",
+      "Is there a cancellation fee?"
+     ],
+     [
+      "天候でフェリーが欠航になりました。",
+      "Tenkou de ferii ga kekkou ni narimashita",
+      "Our ferry was cancelled because of the weather."
+     ]
+    ]
+   ],
+   [
+    "Small talk",
+    [
+     [
+      "とても素敵な建物ですね！何年くらい経っていますか？",
+      "Totemo suteki na tatemono desu ne! Nannen kurai tatte imasu ka?",
+      "What a wonderful old building! How many years has it been here?"
+     ],
+     [
+      "このコーヒー、とても美味しいです！",
+      "Kono koohii, totemo oishii desu!",
+      "This coffee is delicious!",
+      "ありがとうございます！地元の牛乳を使っているんですよ。",
+      "Thank you! We use local milk."
+     ],
+     [
+      "シンガポールから来ました。車で日本を旅しています。",
+      "Shingaporu kara kimashita. Kuruma de Nihon o tabi shite imasu",
+      "I came from Singapore. I am on a road trip in Japan.",
+      "すごいですね！長旅ですね、気をつけて運転してください。",
+      "That is amazing! What a long trip, please drive safely."
+     ],
+     [
+      "古い電車と静かな町が大好きです。",
+      "Furui densha to shizuka na machi ga daisuki desu",
+      "I love old trains and quiet towns."
+     ],
+     [
+      "店内の写真を撮ってもいいですか？",
+      "Tennai no shashin o totte mo ii desu ka?",
+      "May I take a photo inside?",
+      "ええ、他のお客様が写らなければどうぞ。",
+      "Yes, go ahead as long as other customers are not in the shot."
+     ],
+     [
+      "この辺りでおすすめの地元のお菓子はありますか？",
+      "Kono atari de osusume no jimoto no okashi wa arimasu ka?",
+      "Is there a local sweet or snack nearby that you recommend?",
+      "駅前の和菓子屋さんの団子が昔から有名ですよ。",
+      "The dango at the Japanese sweet shop in front of the station has been famous for ages."
+     ],
+     [
+      "ここからの景色、本当に落ち着きますね。",
+      "Koko kara no keshiki, hontou ni ochitsukimasu ne",
+      "The view from here is really peaceful.",
+      "今の季節が一番緑がきれいなんですよ。",
+      "This season is when the greenery is at its prettiest."
+     ],
+     [
+      "楽しい時間をありがとうございました。いい思い出になりました。",
+      "Tanoshii jikan o arigatou gozaimashita. Ii omoide ni narimashita",
+      "Thank you for the lovely time. I will treasure this memory.",
+      "またぜひ遊びに来てくださいね！",
+      "Please do come visit again!"
+     ]
+    ]
+   ]
+  ],
+  "mail": {
+   "subject": "レンタカー利用についての事前確認（2027年5月18日利用予定／（お名前））",
+   "body": "ニコニコレンタカー 成田空港店 ご担当者様\n\nお世話になっております。2027年5月18日より貴店にてレンタカーの利用を予定しております、（お名前）と申します。\nご予約にあたり、下記3点について事前に確認させていただけますでしょうか。\n\n1. 英語での契約手続きについて\n私は日本語が少ししか話せません。通訳や翻訳アプリを介さず、英語の契約書にて直接契約手続きを行うことは可能でしょうか。\n2. 佐渡汽船カーフェリーへの車両乗船について\n利用期間中に、レンタカーを佐渡汽船のカーフェリーに乗せて佐渡島へ渡ることは可能でしょうか。事前の申請や追加手続きが必要な場合はお知らせください。\n3. ETCカードのレンタルについて\n当日、貴店にてETCカードをレンタルすることは可能でしょうか。可能な場合、事前予約が必要かどうかも併せてご教示いただけますと幸いです。\n\nお忙しいところ恐れ入りますが、ご返信のほどよろしくお願い申し上げます。\n\n（お名前）",
+   "en": "It asks three things: can you sign the contract in English, may the car go on the Sado ferry, and can you rent an ETC card there. It says you speak only a little Japanese. Change （お名前） to your name in both places."
   }
  },
  "easy": [
@@ -8153,6 +9419,77 @@
  ],
  "decide": [
   {
+   "id": "d0522",
+   "d": "2027-05-22",
+   "need": [
+    "hiraizumi-chusonji",
+    "ichinoseki-genbikei-kakko"
+   ],
+   "q": "Temple or gorge first on 22 May?",
+   "opts": [
+    {
+     "id": "temple",
+     "base": 1,
+     "t": "Chusonji first, then the flying dango",
+     "s": "You reach Genbikei after 09:30, when the dango basket starts.",
+     "ph": "hiraizumi-chusonji"
+    },
+    {
+     "id": "gorge",
+     "t": "Genbikei first, without the dango",
+     "s": "Less driving back and forth, and a quiet gorge. The dango shop is still shut then.",
+     "items": [
+      "ichinoseki-genbikei-kakko",
+      "hiraizumi-chusonji",
+      "osawa-marukan-shokudo",
+      "morioka-daiji-shimizu",
+      "hachimantai-matsuo-mine",
+      "michi-kazuno-antler"
+     ],
+     "ph": "ichinoseki-genbikei-kakko",
+     "title": "Genbikei, Chusonji, Marukan, Daiji Spring, Matsuo Mine and Kazuno Antler",
+     "short": "Genbikei, Chusonji and Matsuo Mine",
+     "note": "You chose the gorge first, so the flying dango is not running yet. Lunch is at Marukan in Hanamaki. The Kazuno Antler shop closes at 18:00.",
+     "startAt": "07:50",
+     "stayMin": {
+      "ichinoseki-genbikei-kakko": 20,
+      "hiraizumi-chusonji": 60,
+      "osawa-marukan-shokudo": 55,
+      "morioka-daiji-shimizu": 10,
+      "hachimantai-matsuo-mine": 25,
+      "michi-kazuno-antler": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "d0523",
+   "d": "2027-05-23",
+   "need": [
+    "hirosaki-apple-park",
+    "hirosaki-taisho-roman"
+   ],
+   "q": "Apple Park, or more time at the sea bath?",
+   "opts": [
+    {
+     "id": "park",
+     "base": 1,
+     "t": "Stop at Hirosaki Apple Park",
+     "s": "You reach the inn about 20 minutes before sunset. The last check-in with dinner is 19:00.",
+     "ph": "hirosaki-apple-park"
+    },
+    {
+     "id": "bath",
+     "t": "Skip it and get to the sea bath early",
+     "s": "More than an hour by the sea before the sun goes down.",
+     "skip": [
+      "hirosaki-apple-park"
+     ],
+     "ph": "juniko-furofushi"
+    }
+   ]
+  },
+  {
    "id": "d0524",
    "d": "2027-05-24",
    "need": [
@@ -8217,11 +9554,38 @@
      "ph": "tsuruoka-kamo-aquarium",
      "title": "Hijiori market, Sankyo Warehouse and Kamo Aquarium",
      "short": "Kamo Aquarium",
-     "note": "You chose the aquarium over the festival. The last entry is 16:00.",
+     "note": "You chose the aquarium over the festival. The last entry is 16:00. The coast road from Yura (Route 50) has been shut by a landslide since January 2026, so go round by Routes 336 and 112.",
      "startAt": "06:15",
      "stayMin": {
       "tsuruoka-kamo-aquarium": 120
      }
+    }
+   ]
+  },
+  {
+   "id": "d0527",
+   "d": "2027-05-27",
+   "need": [
+    "sado-kitazawa",
+    "sado-gold-mine"
+   ],
+   "q": "Do you see Kitazawa again by day?",
+   "opts": [
+    {
+     "id": "day",
+     "base": 1,
+     "t": "Stop at Kitazawa in the morning",
+     "s": "The old plant in daylight, on the way out of town.",
+     "ph": "sado-kitazawa"
+    },
+    {
+     "id": "skip",
+     "t": "Skip it if you saw it lit up",
+     "s": "You sleep in the same town the night before, so the evening can be enough.",
+     "skip": [
+      "sado-kitazawa"
+     ],
+     "ph": "sado-gold-mine"
     }
    ]
   },
@@ -8232,18 +9596,37 @@
     "doai-station",
     "matsunoyama-kiyotsu-gorge"
    ],
-   "q": "Do you go to Doai Station on the evening of 28 May?",
+   "q": "How full is 28 May?",
    "opts": [
     {
      "id": "doai",
      "base": 1,
-     "t": "Walk down to the platform",
-     "s": "The deep station at the end of a long day.",
+     "t": "The tub boat at Ogi and Doai Station",
+     "s": "A tub boat before the ferry, and the deep station at the end of a long day.",
      "ph": "doai-station"
     },
     {
+     "id": "both",
+     "t": "Skip the tub boat and Doai",
+     "s": "Only the ferry and Kiyotsu Gorge. The calmest version.",
+     "skip": [
+      "sado-tarai-rikiya",
+      "doai-station"
+     ],
+     "ph": "sado-ogi-port"
+    },
+    {
+     "id": "tub",
+     "t": "Skip the tub boat",
+     "s": "You take one at Shukunegi the day before. Sleep in, then join the car queue by 09:35.",
+     "skip": [
+      "sado-tarai-rikiya"
+     ],
+     "ph": "sado-tarai-shukunegi"
+    },
+    {
      "id": "hotel",
-     "t": "Go straight to the hotel",
+     "t": "Skip Doai Station",
      "s": "You have the evening free in Numata.",
      "skip": [
       "doai-station"
@@ -8279,6 +9662,32 @@
       "gunma-usui-railway-park": 120
      },
      "ph": "gunma-usui-railway-park"
+    },
+    {
+     "id": "last",
+     "t": "Old Karuizawa at the end of the day",
+     "s": "Lunch at Oginoya, then the street when the day visitors leave. Some shops may be shut by then.",
+     "items": [
+      "karuizawa-onioshidashi",
+      "karuizawa-shiraito-falls",
+      "karuizawa-megane-bridge",
+      "karuizawa-oginoya-yokokawa",
+      "gunma-usui-railway-park",
+      "karuizawa-ginza"
+     ],
+     "ph": "karuizawa-shiraito-falls",
+     "title": "Onioshidashi, Shiraito Falls, Megane Bridge, the railway park and old Karuizawa",
+     "short": "The railway park, then old Karuizawa",
+     "note": "You chose old Karuizawa last. Leave the railway park by 16:00. The shop hours on the old street are not checked, so eat dinner there or near the hotel.",
+     "startAt": "07:45",
+     "stayMin": {
+      "karuizawa-onioshidashi": 40,
+      "karuizawa-shiraito-falls": 20,
+      "karuizawa-megane-bridge": 15,
+      "karuizawa-oginoya-yokokawa": 45,
+      "gunma-usui-railway-park": 120,
+      "karuizawa-ginza": 60
+     }
     }
    ]
   },
@@ -8286,16 +9695,26 @@
    "id": "d0601",
    "d": "2027-06-01",
    "need": [
-    "oigawa-shikinosato"
+    "oigawa-shikinosato",
+    "oigawa-shiogo-bridge"
    ],
-   "q": "Do you stop for soba on 1 June?",
+   "q": "How full is the Oi valley on 1 June?",
    "opts": [
     {
      "id": "soba",
      "base": 1,
-     "t": "Soba at Shiki no Sato",
-     "s": "A farm shop by the river. The soba can sell out.",
+     "t": "Soba at Shiki no Sato and the Shiogo bridge",
+     "s": "Your full list, with a start at 07:30. The soba can sell out.",
      "ph": "oigawa-shiogo-bridge"
+    },
+    {
+     "id": "bridge",
+     "t": "Skip the Shiogo bridge",
+     "s": "Less rush. You reach Nihondaira well before the last entry at 16:30.",
+     "skip": [
+      "oigawa-shiogo-bridge"
+     ],
+     "ph": "shimizu-nihondaira"
     },
     {
      "id": "none",
@@ -8305,6 +9724,33 @@
       "oigawa-shikinosato"
      ],
      "ph": "okuoikojo-station"
+    }
+   ]
+  },
+  {
+   "id": "d0602",
+   "d": "2027-06-02",
+   "need": [
+    "izu-joren-falls",
+    "mishima-kakitagawa"
+   ],
+   "q": "Do you drive down to Joren Falls on 2 June?",
+   "opts": [
+    {
+     "id": "falls",
+     "base": 1,
+     "t": "Go to Joren Falls",
+     "s": "A tall waterfall and wasabi fields, 200 steps down.",
+     "ph": "izu-joren-falls"
+    },
+    {
+     "id": "skip",
+     "t": "Skip the falls",
+     "s": "You save the longest drive of the day and have the afternoon in Atami.",
+     "skip": [
+      "izu-joren-falls"
+     ],
+     "ph": "mishima-kakitagawa"
     }
    ]
   },
@@ -8535,14 +9981,14 @@
     {
      "id": "yes",
      "base": 1,
-     "t": "Rest, then the Hakusan hydrangeas",
-     "s": "One hour at the shrine before the unagi dinner.",
+     "t": "See the Hakusan hydrangeas",
+     "s": "One hour at the shrine after the car meet, then lunch in Yanaka.",
      "ph": "tokyo-hakusan-hydrangea"
     },
     {
      "id": "no",
      "t": "Skip the hydrangeas",
-     "s": "A longer rest at the hotel before dinner.",
+     "s": "Go straight to Yanaka and rest earlier.",
      "skip": [
       "tokyo-hakusan-hydrangea"
      ],
@@ -8677,8 +10123,8 @@
     {
      "id": "koenji",
      "base": 1,
-     "t": "Koenji, St Mary's and the art museum",
-     "s": "A famous concrete church, Koenji side streets, then the art museum.",
+     "t": "The art museum, St Mary's and Koenji",
+     "s": "The Western Art museum when it opens, a famous concrete church, then Koenji side streets.",
      "ph": "tokyo-koenji"
     },
     {

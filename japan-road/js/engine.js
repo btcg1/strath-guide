@@ -48,6 +48,15 @@
     return { opt: rec, draft: s.options.length > 1 };
   }
 
+  /* Is this day still the version a choice made? It holds a stop only that choice has, or nothing from the first version for a free day.
+     A choice that only changes the order, or only drops stops, holds as long as its own order is kept. */
+  function optHolds(o, b, has) {
+    var own = o.items.filter(function (id) { return b.indexOf(id) < 0; });
+    if (own.length) return has.some(function (id) { return own.indexOf(id) >= 0; });
+    if (!o.items.length) return !has.some(function (id) { return b.indexOf(id) >= 0; });
+    var mine = has.filter(function (id) { return o.items.indexOf(id) >= 0; }).join(), first = b.filter(function (id) { return has.indexOf(id) >= 0; });
+    return !!mine && mine === o.items.filter(function (id) { return has.indexOf(id) >= 0; }).join() && (mine !== first.join() || first.length < b.length);
+  }
   /* A day choice from the Your choices page can swap the stops of a day. Then the title, note and start follow the choice. */
   function decideDays(days, state) {
     var w = state.decided || {};
@@ -57,8 +66,7 @@
       /* A synced plan can hold the stops of an option without the note that it was chosen. */
       var o = d.opts.filter(function (q) { return q.id === w[d.id] && q.items; })[0] || d.opts.filter(function (q) { return q.items && q.items.length && q.items.join() === has.join(); })[0];
       if (!o || !d.need.every(function (id) { return b.indexOf(id) >= 0; })) return;
-      var own = o.items.filter(function (id) { return b.indexOf(id) < 0; });
-      if (own.length ? !has.some(function (id) { return own.indexOf(id) >= 0; }) : has.some(function (id) { return b.indexOf(id) >= 0; })) return;
+      if (!optHolds(o, b, has)) return;
       x.plan = Object.assign({}, x.plan, { title: o.title, short: o.short, note: o.note || '', startAt: o.startAt || null, stayMin: Object.assign({}, x.plan.stayMin, o.stayMin), pause: null, timed: null, eat: null, moved: null });
     });
   }
@@ -1193,7 +1201,7 @@
   }
 
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
-    add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, chosen: chosen, recOf: recOf, option: option,
+    add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, optHolds: optHolds, chosen: chosen, recOf: recOf, option: option,
     buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, mapsQuery: mapsQuery, km: km, placeState: placeState, preview: preview,
     exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayLaundry: stayLaundry, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey, bestInsertIndex: bestInsertIndex, optimizeStopOrder: optimizeStopOrder, bestBaseZone: bestBaseZone, computeLiveKm: computeLiveKm };
 })();
