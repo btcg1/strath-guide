@@ -891,9 +891,12 @@
     return { five: b5, ten: b10, verdict: 'This check includes priced solo JR East transfers. JR portions of mixed-operator fares and day trips are not separately priced in the model, so compare the full eligible fares before buying.' };
   }
 
+  /* The page where a person books this bed. Only web links count. */
+  function stayLink(s) { var p = s && s.place && P[s.place], u = s && (s.booking || s.url || (p && p.hotel && p.hotel.booking)) || ''; return /^https?:\/\//i.test(u) ? u : ''; }
+  function linkName(u) { return /rakuten/i.test(u) ? 'Page on Rakuten' : /airbnb/i.test(u) ? 'Page on Airbnb' : /booking\.com/i.test(u) ? 'Page on Booking.com' : /489ban|489pro|tabichat/i.test(u) ? 'Booking page' : 'Official page'; }
   function bookings(r, state) {
     var out = [];
-    r.stays.forEach(function (st) { var s = stayOf(st.block, state); out.push({ id: 'stay:' + st.block, kind: 'Room', title: s.name, when: fmt(st.checkIn) + ' for ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), note: (s.room ? s.room + '. ' : '') + (s.rateNote || '') + (st.block === 'ito' ? ' Check the June 2027 calendar on the official site.' : ''), status: s.rateStatus }); });
+    r.stays.forEach(function (st) { var s = stayOf(st.block, state); out.push({ id: 'stay:' + st.block, kind: 'Room', title: s.name, when: fmt(st.checkIn) + ' for ' + st.nights + ' night' + (st.nights > 1 ? 's' : ''), note: (s.room ? s.room + '. ' : '') + (s.rateNote || '') + (st.block === 'ito' ? ' Check the June 2027 calendar on the official site.' : ''), status: s.rateStatus, url: stayLink(s), urlText: s.custom ? 'Your link' : linkName(stayLink(s)) }); });
     /* Road trip bookings: the paid rental, Sado ferries and Ikawa Line. */
     var CAR = M.budget.car;
     if (CAR) {
@@ -903,7 +906,7 @@
     r.days.forEach(function (x) {
       var t = x.transfer; if (!t || t.mode !== 'ferry' || x.date >= '2027-05-31') return;
       var fo = addMonths(x.date, -2);
-      out.push({ id: 'ferry:' + t.key, kind: 'Ferry', title: (t.customLabel ? 'Sado Kisen: ' + t.label : 'Sado Kisen car ferry, ' + t.label) + ', ' + fmt(x.date), when: 'Booking opens two months ahead, about ' + fmt(fo, true) + '.', date: fo, note: 'Check rental permission first. ' + t.estNote, status: t.status, url: 'https://www.sadokisen.co.jp/' });
+      out.push({ id: 'ferry:' + t.key, kind: 'Ferry', title: (t.customLabel ? 'Sado Kisen: ' + t.label : 'Sado Kisen car ferry, ' + t.label) + ', ' + fmt(x.date), when: 'Booking opens two months ahead, about ' + fmt(fo, true) + '.', date: fo, note: 'Check rental permission first. ' + t.estNote, status: t.status, url: 'https://www.sadokisen.co.jp/ticket', urlText: 'Book online' });
     });
     r.days.forEach(function (x) {
       var t = x.transfer; if (!t || t.missing || t.mode !== 'flight') return;
@@ -911,10 +914,10 @@
     });
     var dayWith = function (id) { return r.days.filter(function (x) { return x.places.indexOf(id) >= 0; })[0]; };
     var ml = dayWith('hokota-melon-no-mori'), tk = dayWith('yonezawa-beef-tokiwa');
-    if (ml) out.push({ id: 'melon', kind: 'Activity', title: 'Melon picking at Melon-no-Mori, ' + fmt(ml.date), when: 'Once your landing time is fixed. The park asks for a booking in advance.', note: 'Only needed if you want to pick melons. The last picking entry is 17:00. The park itself is free to enter.', status: 'judgement' });
-    if (tk) out.push({ id: 'tokiwa', kind: 'Meal', title: 'Yonezawa beef at Tokiwa, ' + fmt(tk.date), when: 'Check in early May 2027 that it is open that day.', note: 'Its website was being rebuilt on 13 Dec 2026, so the dining hours and closed days are not checked.', status: 'judgement' });
+    if (ml) out.push({ id: 'melon', kind: 'Activity', title: 'Melon picking at Melon-no-Mori, ' + fmt(ml.date), when: 'Once your landing time is fixed. The park asks for a booking in advance.', note: 'Only needed if you want to pick melons. The last picking entry is 17:00. The park itself is free to enter.', status: 'judgement', url: 'https://www.melonnomori.com/' });
+    if (tk) out.push({ id: 'tokiwa', kind: 'Meal', title: 'Yonezawa beef at Tokiwa, ' + fmt(tk.date), when: 'Book online or call 0238-23-5400. How early it opens is not stated.', note: 'Read on 24 Dec 2026: open 11:00 to 21:00, last order 19:30, closed on 1 January. They may cancel your table if you are 15 minutes late and have not called. Same day bookings close 30 minutes before.', status: 'official-latest', url: 'https://www.tablecheck.com/ja/yonezawabeef-tokiwa/reserve/message', urlText: 'Book online' });
     var gk = r.days.filter(function (x) { return x.places.indexOf('nagasaki-gunkanjima-port') >= 0; })[0];
-    if (gk) out.push({ id: 'gunkanjima', kind: 'Activity', title: 'Gunkanjima landing cruise, ' + fmt(gk.date), when: 'Gunkanjima Concierge already takes bookings for 1 April to 31 August 2027. The other companies are not checked.', note: 'Seats are limited and landing depends on the sea. Keep the afternoon flexible in case the morning trip is moved.', status: 'judgement' });
+    if (gk) out.push({ id: 'gunkanjima', kind: 'Activity', title: 'Gunkanjima landing cruise, ' + fmt(gk.date), when: 'Gunkanjima Concierge already takes bookings for 1 April to 31 August 2027. The other companies are not checked.', note: 'Seats are limited and landing depends on the sea. Keep the afternoon flexible in case the morning trip is moved.', status: 'judgement', url: 'https://www.gunkanjima-concierge.com/cgi/web/?c=reserve-1', urlText: 'Book online' });
     var hasIk = r.days.filter(hasIkawaRail)[0];
     if (hasIk) out.push({ id: 'ikawa', kind: 'Activity', title: 'Ikawa Line tourist train, ' + fmt(hasIk.date), when: 'Booking opens 90 days ahead, about 4 March 2027.', date: '2027-03-04', note: '¥3,500 per adult per trip. Book Senzu to Okuoikojo and the return (or skip and drive free weekday road to the Okuoikojo lookout).', status: 'official-latest', url: 'https://daitetsu.jp/abt' });
     var fq = r.days.filter(function (x) { return x.places.indexOf('fujiq-highland') >= 0; })[0];
@@ -926,7 +929,7 @@
       var rel = add(bir.date, -7), alarm = add(bir.date, -8);
       out.push({ id: 'biryani', kind: 'Restaurant', title: 'Biryani Osawa dine-in, ' + fmt(bir.date) + ' dinner, party of 1', when: 'Opens ' + fmt(rel) + ' 00:00 JST, which is ' + fmt(alarm) + ' 23:00 SGT. Be ready ' + fmt(alarm) + ' 23:55 JST (22:55 SGT).', date: alarm, opens: rel, at: '00:00 JST', note: 'TableCheck dine-in page. 50 percent fee from 48 h, 100 percent from 24 h. Backup: the next Tue to Fri dinner or Wed, Fri, Sat lunch.', status: 'official-latest', url: 'https://www.tablecheck.com/en/shops/biriyani-osawa/reserve' });
       var nxt = r.days.filter(function (x) { return x.type === 'tokyo' && x.date > bir.date && [2, 3, 4, 5].indexOf(x.wd) >= 0; })[0];
-      if (nxt) out.push({ id: 'biryani2', kind: 'Restaurant', title: 'Biryani Osawa backup, ' + fmt(nxt.date), when: 'Opens ' + fmt(add(nxt.date, -7)) + ' 00:00 JST (' + fmt(add(nxt.date, -8)) + ' 23:00 SGT)', date: add(nxt.date, -8), opens: add(nxt.date, -7), at: '00:00 JST', note: 'Only if the first try fails.', status: 'official-latest' });
+      if (nxt) out.push({ id: 'biryani2', kind: 'Restaurant', title: 'Biryani Osawa backup, ' + fmt(nxt.date), when: 'Opens ' + fmt(add(nxt.date, -7)) + ' 00:00 JST (' + fmt(add(nxt.date, -8)) + ' 23:00 SGT)', date: add(nxt.date, -8), opens: add(nxt.date, -7), at: '00:00 JST', note: 'Only if the first try fails.', status: 'official-latest', url: 'https://www.tablecheck.com/en/shops/biriyani-osawa/reserve', urlText: 'Book online' });
     }
     var ag = r.days.filter(function (x) { return x.places.indexOf('gunma-agattan-railbike') >= 0; })[0];
     if (ag) out.push({ id: 'agattan', kind: 'Activity', title: 'Agattan Agatsuma Gorge Railbike, ' + fmt(ag.date), when: 'Check 2027 operating calendar and reserve online (typically opens 1 month ahead).', date: addMonths(ag.date, -1), note: 'Book a railbike slot timed for your afternoon arrival from Doai Station and Hakoshima Spring. Weather cancellations apply.', status: 'unverified' });
@@ -941,10 +944,10 @@
     var yc = r.days.filter(function (x) { return x.plan && x.plan.id === 'yaizu-cars'; })[0];
     if (yc) out.push({ id: 'suzuki-plaza', kind: 'Activity', title: 'Suzuki Plaza visit, ' + fmt(yc.date), when: 'When its booking calendar for that month opens (January 2027 opened on 29 Oct 2026)', note: 'Booking only, free. Yamaha Communication Plaza needs no booking.', status: 'official-latest' });
     var kg = r.days.filter(function (x) { return x.places.indexOf('matsunoyama-kiyotsu-gorge') >= 0; })[0];
-    if (kg) out.push({ id: 'kiyotsu', kind: 'Activity', title: 'Kiyotsu Gorge Tunnel, ' + fmt(kg.date), when: 'Check its reservation calendar in spring 2027. Timed tickets are needed on busy days.', note: 'If the calendar asks for them, buy timed tickets on Asoview or Seven Ticket. Last entry 16:30.', status: 'unverified' });
+    if (kg) out.push({ id: 'kiyotsu', kind: 'Activity', title: 'Kiyotsu Gorge Tunnel, ' + fmt(kg.date), when: 'Check its reservation calendar in spring 2027. Timed tickets are needed on busy days.', note: 'If the calendar asks for them, buy timed tickets on Asoview or Seven Ticket. Last entry 16:30.', status: 'unverified', url: 'https://www.asoview.com/channel/tickets/97l8cc4M4l/', urlText: 'Ticket page' });
     var ut = r.days.filter(function (x) { return x.places.indexOf('tokyo-unatetsu') >= 0; })[0];
-    if (ut) out.push({ id: 'unatetsu', kind: 'Restaurant', title: 'Asakusa Unatetsu, ' + fmt(ut.date), when: 'Book online through ebica, linked from the official access page. How early it opens is not stated.', note: 'Book the main store by Asakusa Station. Check the June 2027 calendar first.', status: 'official-latest' });
-    if (r.days.some(function (x) { return x.transfer && x.transfer.mode && x.transfer.mode !== 'ferry' && x.transfer.mode !== 'car'; })) out.push({ id: 'ekinet', kind: 'Rail', title: 'Reserved seats on long trains', when: 'About one month ahead at 10:00 JST (check). JR East trains on Eki-net, the Tokaido Shinkansen on smartEX.', note: 'Compare ticketless discounts before buying.', status: 'unverified' });
+    if (ut) out.push({ id: 'unatetsu', kind: 'Restaurant', title: 'Asakusa Unatetsu, ' + fmt(ut.date), when: 'Book online through ebica, linked from the official access page. How early it opens is not stated.', note: 'Book the main store by Asakusa Station. Check the June 2027 calendar first.', status: 'official-latest', url: 'https://booking.ebica.jp/webrsv/search/e014147801/30952?language=en', urlText: 'Book online' });
+    if (r.days.some(function (x) { return x.transfer && x.transfer.mode && x.transfer.mode !== 'ferry' && x.transfer.mode !== 'car'; })) out.push({ id: 'ekinet', kind: 'Rail', title: 'Reserved seats on long trains', when: 'About one month ahead at 10:00 JST (check). JR East trains on Eki-net, the Tokaido and Kyushu Shinkansen on smartEX.', note: 'Compare ticketless discounts before buying.', status: 'unverified', url: 'https://smart-ex.jp/en/', urlText: 'Open smartEX' });
     out.forEach(function (b) { var s = state.bookings[b.id] || {}; b.done = s.done == null ? b.status === 'booked' : !!s.done; b.price = s.price; b.memo = s.memo || ''; });
     return out;
   }
@@ -1201,7 +1204,7 @@
   }
 
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
-    add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, optHolds: optHolds, chosen: chosen, recOf: recOf, option: option,
+    add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, optHolds: optHolds, stayLink: stayLink, linkName: linkName, chosen: chosen, recOf: recOf, option: option,
     buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, mapsQuery: mapsQuery, km: km, placeState: placeState, preview: preview,
     exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayLaundry: stayLaundry, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey, bestInsertIndex: bestInsertIndex, optimizeStopOrder: optimizeStopOrder, bestBaseZone: bestBaseZone, computeLiveKm: computeLiveKm };
 })();

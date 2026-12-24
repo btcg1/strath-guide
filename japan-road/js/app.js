@@ -436,7 +436,7 @@
     var tripUrl = 'https://www.trip.com/hotels/list?cityName=' + encodeURIComponent(city) + '&checkIn=' + s.checkIn + '&checkOut=' + s.checkOut + '&adult=' + n + '&keyword=' + encodeURIComponent(q);
     var rkUrl = 'https://search.travel.rakuten.co.jp/ds/undated/search?f_keyword=' + encodeURIComponent(q);
     var airUrl = 'https://www.airbnb.com/s/' + encodeURIComponent(city + ', Japan') + '/homes?checkin=' + s.checkIn + '&checkout=' + s.checkOut + '&adults=' + n;
-    var offUrl = b.place && P[b.place] && P[b.place].hotel && P[b.place].hotel.booking;
+    var offUrl = N.stayLink(b);
     var parts = [];
     if (!/airbnb/i.test(b.name + ' ' + (b.rateNote || '').slice(0, 8))) {
       parts.push('<a class="small" href="' + esc(bkUrl) + '" target="_blank" rel="noopener" aria-label="Search Booking.com for ' + n + (n > 1 ? ' adults' : ' adult') + '">Booking.com</a>');
@@ -444,7 +444,7 @@
       parts.push('<a class="small" href="' + esc(rkUrl) + '" target="_blank" rel="noopener" aria-label="Search Rakuten, no dates set">Rakuten</a>');
     }
     parts.push('<a class="small" href="' + esc(airUrl) + '" target="_blank" rel="noopener" aria-label="Search Airbnb in this area">Airbnb</a>');
-    if (offUrl) parts.push('<a class="small" href="' + esc(offUrl) + '" target="_blank" rel="noopener">Official</a>');
+    if (offUrl) parts.push('<a class="small" href="' + esc(offUrl) + '" target="_blank" rel="noopener">' + esc(b.custom ? 'Your link' : N.linkName(offUrl)) + '</a>');
     return '<br><span class="bk-links">' + parts.join('') + '</span>';
   }
   function st(code) { return code ? '<span class="st st-' + esc(code) + '">' + esc(N.STATUS_LABEL[code] || code) + '</span>' : ''; }
@@ -3559,7 +3559,7 @@
     var est = '', s = b.id.indexOf('stay:') === 0 && route.stays.filter(function (q) { return 'stay:' + q.block === b.id; })[0];
     if (s && !b.price) { var so = N.stayOf(s.block, state); if (so && so.rateYen) est = 'About ' + N.yen(so.rateYen * s.nights) + ' each'; }
     var by = b.done ? '' : !(b.opens || b.date) ? ((bkRule(b) || {}).now ? 'Open now' : '') : (b.opens || b.date) <= todayIso() ? 'Open now' : 'Book from ' + N.fmt(b.opens || b.date);
-    return est || b.url || by ? '<p class="bk-face">' + (by || est ? '<span>' + (by ? '<b class="bk-by">' + by + '</b>' : '') + (by && est ? '<br>' : '') + est + '</span>' : '') + (b.url ? '<a class="btn small" href="' + esc(b.url) + '" target="_blank" rel="noopener">Official page \u2197</a>' : '') + '</p>' + bkRuleHtml(b) : bkRuleHtml(b);
+    return est || b.url || by ? '<p class="bk-face">' + (by || est ? '<span>' + (by ? '<b class="bk-by">' + by + '</b>' : '') + (by && est ? '<br>' : '') + est + '</span>' : '') + (b.url ? '<a class="btn small" href="' + esc(b.url) + '" target="_blank" rel="noopener" aria-label="' + esc((b.urlText || 'Official page') + ': ' + b.title) + '">' + esc(b.urlText || 'Official page') + ' \u2197</a>' : '') + '</p>' + bkRuleHtml(b) : bkRuleHtml(b);
   }
   IT.bookings = function () {
     var allBk = myBookings(), doneN = allBk.filter(function (b) { return b.done; }).length, pct = allBk.length ? Math.round(doneN / allBk.length * 100) : 0;
