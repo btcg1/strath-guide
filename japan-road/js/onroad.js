@@ -99,9 +99,12 @@ window.NBR = function (C) {
     var m = M.say && M.say.mail; if (!m || C.isF()) return '';
     return '<details class="rd-say"><summary>Email to the car shop, not sent</summary><p class="small">' + esc(m.en) + '</p><p lang="ja"><b>' + esc(m.subject) + '</b></p><pre class="rd-mail" lang="ja">' + esc(m.body) + '</pre><div class="row"><button class="btn small" data-rd="mail">Copy the email</button></div></details>';
   }
+  /* Fourteen lists are hard to scan, so they sit under four headings. A new list lands in the last one. */
+  var SAYG = [['Car and ferry', ['Driving', 'Picking up the car', 'Fuel', 'The ferry with the car']], ['Eating', ['Eating and paying', 'Small restaurants']], ['Hotels, baths, trains and sights', ['Hotels and sights', 'At the inn', 'Baths', 'Trains and buses']], ['Problems, phone and small talk', []]];
+  function sayGroup(t) { var g = SAYG.filter(function (z) { return z[1].indexOf(t) >= 0; })[0]; return (g || SAYG[SAYG.length - 1])[0]; }
   function sayView() {
-    return '<section class="panel" id="rd-say"><h3>Say it in Japanese</h3><p>Tap a line to show it in large letters.</p>' + SAY.map(function (g, i) {
-      return '<details class="rd-say"' + (i ? '' : ' open') + '><summary>' + g[0] + '</summary><ul class="plain">' + g[1].map(function (s, k) { return '<li><button data-rd="say" data-g="' + i + '" data-n="' + k + '"><b>' + esc(s[2]) + '</b><span lang="ja">' + s[0] + '</span><small>' + esc(s[1]) + '</small></button></li>'; }).join('') + '</ul></details>'; }).join('') + mailView() + '</section>';
+    return '<section class="panel" id="rd-say"><h3>Say it in Japanese</h3><p>Tap a line to show it in large letters.</p>' + SAYG.map(function (z) { return '<h4 class="rd-sg">' + z[0] + '</h4>' + SAY.map(function (g, i) { return [g, i]; }).filter(function (q) { return sayGroup(q[0][0]) === z[0]; }).map(function (q) { var g = q[0], i = q[1];
+      return '<details class="rd-say"' + (i ? '' : ' open') + '><summary>' + g[0] + '</summary><ul class="plain">' + g[1].map(function (s, k) { return '<li><button data-rd="say" data-g="' + i + '" data-n="' + k + '"><b>' + esc(s[2]) + '</b><span lang="ja">' + s[0] + '</span><small>' + esc(s[1]) + '</small></button></li>'; }).join('') + '</ul></details>'; }).join('') + (z[0] === SAYG[0][0] ? mailView() : ''); }).join('') + '</section>';
   }
   function bigCard(title, ja, sub, foot, ans) { return function () { return C.sheetHead(title) + '<div class="rd-big"><p class="rd-ja" lang="ja">' + esc(ja) + '</p>' + (sub ? '<p class="rd-addr" lang="ja">' + esc(sub) + '</p>' : '') + (foot ? '<p class="muted">' + esc(foot) + '</p>' : '') + (ans ? '<p class="rd-ans"><small>They may answer</small><span lang="ja">' + esc(ans[0]) + '</span><span class="muted">' + esc(ans[1]) + '</span></p>' : '') + '</div>'; }; }
   function placeCard(id) { var p = P[id]; if (!p) return; C.openSheet(bigCard('Show this', p.ja || p.name, p.address || '', p.name)); }

@@ -5,8 +5,8 @@
  "start_url": "./?for=friends#/start",
  "scope": "./",
  "display": "standalone",
- "background_color": "#F4EFE6",
- "theme_color": "#1C2C4A",
+ "background_color": "#EDF1F4",
+ "theme_color": "#0066B3",
  "lang": "en-GB",
  "icons": [
   {

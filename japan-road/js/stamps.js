@@ -31,7 +31,7 @@ window.NBK = function (C) {
       '<circle cx="60" cy="60" r="55" stroke-dasharray="7 3"/><circle cx="60" cy="60" r="49" stroke-width="1"/>'][i % 3];
     var fs = Math.min(27, 88 / Math.max(2, t.ja.length));
     return '<g fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">' + frame + '<path d="' + (ART[TOWN[t.ja]] || ART.mountain) + '" transform="translate(27 20) scale(1.1)" stroke-width="2"/></g>' +
-      '<g fill="' + ink + '" text-anchor="middle"><text x="60" y="74" font-family="Noto Serif JP,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" font-size="' + fs.toFixed(1) + '">' + esc(t.ja) + '</text><text x="60" y="92" font-family="Jost,Arial,sans-serif" font-weight="500" font-size="12">' + dot(t.date) + '</text></g>';
+      '<g fill="' + ink + '" text-anchor="middle"><text x="60" y="74" font-family="Noto Serif JP,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" font-size="' + fs.toFixed(1) + '">' + esc(t.ja) + '</text><text x="60" y="92" font-family="Overpass,Arial,sans-serif" font-weight="500" font-size="12">' + dot(t.date) + '</text></g>';
   }
   function count(L, S) { return L.filter(function (t) { return S[t.id]; }).length; }
   function head(L, S) { var n = count(L, S); return '<p class="stp-n"><b class="num">' + n + '</b> of ' + L.length + ' stamped</p><div class="stp-bar"><i style="width:' + (L.length ? n / L.length * 100 : 0) + '%"></i></div>'; }

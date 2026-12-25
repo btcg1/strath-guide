@@ -166,8 +166,8 @@ window.NBD = function (C) {
   /* ---------- drawing ---------- */
   function pic(id) { var ph = id && R.photos[id], p = id && P[id]; return '<span class="dc-ph">' + (ph ? C.pimg(ph, { sizes: '72px', alt: '' }) : '<i lang="ja" aria-hidden="true">' + esc(((p && p.ja) || '\u5317').slice(0, 1)) + '</i>') + '</span>'; }
   function row(id, o) {
-    return '<li class="dc-o' + (o.on ? ' on' : '') + (o.picked ? ' got' : '') + (o.ph ? '' : ' dc-np') + '">' + (o.ph ? pic(o.ph) : '') + '<div class="dc-tx"><b>' + esc(o.t) + '</b>' + (o.n != null ? '<span class="dc-n" data-dc-n="' + esc(o.nk) + '">' + (o.n || '\u00a0') + '</span>' : '') + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + (o.more || '') + '</div>' +
-      '<div class="dc-go"><button type="button" class="btn small" ' + o.act + ' data-k="dc-' + esc(id) + '" aria-pressed="' + !!o.picked + '">' + (o.picked ? 'Chosen' : 'Choose') + '<span class="vh"> ' + esc(o.t) + '</span></button>' + (o.on && !o.picked ? '<em>Shown now</em>' : '') + '</div></li>';
+    return '<li class="dc-o' + (o.on ? ' on' : '') + (o.picked ? ' got' : '') + (o.ph ? '' : ' dc-np') + '">' + (o.ph ? pic(o.ph) : '') + '<div class="dc-tx">' + (o.on && !o.picked ? '<span class="dc-now">On the plan now</span>' : '') + '<b>' + esc(o.t) + '</b>' + (o.n != null ? '<span class="dc-n" data-dc-n="' + esc(o.nk) + '">' + (o.n || '\u00a0') + '</span>' : '') + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + (o.more || '') + '</div>' +
+      '<div class="dc-go"><button type="button" class="btn small" ' + o.act + ' data-k="dc-' + esc(id) + '" aria-pressed="' + !!o.picked + '">' + (o.picked ? 'Chosen' : o.on ? 'Keep this' : 'Choose') + '<span class="vh"> ' + esc(o.t) + '</span></button></div></li>';
   }
   function card(id, q, when, done, answer, body, foot, fixed) {
     if (done && !open[id]) return '<section class="panel dc dc-done" id="dc-' + esc(id.replace(':', '-')) + '"><div><small>' + (when ? esc(when) + '. ' : '') + esc(q) + '</small><b>' + esc(answer) + '</b></div><button type="button" class="btn small" data-dc="open" data-id="' + esc(id) + '" data-k="dc-' + esc(id) + '">Change<span class="vh">: ' + esc(q) + '</span></button></section>';
@@ -266,18 +266,29 @@ window.NBD = function (C) {
       else if (t === 'sleep') sleepList().forEach(function (z) { if (!z.done && z.h.name) { s.decided['h:' + z.b] = z.h.name; n++; } });
     }, 'Kept as shown.');
   }
+  /* The long tabs get a menu that goes straight to one question. */
+  function jump(t, L) {
+    if ((t !== 'days' && t !== 'sleep') || L.length < 6) return '';
+    var left = tally(L), D = {}; dayList().forEach(function (d) { D[d.id] = N.fmt(d.d) + ': '; });
+    return '<label class="dc-jump"><span>Go to a question</span><select data-dc-jump><option value="">' + (left.n - left.done) + ' of ' + left.n + ' still open</option>' + L.map(function (q) { return '<option value="' + esc(q.id) + '">' + (q.done ? '\u2713 ' : '') + esc((D[q.id] || '') + (t === 'sleep' ? N.name(q.id.slice(2)) : q.q)) + '</option>'; }).join('') + '</select></label>';
+  }
+  document.addEventListener('change', function (e) {
+    var s = e.target; if (!s.matches || !s.matches('[data-dc-jump]') || !s.value) return;
+    var el = document.getElementById('dc-' + s.value.replace(':', '-')); s.value = ''; if (!el) return;
+    el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' });
+  });
   function view(h) {
     var g = groups(), t = TABS.some(function (q) { return q[0] === h.arg; }) ? h.arg : 'route', c = tally(g[t]), nx = TABS.filter(function (q) { return q[0] !== t && g[q[0]].some(function (z) { return !z.done; }); })[0];
     clearTimeout(fillT); fillT = setTimeout(fill, 60);
-    return '<h2>Your choices</h2><p class="lede">The site shows one version until you choose.</p>' + bar(count(g)) +
-      '<nav class="seg dc-tabs" aria-label="Kinds of choices">' + TABS.map(function (q) { var k = tally(g[q[0]]); return '<a href="#/decide/' + q[0] + '"' + (q[0] === t ? ' aria-current="page"' : '') + '>' + q[1] + '<small>' + k.done + '/' + k.n + '</small></a>'; }).join('') + '</nav>' +
+    return '<h2>Your choices</h2><p class="lede">Nothing is chosen for you. Each question marks what is on the plan now. Keep it or choose another.</p>' + bar(count(g)) +
+      '<nav class="seg dc-tabs" aria-label="Kinds of choices">' + TABS.map(function (q) { var k = tally(g[q[0]]); return '<a href="#/decide/' + q[0] + '"' + (q[0] === t ? ' aria-current="page"' : '') + '>' + q[1] + '<small>' + k.done + '/' + k.n + '</small></a>'; }).join('') + '</nav>' + jump(t, g[t]) +
       { route: routeTab, days: daysTab, sleep: sleepTab, yr: yrTab, extra: extraTab }[t]() + keepBar(t, c) +
       (c.done === c.n && nx ? '<p class="dc-next"><a class="btn primary" href="#/decide/' + nx[0] + '">Next: ' + nx[1] + '</a></p>' : '');
   }
   function panel() {
     var g = groups(), c = count(g), nx = [];
     ['route', 'days', 'yr'].forEach(function (t) { g[t].forEach(function (q) { if (!q.done && nx.length < 3) nx.push([t, q]); }); });
-    return '<section class="panel dc-start"><h3>Your choices</h3>' + bar(c) + (nx.length ? '<ul class="plain bk-more">' + nx.map(function (z) { return '<li><a href="#/decide/' + z[0] + '"><span><b>' + esc(z[1].q) + '</b></span>' + C.icon('chev') + '</a></li>'; }).join('') + '</ul>' : '<p>The big choices are made.</p>') + '<div class="row"><a class="btn primary" href="#/decide">See every choice</a></div></section>';
+    return '<section class="panel dc-start"><h3>Next choices</h3>' + (nx.length ? '<ul class="plain bk-more">' + nx.map(function (z) { return '<li><a href="#/decide/' + z[0] + '"><span><b>' + esc(z[1].q) + '</b></span>' + C.icon('chev') + '</a></li>'; }).join('') + '</ul>' : '<p>The big choices are made.</p>') + '<div class="row"><a class="btn primary" href="#/decide">See every choice</a></div></section>';
   }
   /* The numbers take a moment, so they fill in one by one after the page is drawn. */
   function fill() {
