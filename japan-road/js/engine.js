@@ -613,7 +613,7 @@
         day.items = items; day.edited = true;
         ids = items.filter(function (it) { return P[it.id] && !it.late; }).map(function (it) { return it.id; });
         /* Dinner or supper after check-in: on the page and the map, but not part of the drive. */
-        day.late = items.filter(function (it) { return P[it.id] && it.late; }).map(function (it) { return { id: it.id, meal: it.meal || 'dinner' }; });
+        day.late = items.filter(function (it) { return P[it.id] && it.late; }).map(function (it) { return { id: it.id, meal: it.meal || 'dinner', early: it.early }; });
       } else if (day.added.length && dt <= '2027-06-03' && dt !== '2027-06-02' && (carAM || carPM)) {
         var optRes = optimizeStopOrder(ids, startPt, endPt, { date: dt });
         if (optRes.changed) ids = optRes.order;

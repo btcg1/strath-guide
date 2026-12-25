@@ -10,6 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="photos/icon/icon-180.png">
+<script>(function(){var t;try{t=localStorage.getItem('nb-theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()</script>
 <script>if(/[?&]for=friends/.test(location.search))document.querySelector('link[rel=manifest]').href='manifest-friends.webmanifest'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +25,7 @@
   <a class="brand" href="#/start"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 38" aria-hidden="true"><path fill="#0066B3" d="M7 1.6Q20-1.4 33 1.6 39.5 3.4 38.4 10 35 26 24.6 35.4 20 39 15.4 35.4 5 26 1.6 10 .5 3.4 7 1.6Z"/><path fill="none" stroke="#fff" stroke-width="1.5" d="M8.2 4.2Q20 1.6 31.8 4.2 36.6 5.4 35.8 10.2 32.4 24.6 23.2 33 20 35.6 16.8 33 7.6 24.6 4.2 10.2 3.4 5.4 8.2 4.2Z"/><text x="20" y="22.5" text-anchor="middle" font-family="BIZ UDPGothic,Hiragino Sans,Yu Gothic,sans-serif" font-weight="700" font-size="17" fill="#fff">北</text></svg></span><span class="bt"><b>Northbound 2027</b><small><span id="ctx">Home</span></small></span></a>
   <div id="summary" class="summary" aria-live="polite"></div>
   <div class="who" role="group" aria-label="Whose plan"><button type="button" data-act="who" data-w="ben">Ben</button><button type="button" data-act="who" data-w="friends">YR &amp; JZ</button></div>
+  <button type="button" class="th-b" data-act="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="th-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></g><path class="th-moon" d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg></button>
 </header>
 <nav class="tabs" aria-label="Main sections">
   <a href="#/start" data-tab="start"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/><path d="M10.5 19v-5h3v5"/></svg>Home</a>
@@ -51,7 +53,9 @@
 <script src="js/tripline.js" defer></script>
 <script src="js/stamps.js" defer></script>
 <script src="js/decide.js" defer></script>
+<script src="js/dishes.js" defer></script>
 <script src="js/food.js" defer></script>
+<script src="js/motion.js" defer></script>
 <script src="js/app.js" defer></script>
 <!-- deploy check 2026-12-13 -->
 </body>
