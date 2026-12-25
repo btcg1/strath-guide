@@ -344,20 +344,20 @@
   /* Cheaper tickets and road savings (13 Dec 2026). Only figures checked on the cited page. who: all, ben or friends. */
   var PRESS = 'https://www.jreast.co.jp/press/2026/20260807_ho02.pdf';
   var TIPS = [
-    { who: 'all', when: 'Weekend drives (22, 23, 29, 30 May)', t: 'NEXCO ETC 30% holiday discount on regional expressways', b: 'NEXCO regional expressways continue a 30% weekend and national holiday ETC discount for ordinary passenger cars outside peak blackout periods (May 2027 is outside Golden Week). Ask Niconico for an ETC card. Note: from 4 Feb 2027 the late-night 30% discount only credits via ETC Mileage Service registration, so a rental ETC card will not earn the late-night discount.', s: 'About 30% off weekend rural expressway legs', src: 'https://www.driveplaza.com/', sn: 'NEXCO Drive Plaza', st: 'official-latest' },
-    { who: 'all', when: 'The Sado crossings', t: 'Sado ferries: the Sadomaru Club discount', b: 'Sado\'s free Sadomaru Club gives a special vehicle discount (~7,700 yen saved on a 4 m to under 5 m car under 2026 rules, verify May 2027 tariff once sales open) whenever you stay at any paid Sado accommodation (no separate partner inn list required). Applies to both Niigata-Ryotsu round trips and open-jaw crossings mixing Niigata-Ryotsu with Ogi-Naoetsu. Register free and book through the Sadomaru Club app or web page at least 3 days before sailing.', s: 'About 7,700 yen off a 4 to 5 m car ferry booking (2026 tariff)', src: 'https://sadomaru.sado-dmo.com/files/sadomaru_2026_0605.pdf', sn: 'Sadomaru Club PDF, 2026 rules', st: 'official-latest' },
-    { who: 'all', when: 'Every driving day', t: 'Michi-no-Eki roadside stations and Toyoko Inn Club', b: 'Michi-no-Eki roadside stations offer free rest parking and affordable local lunches (avoiding pricey tourist traps). For hotel stays on the road and solo legs, compare direct Toyoko Inn Club rates against Booking.com Genius Level 3 before locking rooms in.', s: 'Free parking and local-price meals', src: 'https://www.michi-no-eki.jp/', sn: 'Michi-no-Eki official portal', st: 'official-latest' },
+    { who: 'all', when: 'Weekend drives (22, 23, 29, 30 May)', t: 'Ask Nico Nico for an ETC card', b: 'Rural expressways have given ordinary cars with ETC 30 percent off at weekends. The rule for May 2027 could not be confirmed, so the budget does not count on it. From 4 February 2027 the late-night discount comes back as mileage points, which a rental card does not collect for you.', s: 'Maybe 30 percent of a weekend toll', src: 'https://www.e-nexco.co.jp/pressroom/head_office/2026/1204/00016904.html', sn: 'NEXCO East, 4 Dec 2026', st: 'dated', chk: '24 Dec 2026' },
+    { who: 'all', when: 'The Sado crossings', t: 'Sado ferries: join the Sadomaru Club before you book', b: 'The club is free and has its own ferry fare for people who sleep on Sado. A normal booking cannot be changed to it later. From April to June 2026 a car of 4 to 5 m was ¥15,180 and each adult ¥3,130, so ¥24,570 each way for the three of you. The normal fares read for October to December 2026 come to ¥29,620 and ¥31,720. You book in the club app, from two months until three days before you sail.', s: 'About ¥12,000 for both crossings, if the 2027 fares are close to these', src: 'https://sadomaru.sado-dmo.com/files/sadomaru_2026_0605.pdf', sn: 'Sadomaru Club rules, June 2026', st: 'dated', chk: '24 Dec 2026' },
+    { who: 'all', when: 'Every driving day', t: 'Michi-no-Eki roadside stations and Toyoko Inn Club', b: 'Michi-no-Eki roadside stations offer free rest parking and affordable local lunches (avoiding pricey tourist traps). For hotel stays on the road and solo legs, compare the Toyoko Inn price with Booking.com before you book. The Toyoko Inn Club gives 5 percent off your own room, costs ¥1,500 to join and gives a free night after ten.', s: 'Free parking and local-price meals', src: 'https://www.michi-no-eki.jp/', sn: 'Michi-no-Eki official portal', st: 'official-latest' },
     { who: 'all', when: 'Every long train', t: 'Book a month ahead', b: 'Shinkansen seats go on sale one month before the train at 10:00 JST. Eki-net also takes requests from 14:00 one week before that and books them when sales open, without a promise of a seat.', s: 'Better seats, and the sale fares when they run', src: PRESS, sn: 'JR East press release, 7 Aug 2026', st: 'official-latest' },
     { who: 'ben', when: 'Solo Shinkansen days', t: 'Tokaido Shinkansen: no paper pickup from April 2027', b: 'Smart EX stops paper ticket pickup on 31 Mar 2027. From 1 Apr 2027 you board with a QR ticket or an IC card.', s: 'No saving. Avoids a problem at the gate', src: 'https://smart-ex.jp/en/topics/detail/?id=897', sn: 'Smart EX notice', st: 'official-latest' },
     { who: 'ben', when: 'Tokyo days (12 to 17 June)', t: 'Tokyo Subway Ticket', b: '¥1,000 for 24 hours, ¥1,500 for 48 hours and ¥2,000 for 72 hours on all Tokyo Metro and Toei subway lines. JR lines are not included.', s: 'Worth it on days with 4 or more subway rides (judgement)', src: 'https://www.tokyometro.jp/en/ticket/travel/index.html', sn: 'Tokyo Metro: Tokyo Subway Ticket', st: 'official-latest' }
   ];
   function ticketsView() {
     var list = TIPS.filter(function (x) { return isF() ? x.who !== 'ben' : true; }), h = '';
-    h += '<section class="panel"><h3>Cheaper tickets</h3><p class="small">' + (isF() ? 'Ways to pay less on your trains and the ferries. ' : 'Ways to pay less on trains, buses and ferries, checked on the official pages on 11 Dec 2026. ') + 'Each card says when it applies and what it saves.</p></section>';
-    if (!isF()) { var B = N.budget(route, state); h += '<section class="panel tip"><p class="eyebrow">Whole trip</p><h4>The JR passes do not pay</h4><p>Your busiest 5 days of JR East fares come to ' + N.yen(B.pass.five.yen) + ' against ' + N.yen(M.budget.pass5) + ' for the 5-day JR EAST PASS. The busiest 10 days come to ' + N.yen(B.pass.ten.yen) + ' against ' + N.yen(M.budget.pass10) + '.</p><p class="small"><b>Saves:</b> the pass price. Buy single tickets.</p><p class="small muted">From your route. ' + esc(M.budget.passNote) + '</p></section>'; }
+    h += '<section class="panel"><h3>Cheaper tickets</h3><p class="small">' + (isF() ? 'Ways to pay less on your trains and the ferries. ' : 'Ways to pay less on trains, buses and ferries, checked on 11 and 24 Dec 2026. ') + 'Each card says when it applies and what it saves.</p></section>';
+    if (!isF()) { var B = N.budget(route, state); h += !B.pass.ten.yen && route.days.some(function (x) { return x.night && x.night.block === 'kagoshima'; }) ? '<section class="panel tip"><p class="eyebrow">Whole trip</p><h4>You need no rail pass on this route</h4><p>You go north by car and fly to Kyushu, so a JR East pass has nothing to cover.</p><p>In Kyushu the 3-day Southern pass is ¥12,000. The Shinkansen on 9 June is about ¥7,440, so the pass pays only if the Ibusuki trains on 11 June cost you more than about ¥4,560.</p><p class="small"><b>Saves:</b> the pass price. Buy single tickets.</p><p class="small muted"><a href="https://www.jrkyushu.co.jp/english/railpass/railpass.html" target="_blank" rel="noopener">JR Kyushu, pass prices</a> Checked 24 Dec 2026.</p></section>' : '<section class="panel tip"><p class="eyebrow">Whole trip</p><h4>The JR passes do not pay</h4><p>Your busiest 5 days of JR East fares come to ' + N.yen(B.pass.five.yen) + ' against ' + N.yen(M.budget.pass5) + ' for the 5-day JR EAST PASS. The busiest 10 days come to ' + N.yen(B.pass.ten.yen) + ' against ' + N.yen(M.budget.pass10) + '.</p><p class="small"><b>Saves:</b> the pass price. Buy single tickets.</p><p class="small muted">From your route. ' + esc(M.budget.passNote) + '</p></section>'; }
     return h + list.map(function (x) {
       return '<section class="panel tip"><p class="eyebrow">' + esc(isF() && x.whenF ? x.whenF : x.when) + (!isF() && x.who === 'friends' ? ', for YR and JZ' : '') + '</p><h4>' + esc(x.t) + '</h4><p>' + esc(isF() && x.bF ? x.bF : x.b) + '</p><p class="small"><b>Saves:</b> ' + esc(x.s) + '</p>' +
-        '<p class="small muted"><a href="' + ea(x.src) + '" target="_blank" rel="noopener">' + esc(x.sn) + '</a>' + (x.src2 ? ', <a href="' + ea(x.src2) + '" target="_blank" rel="noopener">' + esc(x.sn2) + '</a>' : '') + ' ' + st(x.st) + ' Checked 11 Dec 2026.</p></section>';
+        '<p class="small muted"><a href="' + ea(x.src) + '" target="_blank" rel="noopener">' + esc(x.sn) + '</a>' + (x.src2 ? ', <a href="' + ea(x.src2) + '" target="_blank" rel="noopener">' + esc(x.sn2) + '</a>' : '') + ' ' + st(x.st) + ' Checked ' + (x.chk || '11 Dec 2026') + '.</p></section>';
     }).join('');
   }
   function contBtn() {
@@ -491,7 +491,7 @@
     return '<a class="btn gphoto ' + (cls || '') + '" href="' + ea(N.mapsUrl(p)) + '" target="_blank" rel="noopener"><svg class="tmi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>' + (spot ? 'See the spot on Google Maps' : 'See photos on Google Maps') + '</span></a>';
   }
   function srcLinks(ids) {
-    return (ids || []).map(function (id) { var s = N.SRC[id]; return s ? '<li><a href="' + ea(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a> ' + st(s.status) + (s.effective ? ' <span class="muted small">Effective ' + esc(s.effective) + '. Checked ' + esc(s.checked) + '.</span>' : '') + (s.open ? '<br><span class="small muted">Still to check: ' + esc(s.open) + '</span>' : '') + '</li>' : ''; }).join('');
+    return (ids || []).map(function (id) { var s = N.SRC[id]; if (s && /example\.invalid/.test(s.url)) return '<li>Older notes with no web page behind them. Not checked.</li>'; return s ? '<li><a href="' + ea(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a> ' + st(s.status) + (s.effective ? ' <span class="muted small">Effective ' + esc(s.effective) + '. Checked ' + esc(s.checked) + '.</span>' : '') + (s.open ? '<br><span class="small muted">Still to check: ' + esc(s.open) + '</span>' : '') + '</li>' : ''; }).join('');
   }
   function hashParts() { var h = (location.hash || '#/start').replace(/^#\/?/, '').split('/'); return { view: h[0] || 'start', arg: h[1] || '', arg2: decodeURIComponent(h[2] || '') }; }
   function toast(msg, withUndo) {
@@ -923,11 +923,11 @@
     }
     if (p.parkingLot && p.parkingLot.name) {
       var pl = p.parkingLot;
-      var cls0 = pl.warn && !pl.free ? 'ds-pk-warn' : pl.free ? 'ds-pk-free' : 'ds-pk-paid';
-      var kind0 = pl.warn && !pl.free ? 'warn' : pl.free ? 'free' : 'paid';
-      var sh0 = (pl.fee || (pl.free ? 'Free' : 'Paid')) + ' \u00b7 ' + pl.name + (pl.walk ? ' (' + pl.walk + ')' : '');
-      var det0 = pl.name + (pl.ja ? ' (' + pl.ja + ')' : '') + '. ' + (pl.fee || '') + (pl.walk ? ', ' + pl.walk : '') + (pl.warn ? '. ' + pl.warn : '');
-      return { kind: kind0, cls: cls0, short: sh0, detail: det0, more: [pl.ja, pl.warn].filter(Boolean).join('. '), extraDelay: !!pl.warn || !pl.free, verified: true, mapsUrl: parkingMapsUrl(p) };
+      /* Only a lot with a proof page may show a fee as a fact. */ var kind0 = pl.lane ? 'none' : pl.free ? 'free' : pl.warn ? 'warn' : pl.proof ? 'paid' : 'unk', cls0 = 'ds-pk-' + kind0;
+      var tip0 = pl.proof || pl.lane ? '' : 'Look for a fee sign when you park';
+      var sh0 = (pl.fee || 'Fee not checked') + ' \u00b7 ' + pl.name + (pl.walk ? ' (' + pl.walk + ')' : '');
+      var det0 = pl.name + (pl.ja ? ' (' + pl.ja + ')' : '') + '. ' + (pl.fee || '') + (pl.walk ? ', ' + pl.walk : '') + (pl.warn ? '. ' + pl.warn : '') + (pl.note ? '. ' + pl.note : '');
+      return { kind: kind0, cls: cls0, short: sh0, detail: det0, more: [pl.ja, pl.warn, pl.note, tip0].filter(Boolean).join('. '), extraDelay: !pl.easy, mapsUrl: parkingMapsUrl(p) };
     }
     var raw = (p.parking || (p.hotel && p.hotel.parking) || '').trim();
     if (!raw) {
@@ -938,7 +938,7 @@
     raw = raw.replace(/[;\u2014\u2013]/g, ',').trim();
     var pUrl = parkingMapsUrl(p);
     if (!raw) {
-      if (id === 'fujiq-highland') return { kind: 'paid', cls: 'ds-pk-paid', short: 'Official Fuji-Q Lot (¥1,500 to ¥2,000)', detail: 'Official Fuji-Q Highland lot.', extraDelay: true, mapsUrl: pUrl };
+      if (id === 'fujiq-highland') return { kind: 'paid', cls: 'ds-pk-paid', short: 'Official Fuji-Q lot, fee not checked', detail: 'Official Fuji-Q Highland lot.', extraDelay: true, mapsUrl: pUrl };
       return isCarDay === false
         ? { kind: 'none', cls: 'ds-pk-none', short: 'Train or walk', detail: 'Reached by train, bus, or foot on this plan.', extraDelay: false, mapsUrl: '' }
         : { kind: 'unk', cls: 'ds-pk-unk', short: 'Verify public lot', detail: 'Public parking lot not verified yet. Tap to search in Google Maps.', extraDelay: true, mapsUrl: pUrl };
@@ -972,13 +972,14 @@
         short = /shuttle/i.test(raw) ? 'Airport / rental shuttle' : 'Verify public lot';
       }
     }
+    if (p.parkingUnchecked && kind !== 'none') return { kind: 'unk', cls: 'ds-pk-unk', short: 'Parking not checked', detail: 'Not checked on an official page. Older note: ' + raw, extraDelay: extraDelay, mapsUrl: pUrl };
     return { kind: kind, cls: cls, short: short, detail: raw, extraDelay: extraDelay, mapsUrl: pUrl };
   }
   function parkPillHtml(pk, compact) {
     if (!pk || pk.short === 'Train or walk') return '';
     var cls = (compact ? 'opark' : 'ds-park') + ' ' + pk.cls;
     if (pk.mapsUrl) {
-      return '<a class="' + cls + ' ds-park-link" href="' + ea(pk.mapsUrl) + '" target="_blank" rel="noopener" title="' + esc(pk.detail) + ' (Click to open in Google Maps)">P: ' + esc(pk.short.replace(/\((\d+)\s?m walk\)/g, '($1 min walk)')) + ' \u2197</a>';
+      return '<a class="' + cls + ' ds-park-link" href="' + ea(pk.mapsUrl) + '" target="_blank" rel="noopener" title="' + esc(pk.detail) + ' (Click to open in Google Maps)">P: ' + esc(pk.short.replace(/\((\d+)\s?m walk\)/g, '(about $1 min walk)')) + ' \u2197</a>';
     }
     return '<span class="' + cls + '" title="' + esc(pk.detail) + '">P: ' + esc(pk.short) + '</span>';
   }
@@ -1653,7 +1654,7 @@
       '<section class="panel"><h3>Your route</h3><ol class="choices">' + STG().map(function (s) { var c = N.chosen(state, s.id), oph = c.opt.photo && R.photos[c.opt.photo];
         return '<li><a href="#/route/' + s.id + '">' + (oph ? '<span class="c-th">' + pimg(oph, { sizes: '56px', alt: '' }) + '</span>' : '<span class="c-th" lang="ja" aria-hidden="true">' + esc(s.ja.slice(0, 1)) + '</span>') + '<span class="ct">' + esc(s.title) + ', ' + s.options.length + (s.options.length === 1 ? ' plan' : ' plans') + '</span><span class="cv">' + esc(c.opt.label) + '</span><span class="tag ' + (c.draft ? 'draft' : 'inroute') + '">' + (c.draft ? 'Not chosen yet' : 'Your choice') + '</span></a></li>'; }).join('') + '</ol>' +
       '<div class="row"><a class="btn quiet" href="#/options">Shortlist and hidden options</a></div></section></div>';
-    var LR = X().listRows(), Ln = { on: 0, moved: 0, opt: 0, out: 0 }; LR.forEach(function (q) { Ln[q.st]++; });
+    var LR = X().listRows(), Ln = { on: 0, moved: 0, opt: 0, out: 0 }; LR.forEach(function (q) { Ln[q.st === 'bed' ? 'on' : q.st]++; });
     if (LR.length) html += '<section class="panel"><h3>Your 22 December file</h3><p>' + (Ln.on + Ln.moved) + ' of your ' + LR.length + ' stops are on the plan. ' + (Ln.opt ? Ln.opt + ' more are optional on their day. ' : '') + (Ln.out ? Ln.out + (Ln.out === 1 ? ' is left out. ' : ' are left out. ') : '') + 'Each day says what moved and why.</p><div class="row"><a class="btn" href="#/list">Check the full list</a></div></section>';
     html += syncPanel();
     html += sharePanel();
@@ -1709,22 +1710,23 @@
     return html;
   };
   /* 24 Dec 2026: what to know on the road, food near the hotel and the last check-in. Text and links are in extra-1224.js. */
+  function pendMeal(ids, sched) { return sched && sched.confCount ? ids.filter(function (id) { var im = sched.itemsById[id], q = sched.all.byId[id]; return P[id] && im && im.meal && !sched.main.byId[id] && q && q.arr >= 630 && q.arr <= 870; })[0] || null : null; }
   function lastIn(x) { var h = x && x.night && N.stayOf(x.night.block, state); return h && (M.stayRules || {})[h.name] || {}; }
   function lateIn(x, eta) { var r = lastIn(x), over = function (l) { return l && eta != null && eta > l; }; return over(r.l) || over(r.ld) ? '<small class="ds-late">' + (over(r.l) ? 'last check-in ' + esc(fmtClock(r.l)) : 'with dinner, by ' + esc(fmtClock(r.ld))) + '</small>' : ''; }
   function noteFold(x, id, title, small, body) { return '<details class="ds-fold" id="ds-' + x.date + '-' + id + '" data-optkey="fold:' + esc(x.date) + ':' + id + '"><summary><span>' + title + '</span><small>' + small + '</small></summary><div class="ds-in">' + body + '</div></details>'; }
   function roadFold(x, sched) {
-    var q = sched && sched.isCarDay ? (M.road || []).filter(function (r) { return r.d === x.date && r.need.some(function (id) { return (x.places || []).indexOf(id) >= 0; }); })[0] : null; if (!q) return '';
+    var q = sched ? (M.road || []).filter(function (r) { return r.d === x.date && !r.free === !!sched.isCarDay && r.need.some(function (id) { return (x.places || []).indexOf(id) >= 0; }); })[0] : null; if (!q) return '';
     /* A line can have its own condition: a stop that is still on, or @town for where you sleep. */
     var on = function (id) { return id[0] === '@' ? !!x.night && x.night.block === id.slice(1) : (x.places || []).indexOf(id) >= 0 && (state.stopStatus || {})[x.date + ':' + id] !== 'skip'; }, L = q.L.filter(function (l) { return !l[3] || l[3].some(on); }); if (!L.length) return '';
-    var ks = L.map(function (l) { return { Fuel: 'fuel', Stop: 'a place to stop', Road: 'tolls and closures' }[l[0]]; }).filter(function (k, i, a) { return a.indexOf(k) === i; }).join(', ');
-    return noteFold(x, 'road', 'On the road today', ks, '<ul class="plain ds-notes">' + L.map(function (l) { return '<li><span class="k">' + l[0] + '</span><span>' + esc(l[1]) + '<span class="ds-nl"><a href="' + ea(l[2]) + '" target="_blank" rel="noopener">Source<span class="vh"> for ' + esc(l[1].slice(0, 40)) + '</span></a></span></span></li>'; }).join('') + '</ul><p class="small muted">Read on 23 Dec 2026. Check closures again the week before.</p>');
+    var ks = L.map(function (l) { return { Fuel: 'fuel', Stop: 'a place to stop', Road: 'tolls and closures', Car: 'the car pick-up', Eat: 'food', Bus: 'buses', Boat: 'the ferry', Pay: 'how to pay', Bag: 'bags', See: 'something to see' }[l[0]]; }).filter(function (k, i, a) { return a.indexOf(k) === i; }).join(', ');
+    return noteFold(x, 'road', q.free ? 'Getting around today' : 'On the road today', ks, '<ul class="plain ds-notes">' + L.map(function (l) { return '<li><span class="k">' + l[0] + '</span><span>' + esc(l[1]) + '<span class="ds-nl"><a href="' + ea(l[2]) + '" target="_blank" rel="noopener">Source<span class="vh"> for ' + esc(l[1].slice(0, 40)) + '</span></a></span></span></li>'; }).join('') + '</ul><p class="small muted">Read on 23 and 24 Dec 2026. ' + (q.free ? 'Times can change by 2027.' : 'Check closures again the week before.') + '</p>');
   }
   function foodFold(x) {
     var L = x.night && (M.food || {})[x.night.block]; if (!L) return '';
     var hn = N.stayOf(x.night.block, state), hd = N.stayOf(x.night.block, N.defaultState()), same = !!hn && !!hd && hn.name === hd.name;
-    var wd = new Date(x.date + 'T00:00:00Z').getUTCDay(), shut = function (l) { return (l[5] || []).indexOf(wd) >= 0; }, S2 = L.filter(function (l) { return !shut(l); }).concat(L.filter(shut));
+    var wd = new Date(x.date + 'T00:00:00Z').getUTCDay(), shut = function (l) { return (l[5] || []).indexOf(l[0] === 'Morning' ? (wd + 1) % 7 : wd) >= 0; }, S2 = L.filter(function (l) { return !shut(l); }).concat(L.filter(shut));
     return noteFold(x, 'food', 'Local food', (same ? 'near the hotel, ' : 'in this town, ') + S2.length + (S2.length === 1 ? ' tip' : ' tips'), '<ul class="plain ds-notes">' + S2.map(function (l) {
-      return '<li' + (shut(l) ? ' class="shut"' : '') + '><span class="k">' + l[0] + '</span><span><b>' + esc(l[1]) + '</b> <span lang="ja">' + esc(l[2]) + '</span><br>' + (shut(l) ? (l[0] === 'Eat' ? 'Not open this evening. ' : 'Closed on this day. ') : '') + (same && l[6] ? esc(l[6]) + ' ' : '') + esc(l[3]) + '<span class="ds-nl"><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l[2]) + '" target="_blank" rel="noopener">Map<span class="vh"> of ' + esc(l[1]) + '</span></a> <a href="' + ea(l[4]) + '" target="_blank" rel="noopener">Source<span class="vh"> for ' + esc(l[1]) + '</span></a></span></span></li>'; }).join('') + '</ul><p class="small muted">Read on 23 Dec 2026. Hours can change by 2027.</p>');
+      return '<li' + (shut(l) ? ' class="shut"' : '') + '><span class="k">' + l[0] + '</span><span><b>' + esc(l[1]) + '</b> <span lang="ja">' + esc(l[2]) + '</span><br>' + (shut(l) ? (l[0] === 'Eat' ? 'Not open this evening. ' : l[0] === 'Morning' ? 'Not open tomorrow. ' : 'Closed on this day. ') : '') + (same && l[6] ? esc(l[6]) + ' ' : '') + esc(l[3]) + '<span class="ds-nl"><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l[2]) + '" target="_blank" rel="noopener">Map<span class="vh"> of ' + esc(l[1]) + '</span></a> <a href="' + ea(l[4]) + '" target="_blank" rel="noopener">Source<span class="vh"> for ' + esc(l[1]) + '</span></a></span></span></li>'; }).join('') + '</ul><p class="small muted">Read on 23 and 24 Dec 2026. Hours can change by 2027.</p>');
   }
   /* The planner's own guess for a train or bus leg, as there is no timetable behind it. */
   function rideMin(hp, id, sched, prev) {
@@ -2465,11 +2467,11 @@
   var BAG_DROP = 20;
   var EVENING_AT = { 'nagasaki-inasa': 19 * 60 + 45, 'takachiho-kagura': 20 * 60, 'tokyo-biryani-osawa': 18 * 60 };
   /* A day with no meal stop around noon gets a lunch break. A ferry or a long train or flight over noon counts as eating on the way. */
-  var LUNCH_MIN = 40, EAT_AT = /^(karuizawa-ginza|tsuruoka-tenjin|nagasaki-chinatown|hitachi-station|narita-t1)$/, AFTER6 = { 'doai-station': 1, 'sado-senjojiki': 1 };
+  var LUNCH_MIN = 40, EAT_AT = /^(karuizawa-ginza|tsuruoka-tenjin|nagasaki-chinatown|hitachi-station|narita-t1|tokyo-yanaka)$/, AFTER6 = { 'doai-station': 1, 'sado-senjojiki': 1 };
   function simSeq(seq, startMin, startPt, endPt, isCarDay, mode, ferryInfo) {
     var s = simRun(seq, startMin, startPt, endPt, isCarDay, mode, ferryInfo, false);
     if (startMin > 690 || s.hotelEta < 810 || s.rideNoon) return s;
-    if (seq.some(function (it) { var q = s.byId[it.id]; return it.meal && q && q.arr >= 630 && q.arr <= 870; })) return s;
+    if (seq.some(function (it) { var q = s.byId[it.id]; return it.meal && q && (q.arr >= 630 || q.dep >= 720) && q.arr <= 870; })) return s;
     return simRun(seq, startMin, startPt, endPt, isCarDay, mode, ferryInfo, true);
   }
   /* A leg with a real timetable: get to the platform, wait for the departure, ride, walk on. */
@@ -2760,132 +2762,132 @@
     var hasDurOv = !!(state.stopDur && Object.keys(state.stopDur).some(function (k) { return k.indexOf(D + ':') === 0; }));
     return { startMin: startMin, defStart: defStart, startIsCustom: startIsCustom, hasDurOv: hasDurOv, compromise: compromise, mode: mode, isCarDay: isCarDay, main: mainSim, all: allSim, whatIf: whatIf, itemsById: itemsById, confCount: confItems.length, activeCount: activeItems.length, stopCount: dayItems.length, ferryCheckInMin: ferryInfo ? ferryInfo.checkInMin : null, bedPark: stayId && P[stayId] ? parkingInfo(stayId, P[stayId], isCarDay, true) : null };
   }
-  var cmObj = function (nm, rt, sp, q) { return typeof nm === 'object' ? nm : { name: nm, rating: rt || '', spec: sp || '', q: q || nm }; };
+  var cmObj = function (nm, rt, sp, q, src) { return typeof nm === 'object' ? nm : { name: nm, rating: rt || '', spec: sp || '', q: q || nm, src: src || '' }; };
+  /* Ideas an earlier draft typed in by hand. 24 Dec 2026: the scores, awards and open days had no source, so they are gone.
+     An entry with a page at the end was read there. The rest are only names to look up. */
   var CURATED_MEALS = {
     '2027-05-18': {
       lunch: [
-        cmObj('Kawatoyo Narita Airport (T1 4F landside)', '3.60', 'charcoal-grilled unaju', '川豊 成田空港第1ターミナル店'),
-        cmObj('Matsudo Tomita Mentan (T1 4F)', '3.54', 'rich dipped tsukemen', '松戸富田麺旦 成田空港'),
-        cmObj('Tsukiji Sushiiwa (T1 4F)', '3.35', 'Edomae sushi', '築地寿司岩 成田空港第1ターミナル'),
-        cmObj('Dashi Chazuke En (T1 4F)', '3.27', 'light dashi chazuke', 'だし茶漬け えん 成田空港'),
-        cmObj('Tonkatsu Shinjuku Saboten (T1 4F)', '3.07', 'katsu set before pickup', '新宿さぼてん 成田空港第1ターミナル')
+        cmObj('Kawatoyo at Narita Airport', '', 'Eel on rice. Terminal 1, floor 4, before security. 8:00 to last order 20:30.', '川豊 成田空港店', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/'),
+        cmObj('Matsudo Tomita Mentan', '', 'Thick dipping noodles. Terminal 1, floor 4, before security. 8:00 to last order 20:30.', '松戸富田麺旦 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_tomita/'),
+        cmObj('Tsukiji Sushiiwa', '', 'Sushi. Terminal 1, floor 4, before security. 8:00 to last order 20:00.', '築地寿司岩 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/'),
+        cmObj('Dashi Chazuke En', '', 'Rice in light broth. Terminal 1, floor 4, before security. 7:30 to last order 20:30.', 'だし茶漬け えん 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/')
       ],
       dinner: [
-        cmObj('Tenmasa (Mito Sta.)', '3.49', 'local izakaya & sashimi', 'てんまさ 水戸'),
-        cmObj('Restaurant Iijima', '3.48', 'Hitachi Wagyu steak', 'レストランイイジマ 水戸'),
-        cmObj('Tonkatsu Hakkai', '3.46', 'Rose Pork & Natto katsu (open Tue)', 'とんかつ 八戒 水戸')
+        cmObj('Tenmasa (Mito Sta.)', '', 'local izakaya & sashimi', 'てんまさ 水戸'),
+        cmObj('Restaurant Iijima', '', 'Hitachi Wagyu steak', 'レストランイイジマ 水戸'),
+        cmObj('Tonkatsu Hakkai', '', 'Rose Pork & Natto katsu', 'とんかつ 八戒 水戸')
       ]
     },
     daigo: {
       lunch: [
-        cmObj('Kaitenzushi Morita Nakaminato No. 1', '3.48', 'harbor conveyor sushi (open Wed)', '回転寿司森田 那珂湊'),
-        cmObj('Tamaya Ryokan Daigo', '3.47', 'Okukuji Shamo oyakodon (open Wed)', '玉屋旅館 茨城県大子町'),
-        cmObj('Tonsuzu Daigo', '3.45', 'local pork cutlet', 'とん鈴 茨城県大子町'),
-        cmObj('Takimotoya Honten', '3.11', 'waterfall-side shamo soba', '滝本屋本店 袋田')
+        cmObj('Kaitenzushi Morita Nakaminato No. 1', '', 'harbor conveyor sushi', '回転寿司森田 那珂湊'),
+        cmObj('Tamaya Ryokan Daigo', '', 'Okukuji Shamo oyakodon', '玉屋旅館 茨城県大子町'),
+        cmObj('Tonsuzu Daigo', '', 'local pork cutlet', 'とん鈴 茨城県大子町'),
+        cmObj('Takimotoya Honten', '', 'waterfall-side shamo soba', '滝本屋本店 袋田')
       ],
       dinner: [cmObj('Hotel Okukujikan Buffet', '', 'half-board dinner & free-flow drinks', 'ホテル奥久慈館')]
     },
     aizu: {
       lunch: [
-        cmObj('Soba Sekishin (Nasu)', '3.65', 'stone-milled soba (open Thu)', '蕎麦 石心 那須'),
-        cmObj('Bakery Penny Lane Nasu', '3.55', 'Bread Hyakumeiten', 'ペニーレイン 那須店'),
-        cmObj('Cafe Shirasagi-tei (Cheese Garden)', '3.50', 'Yoshoku Hyakumeiten', 'しらさぎ邸 那須'),
-        cmObj('Misawaya Ouchijuku', '3.25', 'whole leek negi-soba', '三澤屋 大内宿')
+        cmObj('Soba Sekishin (Nasu)', '', 'stone-milled soba', '蕎麦 石心 那須'),
+        cmObj('Bakery Penny Lane Nasu', '', '', 'ペニーレイン 那須店'),
+        cmObj('Cafe Shirasagi-tei (Cheese Garden)', '', '', 'しらさぎ邸 那須'),
+        cmObj('Misawaya Ouchijuku', '', 'whole leek negi-soba', '三澤屋 大内宿')
       ],
       dinner: [
-        cmObj('Medetaiya Aizuwakamatsu', '3.60', 'Aizu ramen + Sauce Katsudon', 'めでたいや 会津若松'),
-        cmObj('Aizu Izakaya Kagota', '3.58', 'local sake & kozuyu', '籠太 会津若松'),
-        cmObj('Tonkatsu Banban', '3.52', 'Aizu Sauce Katsudon', 'とんかつ番番 会津若松')
+        cmObj('Medetaiya Aizuwakamatsu', '', 'Aizu ramen + Sauce Katsudon', 'めでたいや 会津若松'),
+        cmObj('Aizu Izakaya Kagota', '', 'local sake & kozuyu', '籠太 会津若松'),
+        cmObj('Tonkatsu Banban', '', 'Aizu Sauce Katsudon', 'とんかつ番番 会津若松')
       ]
     },
     ichinoseki: {
       lunch: [
-        cmObj('Yonezawa Beef Tokiwa Honten', '3.59', 'Yonezawa beef sukiyaki (Hyakumeiten)', '米沢牛 登起波 本店'),
-        cmObj('Yonezawa Gyu Bekoya', '3.52', 'charcoal wagyu grill', '米沢牛 べこや'),
-        cmObj('Yoshitei Yonezawa', '3.49', 'historic estate wagyu', '米沢牛 吉亭')
+        cmObj('Yonezawa Beef Tokiwa Honten', '', 'Yonezawa beef sukiyaki', '米沢牛 登起波 本店'),
+        cmObj('Yonezawa Gyu Bekoya', '', 'charcoal wagyu grill', '米沢牛 べこや'),
+        cmObj('Yoshitei Yonezawa', '', 'historic estate wagyu', '米沢牛 吉亭')
       ],
       dinner: [
-        cmObj('Yakitori Sanpei', '3.51', 'charcoal yakitori', 'やきとり山平 一関'),
-        cmObj('Gyusho Ogata', '3.50', 'Maesawa beef steak & yakiniku', '牛匠おがた 一関'),
-        cmObj('Shochiku (Ichinoseki)', '3.49', 'historic sauce katsudon (LO 19:00)', '松竹 一関')
+        cmObj('Yakitori Sanpei', '', 'charcoal yakitori', 'やきとり山平 一関'),
+        cmObj('Gyusho Ogata', '', 'Maesawa beef steak & yakiniku', '牛匠おがた 一関'),
+        cmObj('Shochiku (Ichinoseki)', '', 'historic sauce katsudon', '松竹 一関')
       ]
     },
     odate: {
       lunch: [
-        cmObj('Pyonpyonsha Morioka Ekimae', '3.65', 'Morioka Reimen cold noodles', 'ぴょんぴょん舎 盛岡駅前店'),
-        cmObj('Marukan 6F Dining Hall', '3.52', 'retro 10-swirl soft serve', 'マルカンビル大食堂 花巻'),
-        cmObj('Pairon Honten', '3.49', 'Morioka Jajamen', '白龍 本店 盛岡'),
-        cmObj('Azumaya Ekimae', '3.45', 'Wanko Soba 100-bowl cert', '東家 駅前店 盛岡')
+        cmObj('Pyonpyonsha Morioka Ekimae', '', 'Morioka Reimen cold noodles', 'ぴょんぴょん舎 盛岡駅前店'),
+        cmObj('Marukan 6F Dining Hall', '', 'retro 10-swirl soft serve', 'マルカンビル大食堂 花巻'),
+        cmObj('Pairon Honten', '', 'Morioka Jajamen', '白龍 本店 盛岡'),
+        cmObj('Azumaya Ekimae', '', 'Wanko Soba 100-bowl cert', '東家 駅前店 盛岡')
       ],
       dinner: [
-        cmObj('Ganso Murasaki Odate', '3.65', 'Hinai-jidori kiritanpo hotpot', '元祖むらさき 大館'),
-        cmObj('Akita Hinaiya Odate Honten', '3.50', 'oyakodon & yakitori (Hyakumeiten)', '秋田比内や 大館本店')
+        cmObj('Ganso Murasaki Odate', '', 'Hinai-jidori kiritanpo hotpot', '元祖むらさき 大館'),
+        cmObj('Akita Hinaiya Odate Honten', '', 'oyakodon & yakitori', '秋田比内や 大館本店')
       ]
     },
     juniko: {
       lunch: [
-        cmObj('Restaurant Yamazaki', '3.76', 'Miracle Apple French (Hyakumeiten)', 'レストラン山崎 弘前'),
-        cmObj('Takahashi Chukasoba', '3.65', 'Niboshi sardine ramen (Hyakumeiten)', 'たかはし中華そば店 弘前'),
-        cmObj('Taisho Roman Tea Room', '3.49', 'apple pie flight in garden mansion', '大正浪漫喫茶室 弘前'),
-        cmObj('Sanchu Shokudo', '3.47', 'Tsugaru soba', '三忠食堂 弘前')
+        cmObj('Restaurant Yamazaki', '', 'Miracle Apple French', 'レストラン山崎 弘前'),
+        cmObj('Takahashi Chukasoba', '', 'Niboshi sardine ramen', 'たかはし中華そば店 弘前'),
+        cmObj('Taisho Roman Tea Room', '', 'apple pie flight in garden mansion', '大正浪漫喫茶室 弘前'),
+        cmObj('Sanchu Shokudo', '', 'Tsugaru soba', '三忠食堂 弘前')
       ],
       dinner: [
-        cmObj('Koganezaki Furofushi Onsen Dinner', '', 'half-board coastal kaiseki (recommended)', '黄金崎不老ふ死温泉'),
-        cmObj('Drive-in Shiokaze (early ~17:00)', '3.45', 'coastal rock-oyster teishoku', 'ドライブイン汐風 深浦')
+        cmObj('Koganezaki Furofushi Onsen Dinner', '', 'half-board coastal kaiseki', '黄金崎不老ふ死温泉'),
+        cmObj('Drive-in Shiokaze', '', 'coastal rock-oyster teishoku', 'ドライブイン汐風 深浦')
       ]
     },
     hijiori: {
       lunch: [
-        cmObj('Tsuchida Suisan (Michi-no-Eki Kisakata)', '3.70', 'fresh local rock oysters (open Mon!)', '土田水産 象潟'),
-        cmObj('Kachofugetsu Sakata Honten', '3.55', 'shrimp wonton ramen (Hyakumeiten)', '花鳥風月 酒田本店'),
-        cmObj('Mangetsu Honten Sakata', '3.45', 'paper-thin Sakata wonton ramen', '満月 本店 酒田')
+        cmObj('Tsuchida Suisan (Michi-no-Eki Kisakata)', '', 'fresh local rock oysters', '土田水産 象潟'),
+        cmObj('Kachofugetsu Sakata Honten', '', 'shrimp wonton ramen', '花鳥風月 酒田本店'),
+        cmObj('Mangetsu Honten Sakata', '', 'paper-thin Sakata wonton ramen', '満月 本店 酒田')
       ],
       dinner: [cmObj('Hijiori Onsen Ryokan Kaiseki', '', 'half-board sansai mountain dinner', '肘折温泉 丸屋旅館')]
     },
     niigata: {
       lunch: [
-        cmObj('Komatsu Maguro Specialty Shop', '3.62', 'Sakata port tuna bowls', '小松鮪専門店 酒田'),
-        cmObj('Kaisen Donya Tobishima', '3.48', 'portside boat-catch sashimi', '海鮮どんや とびしま 酒田'),
-        cmObj('Midori Shokudo Tsuruoka', '3.46', 'Shonai festival local diner', 'みどり食堂 鶴岡')
+        cmObj('Komatsu Maguro Specialty Shop', '', 'Sakata port tuna bowls', '小松鮪専門店 酒田'),
+        cmObj('Kaisen Donya Tobishima', '', 'portside boat-catch sashimi', '海鮮どんや とびしま 酒田'),
+        cmObj('Midori Shokudo Tsuruoka', '', 'Shonai festival local diner', 'みどり食堂 鶴岡')
       ],
       dinner: [
-        cmObj('Tonkatsu Taro Furumachi Honten', '3.65', 'original Niigata Tare Katsudon (open Tue)', 'とんかつ太郎 古町本店'),
-        cmObj('Bandai Soba (Bus Center Curry)', '3.50', 'famous yellow nostalgic standing curry', '万代そば 新潟'),
-        cmObj('Kaitenzushi Benkei Bandai City', '3.45', 'Sado-catch conveyor sushi (open Tue)', '弁慶 万代シテイ店')
+        cmObj('Bandai Soba (Bus Center Curry)', '', 'yellow nostalgic standing curry', '万代そば 新潟'),
+        cmObj('Kaitenzushi Benkei Bandai City', '', 'Sado-catch conveyor sushi', '弁慶 万代シテイ店')
       ]
     },
-    ryotsu: { lunch: [cmObj('Benkei Sado Honten', '3.64', 'local Sado catch sushi', '廻転寿司 弁慶 佐渡本店'), cmObj('Nagahamaso Sado', '3.48', 'seafood teishoku', '魚道場 長浜荘 佐渡')], dinner: [cmObj('Aikawa Local Seafood Izakaya', '', 'Sado buri-katsudon near Kyomachi', '相川 居酒屋 佐渡')] },
-    aikawa: { lunch: [cmObj('Benkei Sado Honten', '3.64', 'Sado island sushi', '廻転寿司 弁慶 佐渡本店'), cmObj('Nagahamaso Sado', '3.48', 'fisherman port set meal', '魚道場 長浜荘 佐渡')], dinner: [cmObj('Hotel Mancho / Aikawa Izakaya', '', 'Sado amberjack cutlet & local sake', 'ホテル万長 相川')] },
-    sado: { lunch: [cmObj('Benkei Sado Honten', '3.64', 'Sado sushi', '廻転寿司 弁慶 佐渡本店')], dinner: [cmObj('Sado Coastal Seafood Teishoku', '', 'fresh island catch', '佐渡 海鮮定食')] },
-    ogi: { lunch: [cmObj('Shimafumi Bakery & Cafe (open Thu)', '3.38', 'cliffside ocean wood-fired bread', 'しまふうみ 佐渡'), cmObj('Ajisai Sawata', '3.40', 'Sado buri-katsudon', '味彩 佐渡')], dinner: [cmObj('Ogi Port Seafood / Izakaya', '', 'squid & crab by Ogi Wharf', '小木港 居酒屋 佐渡')] },
-    minakami: { lunch: [cmObj('Gunchan Naoetsu', '3.48', 'steps from ferry terminal', '軍ちゃん 直江津店'), cmObj('Nadai Kisoba Yujiya', '3.58', 'Tokamachi Hegisoba', '由屋 十日町'), cmObj('Kojimaya Sohonten', '3.45', 'seaweed-bound Hegisoba', '小嶋屋総本店 十日町')], dinner: [cmObj('Numata Tonkatsu Kaido (Tomita)', '3.48', 'local Joshu pork katsu', 'とんかつトミタ 沼田')] },
-    karuizawa: { lunch: [cmObj('Kawakami-an Honten (Kyu-Karuizawa)', '3.68', 'Soba Hyakumeiten', '川上庵 本店 軽井沢'), cmObj('Trattoria Primo', '3.69', 'Italian Hyakumeiten', 'プリモ 軽井沢'), cmObj('Oginoya Yokokawa', '3.35', 'Toge no Kamameshi pot bento', 'おぎのや 横川店')], dinner: [cmObj('Sawamura Bakery & Restaurant', '3.58', 'Bread & Grill Hyakumeiten', '沢村 旧軽井沢'), cmObj('Sonmin Shokudo', '3.50', 'Hoshino area dining', '村民食堂 軽井沢')] },
-    kofu: { lunch: [cmObj('Nakamura Farm (Kiyosato)', '3.71', 'Hyakumeiten Kai-jidori oyakodon (ticket 09:00)', '中村農場 北杜市'), cmObj('Moegi-no-Mura ROCK', '3.55', 'signature highland beef curry', '萌木の村 ROCK'), cmObj('Seisen-ryo Jersey Hut', '3.40', 'soft-serve & burger', '清泉寮')], dinner: [cmObj('Okuto Honten Kofu Ekimae', '3.49', 'Kofu Torimotsuni', '奥藤本店 甲府駅前'), cmObj('Kosaku Kofu Ekimae', '3.48', 'pumpkin Hoto noodle pot', '小作 甲府駅前店'), cmObj('Chiyoda Kofu', '3.46', 'cold Ozara udon', 'ちよだ 甲府')] },
-    's2-fujinomiya': { lunch: [cmObj('Okuto / Kosaku Kofu (early) or Mumesan', '3.47', 'Fujinomiya yakisoba (open Mon!)', 'むめさん 富士宮')], dinner: [cmObj('Mumesan / Omiya Yokocho', '3.47', 'Fujinomiya yakisoba', 'お宮横丁 富士宮')] },
-    's2-kawaguchiko': { lunch: [cmObj('Fujisan Station Hotel / Park Cafes', '', 'Fuji-Q park & Yoshida udon', '吉田うどん 富士吉田')], dinner: [cmObj('Hoto Fudo (Kawaguchiko)', '3.52', 'signature iron-pot hoto', 'ほうとう不動 河口湖')] },
-    kawaguchiko: { lunch: [cmObj('Yoshida Udon / Fuji-Q Cafes', '3.45', 'firm hand-cut Yoshida udon', '吉田うどん')], dinner: [cmObj('Hoto Fudo', '3.52', 'iron-pot hoto', 'ほうとう不動')] },
-    's2-hamamatsu': { lunch: [cmObj('Ishimatsu Gyoza Honten (open Tue)', '3.50', 'pan-fried circular gyoza', '石松餃子 本店 浜松'), cmObj('Unagi Maruhama', '3.46', 'Lake Hamana eel by station', 'うなぎ丸浜 浜松')], dinner: [cmObj('Unagi Kantaro / Fukumitsu Gyoza', '3.48', 'crispy Hamamatsu gyoza', '福みつ 浜松')] },
-    's2-shimoda': { lunch: [cmObj('Dogashima Seaside Seafood', '3.42', 'West Izu sashimi bowls', '堂ヶ島 海鮮')], dinner: [cmObj('Shimoda Hanamisaki Half-Board', '', 'included hotel dinner & breakfast', '下田伊東園ホテルはな岬')] },
-    yaizu: { lunch: [cmObj('Kogawako Uogashi Shokudo', '3.58', 'katsuo & tuna market canteen', '小川港魚河岸食堂 焼津'), cmObj('Shizuoka Oden Ogawa', '3.58', 'Hyakumeiten black-broth oden', 'おがわ 静岡おでん')], dinner: [cmObj('Umibozu Honten (Shizuoka/Yaizu)', '3.48', 'local oden & grilled bonito', '海ぼうず 静岡'), cmObj('Maguro Chaya', '3.44', 'open Tue to Sun', 'まぐろ茶屋 焼津')] },
-    numazu: { lunch: [cmObj('Senzu Oigawa Mountain Soba', '3.35', 'tea & soba by Senzu Station', '千頭駅 そば'), cmObj('KADODE OOIGAWA Green Tea Bar', '', 'open Wed!', 'KADODE OOIGAWA')], dinner: [cmObj('Numazu Fish Port Uogashi-zushi', '3.48', 'fresh Suruga Bay sushi', '魚河岸鮨 沼津')] },
-    'ito-base': { lunch: [cmObj('Unagi Sakuraya (Mishima)', '3.72', 'Hyakumeiten charcoal unagi (open Thu!)', 'うなぎ 桜家 三島'), cmObj('Unagi Suminobo', '3.48', 'Mt. Fuji spring-water eel', 'すみの坊 三島')], dinner: [cmObj('Rakumiya Marugen (Ito)', '3.50', 'Ito station uzuwa & kinmedai', 'まるげん 伊東'), cmObj('Marutaka Ito', '3.48', 'Ito kinmedai sashimi', 'まるたか 伊東')] },
-    ito: { lunch: [cmObj('Marutaka Ito', '3.48', 'local sea-bream & uzuwa', 'まるたか 伊東')], dinner: [cmObj('Hatoya Hotel Kaiseki Dinner', '', 'half-board retro Showa dinner', 'ハトヤホテル 伊東')] },
-    shimoda: { lunch: [cmObj('Shimoda Port Kinmedai Teishoku', '3.48', 'braised splendid alfonsino', '下田 金目鯛')], dinner: [cmObj('Shimoda Station Izakaya', '', 'grilled local catch', '下田駅 居酒屋')] },
-    hamamatsu: { lunch: [cmObj('Ishimatsu Gyoza', '3.50', 'circular cabbage gyoza', '石松餃子 浜松'), cmObj('Unagi Maruhama', '3.46', 'Hamana eel', 'うなぎ丸浜 浜松')], dinner: [cmObj('Fukumitsu Gyoza', '3.48', 'crispy Hamamatsu gyoza', '福みつ 浜松')] },
-    chichibu: { lunch: [cmObj('Chichibu Waraji Katsudon (Yasudaya)', '3.54', 'twin pork cutlets', '安田屋 秩父')], dinner: [cmObj('Matsuri-no-Yu Food Court', '', 'miso potato & butadon by Seibu station', '祭の湯 秩父')] },
-    tomioka: { lunch: [cmObj('Tomioka Silk Soba', '3.40', 'local mulberry & silk soba', '富岡 そば')], dinner: [cmObj('Takasaki Pasta (Shango)', '3.52', 'Gunma style pasta', 'シャンゴ 高崎')] },
-    nagasaki: { lunch: [cmObj('Kouzanrou Shinkan', '3.70', 'premium Nagasaki Champon (open Sat/Sun)', '江山楼 新館 長崎'), cmObj('Shikairou', '3.65', 'birthplace of Champon & Sara Udon', '四海樓 長崎')], dinner: [cmObj('Tsuruchan Honten', '3.55', 'oldest Turkish Rice parlor in Kyushu', 'ツル茶ん 長崎'), cmObj('Shikairou', '3.65', 'birthplace of Champon & Sara Udon', '四海樓 長崎')] },
-    kumamoto: { lunch: [cmObj('Katsuretsutei Honten', '3.75', 'Hyakumeiten black-pork tonkatsu', '勝烈亭 新市街本店 熊本'), cmObj('Imakin Shokudo (if Aso)', '3.68', 'Akaushi beef bowl', 'いまきん食堂 阿蘇')], dinner: [cmObj('Kokutei Honten', '3.60', 'Hyakumeiten Kumamoto garlic ramen', '黒亭 本店 熊本'), cmObj('Keika Ramen Honten', '3.45', 'classic Tairoumen pork-rib ramen', '桂花ラーメン 本店 熊本')] },
-    kagoshima: { lunch: [cmObj('Tonkatsu Kawakyu (open Wed-Mon)', '3.77', 'Hyakumeiten thick Kurobuta cutlet', '川久 鹿児島'), cmObj('Tenmonkan Mujyaki', '3.48', 'Shirokuma shaved ice dessert', 'むじゃき 天文館')], dinner: [cmObj('Zabon Ramen Chuo', '3.42', 'light tonkotsu charred cabbage ramen', 'ざぼんラーメン 鹿児島'), cmObj('Kurokatsutei Chuo Honten', '3.48', 'station-side Kurobuta katsu', '黒かつ亭 鹿児島中央')] },
-    miyazaki: { lunch: [cmObj('Aji no Ogura Honten', '3.50', 'inventor of Miyazaki Chicken Nanban', '味のおぐら 本店 宮崎')], dinner: [cmObj('Maruman Yakitori Honten (open Mon-Sat)', '3.65', 'charcoal momoyaki jidori', '丸万焼鳥 本店 宮崎'), cmObj('Gunkei Kakushigura', '3.60', 'jidori charcoal tataki', 'ぐんけい 宮崎')] },
-    '2027-06-03': { lunch: [cmObj('Unagi Sakuraya (Mishima)', '3.72', 'Hyakumeiten charcoal unagi (open Thu!)', 'うなぎ 桜家 三島'), cmObj('Unagi Suminobo', '3.48', 'Fuji spring-water unagi', 'すみの坊 三島')], dinner: [cmObj('Rakumiya Marugen Ito', '3.50', 'Ito local kinmedai & uzuwa', 'まるげん 伊東'), cmObj('Marutaka Ito', '3.48', 'sashimi teishoku', 'まるたか 伊東')] },
-    '2027-06-12': { lunch: [cmObj('Udon Maruka Jinbocho', '3.82', 'legendary Sanuki udon (Mon-Sat)', 'うどん 丸香 神保町'), cmObj('Ootoya Etchujima', '3.05', 'balanced teishoku near stay', '大戸屋 越中島')], dinner: [cmObj('Monzen Chaya (Fukagawa Meshi)', '3.48', 'historic clam rice', '門前茶屋 門前仲町'), cmObj('Uosan Sakaba', '3.48', 'classic Monzen-nakacho izakaya', '魚三酒場 富岡店')] },
-    '2027-06-13': { lunch: [cmObj('Nezu Kamachiku', '3.75', 'kura storehouse udon', '根津 釜竹'), cmObj('Himitsudo (Yanaka)', '3.75', 'natural ice kakigori', 'ひみつ堂 谷中'), cmObj('Kayaba Coffee', '3.55', 'tamago sando kissaten', 'カヤバ珈琲 谷中')], dinner: [cmObj('Asakusa Unatetsu (Station Store)', '3.49', 'charcoal hitsumabushi unagi', '浅草 うな鐵'), cmObj('Uosan Sakaba', '3.48', 'Monzen-nakacho seafood', '魚三酒場 富岡店')] },
-    '2027-06-14': { lunch: [cmObj('Monzen Chaya', '3.48', 'Fukagawa clam rice', '門前茶屋 門前仲町'), cmObj('Biryani Osawa (or Tateishi motsuyaki)', '3.85', 'check Wed-Sat lunch hours', 'ビリヤニ大澤')], dinner: [cmObj('Uosan Sakaba', '3.48', 'Monzen-nakacho harbor izakaya', '魚三酒場 富岡店'), cmObj('Ootoya Etchujima', '3.05', 'healthy teishoku dinner', '大戸屋 越中島')] },
-    '2027-06-15': { lunch: [cmObj('Bondy Jinbocho Honten', '3.78', 'Curry Hyakumeiten European curry', 'ボンディ 神保町本店'), cmObj('Ethiopia Curry Honten', '3.72', 'spiced chicken curry', 'エチオピア 神保町')], dinner: [cmObj('Biryani Osawa (1-15-12 Uchikanda)', '3.85', 'Hyakumeiten mutton biryani (book 7d prior 00:00 JST)', 'ビリヤニ大澤 神田')] },
-    '2027-06-16': { lunch: [cmObj('Udon Maruka Jinbocho', '3.82', 'Sanuki udon (Mon-Sat)', 'うどん 丸香 神保町'), cmObj('Koenji Ramen / Shotengai Diner', '3.55', 'local Koenji lunch', '高円寺 ランチ')], dinner: [cmObj('Monzen Chaya / Ootoya Etchujima', '3.48', 'relaxed farewell dinner near stay', '門前仲町 夕食')] },
-    '2027-06-17': { lunch: [cmObj('Kawatoyo / Tomita (Narita T1 4F)', '3.60', 'landside farewell meal before ZG053', '成田空港第1ターミナル 4階 グルメ')], dinner: [cmObj('In-flight / Singapore Changi Arrival', '', 'ZIPAIR ZG053 dep 16:55 JST', '')] },
-    tokyo: { lunch: [cmObj('Bondy Jinbocho / Udon Maruka', '3.78', 'Tokyo Hyakumeiten classics', '神保町 ランチ')], dinner: [cmObj('Monzen Chaya / Ootoya Etchujima', '3.48', 'local Fukagawa dinner', '門前仲町 夕食')] }
+    ryotsu: { lunch: [cmObj('Benkei Sado Honten', '', 'local Sado catch sushi', '廻転寿司 弁慶 佐渡本店'), cmObj('Nagahamaso Sado', '', 'seafood teishoku', '魚道場 長浜荘 佐渡')], dinner: [cmObj('Aikawa Local Seafood Izakaya', '', 'Sado buri-katsudon near Kyomachi', '相川 居酒屋 佐渡')] },
+    aikawa: { lunch: [cmObj('Benkei Sado Honten', '', 'Sado island sushi', '廻転寿司 弁慶 佐渡本店'), cmObj('Nagahamaso Sado', '', 'fisherman port set meal', '魚道場 長浜荘 佐渡')], dinner: [cmObj('Hotel Mancho / Aikawa Izakaya', '', 'Sado amberjack cutlet & local sake', 'ホテル万長 相川')] },
+    sado: { lunch: [cmObj('Benkei Sado Honten', '', 'Sado sushi', '廻転寿司 弁慶 佐渡本店')], dinner: [cmObj('Sado Coastal Seafood Teishoku', '', 'fresh island catch', '佐渡 海鮮定食')] },
+    ogi: { lunch: [cmObj('Shimafumi Bakery & Cafe', '', 'cliffside ocean wood-fired bread', 'しまふうみ 佐渡'), cmObj('Ajisai Sawata', '', 'Sado buri-katsudon', '味彩 佐渡')], dinner: [cmObj('Ogi Port Seafood / Izakaya', '', 'squid & crab by Ogi Wharf', '小木港 居酒屋 佐渡')] },
+    minakami: { lunch: [cmObj('Gunchan Naoetsu', '', 'steps from ferry terminal', '軍ちゃん 直江津店'), cmObj('Nadai Kisoba Yujiya', '', 'Tokamachi Hegisoba', '由屋 十日町'), cmObj('Kojimaya Sohonten', '', 'seaweed-bound Hegisoba', '小嶋屋総本店 十日町')], dinner: [cmObj('Numata Tonkatsu Kaido (Tomita)', '', 'local Joshu pork katsu', 'とんかつトミタ 沼田')] },
+    karuizawa: { lunch: [cmObj('Kawakami-an Honten (Kyu-Karuizawa)', '', '', '川上庵 本店 軽井沢'), cmObj('Trattoria Primo', '', '', 'プリモ 軽井沢'), cmObj('Oginoya Yokokawa', '', 'Toge no Kamameshi pot bento', 'おぎのや 横川店')], dinner: [cmObj('Sawamura Bakery & Restaurant', '', '', '沢村 旧軽井沢'), cmObj('Sonmin Shokudo', '', 'Hoshino area dining', '村民食堂 軽井沢')] },
+    kofu: { lunch: [cmObj('Nakamura Farm (Kiyosato)', '', 'Kai-jidori oyakodon', '中村農場 北杜市'), cmObj('Moegi-no-Mura ROCK', '', 'signature highland beef curry', '萌木の村 ROCK'), cmObj('Seisen-ryo Jersey Hut', '', 'soft-serve & burger', '清泉寮')], dinner: [cmObj('Okuto Honten Kofu Ekimae', '', 'Kofu Torimotsuni', '奥藤本店 甲府駅前'), cmObj('Kosaku Kofu Ekimae', '', 'pumpkin Hoto noodle pot', '小作 甲府駅前店'), cmObj('Chiyoda Kofu', '', 'cold Ozara udon', 'ちよだ 甲府')] },
+    's2-fujinomiya': { lunch: [cmObj('Okuto / Kosaku Kofu (early) or Mumesan', '', 'Fujinomiya yakisoba', 'むめさん 富士宮')], dinner: [cmObj('Mumesan / Omiya Yokocho', '', 'Fujinomiya yakisoba', 'お宮横丁 富士宮')] },
+    's2-kawaguchiko': { lunch: [cmObj('Fujisan Station Hotel / Park Cafes', '', 'Fuji-Q park & Yoshida udon', '吉田うどん 富士吉田')], dinner: [cmObj('Hoto Fudo (Kawaguchiko)', '', 'signature iron-pot hoto', 'ほうとう不動 河口湖')] },
+    kawaguchiko: { lunch: [cmObj('Yoshida Udon / Fuji-Q Cafes', '', 'firm hand-cut Yoshida udon', '吉田うどん')], dinner: [cmObj('Hoto Fudo', '', 'iron-pot hoto', 'ほうとう不動')] },
+    's2-hamamatsu': { lunch: [cmObj('Ishimatsu Gyoza Honten', '', 'pan-fried circular gyoza', '石松餃子 本店 浜松'), cmObj('Unagi Maruhama', '', 'Lake Hamana eel by station', 'うなぎ丸浜 浜松')], dinner: [cmObj('Unagi Kantaro / Fukumitsu Gyoza', '', 'crispy Hamamatsu gyoza', '福みつ 浜松')] },
+    's2-shimoda': { lunch: [cmObj('Dogashima Seaside Seafood', '', 'West Izu sashimi bowls', '堂ヶ島 海鮮')], dinner: [cmObj('Shimoda Hanamisaki Half-Board', '', 'included hotel dinner & breakfast', '下田伊東園ホテルはな岬')] },
+    yaizu: { lunch: [cmObj('Kogawako Uogashi Shokudo', '', 'katsuo & tuna market canteen', '小川港魚河岸食堂 焼津'), cmObj('Shizuoka Oden Ogawa', '', 'black-broth oden', 'おがわ 静岡おでん')], dinner: [cmObj('Umibozu Honten (Shizuoka/Yaizu)', '', 'local oden & grilled bonito', '海ぼうず 静岡'), cmObj('Maguro Chaya', '', '', 'まぐろ茶屋 焼津')] },
+    numazu: { lunch: [cmObj('Senzu Oigawa Mountain Soba', '', 'tea & soba by Senzu Station', '千頭駅 そば'), cmObj('KADODE OOIGAWA Green Tea Bar', '', '', 'KADODE OOIGAWA')], dinner: [cmObj('Numazu Fish Port Uogashi-zushi', '', 'fresh Suruga Bay sushi', '魚河岸鮨 沼津')] },
+    'ito-base': { lunch: [cmObj('Unagi Sakuraya (Mishima)', '', 'charcoal unagi', 'うなぎ 桜家 三島'), cmObj('Unagi Suminobo', '', 'Mt. Fuji spring-water eel', 'すみの坊 三島')], dinner: [cmObj('Rakumiya Marugen (Ito)', '', 'Ito station uzuwa & kinmedai', 'まるげん 伊東'), cmObj('Marutaka Ito', '', 'Ito kinmedai sashimi', 'まるたか 伊東')] },
+    ito: { lunch: [cmObj('Marutaka Ito', '', 'local sea-bream & uzuwa', 'まるたか 伊東')], dinner: [cmObj('Hatoya Hotel Kaiseki Dinner', '', 'half-board retro Showa dinner', 'ハトヤホテル 伊東')] },
+    shimoda: { lunch: [cmObj('Shimoda Port Kinmedai Teishoku', '', 'braised splendid alfonsino', '下田 金目鯛')], dinner: [cmObj('Shimoda Station Izakaya', '', 'grilled local catch', '下田駅 居酒屋')] },
+    hamamatsu: { lunch: [cmObj('Ishimatsu Gyoza', '', 'circular cabbage gyoza', '石松餃子 浜松'), cmObj('Unagi Maruhama', '', 'Hamana eel', 'うなぎ丸浜 浜松')], dinner: [cmObj('Fukumitsu Gyoza', '', 'crispy Hamamatsu gyoza', '福みつ 浜松')] },
+    chichibu: { lunch: [cmObj('Chichibu Waraji Katsudon (Yasudaya)', '', 'twin pork cutlets', '安田屋 秩父')], dinner: [cmObj('Matsuri-no-Yu Food Court', '', 'miso potato & butadon by Seibu station', '祭の湯 秩父')] },
+    tomioka: { lunch: [cmObj('Tomioka Silk Soba', '', 'local mulberry & silk soba', '富岡 そば')], dinner: [cmObj('Takasaki Pasta (Shango)', '', 'Gunma style pasta', 'シャンゴ 高崎')] },
+    nagasaki: { lunch: [cmObj('Kouzanrou Shinkan', '', 'Nagasaki Champon', '江山楼 新館 長崎'), cmObj('Shikairou', '', 'birthplace of Champon & Sara Udon', '四海樓 長崎')], dinner: [cmObj('Tsuruchan Honten', '', 'oldest Turkish Rice parlor in Kyushu', 'ツル茶ん 長崎'), cmObj('Shikairou', '', 'birthplace of Champon & Sara Udon', '四海樓 長崎')] },
+    kumamoto: { lunch: [cmObj('Katsuretsutei Honten', '', 'black-pork tonkatsu', '勝烈亭 新市街本店 熊本'), cmObj('Imakin Shokudo (if Aso)', '', 'Akaushi beef bowl', 'いまきん食堂 阿蘇')], dinner: [cmObj('Kokutei Honten', '', 'Kumamoto garlic ramen', '黒亭 本店 熊本'), cmObj('Keika Ramen Honten', '', 'Tairoumen pork-rib ramen', '桂花ラーメン 本店 熊本')] },
+    kagoshima: { lunch: [cmObj('Tonkatsu Kawakyu', '', 'thick Kurobuta cutlet', '川久 鹿児島'), cmObj('Tenmonkan Mujyaki', '', 'Shirokuma shaved ice dessert', 'むじゃき 天文館')], dinner: [cmObj('Zabon Ramen Chuo', '', 'light tonkotsu charred cabbage ramen', 'ざぼんラーメン 鹿児島'), cmObj('Kurokatsutei Chuo Honten', '', 'station-side Kurobuta katsu', '黒かつ亭 鹿児島中央')] },
+    miyazaki: { lunch: [cmObj('Aji no Ogura Honten', '', 'inventor of Miyazaki Chicken Nanban', '味のおぐら 本店 宮崎')], dinner: [cmObj('Maruman Yakitori Honten', '', 'charcoal momoyaki jidori', '丸万焼鳥 本店 宮崎'), cmObj('Gunkei Kakushigura', '', 'jidori charcoal tataki', 'ぐんけい 宮崎')] },
+    '2027-06-03': { lunch: [cmObj('Unagi Sakuraya (Mishima)', '', 'charcoal unagi', 'うなぎ 桜家 三島'), cmObj('Unagi Suminobo', '', 'Fuji spring-water unagi', 'すみの坊 三島')], dinner: [cmObj('Rakumiya Marugen Ito', '', 'Ito local kinmedai & uzuwa', 'まるげん 伊東'), cmObj('Marutaka Ito', '', 'sashimi teishoku', 'まるたか 伊東')] },
+    '2027-06-12': { lunch: [cmObj('Udon Maruka Jinbocho', '', 'Sanuki udon', 'うどん 丸香 神保町'), cmObj('Ootoya Etchujima', '', 'balanced teishoku near stay', '大戸屋 越中島')], dinner: [cmObj('Monzen Chaya (Fukagawa Meshi)', '', 'historic clam rice', '門前茶屋 門前仲町'), cmObj('Uosan Sakaba', '', 'Monzen-nakacho izakaya', '魚三酒場 富岡店')] },
+    '2027-06-13': { lunch: [cmObj('Nezu Kamachiku', '', 'kura storehouse udon', '根津 釜竹'), cmObj('Himitsudo (Yanaka)', '', 'natural ice kakigori', 'ひみつ堂 谷中'), cmObj('Kayaba Coffee', '', 'tamago sando kissaten', 'カヤバ珈琲 谷中')], dinner: [cmObj('Asakusa Unatetsu (Station Store)', '', 'charcoal hitsumabushi unagi', '浅草 うな鐵'), cmObj('Uosan Sakaba', '', 'Monzen-nakacho seafood', '魚三酒場 富岡店')] },
+    '2027-06-14': { lunch: [cmObj('Monzen Chaya', '', 'Fukagawa clam rice', '門前茶屋 門前仲町'), cmObj('Biryani Osawa (or Tateishi motsuyaki)', '', '', 'ビリヤニ大澤')], dinner: [cmObj('Uosan Sakaba', '', 'Monzen-nakacho harbor izakaya', '魚三酒場 富岡店'), cmObj('Ootoya Etchujima', '', 'healthy teishoku dinner', '大戸屋 越中島')] },
+    '2027-06-15': { lunch: [cmObj('Bondy Jinbocho Honten', '', 'European curry', 'ボンディ 神保町本店'), cmObj('Ethiopia Curry Honten', '', 'spiced chicken curry', 'エチオピア 神保町')], dinner: [cmObj('Biryani Osawa (1-15-12 Uchikanda)', '', 'mutton biryani (book 7d prior 00:00 JST)', 'ビリヤニ大澤 神田')] },
+    '2027-06-16': { lunch: [cmObj('Udon Maruka Jinbocho', '', 'Sanuki udon', 'うどん 丸香 神保町'), cmObj('Koenji Ramen / Shotengai Diner', '', 'local Koenji lunch', '高円寺 ランチ')], dinner: [cmObj('Monzen Chaya / Ootoya Etchujima', '', 'relaxed farewell dinner near stay', '門前仲町 夕食')] },
+    '2027-06-17': { lunch: [cmObj('Kawatoyo at Narita Airport', '', 'Eel on rice. Terminal 1, floor 4, before security. 8:00 to last order 20:30.', '川豊 成田空港店', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/'), cmObj('Matsudo Tomita Mentan', '', 'Thick dipping noodles. Terminal 1, floor 4, before security. 8:00 to last order 20:30.', '松戸富田麺旦 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_tomita/')], dinner: [cmObj('In-flight / Singapore Changi Arrival', '', 'ZIPAIR ZG053 dep 16:55 JST', '')] },
+    tokyo: { lunch: [cmObj('Bondy Jinbocho / Udon Maruka', '', '', '神保町 ランチ')], dinner: [cmObj('Monzen Chaya / Ootoya Etchujima', '', 'local Fukagawa dinner', '門前仲町 夕食')] }
   };
   function dayMealOptions(x, places, opts, stay, prior, isCarDay, sched) {
     var D = x.date, townBlock = (x.night && x.night.block) || '', priorBlock = (prior && prior.place && P[prior.place] && P[prior.place].block) || '';
@@ -2988,7 +2990,8 @@
         var id = 'cur:' + tagChar + ':' + idx + ':' + obj.name;
         var dup = dest.some(function (o) { return o.p && obj.name.toLowerCase().indexOf(o.p.name.split(' ')[0].toLowerCase()) >= 0 && obj.name.toLowerCase().indexOf((o.p.name.split(' ')[1] || '').toLowerCase()) >= 0; });
         if (dup) return;
-        dest.push({ id: id, label: obj.name + (obj.rating ? ' (Tabelog ' + obj.rating + ')' : ''), shortName: obj.name, rating: obj.rating, spec: obj.spec, sub: (obj.spec || subDef) + (obj.rating ? ' \u00b7 Tabelog ' + obj.rating + ' (Dec 2026)' : ''), kind: 'cur', query: obj.q || (obj.name + ' ' + defQueryTail) });
+        var nm1 = obj.name.split(/[ (]/)[0].toLowerCase(); if (!obj.src && dest.some(function (o) { return o.kind === 'cur' && o.src && o.shortName.toLowerCase().indexOf(nm1) >= 0; })) return;
+        dest.push({ id: id, label: obj.name + (obj.src || !obj.q ? '' : ' (idea, not checked)'), shortName: obj.name, rating: '', src: obj.src || '', spec: obj.spec, sub: (obj.spec || subDef) + (obj.src ? '' : '. An idea to look up, not checked'), kind: 'cur', query: obj.q || (obj.name + ' ' + defQueryTail) });
       });
     };
     var lSorted = lunchPool.sort(function (a, b) { return a.prio - b.prio; }).slice(0, D === '2027-05-18' ? 2 : 7);
@@ -3033,6 +3036,8 @@
     }
     var dSorted = dinnerPool.sort(function (a, b) { return a.prio - b.prio; }).slice(0, 6);
     var pushDayCuratedD = function () {
+      /* Dinner tips read on their own page come before the ideas. */
+      var wdD = new Date(D + 'T00:00:00Z').getUTCDay(); pushCurList(dinnerOpts, ((M.food || {})[townBlock] || []).filter(function (l) { return l[0] === 'Eat' && (l[5] || []).indexOf(wdD) < 0; }).map(function (l) { return { name: l[1], rating: '', spec: l[3], q: l[2], src: l[4] }; }), 'f', '', '');
       if (cKey && CURATED_MEALS[cKey]) {
         pushCurList(dinnerOpts, CURATED_MEALS[cKey].dinner, 'd', 'Area evening dining', N.name(townBlock || ''));
       }
@@ -3046,11 +3051,13 @@
       pushDayCuratedD();
     }
 
-    var defLunch = ((D === '2027-05-18' || hasDayCurated) && (lunchOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal' && !isDinnerStop(o); })[0] || lunchOpts.filter(function (o) { return o.kind === 'cur'; })[0]) || lunchOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal' && !isDinnerStop(o); })[0] || lunchOpts.filter(function (o) { return o.cat && o.cat.key === 'meal'; })[0] || lunchOpts[0] || { id: 'flex' }).id;
-    var defDinner = ((D === '2027-06-17' || hasDayCurated) && (dinnerOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal' && o.id !== defLunch; })[0] || dinnerOpts.filter(function (o) { return o.kind === 'cur' && o.id !== defLunch; })[0]) || dinnerOpts.filter(function (o) { return o.kind === 'hotel'; })[0] || dinnerOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal' && o.id !== defLunch; })[0] || dinnerOpts.filter(function (o) { return o.cat && o.cat.key === 'meal' && o.id !== defLunch; })[0] || dinnerOpts.filter(function (o) { return o.id !== defLunch && o.kind !== 'flex'; })[0] || dinnerOpts[0] || { id: 'flex' }).id;
+    var defLunch = ((D === '2027-05-18' || hasDayCurated) && (lunchOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal' && !isDinnerStop(o); })[0] || lunchOpts.filter(function (o) { return o.kind === 'cur' && o.src; })[0]) || lunchOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal' && !isDinnerStop(o); })[0] || lunchOpts.filter(function (o) { return o.cat && o.cat.key === 'meal'; })[0] || lunchOpts.filter(function (o) { return o.kind !== 'cur' || o.src; })[0] || { id: 'flex' }).id;
+    var defDinner = ((D === '2027-06-17' || hasDayCurated) && (dinnerOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal' && o.id !== defLunch; })[0] || dinnerOpts.filter(function (o) { return o.kind === 'cur' && (o.src || /^In-flight/.test(o.shortName)) && o.id !== defLunch; })[0]) || dinnerOpts.filter(function (o) { return o.kind === 'hotel'; })[0] || dinnerOpts.filter(function (o) { return o.onRoute && o.cat && o.cat.key === 'meal' && o.id !== defLunch; })[0] || dinnerOpts.filter(function (o) { return o.cat && o.cat.key === 'meal' && o.id !== defLunch; })[0] || dinnerOpts.filter(function (o) { return o.id !== defLunch && o.kind !== 'flex' && (o.kind !== 'cur' || o.src); })[0] || { id: 'flex' }).id;
     /* When the clock adds a lunch break, the first pick is the closest place to that stop, not the city you sleep in. */
     var lbk = sched && (sched.confCount ? sched.main : sched.all).lunch;
-    if (lbk) {
+    var pendL = lbk && pendMeal(places, sched);
+    if (pendL) { if (!lunchOpts.some(function (o) { return o.id === pendL; })) lunchOpts.unshift(mkObj(pendL, 'On your plan', 0, parseHoursInfo(P[pendL], D), placeCategory(pendL, P[pendL], false, null), P[pendL])); defLunch = pendL; }
+    else if (lbk) {
       var lnear = nearFood(lbk.pt, D, lbk.at, isCarDay)[0];
       if (lnear) {
         if (!lunchOpts.some(function (o) { return o.id === lnear.p.id; })) lunchOpts.unshift(mkObj(lnear.p.id, 'Near your lunch stop', 0, parseHoursInfo(lnear.p, D), placeCategory(lnear.p.id, lnear.p, false, null), lnear.p));
@@ -3061,7 +3068,7 @@
       }
     } else if (sched) {
       /* A planned stop where you can eat, reached between 11:00 and 14:00, is lunch. */
-      var lsim = sched.confCount ? sched.main : sched.all, eatId = places.filter(function (id) { var im = sched.itemsById[id], q = lsim.byId[id]; return im && im.meal && q && q.arr >= 660 && q.arr <= 840; })[0];
+      var lsim = sched.confCount ? sched.main : sched.all, eatId = places.filter(function (id) { var im = sched.itemsById[id], q = lsim.byId[id]; return im && im.meal && q && (q.arr >= 660 || q.dep >= 720) && q.arr <= 840; })[0];
       if (eatId && P[eatId]) {
         if (!lunchOpts.some(function (o) { return o.id === eatId; })) lunchOpts.unshift(mkObj(eatId, 'On your plan', 0, parseHoursInfo(P[eatId], D), placeCategory(eatId, P[eatId], false, null), P[eatId]));
         defLunch = eatId;
@@ -3069,8 +3076,11 @@
     }
     /* Several nights in one town: a different pick each day. */
     var stayRow = route.stays.filter(function (s) { return s.checkIn <= D && D < s.checkOut; })[0], nth = stayRow ? Math.round((Date.parse(D) - Date.parse(stayRow.checkIn)) / 864e5) : 0;
-    var turn = function (list, id) { var cur = list.filter(function (o) { return o.kind === 'cur' && !/\(if /.test(o.label || ''); }), at = cur.map(function (o) { return o.id; }).indexOf(id); return nth && at >= 0 ? cur[(at + nth) % cur.length].id : id; };
+    var turn = function (list, id) { var cur = list.filter(function (o) { return o.kind === 'cur' && o.src; }), at = cur.map(function (o) { return o.id; }).indexOf(id); return nth && at >= 0 ? cur[(at + nth) % cur.length].id : id; };
     if (D !== '2027-06-17') { defLunch = turn(lunchOpts, defLunch); defDinner = turn(dinnerOpts, defDinner); }
+    /* A meal stop on the plan after 17:00 is dinner. */
+    var eveId = sched && places.filter(function (id) { var im = sched.itemsById[id], q = sched.all.byId[id]; return P[id] && im && im.meal && q && q.arr >= 1020; })[0];
+    if (eveId) { if (!dinnerOpts.some(function (o) { return o.id === eveId; })) dinnerOpts.unshift(mkObj(eveId, 'On your plan', 0, parseHoursInfo(P[eveId], D), placeCategory(eveId, P[eveId], false, null), P[eveId])); defDinner = eveId; }
     lunchOpts.push({ id: 'flex', label: 'Flexible / pick a spot on the road', sub: 'Use Google Maps near current stop', kind: 'flex' });
     dinnerOpts.push({ id: 'flex', label: 'Flexible / eat near tonight\'s hotel', sub: 'Use Google Maps near check-in', kind: 'flex' });
     var validL = lunchOpts.some(function (o) { return o.id === saved.lunch; });
@@ -3089,8 +3099,8 @@
     if (D === '2027-06-03') return 'Save yen: fuel and tolls after the Ito drop belong to YR\'s solo Narita return, not your trip split.';
     if (D > '2027-06-03' && !isCarDay) return 'Save yen: ride local trains and walk with IC card fare instead of taxis or passes on short urban hops.';
     if (stay && stay.halfBoard) return 'Save yen: dinner and breakfast are bundled in tonight\'s half-board rate, trimming out-of-pocket meal spend.';
-    var freeLots = (places || []).filter(function (id) { var p = P[id]; return p && /free/i.test((p.parking || '') + ' ' + ((p.parkingLot && p.parkingLot.fee) || '')); });
-    if (isCarDay && freeLots.length) return 'Save yen: ' + freeLots.length + ' stop' + (freeLots.length === 1 ? ' uses' : 's use') + ' verified free public parking linked on the lot pills. Drive steady for ~18 km/L kei fuel economy.';
+    var freeLots = (places || []).filter(function (id) { var p = P[id]; return p && p.parkingLot && p.parkingLot.proof && p.parkingLot.free; });
+    if (isCarDay && freeLots.length) return 'Save yen: ' + freeLots.length + ' stop' + (freeLots.length === 1 ? ' has' : 's have') + ' a free car park that a cited page confirms. Drive steady for ~18 km/L kei fuel economy.';
     if (stay && /toyoko inn/i.test(stay.name || '')) return 'Save yen: free Toyoko Inn breakfast before check-out saves around \u00a5800 to \u00a51,200 per person.';
     return 'Save yen: pick roadside station markets or casual teishoku spots (~¥1,100 to ¥1,500) to balance special beef or seafood meals.';
   }
@@ -3150,7 +3160,7 @@
     var to = stay ? stay.name : x.type === 'flight' ? M.trip.ret.to : isF() && D === '2027-06-03' && yrAway() ? 'YR: a room near Narita, ' + (yrNaritaRoom().done ? 'booked' : 'not booked yet') : 'No bed';
     var liveKm = sched.isCarDay ? (dp ? dp.hops.reduce(function (sum, h) { if (h.k !== 'car') return sum; var g = geoOf(h.a, h.b, 'car'); return sum + (g && g.km != null ? g.km : (h.a && h.b && h.a.lat != null && h.b.lat != null ? N.km(h.a.lat, h.a.lng, h.b.lat, h.b.lng) * 1.32 : 0)); }, 0) : (x.driveKm || 0)) : 0;
     var journey = from === to ? 'Day out from <b>' + esc(from) + '</b>' : '<b>' + esc(from) + '</b> to <b>' + esc(to) + '</b>';
-    var header = '<div class="ds-photo' + (ph ? '' : ' nophoto') + '" data-swipe>' + (ph ? pimg(ph, { big: true, sizes: '(min-width: 900px) 900px, 100vw', eager: D === curDay }) : '') + '<span class="ds-ja" lang="ja">' + esc(x.night ? jaName(x.night.block) : '') + '</span>' + (done ? '<span class="ds-planned">Planned</span>' : '') + (ph ? '<small>Photo: <a href="' + ea(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></small>' : '') + '</div>' +
+    var header = '<div class="ds-photo' + (ph ? '' : ' nophoto') + '" data-swipe>' + (ph ? pimg(ph, { big: true, sizes: '(min-width: 900px) 900px, 100vw', eager: D === curDay }) : '') + '<span class="ds-ja" lang="ja">' + esc(x.night ? jaName(x.night.block).split(/[・、（(]/)[0] : '') + '</span>' + (done ? '<span class="ds-planned">Planned</span>' : '') + (ph ? '<small class="ds-cr">Photo: <a href="' + ea(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></small>' : '') + '</div>' +
       '<header class="ds-head"><p class="ds-date">' + esc(N.fmt(D)) + '</p><h3>' + esc(plan.short || plan.title || x.title) + '</h3><p>' + journey + '</p><div class="ds-chips">' + (liveKm > 0 ? '<span>' + Math.round(liveKm) + ' km drive</span>' : '') + (t && t.min ? '<span>Travel about ' + hm(t.min).trim() + '</span>' : '') + (t && !t.missing && !(tmKind(t.mode) === 'car' && !t.yen) ? '<span>' + tCost(t) + ' ' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</span>' : '') + (plan.pace ? '<span>Pace: ' + esc(plan.pace) + '</span>' : '') + (plan.walk ? '<span>Walk ' + esc(plan.walk) + ', estimated</span>' : '') + '</div></header>';
     var routeMarkup = routeHtml(x), mapAt = routeMarkup.indexOf('<div class="map rmap"'), mapHtml = mapAt >= 0 ? routeMarkup.slice(mapAt) : '';
     var links = chainLinks(r), walks = (sched.isCarDay && links && D !== '2027-06-02') ? [] : walkRoutes(places, r), walkLinks = walks.map(function (q, i) { return '<div class="ds-drive-item"><a class="btn jbtn ext" href="' + ea(q.url) + '" target="_blank" rel="noopener">' + (walks.length === 1 ? 'Walk in Google Maps' : 'Walk, part ' + (i + 1)) + '</a><small>' + esc(q.from) + ' to ' + esc(q.to) + '</small></div>'; }).join(''), mapN = ((links || '') + walkLinks).split('ds-drive-item').length - 1, tools = '<div class="ds-tools">' + (mapN ? '<details class="ds-links" data-optkey="links:' + D + '"><summary class="btn">Directions</summary><div class="ds-links-in">' + (links || '') + (walkLinks ? '<div class="ds-drive-buttons ds-walk-buttons">' + walkLinks + '</div>' : '') + '<p class="small muted">Opens best in the Google Maps app, which takes up to 9 stops. Trains, buses and ferries have their own Directions links in the timeline.</p></div></details>' : '') + (mapHtml ? '<button class="btn ds-showmap" data-act="show-map" data-d="' + D + '">Map</button>' : '') + '<button class="btn" data-rd="send" data-d="' + D + '">Send</button>' + (isF() || places.length < 2 ? '' : '<button class="btn" data-act="lighter" data-d="' + D + '" aria-label="Make this day lighter">Easier day</button>') + '</div>';
@@ -3237,6 +3247,7 @@
           extraRow = '<div class="ds-whatif' + (wiWarn ? ' over' : '') + '"><b>If confirmed:</b> ' + esc(fmtClock(wi.arr)) + ' to ' + esc(fmtClock(wi.dep)) + ' \u00b7 ' + wiTail + '</div>';
         }
       }
+      if (x.type === 'flight' && id === 'narita-t1') extraRow = '<div class="ds-stay">Your flight leaves at ' + esc(M.trip.ret.dep.replace(/ [A-Z]+$/, '')) + '. The counter is open from 13:55 to 15:55.</div>';
       var isAdded = !isF() && (x.added || []).indexOf(id) >= 0;
       var mvPos = movableIds.indexOf(id), canMove = !isF() && !isAirportAnchor && !bedStop && movableIds.length > 1 && mvPos >= 0;
       var moveCtrls = canMove
@@ -3267,6 +3278,8 @@
     /* The lunch break the clock added, with the nearest places to eat that are open then. */
     var lunchRow = function (after) {
       var L = (sched.confCount ? sched.main : sched.all).lunch; if (!L || L.after !== after) return '';
+      /* A meal stop you have not confirmed yet is still the plan for lunch. */
+      var pend = pendMeal(places, sched); if (pend) return daySheetRow('lunch', '~' + fmtClock(L.at), 'est.', '<b>Lunch break</b>, ' + L.dur + ' min', 'Your lunch stop <button class="link-btn" data-act="place" data-id="' + esc(pend) + '">' + esc(P[pend].name.replace(/\s*\(.*$/, '')) + '</button> is still a maybe. Confirm it and this break goes away.');
       var near = nearFood(L.pt, D, L.at, sched.isCarDay);
       return daySheetRow('lunch', '~' + fmtClock(L.at), 'est.', '<b>Lunch break</b>, ' + L.dur + ' min', near.length ? 'Near here: ' + near.map(function (q) { return '<button class="link-btn" data-act="place" data-id="' + esc(q.p.id) + '">' + esc(q.p.name.replace(/\s*\(.*$/, '')) + '</button> (' + (q.km < 1 ? 'under 1 km' : Math.round(q.km) + ' km') + (q.p.hours ? '' : ', hours not checked') + ')'; }).join(', ') : 'Nothing saved close by. A convenience store or roadside station works.');
     };
@@ -3435,10 +3448,12 @@
     var schedHtml = partHtml + '<div class="ds-sched">' + lineHtml + '<div class="ds-meter-row"><div class="ds-meter" aria-hidden="true"><i class="' + mCls + '" style="width:' + bufPct + '%"></i></div><div class="ds-meter-ends"><span class="ds-limit ' + mCls + (mCls === 'preview' || mCls === 'ok' ? ' calm' : '') + '">' + limitTxt + '</span></div></div>' + closeBannerHtml + ferryWarnMsg + '</div>';
     var adjOpen = !!(x.edited || sched.startIsCustom || sched.hasDurOv || sched.compromise);
     var adjustHtml = '<details class="ds-fold ds-adjust" id="ds-' + D + '-adjust" data-optkey="fold:' + esc(D) + ':adjust"' + (adjOpen ? ' open' : '') + '><summary><span>Adjust this day</span><small>order, start time, pace' + (hasOptSave ? ', a shorter order is ready' : '') + '</small></summary><div class="ds-in"><div class="ds-sched-top"><div class="ds-pace-line">' + paceHtml + '</div>' + topActionsHtml + '</div>' + optBarHtml + compHtml + catKeyHtml + saveHintHtml + '</div></details>';
-    var movedL = plan.moved || [], rainB = X().rainHtml(x);
-    var movedHtml = movedL.length && !isF() && !x.edited ? fold('moved', 'What moved and why', '<ul class="ticks">' + movedL.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>', movedL.length + ' change' + (movedL.length === 1 ? '' : 's') + ' from your file') : '';
+    var wetQ = (M.wet || []).filter(function (w) { return w.d === D && w.need.some(function (id) { return places.indexOf(id) >= 0; }); })[0], wetL = wetQ ? wetQ.L.filter(function (l) { return !l[4] || places.indexOf(l[4]) < 0; }) : [];
+    var movedL = plan.moved || [], rainB = X().rainHtml(x, wetL.map(function (l) { return l[4]; }));
+    var wetH = wetL.length ? '<p><b>' + esc(wetQ.when) + ', go here:</b></p><ul class="plain rain-l wet-l">' + wetL.map(function (l) { return '<li>' + (l[4] && P[l[4]] ? '<button class="link-btn" data-act="place" data-id="' + esc(l[4]) + '">' + esc(l[0]) + '</button>' : '<b>' + esc(l[0]) + '</b>') + '<span class="small">' + esc(l[2]) + '</span><span class="ds-nl"><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l[1]) + '" target="_blank" rel="noopener">Map<span class="vh"> of ' + esc(l[0]) + '</span></a> <a href="' + ea(l[3]) + '" target="_blank" rel="noopener">Source<span class="vh"> for ' + esc(l[0]) + '</span></a></span></li>'; }).join('') + '</ul>' : '';
+    var movedHtml = movedL.length && !isF() && !x.edited ? '<section id="ds-' + D + '-moved"><h4>What moved and why</h4><ul class="ticks">' + movedL.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></section>' : '';
     var bkL = places.filter(function (id) { return (M.backups || {})[id]; }), bkH = bkL.map(function (id) { return '<p><b>' + esc(P[id].name.replace(/\s*\(.*$/, '')) + ':</b> ' + esc(M.backups[id]) + '</p>'; }).join('');
-    var rainFold = plan.rain || rainB || bkH ? fold('rain', bkH ? 'If plans break' : 'If it rains', bkH + (plan.rain ? '<p>' + esc(plan.rain) + '</p>' : '') + (rainB ? rainB.html : ''), (bkH ? 'boats, cloud, missed trains' + (rainB && rainB.n ? ', ' : '') : '') + (rainB && rainB.n ? rainB.n + ' indoor place' + (rainB.n === 1 ? '' : 's') + ' nearby' : bkH ? '' : 'what to change')) : '';
+    var rainFold = plan.rain || rainB || bkH || wetH ? fold('rain', bkH ? 'If plans break' : 'If it rains', wetH + bkH + (plan.rain ? '<p>' + esc(plan.rain) + '</p>' : '') + (rainB ? rainB.html : ''), (bkH ? 'boats, cloud, missed trains' + (rainB && rainB.n ? ', ' : '') : '') + (rainB && rainB.n ? rainB.n + ' indoor place' + (rainB.n === 1 ? '' : 's') + ' nearby' : bkH ? '' : 'what to change')) : '';
     var pickLabel = function (optsList, selId) {
       var m = optsList.filter(function (o) { return o.id === selId; })[0] || optsList[0];
       var s = m && m.p ? m.p.name : (m ? m.label : 'Flexible');
@@ -3456,7 +3471,7 @@
       } else if (selObj && selObj.kind === 'hotel') {
         selLine = '<div class="ds-meal-picked"><span class="hm-pill ' + esc(selObj.stayCls || 'hm-both') + '">' + esc(selObj.label) + '</span></div>';
       } else if (selObj && selObj.kind === 'cur') {
-        selLine = '<div class="ds-meal-picked">' + (selObj.rating ? '<span class="tb-badge">Tabelog ' + esc(selObj.rating) + '</span> ' : '') + (isF() ? '<b>' + esc(selObj.shortName || selObj.label) + '</b> ' : (selObj.spec ? '<span class="small muted">' + esc(selObj.spec) + '</span> ' : '')) + '<a class="small" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(selObj.query || selObj.label) + '" target="_blank" rel="noopener">Find in Google Maps</a></div>';
+        selLine = '<div class="ds-meal-picked">' + (selObj.rating ? '<span class="tb-badge">Tabelog ' + esc(selObj.rating) + '</span> ' : '') + (isF() ? '<b>' + esc(selObj.shortName || selObj.label) + '</b> ' : (selObj.spec ? '<span class="small muted">' + esc(selObj.spec) + '</span> ' : '')) + '<a class="small" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(selObj.query || selObj.label) + '" target="_blank" rel="noopener">Find in Google Maps</a>' + (selObj.src ? ' <a class="small" href="' + ea(selObj.src) + '" target="_blank" rel="noopener">Source</a>' : '') + '</div>';
       } else {
         selLine = '<div class="ds-meal-picked">' + (isF() ? '<span class="small muted">' + esc(selName) + '</span>' : '<span class="small muted">' + esc(selObj && selObj.sub || selName) + '</span>') + '</div>';
       }
@@ -3471,7 +3486,7 @@
           return '<option value="' + esc(o.id) + '"' + (o.id === selId ? ' selected' : '') + '>' + esc(lab) + '</option>';
         }).join('') +
         '<optgroup label="Fallback">' + list.filter(function (o) { return o.kind === 'flex'; }).map(function (o) { return '<option value="' + esc(o.id) + '"' + (o.id === selId ? ' selected' : '') + '>' + esc(o.label) + '</option>'; }).join('') + '</optgroup></select>';
-      var showcase = '<details class="ds-meal-more" data-optkey="' + esc('meal:' + D + ':' + slot) + '"><summary>Compare ' + cards.length + ' options (Tabelog &amp; Maps)</summary><div class="ds-meal-cards">' + cards.map(function (o) {
+      var showcase = '<details class="ds-meal-more" data-optkey="' + esc('meal:' + D + ':' + slot) + '"><summary>Compare ' + cards.length + ' options</summary><div class="ds-meal-cards">' + cards.map(function (o) {
         var on = o.id === selId;
         var nm = o.p ? o.p.name : (o.shortName || o.label);
         return '<div class="ds-meal-card' + (on ? ' on' : '') + '">' +
@@ -3484,7 +3499,7 @@
     };
     var sumL = pickLabel(meals.lunchOpts, meals.selLunch), sumD = pickLabel(meals.dinnerOpts, meals.selDinner);
     var mealsHtml = '<details class="ds-meals" data-optkey="' + esc('meals:' + D) + '" aria-label="Daily meals"><summary class="ds-meal-summary"><span class="ds-meal-title">Meals</span><span class="ds-meal-pills"><span class="hm-pill ' + meals.breakfast.cls + '"><b>B:</b> ' + esc(meals.breakfast.shortText) + '</span><span class="hm-pill ds-mp-l"><b>L:</b> ' + esc(sumL) + '</span><span class="hm-pill ds-mp-d"><b>D:</b> ' + esc(sumD) + '</span></span><span class="ds-meal-tog">' + (isF() ? 'Details' : 'Change') + ' \u25be</span></summary><div class="ds-meal-body"><div class="ds-meal-bf"><b>Breakfast</b> <span class="hm-pill ' + meals.breakfast.cls + '">' + esc(meals.breakfast.text) + '</span></div><div class="ds-meal-grid">' + renderMealSlot('lunch', 'Lunch', meals.lunchOpts, meals.selLunch) + renderMealSlot('dinner', 'Dinner', meals.dinnerOpts, meals.selDinner) + '</div></div></details>';
-    return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + tools + '<div class="ds-main"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline">' + tlHead + schedHtml + timeline + mealsHtml + '</section><section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapHtml + '</section></div>' + adjustHtml + movedHtml + rainFold + (roadFold(x, sched) + foodFold(x)) + (transfer && !(t && tmKind(t.mode) === 'car' && !otherLegs.length && !omittedSteps.length) ? fold('move', 'Ferry, train and fare details', transfer, 'fare, backups, sources') : '') + fold('tonight', 'Tonight', tonight, 'bed, 5 km base zone, custom stay, laundry') + fold('notes', 'Background notes', notes, 'plan, walks') + (isF() ? '' : fold('change', 'Add or change', changes, 'edit this day') + fold('options', 'Day options', options, 'note, status')) + '<div class="ds-footer">' + foot + '</div></article>';
+    return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + tools + '<div class="ds-main"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline">' + tlHead + schedHtml + timeline + mealsHtml + '</section><section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapHtml + '</section></div>' + adjustHtml + foodFold(x) + roadFold(x, sched) + (transfer && !(t && tmKind(t.mode) === 'car' && !otherLegs.length && !omittedSteps.length) ? fold('move', 'Ferry, train and fare details', transfer, 'fare, backups, sources') : '') + rainFold + (x.type === 'flight' ? '' : fold('tonight', 'Tonight', tonight, 'bed, 5 km base zone, custom stay, laundry')) + (isF() ? '' : fold('change', 'Add or change', changes + '<section id="ds-' + D + '-options"><h4>Day options</h4>' + options + '</section>', 'edit, note, status')) + fold('notes', 'Background notes', movedHtml + notes, 'plan, walks' + (movedHtml ? ', ' + movedL.length + ' change' + (movedL.length === 1 ? '' : 's') + ' from your file' : '')) + '<div class="ds-footer">' + foot + '</div></article>';
   }
   function dayCard(x, bk) { return daySheet(x, bk); }
   function openStep(D, on, scroll) {
@@ -3558,11 +3573,12 @@
   /* What the hotel page says about booking and cancelling. Only shown while that hotel is the one chosen. */
   function bkStay(b) { return b.id.indexOf('stay:') === 0 && route.stays.filter(function (q) { return 'stay:' + q.block === b.id; })[0] || null; }
   function bkRule(b) { var s = bkStay(b), h = s && N.stayOf(s.block, state); return h && (M.stayRules || {})[h.name] || null; }
+  function bkMore(b) { var r = (M.bookRules || {})[b.id], c = r && r.club && !b.done && M.clubText; if (!r) return ''; var a = function (u, t) { return ' <a href="' + ea(u) + '" target="_blank" rel="noopener">' + t + '</a>'; }; return (c ? '<p class="bk-rule"><b>Cheaper fare:</b> ' + esc(c.t) + a(c.u, 'Club rules') + '</p>' : '') + '<p class="bk-rule">' + esc(r.t) + a(r.u, 'Cancel rule') + '</p>'; }
   function bkRuleHtml(b) {
     var s = bkStay(b), r = b.done ? null : bkRule(b), t = ''; if (!r) return '';
     if (r.c === 0) t = 'Free to cancel until <b>12:00 on ' + N.fmt(s.checkIn) + '</b>. ';
     else if (r.c) { var d = new Date(s.checkIn + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - r.c); t = 'Free to cancel until <b>' + N.fmt(d.toISOString().slice(0, 10)) + '</b>. '; }
-    return '<p class="bk-rule">' + t + esc(r.p || '') + ' <span class="muted">Hotel page, 23 Dec 2026. Check your plan too.</span></p>';
+    return '<p class="bk-rule">' + t + esc(r.p || '') + '</p>';
   }
   /* The heading a booking sits under: open now, the month it opens, or done. */
   function bkGroup(b) {
@@ -3573,7 +3589,7 @@
     var est = '', s = b.id.indexOf('stay:') === 0 && route.stays.filter(function (q) { return 'stay:' + q.block === b.id; })[0];
     if (s && !b.price) { var so = N.stayOf(s.block, state); if (so && so.rateYen) est = 'About ' + N.yen(so.rateYen * s.nights) + ' each'; }
     var by = b.done ? '' : !(b.opens || b.date) ? ((bkRule(b) || {}).now ? 'Open now' : '') : (b.opens || b.date) <= todayIso() ? 'Open now' : 'Book from ' + N.fmt(b.opens || b.date);
-    return est || b.url || by ? '<p class="bk-face">' + (by || est ? '<span>' + (by ? '<b class="bk-by">' + by + '</b>' : '') + (by && est ? '<br>' : '') + est + '</span>' : '') + (b.url ? '<a class="btn small" href="' + ea(b.url) + '" target="_blank" rel="noopener" aria-label="' + esc((b.urlText || 'Official page') + ': ' + b.title) + '">' + esc(b.urlText || 'Official page') + ' \u2197</a>' : '') + '</p>' + bkRuleHtml(b) : bkRuleHtml(b);
+    return est || b.url || by ? '<p class="bk-face">' + (by || est ? '<span>' + (by ? '<b class="bk-by">' + by + '</b>' : '') + (by && est ? '<br>' : '') + est + '</span>' : '') + (b.url ? '<a class="btn small" href="' + ea(b.url) + '" target="_blank" rel="noopener" aria-label="' + esc((b.urlText || 'Official page') + ': ' + b.title) + '">' + esc(b.urlText || 'Official page') + ' \u2197</a>' : '') + '</p>' + bkRuleHtml(b) + bkMore(b) : bkRuleHtml(b) + bkMore(b);
   }
   IT.bookings = function () {
     var allBk = myBookings(), doneN = allBk.filter(function (b) { return b.done; }).length, pct = allBk.length ? Math.round(doneN / allBk.length * 100) : 0;
@@ -3595,7 +3611,7 @@
       ['act', 'Activities & Food']
     ];
     return (isF() ? '<p class="flag warn">' + BOOKSPLIT + '</p>' : '') +
-      '<section class="panel bk-head"><div class="ds-tl-head"><h3>Booking checklist</h3><span class="ds-prog' + (doneN === allBk.length && allBk.length ? ' all' : doneN ? ' some' : '') + '">' + doneN + ' / ' + allBk.length + ' booked</span></div><div class="bk-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><div class="bk-chips" role="group" aria-label="Filter bookings">' + bChips.map(function (c) { return '<button type="button" class="disc-cat-btn' + (bkFilter === c[0] ? ' on' : '') + '" data-act="bk-filter" data-v="' + c[0] + '">' + esc(c[1]) + '</button>'; }).join('') + '</div><p class="small muted" style="margin:6px 0 0">Saved in this browser only. No booking numbers or passport details here.</p></section>' +
+      '<section class="panel bk-head"><div class="ds-tl-head"><h3>Booking checklist</h3><span class="ds-prog' + (doneN === allBk.length && allBk.length ? ' all' : doneN ? ' some' : '') + '">' + doneN + ' / ' + allBk.length + ' booked</span></div><div class="bk-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><div class="bk-chips" role="group" aria-label="Filter bookings">' + bChips.map(function (c) { return '<button type="button" class="disc-cat-btn' + (bkFilter === c[0] ? ' on' : '') + '" data-act="bk-filter" data-v="' + c[0] + '">' + esc(c[1]) + '</button>'; }).join('') + '</div><p class="small muted" style="margin:6px 0 0">Saved in this browser only. No booking numbers or passport details here. The cancel rules were read on 23 and 24 Dec 2026, so check your own plan before you pay.</p></section>' +
       (bk.length ? '<div class="stack">' + bk.map(function (b, bi) {
         return (bi && bkGroup(bk[bi - 1]) === bkGroup(b) ? '' : '<h4 class="bk-grp">' + bkGroup(b) + ' <small>' + bk.filter(function (q) { return bkGroup(q) === bkGroup(b); }).length + '</small></h4>') + '<section class="panel bk-card' + (b.done ? ' done' : '') + '"><div class="row bk-row-top" style="justify-content:space-between;align-items:flex-start"><div><span class="tag">' + esc(b.kind) + '</span> ' + (isF() ? '<span class="tag">' + (b.id === 'car' || b.id === 'fujiq' || b.id.indexOf('ferry:') === 0 || b.id.indexOf('stay:') === 0 && route.stays.some(function (s) { return 'stay:' + s.block === b.id && s.stage === 'r1'; }) ? 'All three' : 'YR only') + '</span> ' : '') + st(b.status) + '<h4 style="margin:4px 0">' + esc(b.title) + '</h4><p class="small muted" style="margin:0">' + ((b.opens || b.date) && !b.done && /opens/i.test(b.when) ? '' : '<b>When:</b> ' + esc(b.when)) + (b.price ? ' \u00b7 Paid ' + N.yen(+b.price) : '') + '</p></div>' +
           '<button class="btn small ' + (b.done ? 'st-use' : '') + '" data-act="bk-done" data-id="' + esc(b.id) + '" data-k="bk-' + esc(b.id) + '" aria-pressed="' + b.done + '">' + (b.done ? 'Done' : 'Mark done') + '</button></div>' +

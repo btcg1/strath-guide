@@ -802,15 +802,12 @@
     function total(rate) { return groundYen / rate + ins; }
     var toyokoSave = Math.round(r.stays.filter(function (s) { return /Toyoko/.test(stayOf(s.block, state).name); }).reduce(function (a, s) { return a + (stayOf(s.block, state).rateYen || 0) * s.nights * 0.05; }, 0));
     var hasSadoFerry = r.days.some(function (x) { return x.transfer && x.transfer.mode === 'ferry' && x.date <= '2027-05-30'; });
-    var hasKyushuPassSave = chosen(state, 'solo').opt.id === 'e' || chosen(state, 'solo').opt.id === 'f';
     var cuts = [
-      { label: 'Realistic ¥4,200/day meals using included hotel breakfasts & Michi-no-Eki lunches', yen: (B.mealsPerDay - 4200) * (nd - hb) },
-      { label: 'Weekend NEXCO ETC 30% holiday discount on Sat/Sun expressways (22, 23, 29, 30 May)', yen: Math.round(r.days.filter(function (x) { return x.date <= '2027-05-30' && (x.wd === 0 || x.wd === 6) && x.tollYen; }).reduce(function (a, x) { return a + x.tollYen * 0.3 / 3; }, 0)) },
-      { label: 'Sadomaru Club Sado ferry vehicle discount (free registration, check May 2027 rules)', yen: hasSadoFerry ? 5100 : 0 },
-      { label: 'Toyota/Honda compact car under 4 m on Sado ferries (instead of 4 to 5 m rate)', yen: hasSadoFerry ? 2500 : 0 },
-      { label: 'Toyoko Inn Club Card 5% member discount across Toyoko stays', yen: toyokoSave },
-      { label: 'Drive free weekday forest road to Okuoikojo viewpoint instead of ¥7,000 Ikawa Line', yen: ikawaDay ? 7000 : 0 },
-      { label: 'JR Southern Kyushu 3-day Pass (¥11,000) vs single Shinkansen/Limited Express tickets', yen: hasKyushuPassSave ? 1500 : 0 }
+      { label: 'Eat for ¥4,200 a day, with the hotel breakfasts and roadside lunches', yen: (B.mealsPerDay - 4200) * (nd - hb) },
+      /* 24 Dec 2026: the May 2027 ETC discount, a smaller car and a Kyushu pass were taken out, as no page proves them. */
+      { label: 'Sadomaru Club fare on both Sado ferries, your third (2026 fares)', yen: hasSadoFerry ? 4000 : 0 },
+      { label: 'Toyoko Inn Club, 5 percent off your own room, after the ¥1,500 to join', yen: toyokoSave - 1500 },
+      { label: 'Drive to the Okuoikojo lookout for free instead of the ¥7,000 Ikawa Line', yen: ikawaDay ? 7000 : 0 }
     ];
     var tk = r.stays.filter(function (s) { return s.block === 'tokyo'; })[0];
     if (tk) {
@@ -888,7 +885,7 @@
     });
     function best(n) { var m = 0, at = 0; for (var i = 0; i + n <= per.length; i++) { var s = 0; for (var k = i; k < i + n; k++) s += per[k]; if (s > m) { m = s; at = i; } } return { yen: m, from: add(M.trip.start, at), to: add(M.trip.start, at + n - 1) }; }
     var b5 = best(5), b10 = best(10);
-    return { five: b5, ten: b10, verdict: 'This check includes priced solo JR East transfers. JR portions of mixed-operator fares and day trips are not separately priced in the model, so compare the full eligible fares before buying.' };
+    return { five: b5, ten: b10, verdict: (b10.yen ? '' : 'No pass needed on this route. ') + 'This check includes priced solo JR East transfers. JR portions of mixed-operator fares and day trips are not separately priced in the model, so compare the full eligible fares before buying.' };
   }
 
   /* The page where a person books this bed. Only web links count. */

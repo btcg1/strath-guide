@@ -156,8 +156,8 @@ window.NBX = function (C) {
     }).filter(function (q) { return q.km <= 22 && !N.closedOn(P[q.id], x.date); }).sort(function (p, q) { return (p.o ? p.km - 12 : p.km) - (q.o ? q.km - 12 : q.km); }).slice(0, 5);
     return { wet: wet, dry: c };
   }
-  function rainHtml(x) {
-    var r = rain(x); if (!r || (!r.wet.length && !r.dry.length)) return null;
+  function rainHtml(x, skip) {
+    var r = rain(x); if (r && skip) r.dry = r.dry.filter(function (q) { return skip.indexOf(q.id) < 0; }); if (!r || (!r.wet.length && !r.dry.length)) return null;
     var nm = function (id) { return '<button class="link-btn" data-act="place" data-id="' + esc(id) + '">' + esc(P[id].name.replace(/\s*\(.*$/, '')) + '</button>'; };
     return { n: r.dry.length, html: (r.wet.length ? '<p><b>Needs dry weather:</b> ' + r.wet.map(nm).join(', ') + '.</p>' : '<p>Nothing on this day depends on the weather much.</p>') +
       (r.dry.length ? '<ul class="plain rain-l">' + r.dry.map(function (q) { var p = P[q.id]; return '<li>' + nm(q.id) + '<span class="small muted">' + (q.km < 1 ? 'Beside your route' : 'About ' + Math.round(q.km) + ' km off') + (p.hours ? '. ' + esc(String(p.hours).split(/[.(]/)[0].slice(0, 60)) : '. Hours not checked') + '</span></li>'; }).join('') + '</ul><p class="small muted">Indoor or covered places near this day that are not listed as closed. Distances are straight lines.</p>' : '<p class="small muted">No indoor place within 22 km in the research yet.</p>') };
@@ -165,21 +165,22 @@ window.NBX = function (C) {
 
   /* ---------- Ben's own list against the plan ---------- */
   function listRows() {
-    var at = {}, op = {}; C.route().days.forEach(function (x) { (x.places || []).forEach(function (id) { if (!at[id]) at[id] = x.date; }); C.optIds(x).forEach(function (id) { (op[id] = op[id] || []).push(x.date); }); });
+    var at = {}, op = {}, bed = {}; C.route().days.forEach(function (x) { var h = x.night && N.stayOf(x.night.block, C.state()); if (h && h.place && !bed[h.place]) bed[h.place] = x.date; (x.places || []).forEach(function (id) { if (!at[id]) at[id] = x.date; }); C.optIds(x).forEach(function (id) { (op[id] = op[id] || []).push(x.date); }); });
     return (M.benList || []).map(function (b) {
       var ids = b.ids || [], on = null, opt = null;
       ids.forEach(function (id) { if (!on && at[id]) on = at[id]; });
       ids.forEach(function (id) { if (!opt && op[id]) opt = op[id].indexOf(b.date) >= 0 ? b.date : op[id][0]; });
+      var bd = ids.map(function (id) { return bed[id]; }).filter(Boolean)[0]; if (!on && bd) return { b: b, st: 'bed', date: bd, id: ids.filter(function (id) { return P[id]; })[0] };
       return { b: b, st: on ? (on === b.date ? 'on' : 'moved') : opt ? 'opt' : 'out', date: on || opt, id: ids.filter(function (id) { return P[id]; })[0] };
     });
   }
-  var ST = { on: 'On the plan', moved: 'Moved', opt: 'Optional stop', out: 'Not on this route' };
+  var ST = { bed: 'You sleep here', on: 'On the plan', moved: 'Moved', opt: 'Optional stop', out: 'Not on this route' };
   function listView() {
     var L = listRows(); if (!L.length) return '<p>No list saved.</p>';
-    var n = { on: 0, moved: 0, opt: 0, out: 0 }, cur = '', h = ''; L.forEach(function (r) { n[r.st]++; });
+    var n = { on: 0, moved: 0, opt: 0, out: 0 }, cur = '', h = ''; L.forEach(function (r) { n[r.st === 'bed' ? 'on' : r.st]++; });
     L.forEach(function (r) {
       if (r.b.date !== cur) { h += (cur ? '</ul>' : '') + '<h4><a href="#/itinerary/days/' + r.b.date + '">' + N.fmt(r.b.date) + '</a></h4><ul class="plain bl">'; cur = r.b.date; }
-      h += '<li><span class="bl-s bl-' + r.st + '">' + ST[r.st] + (r.st === 'moved' || (r.st === 'opt' && r.date !== r.b.date) ? ' ' + N.fmt(r.date) : '') + '</span><span class="bl-n">' + (r.id ? '<button class="link-btn" data-act="place" data-id="' + esc(r.id) + '">' + esc(plain(r.b.name)) + '</button>' : esc(plain(r.b.name))) + (r.b.opt ? '<span class="small muted bl-w">You marked this optional</span>' : '') + (r.b.why ? '<span class="small muted bl-w">' + esc(r.b.why) + '</span>' : '') + '</span></li>';
+      h += '<li><span class="bl-s bl-' + r.st + '">' + ST[r.st] + (r.st === 'moved' || (r.st === 'opt' && r.date !== r.b.date) ? ' ' + N.fmt(r.date) : '') + '</span><span class="bl-n">' + (r.id ? '<button class="link-btn" data-act="place" data-id="' + esc(r.id) + '">' + esc(plain(r.b.name)) + '</button>' : esc(plain(r.b.name))) + (r.b.opt ? '<span class="small muted bl-w">' + (r.st === 'on' || r.st === 'moved' ? 'Added from your optional stops' : 'You marked this optional') + '</span>' : '') + (r.b.why && r.st !== 'bed' ? '<span class="small muted bl-w">' + esc(r.b.why) + '</span>' : '') + '</span></li>';
     });
     return '<section class="panel"><p class="lede">Every stop from your 22 Dec file, and where it is now on the route you have chosen.</p><p class="bl-sum"><span><b>' + n.on + '</b> on the plan</span><span><b>' + n.moved + '</b> on another day</span><span><b>' + n.opt + '</b> optional</span><span><b>' + n.out + '</b> not on this route</span></p>' + h + '</ul></section>';
   }

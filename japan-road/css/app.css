@@ -1968,3 +1968,13 @@ main nav.seg.book5 { -webkit-mask-image: none; mask-image: none; padding-right: 
 .pl-act.pl-c { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; width: 100%; }
 .pl-act.pl-c select, .places > .place > .acts > .pl-act.pl-c select { grid-column: auto; width: 100%; min-width: 0; min-height: 44px; margin: 0; }
 .pl-act.pl-c .btn { min-width: 62px; min-height: 44px; margin: 0; padding: 4px 10px; }
+
+/* 24 Dec 2026, design fixes from the third check. */
+.dc h3:has(> .dc-end) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; } .dc h3 > .dc-end { float: none; }
+.dc-ez li:has(> .dc-xb) { flex-wrap: wrap; gap: 4px 12px; } .dc-ez li:has(> .dc-xb) > span:first-child { flex: 1 1 170px; }
+.bl-bed { color: var(--ok); }
+.day-sheet .ds-ja { max-height: calc(100% - 34px); font-size: clamp(1.1rem, 5.4vw, 1.7rem); } .day-sheet .ds-photo small.ds-cr { right: auto; left: 12px; max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wet-l .link-btn { justify-self: start; font-weight: 600; } .wet-l .ds-nl a { padding: 5px 0; }
+.bk-rule a { white-space: nowrap; }
+@media (max-width: 639px) { .bk-chips { flex-wrap: wrap; overflow: visible; padding: 0; -webkit-mask-image: none; mask-image: none; } .bk-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; } .bk-links a.small { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); text-decoration: none; } }
+@media (max-width: 639px) { .rd-jump { padding-right: 32px; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } }

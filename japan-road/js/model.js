@@ -8,7 +8,7 @@
    "date": "2027-05-18",
    "name": "Gyukatsu Kyoto Katsugyu",
    "ids": [],
-   "why": "It is in Terminal 2. Your flight uses Terminal 1."
+   "why": "It is past passport control in Terminal 2, for people who fly out from there. There is one in Odaiba too."
   },
   {
    "date": "2027-05-18",
@@ -3467,7 +3467,7 @@
     "moved": [
      "Toho Shrine is before the car pick-up. It is about 10 minutes on foot from the Nico Nico office.",
      "Kamiiso-no-Torii moves to the next morning. It faces east, and tonight you would reach it after sunset, at about 18:55. It is 10 minutes from Nakaminato market, so it fits there.",
-     "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
+     "Gyukatsu Kyoto Katsugyu at Narita is past passport control in Terminal 2, so only people who fly out from there can eat in it. The same chain has a shop in DiverCity Tokyo Plaza in Odaiba."
     ],
     "extras": [
      "hokota-melon-no-mori",
@@ -3657,7 +3657,7 @@
      "tsuchizaki-selion",
      "nyuto-kata-bunko"
     ],
-    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop. Come in from the north through Shinjo, because the road south of Hijiori is shut.",
+    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop. Come in from the north through Shinjo. The road south of Hijiori shuts for the winter, and its opening day in 2027 is not out yet.",
     "driveKm": 362,
     "tollYen": 400,
     "startAt": "08:15",
@@ -3691,7 +3691,7 @@
      "tsuruoka-tenjin",
      "niigata-bandai-curry"
     ],
-    "note": "The market opens at 05:30, and an hour from 06:20 is enough. Have breakfast at the ryokan, then leave. Stay at the festival for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
+    "note": "The market runs from 5:30 to 7:30, so 06:20 leaves you an hour. Have breakfast at the ryokan, then leave. Stay at the festival for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
     "driveKm": 226,
     "tollYen": 1450,
     "startAt": "06:15",
@@ -3755,7 +3755,7 @@
      "sado-senjojiki": 15
     },
     "moved": [
-     "Donden is optional. It would push the hotel to about 19:25, and the opening date of the ridge road for 2027 is not checked."
+     "Donden is optional. It would push the hotel to about 19:25. The ridge road is shut in winter, and its opening day in 2027 is not out yet."
     ],
     "eat": {
      "niigata-port-terminal": "Join the car queue first. Then buy lunch to eat on the ferry"
@@ -3867,7 +3867,7 @@
     },
     "moved": [
      "The order is reversed. Numata is in the north, so Onioshidashi comes first and the railway park last.",
-     "The Agattan rail bikes are optional. Opening days and booking are not checked."
+     "The Agattan rail bikes are optional. In 2026 they ran from 20 March to early December. You book on their page up to three months ahead."
     ],
     "extras": [
      "gunma-agattan-railbike",
@@ -3941,7 +3941,7 @@
     "moved": [
      "Toho Shrine is before the car pick-up. It is about 10 minutes on foot from the Nico Nico office.",
      "Kamiiso-no-Torii moves to the next morning. It faces east, and tonight you would reach it after sunset, at about 18:55. It is 10 minutes from Nakaminato market, so it fits there.",
-     "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
+     "Gyukatsu Kyoto Katsugyu at Narita is past passport control in Terminal 2, so only people who fly out from there can eat in it. The same chain has a shop in DiverCity Tokyo Plaza in Odaiba."
     ],
     "extras": [
      "hokota-melon-no-mori",
@@ -4126,7 +4126,7 @@
      "tsuchizaki-selion",
      "nyuto-kata-bunko"
     ],
-    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop. Come in from the north through Shinjo, because the road south of Hijiori is shut.",
+    "note": "The longest drive of the trip, about 360 km, with two real stops. You reach Hijiori at about 17:30, in time for a bath before dinner. Swap drivers at each stop. Come in from the north through Shinjo. The road south of Hijiori shuts for the winter, and its opening day in 2027 is not out yet.",
     "driveKm": 362,
     "tollYen": 400,
     "startAt": "08:15",
@@ -4159,7 +4159,7 @@
      "tsuruoka-tenjin",
      "niigata-bandai-curry"
     ],
-    "note": "The market opens at 05:30, and an hour from 06:20 is enough. Have breakfast at the ryokan, then leave. Stay at the festival for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
+    "note": "The market runs from 5:30 to 7:30, so 06:20 leaves you an hour. Have breakfast at the ryokan, then leave. Stay at the festival for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
     "driveKm": 226,
     "tollYen": 1450,
     "startAt": "06:15",
@@ -4222,7 +4222,7 @@
      "sado-senjojiki": 15
     },
     "moved": [
-     "Donden is optional. It would push the hotel to about 19:25, and the opening date of the ridge road for 2027 is not checked."
+     "Donden is optional. It would push the hotel to about 19:25. The ridge road is shut in winter, and its opening day in 2027 is not out yet."
     ],
     "eat": {
      "niigata-port-terminal": "Join the car queue first. Then buy lunch to eat on the ferry"
@@ -4331,7 +4331,7 @@
     },
     "moved": [
      "The order is reversed. Numata is in the north, so Onioshidashi comes first and the railway park last.",
-     "The Agattan rail bikes are optional. Opening days and booking are not checked."
+     "The Agattan rail bikes are optional. In 2026 they ran from 20 March to early December. You book on their page up to three months ahead."
     ],
     "extras": [
      "gunma-agattan-railbike",
@@ -4388,7 +4388,7 @@
     "moved": [
      "Toho Shrine is before the car pick-up. It is about 10 minutes on foot from the Nico Nico office.",
      "Kamiiso-no-Torii moves to the next morning. It faces east, and tonight you would reach it after sunset, at about 18:55. It is 10 minutes from Nakaminato market, so it fits there.",
-     "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
+     "Gyukatsu Kyoto Katsugyu at Narita is past passport control in Terminal 2, so only people who fly out from there can eat in it. The same chain has a shop in DiverCity Tokyo Plaza in Odaiba."
     ],
     "extras": [
      "hokota-melon-no-mori",
@@ -4620,7 +4620,7 @@
     "moved": [
      "Toho Shrine is before the car pick-up. It is about 10 minutes on foot from the Nico Nico office.",
      "Kamiiso-no-Torii moves to the next morning. It faces east, and tonight you would reach it after sunset, at about 18:55. It is 10 minutes from Nakaminato market, so it fits there.",
-     "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
+     "Gyukatsu Kyoto Katsugyu at Narita is past passport control in Terminal 2, so only people who fly out from there can eat in it. The same chain has a shop in DiverCity Tokyo Plaza in Odaiba."
     ],
     "extras": [
      "hokota-melon-no-mori",
@@ -4788,7 +4788,7 @@
      "tsuruoka-tenjin",
      "niigata-bandai-curry"
     ],
-    "note": "The market opens at 05:30, and an hour from 06:20 is enough. Have breakfast at the ryokan, then leave. Stay at the festival for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
+    "note": "The market runs from 5:30 to 7:30, so 06:20 leaves you an hour. Have breakfast at the ryokan, then leave. Stay at the festival for the parade, which started at 14:00 in 2026. People in masks hand out sake and juice along the route, so the driver takes the juice. Park outside the closed streets. The 2027 timetable is not out yet.",
     "driveKm": 226,
     "tollYen": 1450,
     "startAt": "06:15",
@@ -4937,7 +4937,7 @@
     },
     "moved": [
      "The order is reversed. Numata is in the north, so Onioshidashi comes first and the railway park last.",
-     "The Agattan rail bikes are optional. Opening days and booking are not checked."
+     "The Agattan rail bikes are optional. In 2026 they ran from 20 March to early December. You book on their page up to three months ahead."
     ],
     "extras": [
      "karuizawa-kumoba",
@@ -5728,7 +5728,7 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
     },
     {
      "title": "Fly to Nagasaki, Shinchi Chinatown and Mt. Inasa at night",
@@ -5844,7 +5844,7 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
     },
     {
      "title": "Fly to Kumamoto",
@@ -5933,7 +5933,7 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
     },
     {
      "title": "Fly to Nagasaki, Shinchi Chinatown and Mt. Inasa at night",
@@ -6044,7 +6044,7 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
     },
     {
      "title": "Train to Shimoda",
@@ -6108,7 +6108,7 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
     },
     {
      "title": "Train to Kiryu",
@@ -6172,7 +6172,7 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
     },
     {
      "title": "Train to Hamamatsu",
@@ -6239,7 +6239,7 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
     },
     {
      "title": "Train to Kobe",
@@ -6308,7 +6308,7 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early.",
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
      "extras": [
       "ito-mokutaro-museum",
       "ito-otonashi-shrine",
@@ -6693,7 +6693,7 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in time is not checked, so leave the bag at the desk if you are early."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
     },
     {
      "title": "Fly Shizuoka (FSZ) or Haneda (HND) direct to Kagoshima (KOJ)",
@@ -6791,7 +6791,7 @@
     "moved": [
      "Toho Shrine is before the car pick-up. It is about 10 minutes on foot from the Nico Nico office.",
      "Kamiiso-no-Torii moves to the next morning. It faces east, and tonight you would reach it after sunset, at about 18:55. It is 10 minutes from Nakaminato market, so it fits there.",
-     "Gyukatsu Kyoto Katsugyu is in Terminal 2 and your flight uses Terminal 1."
+     "Gyukatsu Kyoto Katsugyu at Narita is past passport control in Terminal 2, so only people who fly out from there can eat in it. The same chain has a shop in DiverCity Tokyo Plaza in Odaiba."
     ],
     "extras": [
      "hokota-melon-no-mori",
@@ -7104,7 +7104,7 @@
     },
     "moved": [
      "The order is reversed. Numata is in the north, so Onioshidashi comes first and the railway park last.",
-     "The Agattan rail bikes are optional. Opening days and booking are not checked."
+     "The Agattan rail bikes are optional. In 2026 they ran from 20 March to early December. You book on their page up to three months ahead."
     ],
     "extras": [
      "gunma-agattan-railbike",
@@ -8053,10 +8053,34 @@
   "niigata-port-terminal": "If the ferry is cancelled, stay one more night in Niigata and call the Sado hotel the same morning. Then do Sado as a one night trip.",
   "sado-ogi-port": "If this ferry is cancelled, the other way off the island is Ryotsu to Niigata. Skip Kiyotsu Gorge that day and drive straight to the hotel.",
   "sado-tarai-rikiya": "Tub boats can stop in strong wind. Ask before you pay, and have a slow coffee at the port if they are not running.",
-  "nagasaki-gunkanjima-port": "Rough sea can stop the landing or the whole cruise. Then do Glover Garden first and add Dejima. Read the refund rule when you book.",
+  "nagasaki-gunkanjima-port": "Rough sea can stop the landing or the whole cruise. Then do Glover Garden first and add Dejima. You can cancel for free until 8 days before.",
   "shimabara-port": "If the ferry stops for bad weather, ride the same railway back to Isahaya and take JR trains to Kumamoto. It is a longer way, so check the ferry site in the morning.",
   "kagoshima-yunohira": "If ash or cloud hides the volcano, go to the aquarium by the port first, or swap this day with the Ibusuki day.",
   "ibusuki-nishi-oyama": "If you miss the 13:27 train, skip Nishi-Oyama and take an earlier train back to Kagoshima."
+ },
+ "bookRules": {
+  "car": {
+   "t": "Free to cancel until 7 days before pick-up. Then you pay 20 percent, 30 percent from two days before and 50 percent on the day.",
+   "u": "https://www.2525r.com/guide/cancel.html"
+  },
+  "ferry:niigata>aikawa": {
+   "t": "To cancel an online booking costs ¥200 a person and ¥200 a car until 7 days before, then 10 percent, and 30 percent from the day before. It is free if they cancel the ferry.",
+   "u": "https://www.sadokisen.co.jp/user-guide/cancel/",
+   "club": 1
+  },
+  "ferry:ogi>minakami": {
+   "t": "The same cancel rule as the first ferry.",
+   "u": "https://www.sadokisen.co.jp/user-guide/cancel/",
+   "club": 1
+  },
+  "gunkanjima": {
+   "t": "Free to cancel until 8 days before. Then you pay 30 percent, and all of it from the day before.",
+   "u": "https://www.gunkanjima-concierge.com/faq/"
+  }
+ },
+ "clubText": {
+  "t": "Before you book, look at the free Sadomaru Club. A normal booking cannot be changed to the club fare later. From April to June 2026 a car of 4 to 5 m and three adults came to ¥24,570 each way. You need a paid night on Sado, and you book in the club app from two months to three days before.",
+  "u": "https://sadomaru.sado-dmo.com/files/sadomaru_2026_0605.pdf"
  },
  "stayRules": {
   "JR East Hotel Mets Mito": {
@@ -8111,7 +8135,7 @@
   "Hotel Grand Vert Kyukaruizawa": {
    "c": 4,
    "now": 1,
-   "p": "It has no coin laundry."
+   "p": "The early-bird plan charges from two weeks before. It has no coin laundry."
   },
   "Fujinomiya Fujikyu Hotel": {
    "c": 2,
@@ -8140,7 +8164,7 @@
    "p": "Kumamoto city adds a hotel tax."
   },
   "JR Kyushu Hotel Kagoshima": {
-   "c": 4
+   "p": "The cancel rule could not be read. Look at it before you book."
   },
   "Tokyu Stay Monzen-nakacho": {
    "c": 3,
@@ -8151,9 +8175,20 @@
   {
    "d": "2027-05-18",
    "need": [
+    "narita-niconico",
     "sawara-ono-canal"
    ],
    "L": [
+    [
+     "Car",
+     "Ask Nico Nico for the free shuttle by the day before, on 0476-33-1515. They need your airline, flight number and how many you are. It stops at stand 17 at Terminal 1 and stand 24 at Terminal 2.",
+     "https://www.2525r.com/contents/data/dnr/narita/pop_narita.html"
+    ],
+    [
+     "Eat",
+     "Eel right after you land: Kawatoyo is on floor 4 of Terminal 1, before security. It is open from 8:00, last order 20:30. Matsudo Tomita on the same floor makes thick dipping noodles.",
+     "https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/"
+    ],
     [
      "Stop",
      "Sawara roadside station (水の郷さわら). The shop is open 8:00 to 18:00 every day.",
@@ -8164,13 +8199,25 @@
   {
    "d": "2027-05-19",
    "need": [
-    "hitachi-fukuroda-falls"
+    "hitachi-fukuroda-falls",
+    "nakaminato-market"
    ],
    "L": [
     [
+     "Eat",
+     "It is Wednesday, so Sandaime Uoichi at Nakaminato market is shut. Maruki serves food from 10:00 to 15:00.",
+     "https://www.nakaminato-osakanaichiba.jp/shoplist",
+     [
+      "nakaminato-market"
+     ]
+    ],
+    [
      "Stop",
      "Okukuji Daigo roadside station (奥久慈だいご), 9:00 to 18:00. Grilled river fish until 16:00.",
-     "http://michinoeki-daigo.com/"
+     "http://michinoeki-daigo.com/",
+     [
+      "hitachi-fukuroda-falls"
+     ]
     ]
    ]
   },
@@ -8251,7 +8298,7 @@
    "L": [
     [
      "Road",
-     "Come to Hijiori from the north, through Shinjo. Route 458 south of Hijiori is shut until further notice.",
+     "Come to Hijiori from the north, through Shinjo. Route 458 south of Hijiori shuts for the winter, and its 2027 opening day is not out yet.",
      "https://www.pref.yamagata.jp/doro/",
      [
       "@hijiori"
@@ -8426,6 +8473,14 @@
      "https://siz-road.or.jp/price/"
     ],
     [
+     "See",
+     "Fireflies at Atami Baien garden. In 2026 they were out from 1 to 7 June, 19:00 to 21:00. The 2027 dates are not out yet.",
+     "https://www.b-izu.com/event/post-26437/",
+     [
+      "@s2-atami"
+     ]
+    ],
+    [
      "Stop",
      "Amagi-goe roadside station (天城越え), 8:30 to 16:30, near Joren Falls.",
      "https://www.michi-no-eki.jp/stations/views/19344",
@@ -8445,13 +8500,158 @@
     [
      "Stop",
      "Ito Marine Town (伊東マリンタウン). Shops 9:00 to 18:00, hot spring bath 5:00 to 21:00.",
-     "https://ito-marinetown.co.jp/restaurant/gourme/"
+     "https://ito-marinetown.co.jp/"
+    ],
+    [
+     "See",
+     "Fireflies at Maruyama Park, free, 20 minutes on foot from Ito Station. In 2026 they were out from 30 May to 7 June, 19:30 to 21:00. The 2027 dates are not out yet.",
+     "https://itospa.com/event/detail_10015.html",
+     [
+      "@ito-twin",
+      "@ito"
+     ]
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-04",
+   "free": 1,
+   "need": [
+    "ito-hatoya"
+   ],
+   "L": [
+    [
+     "Bus",
+     "The free Hatoya shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00. Check-in starts at 15:00.",
+     "https://www.hatoyahotel.com/access/"
+    ],
+    [
+     "Bag",
+     "Tokyu Stay in Tokyo takes a suitcase sent ahead. Write your name and the check-in date on the slip and pay when you send it.",
+     "https://www.tokyustay.co.jp/faq/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-05",
+   "free": 1,
+   "need": [
+    "nagasaki-shinchi",
+    "nagasaki-inasa"
+   ],
+   "L": [
+    [
+     "Bus",
+     "The Hatoya shuttle to Ito Station runs every 20 minutes from 8:50 to 10:30, and once more at 10:45.",
+     "https://www.hatoyahotel.com/access/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-07",
+   "free": 1,
+   "need": [
+    "shimabara-port"
+   ],
+   "L": [
+    [
+     "Pay",
+     "Keep cash for buses in Kumamoto. They stopped taking Suica and other transit cards in November 2024.",
+     "https://jmpo.kumamoto-toshibus.co.jp/infomation/%E3%80%90%E7%B6%9A%E5%A0%B1%E3%80%91%E5%85%A8%E5%9B%BD%E4%BA%A4%E9%80%9A%E7%B3%BBic%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E5%81%9C%E6%AD%A2%E3%81%A8%E3%82%AF%E3%83%AC/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-08",
+   "free": 1,
+   "need": [
+    "kumamoto-castle"
+   ],
+   "L": [
+    [
+     "Pay",
+     "Kumamoto buses do not take Suica. Pay cash, or tap a bank card if the bus has a card reader.",
+     "https://jmpo.kumamoto-toshibus.co.jp/infomation/%E3%80%90%E7%B6%9A%E5%A0%B1%E3%80%91%E5%85%A8%E5%9B%BD%E4%BA%A4%E9%80%9A%E7%B3%BBic%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E5%81%9C%E6%AD%A2%E3%81%A8%E3%82%AF%E3%83%AC/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-10",
+   "free": 1,
+   "need": [
+    "kagoshima-yunohira",
+    "kagoshima-sakurajima"
+   ],
+   "L": [
+    [
+     "Boat",
+     "The Sakurajima ferry runs from 4:00 to 23:30 and takes about 15 minutes. It is ¥250 each way.",
+     "https://www.city.kagoshima.lg.jp/sakurajima-ferry/howtouse/hajimete.html"
+    ],
+    [
+     "Bus",
+     "The Island View loop bus takes 55 minutes and comes about every 30 minutes. No Suica. Pay cash or by credit card.",
+     "https://www.sakurajima.gr.jp/transportation.html"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-12",
+   "free": 1,
+   "need": [
+    "tokyo-monzen-nakacho"
+   ],
+   "L": [
+    [
+     "Bus",
+     "The bus from Kagoshima-Chuo Station to the airport takes about 40 minutes and comes about every 20 minutes. It is ¥1,500, with no booking. Pay cash or tap a bank card, not Suica.",
+     "https://www.kagoshima-yokanavi.jp/article/kagoshima-airport"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-14",
+   "free": 1,
+   "need": [
+    "tokyo-tsurumi-line"
+   ],
+   "L": [
+    [
+     "See",
+     "The Sanno festival at Hie Shrine runs from 7 to 17 June. 2027 is its quiet year, without the big parade.",
+     "https://japan-festivals.com/sanno-matsuri-2027/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-17",
+   "free": 1,
+   "need": [
+    "narita-t1"
+   ],
+   "L": [
+    [
+     "Eat",
+     "A last meal before security: Kawatoyo for eel or Matsudo Tomita for dipping noodles, both on floor 4 of Terminal 1. Last order is 20:30.",
+     "https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/"
+    ],
+    [
+     "Bag",
+     "Lockers at Narita Airport cost ¥400, ¥600 or ¥800 a day, by size.",
+     "https://www.narita-airport.jp/ja/service/delivery/locker/"
     ]
    ]
   }
  ],
  "food": {
   "mito": [
+   [
+    "Morning",
+    "Excelsior Caffe",
+    "エクセルシオール カフェ 水戸",
+    "Coffee shop, open from 6:45 on weekdays.",
+    "https://excel-mito.com/"
+   ],
    [
     "Eat",
     "Kura + Katsu",
@@ -8619,14 +8819,18 @@
     "Buy",
     "Miso bread",
     "フリアンパン洋菓子店 沼田",
-    "A Numata snack, ¥180. 9:00 to 17:00, and it can sell out.",
-    "https://tsplus.asahi.co.jp/spot/t5554",
-    [
-     3
-    ]
+    "A Numata snack. The hours and the price are not checked.",
+    "https://tsplus.asahi.co.jp/spot/t5554"
    ]
   ],
   "karuizawa": [
+   [
+    "Morning",
+    "Natural Cafeina",
+    "ナチュラルカフェイーナ 軽井沢",
+    "Open from 7:00 at the weekend. Breakfast is served 8:00 to 10:00.",
+    "https://karucla.com/asobi/cafe-morning"
+   ],
    [
     "Eat",
     "Kawakamian",
@@ -8663,7 +8867,7 @@
     "Eat",
     "Nijiya Mimi",
     "虹屋ミミ 富士宮",
-    "Fujinomiya fried noodles, ¥550 plain and ¥800 with everything. Evenings 16:30 to 19:00.",
+    "Fujinomiya fried noodles. Evenings 16:30 to 19:00.",
     "https://fujinomiya.gr.jp/guide/146/",
     [
      2
@@ -8749,6 +8953,13 @@
   ],
   "nagasaki": [
    [
+    "Morning",
+    "Bread, Espresso and",
+    "パンとエスプレッソと 長崎",
+    "Bakery cafe, open from 6:30. Three minutes from the Goto-machi tram stop.",
+    "https://bushikaku.net/article/82295/"
+   ],
+   [
     "Eat",
     "Soshurin champon",
     "蘇州林 長崎街道かもめ市場",
@@ -8825,6 +9036,13 @@
   ],
   "tokyo": [
    [
+    "Morning",
+    "Monz Cafe",
+    "MONZ CAFE 門前仲町",
+    "From 8:00 on weekdays and 9:00 at the weekend.",
+    "https://www.hotpepper.jp/strJ001042505/"
+   ],
+   [
     "Eat",
     "Fukagawajuku",
     "深川宿 富岡八幡店",
@@ -8849,6 +9067,13 @@
     "元祖ニュータンタンメン本舗 門前仲町店",
     "Hot noodles with egg and garlic. Open to 23:00 at the weekend.",
     "https://job.tabelog.com/restaurants?id=13277201"
+   ],
+   [
+    "Eat",
+    "Gyukatsu Kyoto Katsugyu",
+    "牛カツ京都勝牛 ダイバーシティ東京",
+    "The beef cutlet you wanted at Narita, on floor 6 of DiverCity in Odaiba. The hours are not checked.",
+    "https://mitsui-shopping-park.com/divercity-tokyo/shopguide/1374559.html"
    ]
   ]
  },
@@ -9371,6 +9596,298 @@
    "en": "It asks three things: can you sign the contract in English, may the car go on the Sado ferry, and can you rent an ETC card there. It says you speak only a little Japanese. Change （お名前） to your name in both places."
   }
  },
+ "wet": [
+  {
+   "d": "2027-05-21",
+   "need": [
+    "zao-okama"
+   ],
+   "when": "If cloud hides the crater",
+   "L": [
+    [
+     "Ichinoseki City Museum",
+     "一関市博物館",
+     "9:00 to 17:00, last entry 16:30, ¥300.",
+     "https://www.city.ichinoseki.iwate.jp/archive/contents-18373"
+    ],
+    [
+     "Sekinoichi sake museum",
+     "世嬉の一酒造 酒の民俗文化博物館",
+     "9:00 to 17:00, ¥300.",
+     "https://sekinoichi.co.jp/museum/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-22",
+   "need": [
+    "hachimantai-matsuo-mine",
+    "hiraizumi-chusonji"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Matsuo Mine museum",
+     "松尾鉱山資料館",
+     "9:00 to 16:30, last entry 16:00, free.",
+     "https://www.city.hachimantai.lg.jp/soshiki/shokanka/2017.html",
+     "hachimantai-matsuo-mine"
+    ],
+    [
+     "Kosaka Mine Office",
+     "小坂鉱山事務所",
+     "9:00 to 17:00, last entry 16:30, ¥380.",
+     "https://kosaka-mco.com/pages/92/",
+     "kosaka-mine-office"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-23",
+   "need": [
+    "hirosaki-apple-park",
+    "tsugaru-tsuru-no-maihashi"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Shayokan, the house of Osamu Dazai",
+     "太宰治記念館 斜陽館",
+     "9:00 to 17:00, last entry 16:30, ¥600.",
+     "https://www.city.goshogawara.lg.jp/kyouiku/bunka/syayokan.html",
+     "tsugaru-shayokan"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-25",
+   "need": [
+    "tsuruoka-tenjin",
+    "sakata-sankyo"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Chido Museum",
+     "致道博物館 鶴岡",
+     "9:00 to 17:00, ¥1,000.",
+     "https://www.tsuruokakanko.com/course/3243",
+     "tsuruoka-chido-museum"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-27",
+   "need": [
+    "sado-tarai-shukunegi",
+    "sado-kitazawa"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Sado history museum",
+     "佐渡歴史伝説館",
+     "Entry 9:00 to 16:30, ¥1,500.",
+     "https://www.sado-rekishi.jp/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-29",
+   "need": [
+    "karuizawa-shiraito-falls",
+    "karuizawa-onioshidashi"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Old Mikasa Hotel",
+     "旧三笠ホテル",
+     "9:00 to 17:00, last entry 16:30, ¥1,000.",
+     "https://www.town.karuizawa.lg.jp/page/24270.html",
+     "karuizawa-kyu-mikasa"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-30",
+   "need": [
+    "yamanashi-makiba-park",
+    "yamanashi-fuefukigawa-fruit"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Yamanashi Museum of Art",
+     "山梨県立美術館",
+     "9:00 to 17:00, last entry 16:30, ¥520.",
+     "https://www.art-museum.pref.yamanashi.jp/info/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-05-31",
+   "need": [
+    "fujinomiya-shiraito-falls",
+    "fuji-tenka-chaya"
+   ],
+   "when": "If Fuji hides",
+   "L": [
+    [
+     "Fuji World Heritage Centre",
+     "静岡県富士山世界遺産センター",
+     "9:00 to 17:00, last entry 16:30, ¥500.",
+     "https://mtfuji-whc.jp/%E9%96%8B%E9%A4%A8%E6%99%82%E9%96%93%E3%83%BB%E4%BC%91%E9%A4%A8%E6%97%A5%E3%83%BB%E6%96%99%E9%87%91-2/",
+     "shizuoka-fujinomiya-whc"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-01",
+   "need": [
+    "shimizu-nihondaira",
+    "oigawa-shiogo-bridge",
+    "shizuoka-obuchi-sasaba"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Shizuoka City history museum",
+     "静岡市歴史博物館",
+     "9:00 to 18:00, ¥600.",
+     "https://www.asoview.com/note/6656/"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-03",
+   "need": [
+    "izu-mt-omuro",
+    "ito-jogasaki"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Ikeda 20th Century Art Museum",
+     "池田20世紀美術館",
+     "9:00 to 17:00, ¥1,000. Closed on Wednesdays.",
+     "https://ikeda20.or.jp/",
+     "ito-ikeda-museum"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-04",
+   "need": [
+    "ito-komuroyama-misora"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Ikeda 20th Century Art Museum",
+     "池田20世紀美術館",
+     "9:00 to 17:00, ¥1,000. Closed on Wednesdays.",
+     "https://ikeda20.or.jp/",
+     "ito-ikeda-museum"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-05",
+   "need": [
+    "nagasaki-inasa"
+   ],
+   "when": "If cloud hides the view",
+   "L": [
+    [
+     "Nagasaki history museum",
+     "長崎歴史文化博物館",
+     "8:30 to 19:00, last entry 18:30, ¥630.",
+     "https://www.nmhc.jp/visitor_information/info/",
+     "nagasaki-history-museum"
+    ],
+    [
+     "Dejima",
+     "出島",
+     "8:00 to 21:00, ¥1,100.",
+     "https://www.at-nagasaki.jp/spot/63",
+     "nagasaki-dejima"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-06",
+   "need": [
+    "nagasaki-gunkanjima-port"
+   ],
+   "when": "If the boat does not sail",
+   "L": [
+    [
+     "Gunkanjima Digital Museum",
+     "軍艦島デジタルミュージアム",
+     "9:00 to 17:00, last entry 16:30, ¥1,800. Its closing days vary.",
+     "https://www.gunkanjima-museum.jp/data/information/",
+     "nagasaki-gunkanjima-museum"
+    ],
+    [
+     "Dejima",
+     "出島",
+     "8:00 to 21:00, ¥1,100.",
+     "https://www.at-nagasaki.jp/spot/63",
+     "nagasaki-dejima"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-07",
+   "need": [
+    "shimabara-carp-street",
+    "shimabara-castle"
+   ],
+   "when": "If it rains",
+   "L": [
+    [
+     "Shimeiso house and spring garden",
+     "湧水庭園 四明荘",
+     "9:00 to 18:00, ¥400.",
+     "https://www.city.shimabara.lg.jp/page943.html",
+     "shimabara-shimeiso"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-10",
+   "need": [
+    "kagoshima-yunohira",
+    "kagoshima-sakurajima"
+   ],
+   "when": "If ash or cloud hides the volcano",
+   "L": [
+    [
+     "Ishin Furusatokan history museum",
+     "維新ふるさと館 鹿児島",
+     "9:00 to 17:00, last entry 16:30, ¥600.",
+     "https://ishinfurusatokan.info/information/",
+     "kagoshima-ishin-museum"
+    ]
+   ]
+  },
+  {
+   "d": "2027-06-11",
+   "need": [
+    "ibusuki-saraku"
+   ],
+   "when": "If the Saraku sand bath is shut",
+   "L": [
+    [
+     "Sayuri sand bath",
+     "砂湯里 指宿",
+     "8:30 to 17:30, ¥1,100 on a travel site.",
+     "https://www.tabirai.net/localinfo/article/article-52442/"
+    ]
+   ]
+  }
+ ],
  "easy": [
   {
    "d": "2027-05-19",
@@ -9699,7 +10216,7 @@
      "ph": "karuizawa-shiraito-falls",
      "title": "Onioshidashi, Shiraito Falls, Megane Bridge, the railway park and old Karuizawa",
      "short": "The railway park, then old Karuizawa",
-     "note": "You chose old Karuizawa last. Leave the railway park by 16:00. The shop hours on the old street are not checked, so eat dinner there or near the hotel.",
+     "note": "You chose old Karuizawa last. Leave the railway park by 16:00. Shops on the old street shut at about 17:00 or 18:00, so shop first and then eat dinner near the hotel.",
      "startAt": "07:45",
      "stayMin": {
       "karuizawa-onioshidashi": 40,
@@ -9926,7 +10443,7 @@
      "id": "aso",
      "rough": 2,
      "t": "Mount Aso instead",
-     "s": "Grassland and Aso Shrine. A long day, and the train times are not checked yet.",
+     "s": "Grassland and Aso Shrine. A long day with few direct trains.",
      "items": [
       "aso-kusasenri",
       "aso-shrine"
@@ -9934,7 +10451,7 @@
      "ph": "aso-kusasenri",
      "title": "Kusasenri and Aso Shrine",
      "short": "Mount Aso",
-     "note": "Buses left Aso Station for Kusasenri at 9:40, 10:25, 11:50, 12:45 and 13:25 in the May 2026 timetable. The ride is 26 minutes and ¥1,000, and the last bus down left at 16:35. The crater is shut. The train times are not checked yet.",
+     "note": "Buses left Aso Station for Kusasenri at 9:40, 10:25, 11:50, 12:45 and 13:25 in the May 2026 timetable. The ride is 26 minutes and ¥1,000, and the last bus down left at 16:35. Direct trains left Kumamoto at 8:25, 9:57 and 11:51, and went back from Aso at 13:57, 15:56 and 17:25, in the timetable read on 24 December 2026. The crater was shut in December 2026, so check it the day before.",
      "startAt": "08:00"
     }
    ]
