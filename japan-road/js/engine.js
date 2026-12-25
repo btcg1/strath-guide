@@ -12,6 +12,16 @@
   });
   /* road site: hotel prices re-read for the new dates override the shared research file */
   if (M.hotelRates) Object.keys(M.hotelRates).forEach(function (id) { if (P[id] && P[id].hotel) P[id].hotel = Object.assign({}, P[id].hotel, M.hotelRates[id]); });
+  /* Ben's own places. With a position on the map they are real stops: they take a place in the order, the times, the drive and
+     the map. The type is "food" or "food:what you eat", so the dish travels with the shared plan too. */
+  var OWN = {};
+  function ownLoc(c) { return !!(c && c.id && c.lat != null && c.lat !== '' && c.lng != null && c.lng !== '' && isFinite(+c.lat) && isFinite(+c.lng)); }
+  function ownDish(c) { var m = /^food:(.+)$/.exec(String(c && c.type || '')); return m ? m[1].trim() : ''; }
+  function addOwn(c) {
+    var o = OWN[c.id] || {}, dish = ownDish(c);
+    OWN[c.id] = P[c.id] = Object.assign(o, { id: c.id, own: true, name: String(c.name || 'My place'), ja: '', block: c.block || '', town: 'Added by you', types: /^food/.test(c.type || '') ? ['food'] : ['walk'], fit: 'good', lat: +c.lat, lng: +c.lng, coordSource: 'Added by you', mapsKind: 'coords', mapsQuery: '', special: dish, order: dish, dish: dish, status: 'judgement', sources: [], ownUrl: c.url || '', notes: '' });
+  }
+  function syncOwn(state) { var seen = {}; (state.custom || []).forEach(function (c) { if (ownLoc(c)) { seen[c.id] = 1; addOwn(c); } }); Object.keys(OWN).forEach(function (id) { if (!seen[id]) { delete OWN[id]; delete P[id]; } }); }
   R.legs.forEach(function (l) {
     if (l.id === 'ichinoseki-yaizu') l.luggage = 'Carry the suitcase. Storage at a stopover is not checked.';
     LEG[l.id] = l;
@@ -576,15 +586,17 @@
       [x.arrive && x.prev ? x.prev.block : null, day.night ? day.night.block : null, day.stay ? day.stay.block : null, day.type === 'flight' ? 'tokyo' : null].forEach(function (b) { if (b && bset.indexOf(b) < 0) bset.push(b); });
       day.blocks = bset;
       day.ctx = day.type + ':' + bset.join(',');
-      day.custom = state.custom.filter(function (c) { return c.date === dt; });
+      var own = state.custom.filter(function (c) { return c.date === dt && ownLoc(c); }).map(function (c) { if (!P[c.id]) addOwn(c); return c.id; });
+      day.custom = state.custom.filter(function (c) { return c.date === dt && !ownLoc(c); });
+      day.late = [];
       var ed = (state.dayEdit || {})[dt];
       if (ed && ed.ctx !== day.ctx) { day.editStale = ed; ed = null; }
       if (ed) {
-        var items = ed.items.filter(function (it) { return P[it.id] || day.custom.some(function (c) { return c.id === it.id; }); }).map(function (it) { return Object.assign({}, it); });
-        ids.forEach(function (id) {
-          var s = state.places[id];
+        var items = ed.items.filter(function (it) { return P[it.id] ? !P[it.id].own || own.indexOf(it.id) >= 0 : day.custom.some(function (c) { return c.id === it.id; }); }).map(function (it) { return Object.assign({}, it); });
+        ids.concat(own).forEach(function (id) {
+          var s = own.indexOf(id) >= 0 ? { date: dt } : state.places[id];
           if (P[id] && s && s.date === dt && !items.some(function (it) { return it.id === id; })) {
-            var curIds = items.filter(function (it) { return P[it.id]; }).map(function (it) { return it.id; });
+            var curIds = items.filter(function (it) { return P[it.id] && !it.late; }).map(function (it) { return it.id; });
             var ipos = bestInsertIndex(curIds, id, startPt, endPt);
             var itemIdx = items.length;
             if (ipos < curIds.length) itemIdx = items.findIndex(function (it) { return it.id === curIds[ipos]; });
@@ -599,11 +611,14 @@
         });
         day.custom.forEach(function (c) { if (!items.some(function (it) { return it.id === c.id; })) items.push({ id: c.id, slot: 'any' }); });
         day.items = items; day.edited = true;
-        ids = items.filter(function (it) { return P[it.id]; }).map(function (it) { return it.id; });
+        ids = items.filter(function (it) { return P[it.id] && !it.late; }).map(function (it) { return it.id; });
+        /* Dinner or supper after check-in: on the page and the map, but not part of the drive. */
+        day.late = items.filter(function (it) { return P[it.id] && it.late; }).map(function (it) { return { id: it.id, meal: it.meal || 'dinner' }; });
       } else if (day.added.length && dt <= '2027-06-03' && dt !== '2027-06-02' && (carAM || carPM)) {
         var optRes = optimizeStopOrder(ids, startPt, endPt, { date: dt });
         if (optRes.changed) ids = optRes.order;
       }
+      if (!ed && own.length) { ids = ids.slice(); own.forEach(function (id) { if (ids.indexOf(id) < 0) ids.splice(Math.max(ids[0] === 'narita-t1' && day.type === 'arrival' ? 1 : 0, bestInsertIndex(ids, id, startPt, endPt)), 0, id); }); }
       day.places = ids.filter(function (id) { return P[id]; });
       if ((day.edited || day.added.length) && dt <= '2027-06-03' && (carAM || carPM)) {
         var live = computeLiveKm(day.places, startPt, endPt);
@@ -954,6 +969,7 @@
     return q || ((p.ja || p.name || '') + (p.address && !/area only|not checked/i.test(p.address) ? ' ' + p.address : '')).trim() || (p.lat + ',' + p.lng);
   }
   function mapsUrl(p) {
+    if (p.own && /^https?:\/\//.test(p.ownUrl || '')) return p.ownUrl;
     if (p.mapsKind === 'coords') return 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapsQuery(p));
   }
@@ -1189,7 +1205,7 @@
     if (picks.length || state.custom.length) {
       line('## My places');
       picks.forEach(function (id) { var s = state.places[id], p = P[id], ps = placeState(id, r, state); line('- ' + ({ pick: 'Picked', short: 'Shortlisted', no: 'Not interested' }[s.st] || 'Marked') + ': ' + p.name + ' (' + p.ja + ', ' + name(p.block) + '). ' + (s.date ? 'Assigned ' + fmt(s.date) + (ps.dateOk ? '' : ' (date no longer fits the route)') : 'Unassigned') + (ps.inRoute ? '' : ', out of the active route') + '. ' + mapsUrl(p)); });
-      state.custom.forEach(function (c) { line('- Custom: ' + c.name + ' (' + (c.type || 'place') + ', ' + (c.block ? name(c.block) : 'no stage') + '). ' + (c.date ? 'Assigned ' + fmt(c.date) : 'Unassigned') + (c.url ? '. ' + c.url : '') + (c.cost ? '. Cost ' + yen(+c.cost) + (c.costStatus === 'actual' ? ' (actual)' : '') : '') + (priv && c.note ? '. Note: ' + c.note : '') + (c.status ? '. Status: ' + c.status : '')); });
+      state.custom.forEach(function (c) { line('- Custom: ' + c.name + ' (' + String(c.type || 'place').replace(':', ', ') + ', ' + (c.block ? name(c.block) : 'no stage') + '). ' + (c.date ? 'Assigned ' + fmt(c.date) : 'Unassigned') + (c.url ? '. ' + c.url : '') + (c.cost ? '. Cost ' + yen(+c.cost) + (c.costStatus === 'actual' ? ' (actual)' : '') : '') + (priv && c.note ? '. Note: ' + c.note : '') + (c.status ? '. Status: ' + c.status : '')); });
       line('');
     }
     if (!priv) { line('_Private notes were left out of this export._'); line(''); }
@@ -1203,5 +1219,5 @@
   window.NB = { SLOTS: SLOTS, M: M, R: R, P: P, LEG: LEG, SRC: SRC, STAGE: STAGE, WD: WD, STATUS_LABEL: STATUS_LABEL,
     add: add, wd: wd, fmt: fmt, diff: diff, yen: yen, sgd: sgd, defaultState: defaultState, optHolds: optHolds, stayLink: stayLink, linkName: linkName, chosen: chosen, recOf: recOf, option: option,
     buildRoute: buildRoute, budget: budget, budgetByDay: budgetByDay, bookings: bookings, mapsUrl: mapsUrl, mapsQuery: mapsQuery, km: km, placeState: placeState, preview: preview,
-    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayLaundry: stayLaundry, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey, bestInsertIndex: bestInsertIndex, optimizeStopOrder: optimizeStopOrder, bestBaseZone: bestBaseZone, computeLiveKm: computeLiveKm };
+    exportMd: exportMd, closedOn: closedOn, facLabel: facLabel, stayLaundry: stayLaundry, stayOf: stayOf, hotelOk: hotelOk, hotelsFor: hotelsFor, washShort: washShort, name: name, altsFor: altsFor, findTpl: findTpl, transferFor: transferFor, gatewayFor: gatewayFor, datesFor: datesFor, drivePath: drivePath, driveKey: driveKey, bestInsertIndex: bestInsertIndex, optimizeStopOrder: optimizeStopOrder, bestBaseZone: bestBaseZone, computeLiveKm: computeLiveKm, syncOwn: syncOwn, ownLoc: ownLoc, ownDish: ownDish };
 })();

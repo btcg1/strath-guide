@@ -527,7 +527,7 @@
   window.addEventListener('resize', setHH);
   var baseTitle = document.title;
   function render() {
-    route = N.buildRoute(state); if (isF()) route = friendRoute(route);
+    N.syncOwn(state); route = N.buildRoute(state); if (isF()) route = friendRoute(route);
     document.body.classList.toggle('for-friends', isF());
     var chTab = document.querySelector('.tabs [data-tab="route"]'); if (chTab) chTab.setAttribute('href', isF() ? '#/route' : '#/decide');
     document.querySelectorAll('[data-act="who"]').forEach(function (x) { if (x.closest('.who')) x.setAttribute('aria-pressed', String(x.dataset.w === WHO)); });
@@ -536,7 +536,7 @@
     var tab = TABOF[h.view] || h.view; if (h.view === 'itinerary' && h.arg && h.arg !== 'days' && IT[h.arg]) tab = 'book';
     document.body.classList.toggle('days-edit', daysEdit());
     requestAnimationFrame(edges);
-    document.querySelectorAll('.tabs a').forEach(function (a) { var near = { options: 'route', list: 'route', dates: 'book', drive: 'itinerary', road: 'itinerary' }[tab]; if (near === a.dataset.tab) a.setAttribute('data-near', ''); else a.removeAttribute('data-near'); if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('.tabs a').forEach(function (a) { var near = { options: 'route', list: 'route', dates: 'book', drive: 'itinerary', road: 'itinerary', food: 'itinerary' }[tab]; if (near === a.dataset.tab) a.setAttribute('data-near', ''); else a.removeAttribute('data-near'); if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     renderSummary(); var hh = setHH();
     var fk = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-k');
     var curCard = main.querySelector('.day-sheet:not([hidden])');
@@ -603,7 +603,7 @@
 
   /* ---------- look: hero crossfade, kanji font subset, ink filter ---------- */
   var heroT = null, heroPaused = false, jumpTo = null;
-  var CTX = { start: 'Home', road: 'On the road', move: 'Move your plan', list: 'Your list against the plan', decide: 'Your choices', route: 'Choose your route', options: 'All choices on one page', itinerary: 'Each day', book: 'Book and budget', drive: 'The whole drive', dates: 'Important dates', discover: 'Explore places', research: 'Research and sources', place: 'Place' };
+  var CTX = { start: 'Home', food: 'Food by day', road: 'On the road', move: 'Move your plan', list: 'Your list against the plan', decide: 'Your choices', route: 'Choose your route', options: 'All choices on one page', itinerary: 'Each day', book: 'Book and budget', drive: 'The whole drive', dates: 'Important dates', discover: 'Explore places', research: 'Research and sources', place: 'Place' };
   var TABOF = { start: 'start', road: 'road', move: 'start', route: 'route', decide: 'route', options: 'route', itinerary: 'itinerary', book: 'book', drive: 'drive', dates: 'dates', discover: 'discover', research: 'discover', place: 'discover', split: 'book' };
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function wide() { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : false; }
@@ -1180,9 +1180,10 @@
     }).join(' ') +
       '<span class="small muted"> Laundry here: ' + esc(N.washShort(p.hotel.washer, p.hotel.laundryService)) + '. The laundry rule and budget use the hotel you choose.</span></p>';
   }
+  /* The pin itself comes first (!3d !4d, or a query with numbers). The part after @ is only the middle of the screen. */
   function parseMapsLatLng(url) {
-    var s = String(url || '');
-    var m = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(s) || /[?&](?:q|query|ll)=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(s) || /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/.exec(s);
+    var s = String(url || ''); try { s = decodeURIComponent(s); } catch (e) { /* keep as it is */ }
+    var n = '(-?\\d+(?:\\.\\d+)?)', m = new RegExp('!3d' + n + '!4d' + n).exec(s) || new RegExp('[?&](?:q|query|ll|destination)=' + n + ',\\s*\\+?' + n).exec(s) || new RegExp('/(?:place|search|dir)/' + n + ',\\s*\\+?' + n).exec(s) || new RegExp('^\\s*' + n + '\\s*,\\s*' + n + '\\s*$').exec(s) || new RegExp('@' + n + ',' + n).exec(s);
     if (!m) return null;
     var la = +m[1], ln = +m[2];
     if (!isFinite(la) || !isFinite(ln) || la < 20 || la > 50 || ln < 120 || ln > 155) return null;
@@ -1221,6 +1222,7 @@
       hs.map(function (p) { return '<option value="' + esc(p.id) + '"' + (cur === p.id ? ' selected' : '') + '>' + esc(p.name) + ' (' + esc(N.washShort(p.hotel.washer, p.hotel.laundryService)) + ')</option>'; }).join('') + '</select>';
   }
   function openPlace(id) {
+    if (P[id] && P[id].own) { FD().openEdit(id); return; }
     sheetPrev = sheet.open && sheetFn ? sheetFn : null;
     var back = sheetPrev;
     openSheet(function () { var p = P[id]; return sheetHead(p.name, '<span lang="ja">' + esc(p.ja) + '</span>') + '<div class="sheet-body">' + (back ? '<p><button class="btn small" data-act="sheet-back">Back</button></p>' : '') + placeCard(id, { full: true }) + hotelPickBtn(p) + '</div>'; });
@@ -1434,9 +1436,17 @@
   function yrFly() { return isF() ? '16:00' : DC().yr().fly; }
   function setEasy(on) { DC().setEasy(on); }
   VIEWS.decide = function (h) { return isF() ? '<h2>Your choices</h2><p>This page is only in Ben\'s view.</p>' : DC().view(h); };
+  /* js/food.js: food for each day by meal, adding a stop at any point, and the repeat warning */
+  var NBFI = null;
+  function FD() {
+    return NBFI || (NBFI = window.NBF({ N: N, M: M, P: P, R: R, esc: esc, ea: ea, isF: isF, state: function () { return state; }, route: function () { return route; }, commit: commit, render: render, dayOf: dayOf, editDay: editDay, pimg: pimg, fmtClock: fmtClock, fmtDur: fmtDur,
+      openSheet: openSheet, sheet: sheet, sheetHead: sheetHead, addTiles: addTiles, maps: function () { return maps; }, hours: parseHoursInfo, cat: placeCategory, stayMeals: stayMeals, dayPlan: dayPlan, ends: function (x) { return dayEndpoints(x, state); }, curDay: function () { return curDay; }, curated: function (k) { return CURATED_MEALS[k] || null; }, toast: toast, parseLL: parseMapsLatLng, nav: function () { return daysNav('food'); }, drive: driveFor, geo: geoOf, decode: decodeLine, bedStop: bedStopOf }));
+  }
+  VIEWS.food = function (h) { return FD().view(h); };
+  function bedStopOf(x) { var s = x && x.night ? N.stayOf(x.night.block, state) : null, pl = x && x.places || [], id = pl[pl.length - 1]; return !!(s && id && !(x.custom && x.custom.length) && P[id] && s.place === id); }
   VIEWS.road = function () { return daysNav('road') + RD().view(); };
   /* On a phone the bar holds five items, so the drive and the road tools sit with the days. */
-  function daysNav(cur) { return '<nav class="seg days3" aria-label="Days and driving">' + [['days', '#/itinerary/days', 'Each day'], ['drive', '#/drive', 'Whole drive'], ['road', '#/road', 'On the road']].map(function (t) { return '<a href="' + t[1] + '"' + (t[0] === cur ? ' aria-current="page"' : '') + '>' + t[2] + '</a>'; }).join('') + '</nav>'; }
+  function daysNav(cur) { return '<nav class="seg days3" aria-label="Days and driving">' + [['days', '#/itinerary/days', 'Each day'], ['food', '#/food', 'Food'], ['drive', '#/drive', 'Whole drive'], ['road', '#/road', 'On the road']].map(function (t) { return '<a href="' + t[1] + '"' + (t[0] === cur ? ' aria-current="page"' : '') + '>' + t[2] + '</a>'; }).join('') + '</nav>'; }
   VIEWS.move = function (h) { return RD().moveView(h); };
   function placeHref(id) { return '#/place/' + encodeURIComponent(id); }
   function fullLink(id, cls) { return '<a class="btn ' + (cls || 'small') + ' fullpage" href="' + placeHref(id) + '" target="_blank" rel="noopener">Open full page</a>'; }
@@ -1989,7 +1999,7 @@
       }
       hops.push({ k: k, lab: lab, tr: tr, g: g, url: dirUrl(a, b, gmMode(k)) });
     }
-    return { stops: stops, hops: hops, dp: driveFor(x.date), date: x.date };
+    return { stops: stops, hops: hops, dp: driveFor(x.date), date: x.date, late: (x.late || []).filter(function (q) { return P[q.id] && P[q.id].lat != null; }) };
   }
   /* Chained Google Maps links (12 Dec 2026). Google chains stops for driving and walking, not for trains, buses or ferries
      ("not available for public transit"), and its app takes up to 9 stops after the start, so one link holds at most 10 points.
@@ -2055,7 +2065,8 @@
       else r.hops.forEach(function (hp, i) { var sl = !hp.tr && hp.k !== 'walk' && hp.k !== 'car'; L.polyline(hp.g ? decodeLine(hp.g.g) : [pts[i], pts[i + 1]], { color: TM[hp.k].c, weight: hp.tr ? 3 : sl ? 4 : 5, opacity: 0.9, dashArray: hp.k === 'walk' ? '2 9' : hp.tr ? '10 8' : sl ? '6 6' : null }).addTo(m); });
       var mk = [], HS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/></svg>';
       var addMk = function (ll, cls, n, sz, title, z) { var x = L.marker(ll, { title: title, zIndexOffset: z || 0, icon: L.divIcon({ className: cls, html: '<span>' + n + '</span>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] }) }); x._cls = cls; x._n = n; x._sz = sz; mk.push(x); return x.addTo(m); };
-      r.stops.forEach(function (s, i) { var sc = placeCategory(s.id, s.p, false, null); addMk(pts[i], 'rpin' + (sc ? ' cat-' + sc.key : ''), s.n, 30, s.p.name, 400).bindPopup('<b>' + s.n + '. ' + esc(s.p.name) + '</b>' + (s.p.ja ? '<br><span lang="ja">' + esc(s.p.ja) + '</span>' : '') + '<br><a href="' + ea(N.mapsUrl(s.p)) + '" target="_blank" rel="noopener">Open in Google Maps</a> · <a href="' + placeHref(s.id) + '" target="_blank" rel="noopener">Full page</a>'); });
+      r.stops.forEach(function (s, i) { var sc = placeCategory(s.id, s.p, false, null); addMk(pts[i], 'rpin' + (sc ? ' cat-' + sc.key : ''), s.n, 30, s.p.name, 400).bindPopup('<b>' + s.n + '. ' + esc(s.p.name) + '</b>' + (s.p.ja ? '<br><span lang="ja">' + esc(s.p.ja) + '</span>' : '') + '<br><a href="' + ea(N.mapsUrl(s.p)) + '" target="_blank" rel="noopener">Open in Google Maps</a>' + (s.p.own ? '' : ' · <a href="' + placeHref(s.id) + '" target="_blank" rel="noopener">Full page</a>')); });
+      (r.late || []).forEach(function (q) { var p = P[q.id]; addMk([p.lat, p.lng], 'rpin cat-meal late', FD().fork, 30, p.name, 380).bindPopup('<b>' + (q.meal === 'supper' ? 'Supper: ' : 'Dinner: ') + esc(p.name) + '</b><br><a href="' + ea(N.mapsUrl(p)) + '" target="_blank" rel="noopener">Open in Google Maps</a>'); });
       if (dp) {
         var p0 = dp.pts[0], pz = dp.pts[dp.pts.length - 1], same = p0.kind === 'bed' && pz.kind === 'bed' && N.km(p0.lat, p0.lng, pz.lat, pz.lng) <= 0.05;
         dp.pts.forEach(function (p, i) {
@@ -2068,7 +2079,7 @@
       (r.opts || []).forEach(function (o) { var p = P[o.id], ox = L.marker([p.lat, p.lng], { title: 'Optional: ' + p.name, zIndexOffset: -100, icon: L.divIcon({ className: 'rpin opt' + (o.low ? ' low' : ''), html: '<span>' + PLUS + '</span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }); ox._cls = 'rpin opt' + (o.low ? ' low' : ''); ox._n = PLUS; ox._sz = 22; om.push(ox); ox.addTo(m).bindPopup('<b>Optional: ' + esc(p.name) + '</b><br>' + esc(o.text) + (isF() ? '' : '<br><button class="btn small" data-act="v-add" data-d="' + r.date + '" data-id="' + esc(o.id) + '">Add to this day</button>')); });
       var ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; });
       var focus = dp ? pts.concat([dp.pts[0], dp.pts[dp.pts.length - 1]].map(function (p) { return [p.lat, p.lng]; })) : pts;
-      var all = (dp ? pts.concat(dp.pts.map(function (p) { return [p.lat, p.lng]; })) : pts).concat((r.opts || []).map(function (o) { return [P[o.id].lat, P[o.id].lng]; })), fb = L.latLngBounds(focus).pad(0.15);
+      var all = (dp ? pts.concat(dp.pts.map(function (p) { return [p.lat, p.lng]; })) : pts).concat((r.opts || []).map(function (o) { return [P[o.id].lat, P[o.id].lng]; })).concat((r.late || []).map(function (q) { return [P[q.id].lat, P[q.id].lng]; })), fb = L.latLngBounds(focus).pad(0.15);
       var fit = function (q) { m.fitBounds(L.latLngBounds(q).pad(0.06), { maxZoom: 15, paddingTopLeft: [24, 52], paddingBottomRight: [24, 34] }); };
       var fitFocus = function () { fit(focus); var vb = m.getBounds().pad(0.25), fbb = L.latLngBounds(focus), near = all.filter(function (q) { return !fbb.contains(q) && vb.contains(q); }); if (near.length) { focus = focus.concat(near); fit(focus); } };
       var SP = { small: true, extra: om };
@@ -3095,6 +3106,7 @@
     if (eveId) { if (!dinnerOpts.some(function (o) { return o.id === eveId; })) dinnerOpts.unshift(mkObj(eveId, 'On your plan', 0, parseHoursInfo(P[eveId], D), placeCategory(eveId, P[eveId], false, null), P[eveId])); defDinner = eveId; }
     lunchOpts.push({ id: 'flex', label: 'Flexible / pick a spot on the road', sub: 'Use Google Maps near current stop', kind: 'flex' });
     dinnerOpts.push({ id: 'flex', label: 'Flexible / eat near tonight\'s hotel', sub: 'Use Google Maps near check-in', kind: 'flex' });
+    [['lunch', lunchOpts], ['dinner', dinnerOpts]].forEach(function (q) { var sid = saved[q[0]]; if (sid && P[sid] && !q[1].some(function (o) { return o.id === sid; })) q[1].unshift(mkObj(sid, 'On your plan', 0, null, placeCategory(sid, P[sid], false, null), P[sid])); });
     var validL = lunchOpts.some(function (o) { return o.id === saved.lunch; });
     var validD = dinnerOpts.some(function (o) { return o.id === saved.dinner; });
     var townNm = stay ? N.name(stay.block) : N.name(townBlock || 'tokyo');
@@ -3205,11 +3217,12 @@
       '', header = '<header class="ds-head"><p class="ds-date">' + esc(N.fmt(D)) + '</p><h3>' + esc(plan.short || plan.title || x.title) + '</h3></header><div class="ds-scene">' + photoBox + (sched.isCarDay && roadSign(dp) || stationBoard(x)) + '</div><div class="ds-trip"><p>' + journey + '</p><div class="ds-chips">' + (liveKm > 0 ? '<span>' + Math.round(liveKm) + ' km drive</span>' : '') + (t && t.min ? '<span>Travel about ' + hm(t.min).trim() + '</span>' : '') + (t && !t.missing && !(tmKind(t.mode) === 'car' && !t.yen) ? '<span>' + tCost(t) + ' ' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</span>' : '') + (plan.pace ? '<span>Pace: ' + esc(plan.pace) + '</span>' : '') + (plan.walk ? '<span>Walk ' + esc(plan.walk) + ', estimated</span>' : '') + '</div></div>';
     var routeMarkup = routeHtml(x), mapAt = routeMarkup.indexOf('<div class="map rmap"'), mapHtml = mapAt >= 0 ? routeMarkup.slice(mapAt) : '';
     var links = chainLinks(r), walks = (sched.isCarDay && links && D !== '2027-06-02') ? [] : walkRoutes(places, r), walkLinks = walks.map(function (q, i) { return '<div class="ds-drive-item"><a class="btn jbtn ext" href="' + ea(q.url) + '" target="_blank" rel="noopener">' + (walks.length === 1 ? 'Walk in Google Maps' : 'Walk, part ' + (i + 1)) + '</a><small>' + esc(q.from) + ' to ' + esc(q.to) + '</small></div>'; }).join(''), mapN = ((links || '') + walkLinks).split('ds-drive-item').length - 1, tools = '<div class="ds-tools">' + (mapN ? '<details class="ds-links" data-optkey="links:' + D + '"><summary class="btn">Directions</summary><div class="ds-links-in">' + (links || '') + (walkLinks ? '<div class="ds-drive-buttons ds-walk-buttons">' + walkLinks + '</div>' : '') + '<p class="small muted">Opens best in the Google Maps app, which takes up to 9 stops. Trains, buses and ferries have their own Directions links in the timeline.</p></div></details>' : '') + (mapHtml ? '<button class="btn ds-showmap" data-act="show-map" data-d="' + D + '">Map</button>' : '') + '<button class="btn" data-rd="send" data-d="' + D + '">Send</button>' + (isF() || places.length < 2 ? '' : '<button class="btn" data-act="lighter" data-d="' + D + '" aria-label="Make this day lighter">Easier day</button>') + '</div>';
-    var optShown = {}, optionalAt = function (n) { optShown[n] = 1; return [false, true].map(function (low) { var group = opts.filter(function (o) { return !!o.low === low && o.after === n; }); if (!group.length) return ''; var id = places[n - 1], next = dp && dp.hops.filter(function (h) { return h.a.id === id; })[0], kind = next ? next.k : r.hops[n - 1] && r.hops[n - 1].k, where = kind === 'car' ? 'on this drive' : kind === 'walk' ? 'on this walk' : 'near here'; return '<li class="ds-options ds-options-' + esc(kind || 'near') + '"><span></span><details data-optkey="' + esc(D + ':' + n + ':' + (low ? 'low' : 'hi')) + '"><summary>' + group.length + (low ? ' low priority' : '') + ' optional stop' + (group.length === 1 ? '' : 's') + ' ' + where + '</summary><ul class="prows">' + optRows(group, x, 'see', null) + '</ul></details></li>'; }).join(''); };
+    var optShown = {}, optionalAt = function (n) { optShown[n] = 1; return (gapOn(n) ? FD().gapRow(D, n) : '') + [false, true].map(function (low) { var group = opts.filter(function (o) { return !!o.low === low && o.after === n; }); if (!group.length) return ''; var id = places[n - 1], next = dp && dp.hops.filter(function (h) { return h.a.id === id; })[0], kind = next ? next.k : r.hops[n - 1] && r.hops[n - 1].k, where = kind === 'car' ? 'on this drive' : kind === 'walk' ? 'on this walk' : 'near here'; return '<li class="ds-options ds-options-' + esc(kind || 'near') + '"><span></span><details data-optkey="' + esc(D + ':' + n + ':' + (low ? 'low' : 'hi')) + '"><summary>' + group.length + (low ? ' low priority' : '') + ' optional stop' + (group.length === 1 ? '' : 's') + ' ' + where + '</summary><ul class="prows">' + optRows(group, x, 'see', null) + '</ul></details></li>'; }).join(''); };
     var pStayObj = stay && stay.place && P[stay.place] && P[stay.place].hotel;
     var rawToilet = stay ? (stay.toilet || (pStayObj && pStayObj.toilet) || '') : '';
     var toiletDisp = rawToilet === 'shared' ? 'Shared' : /^private$/i.test(rawToilet) ? 'Private' : rawToilet ? rawToilet : 'Not checked';
     var bedSub = stay ? (toiletDisp === 'Shared' ? 'Shared toilet' : toiletDisp === 'Private' ? 'Private toilet' : 'Check toilet') + ', ' + esc(N.stayLaundry(stay)).replace(/^no laundry$/i, 'no laundry') : '';
+    var gapSeen = {}, gapOn = function (n) { if (gapSeen[n] || isF() || (x.type === 'arrival' && !n) || (x.type === 'flight' && n >= places.length) || (n === places.length && n && isBedStop(places[n - 1]))) return false; gapSeen[n] = 1; return true; };
     var isBedStop = function (id) { return !!(stay && !(x.custom && x.custom.length) && places.length && places[places.length - 1] === id && P[id] && stay.place === id && (P[id].hotel || (P[id].types || []).indexOf('stay') >= 0 || P[id].name === stay.name)); };
     var STOP_ST = [['', 'Unconfirmed'], ['confirmed', 'Confirmed'], ['maybe', 'Maybe'], ['skip', 'Skip']], STOP_LAB = { confirmed: 'Confirmed', maybe: 'Maybe', skip: 'Skip' };
     var stopKey = function (id) { return D + ':' + id; };
@@ -3289,7 +3302,9 @@
         }
       }
       if (x.type === 'flight' && id === 'narita-t1') extraRow = '<div class="ds-stay">Your flight leaves at ' + esc(M.trip.ret.dep.replace(/ [A-Z]+$/, '')) + '. The counter is open from 13:55 to 15:55.</div>';
-      var isAdded = !isF() && (x.added || []).indexOf(id) >= 0;
+      sub += FD().flag(D, id);
+      var fdAct = isF() ? '' : FD().stopActs(x, id);
+      var isAdded = !isF() && !fdAct && (x.added || []).indexOf(id) >= 0;
       var mvPos = movableIds.indexOf(id), canMove = !isF() && !isAirportAnchor && !bedStop && movableIds.length > 1 && mvPos >= 0;
       var moveCtrls = canMove
         ? '<span class="ds-mv-grp"><button type="button" class="ds-tbtn ds-mv" data-act="day-swap" data-d="' + esc(D) + '" data-id="' + esc(id) + '" data-dir="-1" aria-label="Move ' + esc(p.name) + ' earlier"' + (mvPos <= 0 ? ' disabled' : '') + '>&uarr;</button><button type="button" class="ds-tbtn ds-mv" data-act="day-swap" data-d="' + esc(D) + '" data-id="' + esc(id) + '" data-dir="1" aria-label="Move ' + esc(p.name) + ' later"' + (mvPos >= movableIds.length - 1 ? ' disabled' : '') + '>&darr;</button></span>'
@@ -3298,7 +3313,7 @@
       var acts = moveCtrls + (!isAirportAnchor && !bedStop ? stopCtrl(id, p.name) : '') + (isAdded ? '<button class="btn small ds-rm" data-act="v-unadd" data-d="' + D + '" data-id="' + esc(id) + '" aria-label="Remove ' + esc(p.name) + '">Remove</button>' : '');
       var nmHtml = acts ? '<span class="ds-stop-line">' + nmBtn + '<span class="ds-stop-acts">' + acts + '</span></span>' : nmBtn;
       var dragAttr = canMove ? 'draggable="true" data-drag-stop="1" data-d="' + esc(D) + '" data-id="' + esc(id) + '"' : '';
-      return daySheetRow(rowCls, tmVal, tmQual, nmHtml, sub, extraRow, n, 'stop:' + id, dragAttr);
+      return daySheetRow(rowCls, tmVal, tmQual, nmHtml, sub, extraRow + fdAct, n, 'stop:' + id, dragAttr);
     };
     var wbMin = 0;
     var hop = function (hp) {
@@ -3322,7 +3337,7 @@
       /* A meal stop you have not confirmed yet is still the plan for lunch. */
       var pend = pendMeal(places, sched); if (pend) return daySheetRow('lunch', '~' + fmtClock(L.at), 'est.', '<b>Lunch break</b>, ' + L.dur + ' min', 'Your lunch stop <button class="link-btn" data-act="place" data-id="' + esc(pend) + '">' + esc(P[pend].name.replace(/\s*\(.*$/, '')) + '</button> is still a maybe. Confirm it and this break goes away.');
       var near = nearFood(L.pt, D, L.at, sched.isCarDay);
-      return daySheetRow('lunch', '~' + fmtClock(L.at), 'est.', '<b>Lunch break</b>, ' + L.dur + ' min', near.length ? 'Near here: ' + near.map(function (q) { return '<button class="link-btn" data-act="place" data-id="' + esc(q.p.id) + '">' + esc(q.p.name.replace(/\s*\(.*$/, '')) + '</button> (' + (q.km < 1 ? 'under 1 km' : Math.round(q.km) + ' km') + (q.p.hours ? '' : ', hours not checked') + ')'; }).join(', ') : 'Nothing saved close by. A convenience store or roadside station works.');
+      return daySheetRow('lunch', '~' + fmtClock(L.at), 'est.', '<b>Lunch break</b>, ' + L.dur + ' min', near.length ? 'Near here: ' + near.map(function (q) { return '<button class="link-btn" data-act="place" data-id="' + esc(q.p.id) + '">' + esc(q.p.name.replace(/\s*\(.*$/, '')) + '</button> (' + (q.km < 1 ? 'under 1 km' : Math.round(q.km) + ' km') + (q.p.hours ? '' : ', hours not checked') + ')'; }).join(', ') : 'Nothing saved close by. A convenience store or roadside station works.', isF() ? '' : '<div class="fd-pickl">' + FD().openBtn(D, after ? places.indexOf(after) + 1 : 0, 'Choose lunch', 'lunch') + '</div>');
     };
     var timedStep = function (s) { return /^\d{1,2}:\d\d$/.test(s.dep || ''); };
     var stepAt = function (s) { var dep = String(s.dep || '').match(/^(\d{1,2}):(\d\d)$/); if (dep && plan.times) { var at = +dep[1] * 60 + +dep[2], found = places.findIndex(function (id) { var v = String(plan.times[id] || '').match(/^(\d{1,2}):(\d\d)$/); return v && +v[1] * 60 + +v[2] >= at; }); if (found >= 0) return found; } return 0; };
@@ -3403,6 +3418,7 @@
       timeline += daySheetRow('bed' + (sched.confCount === 0 && sched.activeCount > 0 ? ' ds-est' : ''), bEtaTxt, bQual, bMain, bSub, '', null, 'bed');
     }
     Object.keys(opts.reduce(function (m, o) { if (!optShown[o.after]) m[o.after] = 1; return m; }, {})).forEach(function (n) { timeline += optionalAt(+n); });
+    if (x.night) timeline += FD().lateRows(x, sched.confCount === 0 && sched.activeCount > 0 ? sched.all.hotelEta : sched.main.hotelEta);
     timeline += '</ol>';
     var transfer = t ? transferHtml(t, true, false).replace(/<h4 class="jh">Step by step<\/h4><ol class="jsteps">[\s\S]*?<\/ol>/, '') : '';
     if (omittedSteps.length) transfer += '<p class="small">' + omittedSteps.map(function (s) { return esc(s.note || 'Walk from ' + s.from + ' to ' + s.to); }).join(' ') + '</p>';
@@ -3411,7 +3427,7 @@
     var notes = (x.title && x.title !== plan.title ? '<p>' + esc(x.title) + '</p>' : '') + (plan.note ? noteList(plan.note) : '') + (plan.more ? noteList(plan.more, 'small') : '') + lookout(x) + '<p class="meta">' + (plan.pace ? '<span>Pace: ' + esc(PACE[plan.pace] || plan.pace) + '</span>' : '') + (plan.walk ? '<span>Walking: ' + esc(plan.walk) + ', estimated</span>' : '') + '</p>' + (x.leave || []).map(function (l) { return '<p><b>Before leaving ' + esc(N.name(l.from)) + ':</b> ' + esc(l.title) + (l.note ? '. ' + esc(l.note) : '') + '</p>'; }).join('') + (x.stopover ? '<p><b>' + esc(x.stopover.title) + ' (+' + Math.round(x.stopover.extraMin / 60 * 10) / 10 + ' h, about ' + N.yen(x.stopover.extraYen + x.stopover.lockerYen) + ' more)</b> ' + st(x.stopover.status) + ' ' + esc(x.stopover.note) + ' ' + esc(x.stopover.ticket) + '</p>' : '');
     var pl = x.stay && M.plans[x.stay.block], others = pl && pl.days ? pl.days.filter(function (tp) { return tp.id !== plan.id; }) : [];
     var customIds = (x.custom || []).map(function (c) { return c.id; });
-    var changes = (x.edited ? slotsHtml(x) : '') + (customIds.length ? '<h4>My places on this day</h4>' + plList(customIds, x, true, 'see') : '') + qadd(x, 'see') + qadd(x, 'eat') + '<p><button class="btn" data-act="ed-open" data-d="' + D + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button></p>' + (others.length ? '<h4>Other plans for this day</h4>' + others.map(function (tp) { return '<button class="btn small" data-act="pin" data-d="' + D + '" data-t="' + esc(tp.id) + '">' + esc(tp.title) + '</button>'; }).join('') : '') + (state.dayPlan && state.dayPlan[D] ? '<p><button class="btn small" data-act="pin" data-d="' + D + '" data-t="">Let the planner choose again</button></p>' : '') + (x.stay && x.stay.block === 'tokyo' ? '<button class="btn small" data-act="karuizawa" data-d="' + D + '">' + (state.karuizawa === D ? 'Karuizawa day trip is on (tap to remove)' : 'Make this a Karuizawa day trip') + '</button>' : '');
+    var changes = (x.edited ? slotsHtml(x) : '') + (customIds.length ? '<h4>My places on this day</h4>' + plList(customIds, x, true, 'see') : '') + qadd(x, 'see') + (isF() ? '' : '<p>' + FD().openBtn(D, null, 'Add food to this day') + '</p>') + '<p><button class="btn" data-act="ed-open" data-d="' + D + '">' + (x.edited ? 'Edit this day again' : 'Edit this day') + '</button></p>' + (others.length ? '<h4>Other plans for this day</h4>' + others.map(function (tp) { return '<button class="btn small" data-act="pin" data-d="' + D + '" data-t="' + esc(tp.id) + '">' + esc(tp.title) + '</button>'; }).join('') : '') + (state.dayPlan && state.dayPlan[D] ? '<p><button class="btn small" data-act="pin" data-d="' + D + '" data-t="">Let the planner choose again</button></p>' : '') + (x.stay && x.stay.block === 'tokyo' ? '<button class="btn small" data-act="karuizawa" data-d="' + D + '">' + (state.karuizawa === D ? 'Karuizawa day trip is on (tap to remove)' : 'Make this a Karuizawa day trip') + '</button>' : '');
     var dn = (state.dayNote || {})[D] || '', options = '<label class="f" for="dn-' + D + '">My note for this day</label><textarea id="dn-' + D + '" rows="3" data-bind="daynote" data-d="' + D + '">' + esc(dn) + '</textarea>' + (done ? '<button class="btn" data-act="done" data-d="' + D + '">Mark as not planned</button>' : '');
     var fold = function (id, title, body, preview) { return '<details class="ds-fold" id="ds-' + D + '-' + id + '" data-optkey="fold:' + esc(D) + ':' + id + '"><summary><span>' + title + '</span><small>' + preview + '</small></summary><div class="ds-in">' + body + '</div></details>'; };
     var foot = done || isF() ? nextDay ? '<a class="btn primary" href="#/itinerary/days/' + nextDay.date + '">Next day</a>' : '<a class="btn primary" href="#/book/budget">See the budget</a>' : '<button class="btn primary" data-act="done" data-d="' + D + '">Mark this day planned</button>';
@@ -3540,7 +3556,7 @@
     };
     var sumL = pickLabel(meals.lunchOpts, meals.selLunch), sumD = pickLabel(meals.dinnerOpts, meals.selDinner);
     var mealsHtml = '<details class="ds-meals" data-optkey="' + esc('meals:' + D) + '" aria-label="Daily meals"><summary class="ds-meal-summary"><span class="ds-meal-title">Meals</span><span class="ds-meal-pills"><span class="hm-pill ' + meals.breakfast.cls + '"><b>B:</b> ' + esc(meals.breakfast.shortText) + '</span><span class="hm-pill ds-mp-l"><b>L:</b> ' + esc(sumL) + '</span><span class="hm-pill ds-mp-d"><b>D:</b> ' + esc(sumD) + '</span></span><span class="ds-meal-tog">' + (isF() ? 'Details' : 'Change') + ' \u25be</span></summary><div class="ds-meal-body"><div class="ds-meal-bf"><b>Breakfast</b> <span class="hm-pill ' + meals.breakfast.cls + '">' + esc(meals.breakfast.text) + '</span></div><div class="ds-meal-grid">' + renderMealSlot('lunch', 'Lunch', meals.lunchOpts, meals.selLunch) + renderMealSlot('dinner', 'Dinner', meals.dinnerOpts, meals.selDinner) + '</div></div></details>';
-    return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + tools + '<div class="ds-main"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline">' + tlHead + schedHtml + timeline + mealsHtml + '</section>' + (mapHtml ? '<section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapHtml + '</section>' : '') + '</div>' + adjustHtml + foodFold(x) + roadFold(x, sched) + (transfer && !(t && tmKind(t.mode) === 'car' && !otherLegs.length && !omittedSteps.length) ? fold('move', 'Ferry, train and fare details', transfer, 'fare, backups, sources') : '') + rainFold + (x.type === 'flight' ? '' : fold('tonight', 'Tonight', tonight, 'bed, 5 km base zone, custom stay, laundry')) + (isF() ? '' : fold('change', 'Add or change', changes + '<section id="ds-' + D + '-options"><h4>Day options</h4>' + options + '</section>', 'edit, note, status')) + fold('notes', 'Background notes', movedHtml + notes, 'plan, walks' + (movedHtml ? ', ' + movedL.length + ' change' + (movedL.length === 1 ? '' : 's') + ' from your file' : '')) + '<div class="ds-footer">' + foot + '</div></article>';
+    return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + tools + '<div class="ds-main"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline">' + tlHead + schedHtml + timeline + mealsHtml + '</section>' + (mapHtml ? '<section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapHtml + '</section>' : '') + '</div>' + FD().dayCard(x) + adjustHtml + foodFold(x) + roadFold(x, sched) + (transfer && !(t && tmKind(t.mode) === 'car' && !otherLegs.length && !omittedSteps.length) ? fold('move', 'Ferry, train and fare details', transfer, 'fare, backups, sources') : '') + rainFold + (x.type === 'flight' ? '' : fold('tonight', 'Tonight', tonight, 'bed, 5 km base zone, custom stay, laundry')) + (isF() ? '' : fold('change', 'Add or change', changes + '<section id="ds-' + D + '-options"><h4>Day options</h4>' + options + '</section>', 'edit, note, status')) + fold('notes', 'Background notes', movedHtml + notes, 'plan, walks' + (movedHtml ? ', ' + movedL.length + ' change' + (movedL.length === 1 ? '' : 's') + ' from your file' : '')) + '<div class="ds-footer">' + foot + '</div></article>';
   }
   function dayCard(x, bk) { return daySheet(x, bk); }
   function openStep(D, on, scroll) {
