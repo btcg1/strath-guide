@@ -520,6 +520,8 @@
     root.querySelectorAll('p').forEach(function (p) {
       if (p.classList.contains('clamp') || p.textContent.length < cap || p.closest('[role="alert"], [role="status"], .flag, .rd-now, button, dialog, form, .toast, .leaflet-container')) return;
       if (p.querySelector('button, input, select')) return;
+      /* A second long paragraph right after a cut one shares its button. */
+      var pb = p.previousElementSibling; if (pb && pb.classList.contains('more-t')) { p.classList.add('clamp', 'join'); p.classList.toggle('open', pb.getAttribute('aria-expanded') === 'true'); p.after(pb); return; }
       p.classList.add('clamp'); var b = document.createElement('button'), on = !!openLong[longKey(p)];
       b.type = 'button'; b.className = 'more-t'; b.setAttribute('data-act', 'more-t'); b.setAttribute('aria-expanded', String(on)); b.textContent = on ? 'Less' : 'More'; p.classList.toggle('open', on); p.after(b);
     });
@@ -2814,7 +2816,10 @@
         cmObj('Kawatoyo at Narita Airport', '', 'Eel on rice. Terminal 1, floor 4, before security. 8:00 to last order 20:30.', '川豊 成田空港店', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/'),
         cmObj('Matsudo Tomita Mentan', '', 'Thick dipping noodles. Terminal 1, floor 4, before security. 8:00 to last order 20:30.', '松戸富田麺旦 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_tomita/'),
         cmObj('Tsukiji Sushiiwa', '', 'Sushi. Terminal 1, floor 4, before security. 8:00 to last order 20:00.', '築地寿司岩 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/'),
-        cmObj('Dashi Chazuke En', '', 'Rice in light broth. Terminal 1, floor 4, before security. 7:30 to last order 20:30.', 'だし茶漬け えん 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/')
+        cmObj('Dashi Chazuke En', '', 'Rice in light broth. Terminal 1, floor 4, before security. 7:30 to last order 20:30.', 'だし茶漬け えん 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/'),
+        cmObj('Keisei Yuzen', '', 'Japanese set meals. Terminal 1, floor 4, before security. 7:00 to last order 20:30.', '京成友膳 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/'),
+        cmObj('Nagasaka Sarashina Nunoya Tahei', '', 'Buckwheat soba. Terminal 1, floor 4, before security. 10:00 to last order 19:30.', '永坂更科布屋太兵衛 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/'),
+        cmObj('Tonkatsu Shinjuku Saboten', '', 'Pork cutlet. Terminal 1, floor 4, before security. 9:00 on weekdays, 10:00 on weekends, to last order 20:30.', 'とんかつ新宿さぼてん 成田空港', 'https://www.narita-airport.jp/ja/shop/shop-search/t1nc4f_kwty/')
       ],
       dinner: [
         cmObj('Tenmasa (Mito Sta.)', '', 'local izakaya & sashimi', 'てんまさ 水戸'),
@@ -4032,7 +4037,7 @@
       case 'copy-md': { var t = N.exportMd(route, state, { includePrivate: state.privateExport }); if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('Markdown copied.'); }, function () { toast('Copy blocked. Select the preview text instead.'); }); else toast('Copy blocked. Select the preview text instead.'); break; }
       case 'dl-json': download('northbound-2027-backup.json', JSON.stringify(state, null, 1), 'application/json'); break;
       case 'undo': doUndo(); break;
-      case 'more-t': { var lp = b.previousElementSibling, lon = !lp.classList.contains('open'); lp.classList.toggle('open', lon); b.setAttribute('aria-expanded', String(lon)); b.textContent = lon ? 'Less' : 'More'; openLong[longKey(lp)] = lon; if (!lon) lp.scrollIntoView({ block: 'nearest' }); break; }
+      case 'more-t': { var lp = b.previousElementSibling, lon = !lp.classList.contains('open'); lp.classList.toggle('open', lon); while (lp.classList.contains('join') && lp.previousElementSibling) { lp = lp.previousElementSibling; lp.classList.toggle('open', lon); } b.setAttribute('aria-expanded', String(lon)); b.textContent = lon ? 'Less' : 'More'; openLong[longKey(lp)] = lon; if (!lon) lp.scrollIntoView({ block: 'nearest' }); break; }
       case 'easy': setEasy(d.v === '1'); break;
       case 'lighter': openSheet(function () { return lighterSheet(d.d); }); break;
       case 'lighter-skip': { var lk = d.d + ':' + d.id, was = (state.stopStatus || {})[lk]; commit(function (s) { s.stopStatus = s.stopStatus || {}; if (was === 'skip') delete s.stopStatus[lk]; else s.stopStatus[lk] = 'skip'; }, (was === 'skip' ? 'Back on the day: ' : 'Skipped: ') + P[d.id].name.replace(/\s*\(.*$/, '') + '.'); if (sheet.open) { var sy = sheet.scrollTop; sheet.innerHTML = lighterSheet(d.d); sheet.scrollTop = sy; var lf = sheet.querySelector('[data-id="' + d.id + '"]'); if (lf) lf.focus(); } break; }

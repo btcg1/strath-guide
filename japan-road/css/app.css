@@ -2438,3 +2438,27 @@ button.pl { cursor: pointer; transition: transform 140ms var(--ease), background
 .fd-out > summary { padding: 12px 0; color: var(--sea); font-weight: 600; cursor: pointer; } .fd-out[open] > summary { margin-bottom: 8px; }
 @media (hover: hover) and (pointer: fine) { .rib ol { scrollbar-width: thin; } .rib ol::-webkit-scrollbar { display: block; height: 8px; } }
 .fd-link a { display: inline-block; padding: 8px 0; } .fc-n { min-height: 30px; padding: 3px 0; } .pk-b .link-btn { min-height: 28px; }
+
+/* ---------- northbound-17 ---------- */
+.clamp.join:not(.open) { display: none; }
+/* On the phone the choice button sits under the picture, so a choice is as short as its words. */
+@media (max-width: 699px) {
+  .dc-o:not(.dc-np) .dc-tx { grid-column: 2; grid-row: 1 / span 2; }
+  .dc-o:not(.dc-np) .dc-ph { grid-column: 1; grid-row: 1; }
+  .dc-o:not(.dc-np) { grid-template-rows: auto 1fr; }
+  .dc-o:not(.dc-np) .dc-go { grid-column: 1; grid-row: 2; margin-top: 4px; justify-items: stretch; }
+  .dc-o:not(.dc-np) .dc-go .btn { min-width: 0; width: 84px; padding-left: 4px; padding-right: 4px; font-size: .95rem; }
+}
+/* What is open late, under the last row of a day. */
+.day-sheet .ds-add .ds-late { grid-column: 2; margin-left: 0; padding-left: 24px; min-height: 44px; font-weight: 600; line-height: 1.35; text-align: left; }
+.day-sheet .ds-add p.ds-late { min-height: 0; margin: 0 0 8px; color: var(--muted); font-size: .92rem; font-weight: 400; }
+/* One meal on a map. */
+.mm-map { height: min(46vh, 380px); border-radius: 6px; border: 1px solid var(--rule); position: sticky; top: 0; z-index: 2; isolation: isolate; }
+.mm-g { margin: 18px 0 2px; font-size: 1.05rem; }
+.mm-l { list-style: none; margin: 0; padding: 0; } .mm-l li { display: grid; grid-template-columns: minmax(0, 1fr) 44px auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--rule); }
+.mm-l li.on { background: var(--sea-2); box-shadow: -8px 0 0 var(--sea-2), 8px 0 0 var(--sea-2); }
+.mm-b { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.mm-b i { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--sea-f); color: #fff; font: 700 .85rem/1 var(--body); }
+.mm-b small { display: block; color: var(--muted); font-size: .92rem; } .mm-l .fd-heart { position: static; }
+.mm-p.on span { background: #FFDD00; color: #1F2428; transform: scale(1.25); } .mm-p span { transition: transform .16s cubic-bezier(.23, 1, .32, 1); }
+@media (prefers-reduced-motion: reduce) { .mm-p span { transition: none; } }
