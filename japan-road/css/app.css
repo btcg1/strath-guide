@@ -2273,7 +2273,7 @@ main:focus, main:focus-visible, #main:focus, #main:focus-visible { outline: none
 .dish > svg { width: 62%; height: 78%; }
 .dish img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dish.none { background: none; } .dish.none > svg { width: 26px; height: 26px; fill: none; stroke: var(--sea); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:root[data-theme="dark"] .dish:not(.ph-real):not(.none) { background: color-mix(in srgb, var(--dish, #82C4F7) 30%, #18212A); }
+:root[data-theme="dark"] .dish:not(.none) { filter: brightness(.76) saturate(1.3); }
 .fd-ph { background: none; } .fd-ph .dish { width: 100%; height: 100%; border-radius: 6px; }
 .flying { position: fixed; z-index: 60; margin: 0; pointer-events: none; border-radius: 12px; will-change: transform; box-shadow: 0 8px 24px rgba(0, 20, 40, .25); }
 
@@ -2454,7 +2454,6 @@ button.pl { cursor: pointer; transition: transform 140ms var(--ease), background
 .fc-h { -webkit-line-clamp: 6; }
 /* One card shape: a photo and a drawing fill the same box, and the rows of text line up across a row of cards. */
 .dish.sc > svg, .cv .dish.sc > svg { width: 100%; height: 100%; display: block; } .dish.sc { border-radius: 0; }
-:root[data-theme="dark"] .dish.sc { background: color-mix(in srgb, var(--dish) 34%, #24476B); } :root[data-theme="dark"] .dish.sc > svg { filter: brightness(.8); }
 .cv { position: relative; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sea-2); }
 .cv > img, .cv > .dish { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
 .credit.cv-l { position: absolute; left: 0; bottom: 0; max-width: 100%; margin: 0; padding: 2px 9px; border-radius: 0 8px 0 0; background: rgba(20, 28, 36, .78); color: #fff; font-size: .8rem; line-height: 1.45; } #main .cv-l a, #sheet .cv-l a { color: #fff; }
@@ -2467,17 +2466,18 @@ button.pl { cursor: pointer; transition: transform 140ms var(--ease), background
   .places > .place > .bd > p:not(.meta):not(.row):not(.where) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .places > .place > .acts { align-self: end; }
   @supports (grid-template-rows: subgrid) {
-    .places > .place { display: grid; grid-row: span 8; grid-template-rows: subgrid; }
-    .places > .place > .bd { display: grid; grid-row: span 6; grid-template-rows: subgrid; } .places > .place > .bd > * { min-width: 0; align-self: start; }
+    .places > .place { display: grid; grid-row: span 9; grid-template-rows: subgrid; }
+    .places > .place > .bd { display: grid; grid-row: span 7; grid-template-rows: subgrid; } .places > .place > .bd > * { min-width: 0; align-self: start; }
+    .places > .place > .bd > h4 { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-self: stretch; } .places > .place > .bd > .facts > dd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   }
 }
 @media (max-width: 639px) {
-  .places > .place { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 12px; margin: 0 -12px; padding: 14px 12px 10px; border-radius: 0; border-top: 1px solid var(--rule); }
-  .places > .place > .cv { display: contents; } .cv > img, .cv > .dish { position: relative; grid-column: 1; grid-row: 1; width: 112px; height: 112px; border-radius: 8px; }
-  .places > .place > .bd { grid-column: 2; grid-row: 1; min-width: 0; padding: 0; } .places > .place > .bd:first-child { grid-column: 1 / -1; }
+  .places > .place { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; margin: 0 -12px; padding: 14px 12px 10px; border-radius: 0; border-top: 1px solid var(--rule); }
+  .places > .place > .cv, .places > .place > .cv + .bd { display: contents; } .cv > img, .cv > .dish { position: relative; grid-column: 1; grid-row: 1 / span 3; width: 112px; height: 112px; border-radius: 8px; }
+  .places > .place > .cv + .bd > * { grid-column: 2; min-width: 0; } .places > .place > .cv + .bd > .facts { grid-column: 1 / -1; grid-row: 4; margin-top: 8px; } .places > .place > .cv + .bd > .where { grid-column: 1 / -1; grid-row: 5; } .places > .place > .bd:first-child { grid-column: 1 / -1; padding: 0; }
   .places > .place > .bd > .facts > dd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  .places > .place > .acts { grid-column: 1 / -1; grid-row: 2; padding: 10px 0 0; border: 0; } .places > .place .meta > .tag { display: none; }
-  .places .credit.cv-l { position: static; grid-column: 1 / -1; grid-row: 3; padding: 6px 0 0; background: none; color: var(--muted); } #main .places .cv-l a { color: inherit; }
+  .places > .place > .acts { grid-column: 1 / -1; grid-row: 6; padding: 10px 0 0; border: 0; } .places > .place .meta > .tag { display: none; }
+  .places .credit.cv-l { position: static; grid-column: 1 / -1; grid-row: 7; padding: 6px 0 0; background: none; color: var(--muted); } #main .places .cv-l a { color: inherit; }
 }
 @supports (grid-template-rows: subgrid) {
   .fcs { grid-template-rows: repeat(9, auto); row-gap: 0; }
@@ -2489,3 +2489,6 @@ button.pl { cursor: pointer; transition: transform 140ms var(--ease), background
   /* On the phone you see one card and a bit, so the words stay together and only the buttons line up. */
   @media (max-width: 899px) { .fc-b { grid-template-rows: none; row-gap: 2px; align-content: start; } }
 }
+/* Home on a phone: the whole "Next to do" card shows above the bottom bar. */
+@media (max-width: 639px) { .atlas .at-map { max-height: 262px; margin-top: 2px; } .atlas .at-head { padding-bottom: 15px; } .atlas .at-head > .row { margin-bottom: 0; } .atlas .at-sub { margin-top: 8px; } }
+.fd-ph .dish:not(.sc) > svg, .pks .dish:not(.sc) > svg { width: 86%; height: 90%; }
