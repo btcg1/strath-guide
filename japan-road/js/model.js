@@ -10417,8 +10417,13 @@
     {
      "id": "misumi",
      "rough": 2,
+     "clk": "Last bus back to the train 17:59",
+     "src": [
+      "Bus times: Sanko Bus open timetable, CC BY 4.0",
+      "https://gtfs-data.jp/search?target_feed=sankobus*sankobus"
+     ],
      "t": "The castle and Misumi West Port",
-     "s": "An old stone harbour. Take a train, then a bus for about 15 minutes. The old houses are closed on Tuesdays, so you see them from outside.",
+     "s": "An old stone harbour. Take a train, then a bus for 7 minutes. The old houses are closed on Tuesdays, so you see them from outside.",
      "items": [
       "kumamoto-castle",
       "misumi-west-port"
@@ -10426,14 +10431,19 @@
      "ph": "misumi-west-port",
      "title": "Kumamoto Castle and Misumi West Port",
      "short": "Kumamoto Castle and Misumi",
-     "note": "Weekday trains to Misumi left Kumamoto at 9:55, 11:30, 12:39 and 13:38 in November 2026. The bus from there costs ¥270. The last bus back is not checked yet.",
+     "note": "Weekday trains to Misumi left Kumamoto at 9:55, 11:30, 12:39 and 13:38 in November 2026. The bus from there costs ¥270 and left at 13:20 and 16:05 after the morning, so take the 11:30 train or an earlier one. Buses back to the train left at 13:14, 16:44 and 17:59. These are the Tuesday times in the Sanko Bus timetable for December 2026 to April 2027. Look up the last train back to Kumamoto, because that is not checked.",
      "startAt": "09:00"
     },
     {
      "id": "yamaga",
      "rough": 2,
+     "clk": "Bus about 1 h 5 min to 1 h 25 min each way",
+     "src": [
+      "Bus times: Sanko Bus open timetable, CC BY 4.0",
+      "https://gtfs-data.jp/search?target_feed=sankobus*sankobus"
+     ],
      "t": "The castle and Yachiyoza theatre",
-     "s": "An old wooden theatre. The bus times are not checked yet.",
+     "s": "An old wooden theatre. A direct bus leaves about every half hour.",
      "items": [
       "kumamoto-castle",
       "yamaga-yachiyoza"
@@ -10441,12 +10451,17 @@
      "ph": "yamaga-yachiyoza",
      "title": "Kumamoto Castle and Yachiyoza theatre in Yamaga",
      "short": "Kumamoto Castle and Yachiyoza",
-     "note": "The theatre closes on the second Wednesday of the month, so Tuesday 8 June fits. The last entry is 17:30. A show can stop visits, so check its calendar. The bus times are not checked yet.",
+     "note": "The theatre closes on the second Wednesday of the month, so Tuesday 8 June fits. The last entry is 17:30. A show can stop visits, so check its calendar. Take the bus from Sakuramachi Bus Terminal to Yamaga Onsen, the stop for the theatre, for ¥1,080. It left at 10:50, 11:25, 11:54, 12:25 and 12:50, and went back at 14:29, 15:02, 15:32, 16:04 and 16:37. The last one back was at 21:15. These are the Tuesday times in the Sanko Bus timetable for December 2026 to April 2027.",
      "startAt": "09:00"
     },
     {
      "id": "aso",
      "rough": 2,
+     "clk": "Last direct train back 17:25",
+     "src": [
+      "Bus times: Sanko Bus open timetable, CC BY 4.0",
+      "https://gtfs-data.jp/search?target_feed=sankobus*sankobus"
+     ],
      "t": "Mount Aso instead",
      "s": "Grassland and Aso Shrine. A long day with few direct trains.",
      "items": [
@@ -10456,7 +10471,7 @@
      "ph": "aso-kusasenri",
      "title": "Kusasenri and Aso Shrine",
      "short": "Mount Aso",
-     "note": "Buses left Aso Station for Kusasenri at 9:40, 10:25, 11:50, 12:45 and 13:25 in the May 2026 timetable. The ride is 26 minutes and ¥1,000, and the last bus down left at 16:35. Direct trains left Kumamoto at 8:25, 9:57 and 11:51, and went back from Aso at 13:57, 15:56 and 17:25, in the timetable read on 24 December 2026. The crater was shut in December 2026, so check it the day before.",
+     "note": "Buses left Aso Station for Kusasenri at 9:40, 10:25, 11:50, 12:45 and 13:25 in the May 2026 timetable, and the timetable for December 2026 to April 2027 has the same times. The ride is 26 minutes and ¥1,000, and the last bus down left at 16:35. Direct trains left Kumamoto at 8:25, 9:57 and 11:51, and went back from Aso at 13:57, 15:56 and 17:25, in the timetable read on 24 December 2026. The crater was shut in December 2026, so check it the day before.",
      "startAt": "08:00"
     }
    ]

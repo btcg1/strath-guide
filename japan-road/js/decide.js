@@ -205,14 +205,14 @@ window.NBD = function (C) {
   /* A day that ends at a new hotel says so, and warns when it is after the last check-in on the hotel page. */
   function newBed(D) { var x = C.dayOf(D), p = C.dayOf(N.add(D, -1)); return !!(x && x.night && !(p && p.night && p.night.block === x.night.block)); }
   function late(D, eta) { var x = C.dayOf(D), h = x && x.night && newBed(D) && N.stayOf(x.night.block, S()), r = h && (M.stayRules || {})[h.name]; return r && r.l && eta > r.l ? '. Last check-in is ' + C.fmtClock(r.l) : r && r.ld && eta > r.ld ? '. With dinner, check in by ' + C.fmtClock(r.ld) : ''; }
-  function clock(v, o, D) { return o.rough === 2 ? 'Travel time not checked' : v && v.eta != null && o.rough ? 'Back by about ' + C.fmtClock(v.eta) + ', rough' : v && v.eta != null ? 'Leave ' + C.fmtClock(v.leave) + (newBed(D) ? ', hotel by ' : ', back by ') + C.fmtClock(v.eta) + late(D, v.eta) : '\u00a0'; }
+  function clock(v, o, D) { return o.clk ? o.clk : o.rough === 2 ? 'Travel time not checked' : v && v.eta != null && o.rough ? 'Back by about ' + C.fmtClock(v.eta) + ', rough' : v && v.eta != null ? 'Leave ' + C.fmtClock(v.leave) + (newBed(D) ? ', hotel by ' : ', back by ') + C.fmtClock(v.eta) + late(D, v.eta) : '\u00a0'; }
   function daysTab() {
     var L = dayList(); if (!L.length) return '<p>No day choices on this route.</p>';
     return L.map(function (d) {
       var done = dayDone(d), n = shown(d), foot = '<a class="btn quiet small" href="#/itinerary/days/' + d.d + '">See the day</a>';
       return card(d.id, d.q, N.fmt(d.d), done, n ? n.t : 'Changed on the day page', (n ? '' : '<p class="small">You changed this day yourself. Choosing here replaces your version.</p>') + '<ul class="plain dc-l">' + d.opts.map(function (o) {
         var v = num[dayKey(d, o)], free = o.items && !o.items.length;
-        return row(d.id, { t: o.t, s: o.s, ph: o.ph, on: !!n && n.id === o.id, picked: done && !!n && n.id === o.id, nk: d.id + '|' + o.id, n: free ? null : v || o.rough === 2 ? clock(v, o, d.d) : '', act: 'data-dc="day" data-id="' + esc(d.id) + '" data-o="' + esc(o.id) + '"' });
+        return row(d.id, { t: o.t, s: o.s, ph: o.ph, on: !!n && n.id === o.id, picked: done && !!n && n.id === o.id, nk: d.id + '|' + o.id, n: free ? null : v || o.clk || o.rough === 2 ? clock(v, o, d.d) : '', more: o.src ? '<a class="dc-src" href="' + esc(o.src[1]) + '" target="_blank" rel="noopener">' + esc(o.src[0]) + '</a>' : '', act: 'data-dc="day" data-id="' + esc(d.id) + '" data-o="' + esc(o.id) + '"' });
       }).join('') + '</ul>', foot);
     }).join('');
   }

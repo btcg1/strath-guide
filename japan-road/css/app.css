@@ -2492,3 +2492,28 @@ button.pl { cursor: pointer; transition: transform 140ms var(--ease), background
 /* Home on a phone: the whole "Next to do" card shows above the bottom bar. */
 @media (max-width: 639px) { .atlas .at-map { max-height: 262px; margin-top: 2px; } .atlas .at-head { padding-bottom: 15px; } .atlas .at-head > .row { margin-bottom: 0; } .atlas .at-sub { margin-top: 8px; } }
 .fd-ph .dish:not(.sc) > svg, .pks .dish:not(.sc) > svg { width: 86%; height: 90%; }
+
+/* ---------- northbound-19 ---------- */
+/* The date row: wider days so the town names stay apart, a fade where more days are, arrows on a computer. */
+.rib { position: relative; } .rib li { flex-basis: 66px; } .rib-k { display: flex; align-items: center; gap: 8px; margin: 2px 12px 0; font-size: .86rem; color: var(--muted); } .rib-k .rib-m { margin: 0; }
+.rib ol.more-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px); mask-image: linear-gradient(90deg, transparent, #000 40px); }
+.rib ol.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent); }
+.rib-go { display: none; }
+@media (min-width: 900px) {
+  .rib-k { margin-left: 0; }
+  .rib ol.more-l ~ .rib-go.l, .rib ol.more-r ~ .rib-go.r { position: absolute; top: 14px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0 0 3px; border: 1px solid var(--d7c8c99, #7C8C99); border-radius: 50%; background: var(--card); color: var(--sea); font: 700 1.5rem/1 var(--body); cursor: pointer; }
+  .rib:has(ol.more-l), .rib:has(ol.more-r) { padding: 0 54px; } .rib-go.l { left: 0; } .rib-go.r { right: 0; } .rib-go:active { transform: scale(.94); }
+}
+@media print { .rib-k, .rib-go { display: none; } }
+/* Every food card has the same buttons: the pages first, then the wide one that adds it. */
+.fc-a { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: end; } .fc-a .btn { justify-content: center; text-align: center; } .fc-a .fc-add, .fc-a > a:first-child:not(:has(+ a)) { grid-column: 1 / -1; }
+/* Five meals in one row on a phone. */
+@media (max-width: 639px) { .plates[data-n="5"] { gap: 2px; } .plates[data-n="5"] .pl b { font-size: .9rem; } .plates[data-n="5"] .pl small { font-size: .82rem; } .plates[data-n="5"] .pl .dish { width: 52px; height: 52px; } }
+/* Day buttons on a phone: Directions on its own row, the others share the next one. */
+@media (max-width: 639px) {
+  .day-sheet .ds-tools { display: flex; flex-wrap: wrap; gap: 8px; } .day-sheet .ds-tools > .btn { flex: 1 1 0; width: auto; min-height: 46px; }
+  .day-sheet .ds-tools > .ds-links { flex: 1 1 100%; order: 0; } .day-sheet .ds-tools > .ds-links > summary.btn { display: flex; justify-content: center; width: 100%; min-height: 48px; font-size: 1.02rem; }
+  .day-sheet .ds-meter-row.calm .ds-meter { display: none; }
+}
+.dc-src { display: inline-flex; align-items: center; min-height: 32px; margin-top: 2px; font-size: .92rem; } @media (max-width: 639px) { .dc-src { min-height: 44px; } }
+.fd-inc.opt { padding: 10px 14px; }

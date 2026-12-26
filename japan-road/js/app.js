@@ -1460,7 +1460,7 @@
     return '<nav class="rib" aria-label="Pick a day" data-rib="' + D + '"><ol>' + route.days.map(function (x, k) {
       var b = x.night ? x.night.block : 'narita', first = b !== seen, nx = route.days[k + 1], last = !nx || !nx.night || nx.night.block !== b, car = !!(driveFor(x.date) || { hops: [] }).hops.some(function (h) { return h.k === 'car'; }), m = FD().dots(x); seen = b;
       return '<li class="' + (car ? 'car' : 'rail') + (first ? ' f' : '') + (last ? ' l' : '') + '"><a href="' + base + x.date + '"' + (x.date === D ? ' aria-current="date"' : '') + (state.done && state.done[x.date] ? ' class="done"' : '') + ' aria-label="' + esc(N.fmt(x.date)) + ', ' + esc(x.night ? N.name(b) : 'flight home') + (m ? ', ' + m + ' of 3 meals set' : '') + '"><small>' + N.fmt(x.date).slice(0, 3) + '</small><b>' + +x.date.slice(8) + '</b><i class="rib-m" data-m="' + m + '" aria-hidden="true"><u></u><u></u><u></u></i>' + '<span lang="ja" aria-hidden="true">' + (first ? esc(x.night ? jaName(b) : '\u6210\u7530') : '') + '</span></a></li>';
-    }).join('') + '</ol></nav>';
+    }).join('') + '</ol>' + [['l', -1, 'Earlier days', '&lsaquo;'], ['r', 1, 'Later days', '&rsaquo;']].map(function (q) { return '<button type="button" class="rib-go ' + q[0] + '" data-rib-go="' + q[1] + '" aria-label="' + q[2] + '">' + q[3] + '</button>'; }).join('') + '<p class="rib-k"><i class="rib-m" data-m="3" aria-hidden="true"><u></u><u></u><u></u></i>Green dots: breakfast, lunch and dinner that are set</p></nav>';
   }
   /* The day as one bar: the sky from sunrise to sunset, your stops, the drives between them and the hotel. */
   function dayBar(x, sun, places) {
@@ -2285,11 +2285,15 @@
   }
   /* A row that scrolls sideways fades at the edge while more is hidden there. */
   function edges() {
-    document.querySelectorAll('main nav.seg, .rd-jump, .disc-cats, .theme-bar, .sp-cats').forEach(function (el) {
-      var f = function () { el.classList.toggle('more-r', el.scrollLeft + el.clientWidth < el.scrollWidth - 6); };
+    document.querySelectorAll('main nav.seg, .rd-jump, .disc-cats, .theme-bar, .sp-cats, .rib ol').forEach(function (el) {
+      var f = function () { el.classList.toggle('more-r', el.scrollLeft + el.clientWidth < el.scrollWidth - 6); el.classList.toggle('more-l', el.scrollLeft > 6); };
       f(); if (!el.dataset.edge) { el.dataset.edge = 1; el.addEventListener('scroll', f, { passive: true }); }
     });
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-rib-go]'), ol = b && b.parentNode.querySelector('ol');
+    if (ol) ol.scrollBy({ left: +b.dataset.ribGo * ol.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   function fmtClock(min) {
     if (min == null || isNaN(min)) return '';
     var d = Math.floor(min / 1440), r = Math.round(min) % 1440;
@@ -3319,7 +3323,7 @@
     var saveHintHtml = '<p class="small ds-save-tip">' + esc(daySaveTip(x, stay, places, sched.isCarDay, sched)) + '</p>';
     var simN = cDone > 0 ? ms : al, sunAt = (x.night && basePt(x.night.block)) || (P[places[places.length - 1]] || {}), sunT = sunAt.lat != null ? X().sun(D, sunAt.lat, sunAt.lng) : null, driveMin = simN.totalDriveMin, lastEnd = Object.keys(simN.byId || {}).reduce(function (m, id) { var q = simN.byId[id]; return q && q.dep != null && q.dep > m ? q.dep : m; }, 0);
     var lineHtml = '<dl class="ds-line"><div><dt>Leave</dt><dd>' + esc(startStr) + '</dd></div>' + (lastEnd ? '<div class="ds-l-last"><dt>Last stop ends</dt><dd>' + esc(fmtClock(lastEnd)) + '</dd></div>' : '') + (stay ? '<div><dt>At the hotel</dt><dd>' + esc(fmtClock(simN.hotelEta)) + lateIn(x, simN.hotelEta) + '</dd></div>' : '') + (sched.isCarDay && driveMin ? '<div><dt>On the road</dt><dd>' + esc(fmtDur(driveMin)) + '</dd></div>' : '') + (sunT ? '<div class="ds-l-sun"><dt>Sunrise, sunset</dt><dd>' + esc(fmtClock(sunT.rise)) + ', ' + esc(fmtClock(sunT.set)) + '</dd></div>' : '') + '</dl>';
-    var schedHtml = partHtml + '<div class="ds-sched">' + (D === curDay ? dayBar(x, sunT, places) : '') + lineHtml + '<div class="ds-meter-row"><div class="ds-meter" aria-hidden="true"><i class="' + mCls + '" style="width:' + bufPct + '%"></i></div><div class="ds-meter-ends"><span class="ds-limit ' + mCls + (mCls === 'preview' || mCls === 'ok' ? ' calm' : '') + '">' + limitTxt + '</span></div></div>' + closeBannerHtml + ferryWarnMsg + '</div>';
+    var schedHtml = partHtml + '<div class="ds-sched">' + (D === curDay ? dayBar(x, sunT, places) : '') + lineHtml + '<div class="ds-meter-row' + (mCls === 'preview' || mCls === 'ok' ? ' calm' : '') + '"><div class="ds-meter" aria-hidden="true"><i class="' + mCls + '" style="width:' + bufPct + '%"></i></div><div class="ds-meter-ends"><span class="ds-limit ' + mCls + (mCls === 'preview' || mCls === 'ok' ? ' calm' : '') + '">' + limitTxt + '</span></div></div>' + closeBannerHtml + ferryWarnMsg + '</div>';
     var adjOpen = !!(x.edited || sched.startIsCustom || sched.hasDurOv || sched.compromise);
     var adjustHtml = '<details class="ds-fold ds-adjust" id="ds-' + D + '-adjust" data-optkey="fold:' + esc(D) + ':adjust"' + (adjOpen ? ' open' : '') + '><summary><span>Adjust this day</span><small>order, start time, pace' + (hasOptSave ? ', a shorter order is ready' : '') + '</small></summary><div class="ds-in"><div class="ds-sched-top"><div class="ds-pace-line">' + paceHtml + '</div>' + topActionsHtml + '</div>' + optBarHtml + compHtml + catKeyHtml + saveHintHtml + '</div></details>';
     var wetQ = (M.wet || []).filter(function (w) { return w.d === D && w.need.some(function (id) { return places.indexOf(id) >= 0; }); })[0], wetL = wetQ ? wetQ.L.filter(function (l) { return !l[4] || places.indexOf(l[4]) < 0; }) : [];
