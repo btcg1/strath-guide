@@ -77,10 +77,10 @@ window.NBX = function (C) {
     var r = o.r || 4.5, used = B.map(function (b) { return [X(b.lng) - r - 1, Y(b.lat) - r - 1, X(b.lng) + r + 1, Y(b.lat) + r + 1]; }), labels = '';
     var north = B.slice().sort(function (p, q) { return q.lat - p.lat; })[0], south = B.slice().sort(function (p, q) { return p.lat - q.lat; })[0];
     B.slice().sort(function (p, q) { var w = function (b) { return (b === north || b === south ? 9 : 0) + b.n; }; return w(q) - w(p); }).forEach(function (b) {
-      var nm = o.brief ? short(b.name) : b.name, w = nm.length * fs * .53, cx = X(b.lng), cy = Y(b.lat);
+      var nm = o.brief ? short(b.name) : b.name, w = nm.length * fs * (o.brief ? .6 : .53), cx = X(b.lng), cy = Y(b.lat);
       var tries = [[cx + r + 5, cy + fs * .35, 'start'], [cx - r - 5, cy + fs * .35, 'end'], [cx, cy - r - 5, 'middle'], [cx, cy + r + fs + 1, 'middle']];
       for (var i = 0; i < tries.length; i++) {
-        var t = tries[i], x0 = t[2] === 'start' ? t[0] : t[2] === 'end' ? t[0] - w : t[0] - w / 2, q = [x0 - 2, t[1] - fs, x0 + w + 2, t[1] + 3];
+        var t = tries[i], x0 = t[2] === 'start' ? t[0] : t[2] === 'end' ? t[0] - w : t[0] - w / 2, q = [x0 - 3, t[1] - fs, x0 + w + 3, t[1] + 4];
         if (q[0] < 4 || q[2] > W - 4 || q[1] < 4 || q[3] > H - 4) continue;
         if ((o.keep || []).some(function (u) { return q[0] < u[2] && q[2] > u[0] && q[1] < u[3] && q[3] > u[1]; })) continue;
         if (used.some(function (u) { return q[0] < u[2] && q[2] > u[0] && q[1] < u[3] && q[3] > u[1]; })) continue;
@@ -106,7 +106,7 @@ window.NBX = function (C) {
     var T = totals(), td = C.todayIso(), first = C.route().days[0].date, last = C.route().days[C.route().days.length - 1].date, left = N.diff(td, first), on = td >= first && td <= last;
     var when = on ? 'Day ' + (N.diff(first, td) + 1) + ' of ' + C.route().days.length : left > 0 ? left + ' days to go' : 'Trip finished';
     return '<section class="atlas" aria-label="Trip atlas"><svg class="at-map" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Map of the whole trip. Each dot is a place you sleep and opens that day.">' + d.svg + '</svg>' +
-      '<div class="at-head"><p class="at-when">Tue 18 May to Thu 17 June 2027 <span>' + when + '</span></p><h2 class="at-dir"><span><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M11 0l11 14h-7v26H7V14H0z"/></svg><b lang="ja" aria-hidden="true">' + esc(short(d.north.name) === 'Fukaura' ? '\u6df1\u6d66' : String(d.north.ja).split(/[\u30fb\u3001\uff08(]/)[0]) + '</b><span><small>North to </small>' + esc(short(d.north.name)) + '</span></span><span class="vh">, </span><span><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M11 40L0 26h7V0h8v26h7z"/></svg><b lang="ja" aria-hidden="true">' + esc(String(d.south.ja).split(/[\u30fb\u3001\uff08(]/)[0]) + '</b><span><small>south to </small>' + esc(short(d.south.name)) + '</span></span></h2>' +
+      '<div class="at-head"><p class="at-when">Tue 18 May to Thu 17 June 2027 <span>' + when + '</span></p><h2 class="at-dir"><span><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M11 0l11 14h-7v26H7V14H0z"/></svg><b lang="ja" aria-hidden="true">' + esc(short(d.north.name) === 'Fukaura' ? '\u6df1\u6d66' : String(d.north.ja).split(/[\u30fb\u3001\uff08(]/)[0]) + '</b><span><small>North to </small>' + esc(short(d.north.name)) + '</span></span><span class="vh">, </span><span><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M11 40L0 26h7V0h8v26h7z"/></svg><b lang="ja" aria-hidden="true">' + esc(String(d.south.ja).split(/[\u30fb\u3001\uff08(]/)[0]) + '</b><span><small>South to </small>' + esc(short(d.south.name)) + '</span></span></h2>' +
       '<p class="at-sub">' + T.nights + ' nights in ' + d.n + ' places. ' + T.km.toLocaleString('en-US') + ' km by car with YR and JZ, then Ben alone.</p>' +
       '<div class="row">' + (on ? '<a class="btn at-go" href="#/itinerary/days/' + td + '">Open today</a>' : cta) + (C.wide() ? '<button type="button" class="btn at-ghost" data-act="poster">Trip poster</button>' : /#\/decide/.test(cta) ? '' : '<a class="btn at-ghost" href="#/route/r1">Choose the route</a>') + '</div></div>' +
       '<ul class="at-key" aria-hidden="true"><li class="k-car">Car</li><li class="k-ferry">Ferry</li><li class="k-train">Train</li><li class="k-plane">Flight</li></ul><output class="at-tip" hidden></output></section>' +

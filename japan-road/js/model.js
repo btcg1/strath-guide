@@ -8331,6 +8331,11 @@
    "L": [
     [
      "Road",
+     "Leave Hijiori by the road you came in on. Route 458 south over Jubuichi Pass has been shut since heavy rain in July 2024. It should open again after the snow melts in 2027, but there is no date.",
+     "https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2026nen/6gatsu/0810335.html"
+    ],
+    [
+     "Road",
      "The coast road between Yura and Kamo (Route 50) has been shut by a landslide since January 2026.",
      "https://www.city.tsuruoka.lg.jp/seibi/doboku0120201225.html"
     ],

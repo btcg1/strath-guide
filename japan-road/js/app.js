@@ -486,6 +486,13 @@
       '<figcaption class="credit">' + esc(ph.caption) + '. Photo: <a href="' + ea(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author) + ', ' + esc(ph.license) + '</a></figcaption></figure>';
   }
   /* No free photo of our own: send people to the place on Google Maps, where its photos are. Nothing is copied. */
+  function stand(p) { return FD().artOf(p) || window.NBSCENE.art(p); }
+  /* The picture of a place card. A photo and a drawing get the same box, and the line under it sits in the same spot. */
+  function cover(p) {
+    var ph = R.photos[p.id];
+    return '<figure class="cv' + (ph ? '' : ' cv-d') + '">' + (ph ? pimg(ph, { sizes: '(min-width: 640px) 360px, 112px', extra: ' onerror="this.style.visibility=\'hidden\'"' }) : stand(p)) + '<figcaption class="credit cv-l">' +
+      (ph ? 'Photo: <a href="' + ea(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author) + ', ' + esc(ph.license) + '</a>' : 'Drawing. <a href="' + ea(N.mapsUrl(p)) + '" target="_blank" rel="noopener">Photos on Google Maps</a>') + '</figcaption></figure>';
+  }
   function gPhoto(p, cls) {
     var spot = p.mapsKind === 'coords';
     return '<a class="btn gphoto ' + (cls || '') + '" href="' + ea(N.mapsUrl(p)) + '" target="_blank" rel="noopener"><svg class="tmi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>' + (spot ? 'See the spot on Google Maps' : 'See photos on Google Maps') + '</span></a>';
@@ -518,7 +525,7 @@
   function tidyLong(root) {
     var cap = innerWidth < 700 ? 150 : 330;
     root.querySelectorAll('p').forEach(function (p) {
-      if (p.classList.contains('clamp') || p.textContent.length < cap || p.closest('[role="alert"], [role="status"], .flag, .rd-now, button, dialog, form, .toast, .leaflet-container')) return;
+      if (p.classList.contains('clamp') || p.textContent.length < cap || p.closest('[role="alert"], [role="status"], .flag, .rd-now, button, dialog, form, .toast, .leaflet-container, .places')) return;
       if (p.querySelector('button, input, select')) return;
       /* A second long paragraph right after a cut one shares its button. */
       var pb = p.previousElementSibling; if (pb && pb.classList.contains('more-t')) { p.classList.add('clamp', 'join'); p.classList.toggle('open', pb.getAttribute('aria-expanded') === 'true'); p.after(pb); return; }
@@ -992,11 +999,13 @@
     if (p.parkingUnchecked && kind !== 'none') return { kind: 'unk', cls: 'ds-pk-unk', short: 'Parking not checked', detail: 'Not checked on an official page. Older note: ' + raw, extraDelay: extraDelay, mapsUrl: pUrl };
     return { kind: kind, cls: cls, short: short, detail: raw, extraDelay: extraDelay, mapsUrl: pUrl };
   }
+  /* The fee is plain, only the name of the lot looks like a link. */
+  function pkText(t) { var i = t.indexOf(' \u00b7 '); return (i > 0 ? '<b class="pk-f">' + esc(t.slice(0, i)) + '</b> \u00b7 ' : '') + '<span class="pk-l">' + esc(i > 0 ? t.slice(i + 3) : t) + ' \u2197</span>'; }
   function parkPillHtml(pk, compact) {
     if (!pk || pk.short === 'Train or walk') return '';
     var cls = (compact ? 'opark' : 'ds-park') + ' ' + pk.cls;
     if (pk.mapsUrl) {
-      return '<a class="' + cls + ' ds-park-link" href="' + ea(pk.mapsUrl) + '" target="_blank" rel="noopener" title="' + esc(pk.detail) + ' (Click to open in Google Maps)"><span class="p-s">P</span><span class="vh">: </span><span>' + esc(pk.short.replace(/\((\d+)\s?m walk\)/g, '(about $1 min walk)')) + ' \u2197</span></a>';
+      return '<a class="' + cls + ' ds-park-link" href="' + ea(pk.mapsUrl) + '" target="_blank" rel="noopener" title="' + esc(pk.detail) + ' (Click to open in Google Maps)"><span class="p-s">P</span><span class="vh">: </span><span>' + pkText(pk.short.replace(/\((\d+)\s?m walk\)/g, '(about $1 min walk)')) + '</span></a>';
     }
     return '<span class="' + cls + '" title="' + esc(pk.detail) + '"><span class="p-s">P</span><span class="vh">: </span><span>' + esc(pk.short) + '</span></span>';
   }
@@ -1136,12 +1145,7 @@
     var catChip = pc ? catPillHtml(pc) + ' ' : (h ? '<span class="cat-pill cat-stay">Stay / Ryokan</span> ' : '');
     var heroHead = '';
     if (!opts.nophoto) {
-      if (hasPh) heroHead = photo(id);
-      else {
-        var npKanji = String(p.ja || p.name || '').split(/[（(]/)[0].trim().slice(0, 6);
-        var dishA = FD().artOf(p);
-        heroHead = '<div class="place-nophoto-band' + (dishA ? ' food' : '') + '" style="--regc:' + esc((regG && regG.c) || '#0066B3') + '">' + dishA + '<span class="npb-ja" lang="ja" aria-hidden="true">' + esc(npKanji) + '</span>' + (h ? '<span class="npb-tag">' + esc((regG && regG.label) || 'Stay') + '</span>' : gPhoto(p, 'small')) + '</div>';
-      }
+      heroHead = opts.full && hasPh ? photo(id) : cover(p);
     }
     return '<article class="place' + (hasPh ? ' has-photo' : ' no-photo') + (!opts.full ? ' is-clickable" data-card-place="' + esc(id) + '" tabindex="0" role="button"' : '"') + ' id="pl-' + esc(id) + '">' + heroHead + '<div class="bd">' +
       '<h4>' + esc(p.name) + '<span class="ja" lang="ja">' + esc(p.ja) + '</span></h4>' +
@@ -1464,7 +1468,7 @@
     var end = Math.max(q.eta || 0, q.stops[q.stops.length - 1].dep), t0 = x.type === 'arrival' ? 535 : q.leave, a = Math.floor((t0 - 15) / 60) * 60, b = Math.min(1440, Math.ceil((Math.max(end, Math.min(sun ? sun.set : 1110, end + 120)) + 45) / 60) * 60), w = b - a, pc = function (m) { return ((Math.max(a, Math.min(b, m)) - a) / w * 100).toFixed(2); }, H = '', t = q.leave, say = [];
     var sky = sun ? 'linear-gradient(90deg, var(--sky-n) ' + pc(sun.rise - 50) + '%, var(--sky-d) ' + pc(sun.rise) + '%, var(--sky-m) ' + pc(sun.rise + 60) + '%, var(--sky-m) ' + pc(sun.set - 75) + '%, var(--sky-d) ' + pc(sun.set) + '%, var(--sky-n) ' + pc(sun.set + 45) + '%)' : 'var(--sky-m)', n = 0;
     var span = function (cls, m0, m1, inner, key) { return '<span class="gl-b ' + cls + '" style="left:' + pc(m0) + '%;width:' + (pc(m1) - pc(m0)).toFixed(2) + '%;--i:' + (n++) + '"' + (key ? ' data-gl="' + esc(key) + '"' : '') + '>' + inner + '</span>'; };
-    q.stops.forEach(function (s) { var k = places.indexOf(s.id) + 1; if (s.arr - t > 3) H += span('go' + (q.car ? ' car' : ''), t, s.arr, ''); H += span('at', s.arr, Math.max(s.dep, s.arr + 5), '<b>' + k + '</b>', 'stop:' + s.id); say.push(fmtClock(s.arr) + ' ' + P[s.id].name.replace(/\s*\(.*$/, '')); t = Math.max(t, s.dep); });
+    q.stops.forEach(function (s) { var k = places.indexOf(s.id) + 1; if (s.arr - t > 3) H += span('go' + (q.car ? ' car' : ''), t, s.arr, ''); H += span('at cat-' + ((placeCategory(s.id, P[s.id], false, null) || {}).key || 'none'), s.arr, Math.max(s.dep, s.arr + 5), '<b>' + k + '</b>', 'stop:' + s.id); say.push(fmtClock(s.arr) + ' ' + P[s.id].name.replace(/\s*\(.*$/, '')); t = Math.max(t, s.dep); });
     if (q.eta && q.stay && q.eta > t + 3) H += span('go' + (q.car ? ' car' : ''), t, q.eta, '');
     if (x.type === 'arrival') H = '<span class="gl-b go fly" style="left:' + pc(535) + '%;width:' + (pc(q.leave) - pc(535)).toFixed(2) + '%;--i:0"></span>' + H;
     if (q.eta && q.stay) H += '<span class="gl-bed" style="left:' + pc(q.eta) + '%" data-gl="bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 19V6M3.5 16h17v3M20.5 16v-3a3 3 0 0 0-3-3H10v6"/><circle cx="6.8" cy="11.8" r="1.8"/></svg></span>';
@@ -1506,7 +1510,7 @@
     var fact = function (k, v) { return v ? '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; };
     var html = '<article class="ppage">' +
       '<p class="pp-back"><a href="#/discover" data-act="pp-back">Back</a></p>' +
-      (ph ? '<figure class="pp-hero">' + pimg(ph, { big: true, sizes: '(min-width: 900px) 960px, 100vw', alt: p.name }) + '<figcaption class="credit">' + esc(ph.caption) + '. Photo: <a href="' + ea(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author) + ', ' + esc(ph.license) + '</a></figcaption></figure>' : '<div class="pp-band"><span lang="ja" aria-hidden="true">' + esc((p.ja || p.name).split(/[（(]/)[0].trim()) + '</span>' + gPhoto(p) + '<small>No free photo yet. Google Maps has photos from visitors.</small></div>') +
+      (ph ? '<figure class="pp-hero">' + pimg(ph, { big: true, sizes: '(min-width: 900px) 960px, 100vw', alt: p.name }) + '<figcaption class="credit">' + esc(ph.caption) + '. Photo: <a href="' + ea(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author) + ', ' + esc(ph.license) + '</a></figcaption></figure>' : '<figure class="pp-hero pp-dr">' + stand(p) + '<figcaption class="credit">A drawing, because there is no free photo yet. <a href="' + ea(N.mapsUrl(p)) + '" target="_blank" rel="noopener">See photos on Google Maps</a></figcaption></figure>') +
       '<header class="pp-head"><h1>' + esc(p.name) + '</h1>' + (p.ja ? '<p class="pp-ja" lang="ja">' + esc(p.ja) + '</p>' : '') +
       '<p class="meta"><span>' + esc(p.town || '') + '</span> ' + (function () { var pc = placeCategory(id, p, !!p.hotel, null); return pc ? catPillHtml(pc) + ' ' : ''; }()) + (p.types || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(' ') + ' ' + st(p.status) + '</p></header>' +
       '<div class="pp-acts"><a class="btn primary" href="' + ea(N.mapsUrl(p)) + '" target="_blank" rel="noopener">Open in Google Maps</a><button class="btn" data-rd="place" data-id="' + esc(id) + '">Show in Japanese</button>' +
@@ -2200,7 +2204,7 @@
     var on = sel === (mine ? 'm:' : '') + id, ord = mine ? 0 : (x.places || []).indexOf(id) + 1;
     if (opt) ord = 0;
     return '<li class="prow' + (cl ? ' closed' : '') + (mine ? ' mine' : '') + (opt ? ' opt' + (opt.low ? ' low' : '') : '') + '" style="--r:' + (n || 0) + '"><button class="prb' + (on ? ' sel' : '') + '" data-act="psel" data-d="' + x.date + '" data-t="' + k + '" data-id="' + esc(id) + '"' + (mine ? ' data-mine="1"' : '') + (on ? ' aria-current="true"' : '') + '>' +
-      '<span class="pth">' + (ph ? pimg(ph, { sizes: '80px', alt: '' }) : '<span aria-hidden="true"' + (mine ? '' : ' lang="ja"') + '>' + esc((mine ? nm : (p.ja || nm)).slice(0, 1)) + '</span>') + (ord ? '<span class="pord"><span class="vh">Stop </span>' + ord + '</span>' : '') + '</span>' +
+      '<span class="pth">' + (ph ? pimg(ph, { sizes: '80px', alt: '' }) : mine ? '<span aria-hidden="true">' + esc(nm.slice(0, 1)) + '</span>' : stand(p)) + (ord ? '<span class="pord"><span class="vh">Stop </span>' + ord + '</span>' : '') + '</span>' +
       '<span class="pnm">' + (opt ? '<span class="oeye">Optional</span>' : '') + '<b>' + esc(nm) + '</b><small>' + esc(mine ? 'My place' : cl ? 'Closed that day' : (p.town || '')) + '</small>' + (opt ? '<span class="otag">' + esc(opt.text) + '</span>' + (opt.cat || opt.park || opt.preview ? '<span class="ometa">' + (opt.cat ? catPillHtml(opt.cat) : '') + (opt.park ? parkPillHtml(opt.park, true) : '') + (opt.preview ? '<span class="otime' + (opt.preview.over || opt.preview.over6pm ? ' over' : '') + '">' + esc(opt.preview.text) + '</span>' : '') + '</span>' : '') : '') +
       '<span class="nmark" data-note-for="' + esc(id) + '"' + (nt ? '' : ' hidden') + '>' + icon('pen') + '<span>' + esc(nt) + '</span></span></span>' + icon('chev') + '</button>' + (opt && !isF() ? '<button class="btn small" data-act="v-add" data-d="' + x.date + '" data-id="' + esc(id) + '">Add</button>' : '') + '</li>';
   }
@@ -2218,7 +2222,7 @@
         noteBox(id, true, key, c.name) + '<p class="row"><button class="btn" data-act="custom-unday" data-id="' + esc(id) + '">Take off this day</button><button class="btn quiet danger" data-act="custom-del" data-id="' + esc(id) + '">Delete it</button></p><p class="small muted">Taken off a day, it stays in My places in Explore.</p></div>';
     }
     var p = P[id], ph = R.photos[id], cl = N.closedOn(p, D);
-    return '<div class="pdet">' + (ph ? '<div class="pd-ph">' + pimg(ph, { big: true, sizes: '(min-width: 900px) 360px, 100vw' }) + '</div><p class="credit">Photo: <a href="' + ea(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></p>' : '<div class="pd-ph"><span lang="ja" aria-hidden="true">' + esc((p.ja || p.name).slice(0, 2)) + '</span></div><p class="nophoto">' + gPhoto(p, 'small') + '</p>') +
+    return '<div class="pdet">' + (ph ? '<div class="pd-ph">' + pimg(ph, { big: true, sizes: '(min-width: 900px) 360px, 100vw' }) + '</div><p class="credit">Photo: <a href="' + ea(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></p>' : '<div class="pd-ph">' + stand(p) + '</div><p class="nophoto">' + gPhoto(p, 'small') + '</p>') +
       (inSheet ? '' : '<h4>' + esc(p.name) + (p.ja ? '<span class="ja" lang="ja">' + esc(p.ja) + '</span>' : '') + '</h4>') +
       (function () { var pc = placeCategory(id, p, !!p.hotel, null); return pc ? '<p style="margin:0 0 6px">' + catCtrlHtml(id, pc, p.name) + '</p>' : ''; }()) +
       (cl ? '<p class="flag small"><b>Closed that day.</b> ' + esc(cl) + '</p>' : '') +
@@ -3029,7 +3033,7 @@
     var photoBox = '<div class="ds-photo' + (ph ? '' : ' nophoto') + '" data-swipe>' + (ph ? pimg(ph, { big: true, sizes: '(min-width: 900px) 900px, 100vw', eager: D === curDay }) : '') + (done ? '<span class="ds-planned">Planned</span>' : '') + (ph ? '<small class="ds-cr">Photo: <a href="' + ea(ph.page) + '" target="_blank" rel="noopener">' + esc(ph.author + ', ' + ph.license) + '</a></small>' : '') + '</div>' +
       '', header = '<header class="ds-head"><p class="ds-date">' + esc(N.fmt(D)) + '</p><h3>' + esc(plan.short || plan.title || x.title) + '</h3></header><div class="ds-scene">' + photoBox + (sched.isCarDay && roadSign(dp) || stationBoard(x)) + '</div><div class="ds-trip"><p>' + journey + '</p><div class="ds-chips">' + (liveKm > 0 ? '<span>' + Math.round(liveKm) + ' km drive</span>' : '') + (t && t.min ? '<span>Travel about ' + hm(t.min).trim() + '</span>' : '') + (t && !t.missing && !(tmKind(t.mode) === 'car' && !t.yen) ? '<span>' + tCost(t) + ' ' + (t.firm ? st(t.status) : '<span class="st st-judgement">Planning estimate</span>') + '</span>' : '') + (plan.pace ? '<span>Pace: ' + esc(plan.pace) + '</span>' : '') + (plan.walk ? '<span>Walk ' + esc(plan.walk) + ', estimated</span>' : '') + '</div></div>';
     var routeMarkup = routeHtml(x), mapAt = routeMarkup.indexOf('<div class="map rmap"'), mapHtml = mapAt >= 0 ? routeMarkup.slice(mapAt) : '';
-    var links = chainLinks(r), walks = (sched.isCarDay && links && D !== '2027-06-02') ? [] : walkRoutes(places, r), walkLinks = walks.map(function (q, i) { return '<div class="ds-drive-item"><a class="btn jbtn ext" href="' + ea(q.url) + '" target="_blank" rel="noopener">' + (walks.length === 1 ? 'Walk in Google Maps' : 'Walk, part ' + (i + 1)) + '</a><small>' + esc(q.from) + ' to ' + esc(q.to) + '</small></div>'; }).join(''), mapN = ((links || '') + walkLinks).split('ds-drive-item').length - 1, tools = '<div class="ds-tools">' + (mapN ? '<details class="ds-links" data-optkey="links:' + D + '"><summary class="btn">Directions</summary><div class="ds-links-in">' + (links || '') + (walkLinks ? '<div class="ds-drive-buttons ds-walk-buttons">' + walkLinks + '</div>' : '') + '<p class="small muted">Opens best in the Google Maps app, which takes up to 9 stops. Trains, buses and ferries have their own Directions links in the timeline.</p></div></details>' : '') + (mapHtml ? '<button class="btn ds-showmap" data-act="show-map" data-d="' + D + '">Map</button>' : '') + '<button class="btn" data-rd="send" data-d="' + D + '">Send</button>' + (isF() || places.length < 2 ? '' : '<button class="btn" data-act="lighter" data-d="' + D + '" aria-label="Make this day lighter">Easier day</button>') + '</div>';
+    var links = chainLinks(r), walks = (sched.isCarDay && links && D !== '2027-06-02') ? [] : walkRoutes(places, r), walkLinks = walks.map(function (q, i) { return '<div class="ds-drive-item"><a class="btn jbtn ext" href="' + ea(q.url) + '" target="_blank" rel="noopener">' + (walks.length === 1 ? 'Walk in Google Maps' : 'Walk, part ' + (i + 1)) + '</a><small>' + esc(q.from) + ' to ' + esc(q.to) + '</small></div>'; }).join(''), mapN = ((links || '') + walkLinks).split('ds-drive-item').length - 1, tools = '<div class="ds-tools">' + (mapN ? '<details class="ds-links" data-optkey="links:' + D + '"><summary class="btn">Directions</summary><div class="ds-links-in">' + (links || '') + (walkLinks ? '<div class="ds-drive-buttons ds-walk-buttons">' + walkLinks + '</div>' : '') + '<p class="small muted">Opens best in the Google Maps app, which takes up to 9 stops. Trains, buses and ferries have their own Directions links in the timeline.</p></div></details>' : '') + (mapHtml ? '<button class="btn ds-showmap" data-act="show-map" data-d="' + D + '">Map</button>' : '') + '<button class="btn" data-rd="send" data-d="' + D + '">Share day</button>' + (isF() || places.length < 2 ? '' : '<button class="btn" data-act="lighter" data-d="' + D + '" aria-label="Make this day lighter">Easier day</button>') + '</div>';
     var optShown = {}, optionalAt = function (n) { optShown[n] = 1; return (gapOn(n) ? FD().gapRow(D, n) : '') + [false, true].map(function (low) { var group = opts.filter(function (o) { return !!o.low === low && o.after === n; }); if (!group.length) return ''; var id = places[n - 1], next = dp && dp.hops.filter(function (h) { return h.a.id === id; })[0], kind = next ? next.k : r.hops[n - 1] && r.hops[n - 1].k, where = kind === 'car' ? 'on this drive' : kind === 'walk' ? 'on this walk' : 'near here'; return '<li class="ds-options ds-options-' + esc(kind || 'near') + '"><span></span><details data-optkey="' + esc(D + ':' + n + ':' + (low ? 'low' : 'hi')) + '"><summary>' + group.length + (low ? ' low priority' : '') + ' optional stop' + (group.length === 1 ? '' : 's') + ' ' + where + '</summary><ul class="prows">' + optRows(group, x, 'see', null) + '</ul></details></li>'; }).join(''); };
     var pStayObj = stay && stay.place && P[stay.place] && P[stay.place].hotel;
     var rawToilet = stay ? (stay.toilet || (pStayObj && pStayObj.toilet) || '') : '';

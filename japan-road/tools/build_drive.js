@@ -98,6 +98,13 @@ function encode(pts) {
   return out;
 }
 
+// Roads that are shut (checked 26 Dec 2026). A route that crosses the box goes through the via point instead.
+const SHUT = [
+  { name: 'Route 458, Jubuichi Pass', box: [38.49, 38.56, 140.05, 140.18], via: { name: 'Tsuruoka', lat: 38.72352, lng: 139.8366 } },
+  { name: 'Road 81, Irikawa to Donden', box: [38.146, 38.183, 138.335, 138.386], via: { name: 'Ryotsu', lat: 38.0815, lng: 138.4383 } }
+];
+const crosses = (s, g) => g.some(p => p[0] > s.box[0] && p[0] < s.box[1] && p[1] > s.box[2] && p[1] < s.box[3]);
+
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function osrm(a, b, foot) {
   const u = (foot ? 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/' : 'https://router.project-osrm.org/route/v1/driving/') + a.lng + ',' + a.lat + ';' + b.lng + ',' + b.lat + '?overview=full&geometries=geojson';
@@ -126,6 +133,20 @@ if (process.env.DRY) { const NB = loadNB(), x = allHops(NB); console.log('car', 
     if (fetched % 20 === 0) fs.writeFileSync(CACHE, JSON.stringify(cache));
     await sleep(1100);
   }
+  const round = [];
+  for (const [key, h] of hops) {
+    const c = cache[key], s = c && !c.error && SHUT.filter(q => crosses(q, c.g))[0]; if (!s) continue;
+    const parts = [];
+    for (const [a, b] of [[h.a, s.via], [s.via, h.b]]) {
+      const k = NB.driveKey(a, b);
+      if (!cache[k] || cache[k].error) { const r = await osrm(a, b, false); fetched++; if (r && !r.error) cache[k] = { km: +(r.distance / 1000).toFixed(2), min: Math.max(1, Math.round(r.duration / 60)), g: r.geometry.coordinates.map(q => [+q[1].toFixed(5), +q[0].toFixed(5)]), on: new Date().toISOString().slice(0, 10) }; await sleep(1100); }
+      parts.push(cache[k]);
+    }
+    if (parts.some(q => !q || q.error || crosses(s, q.g))) { failed.push('no way round ' + s.name + ' for ' + key); continue; }
+    h.round = { km: +(parts[0].km + parts[1].km).toFixed(2), min: parts[0].min + parts[1].min, g: parts[0].g.concat(parts[1].g) };
+    round.push(s.name + ': ' + (h.a.name || '') + ' > ' + (h.b.name || '') + ' ' + c.km + ' km becomes ' + h.round.km + ' km, ' + h.round.min + ' min');
+  }
+  if (round.length) console.log('ROUND A SHUT ROAD\n' + round.join('\n'));
   fs.writeFileSync(CACHE, JSON.stringify(cache));
   const seg = {}, walk = {}, ferry = {}; let pts = 0;
   /* a ferry track counts only when the car route is mostly the sea crossing (OSRM follows the mapped ferry line) */
@@ -133,7 +154,7 @@ if (process.env.DRY) { const NB = loadNB(), x = allHops(NB); console.log('car', 
   /* a routed line far longer than the straight line means the pin snapped to a road or path that does not connect: drop it */
   const rejected = [];
   const sane = (h, c, foot) => { const st = NB.km(h.a.lat, h.a.lng, h.b.lat, h.b.lng); const ok = foot ? c.km <= Math.max(1, 3 * st) : c.km <= 5 * st + 30; if (!ok) rejected.push((foot ? 'walk ' : 'car ') + (h.a.name || '') + ' > ' + (h.b.name || '') + ' ' + c.km + ' km vs ' + st.toFixed(2)); return ok; };
-  for (const [key, h] of hops) { const c = cache[key]; if (!c || c.error || !sane(h, c, false)) continue; const s = simplify(c.g, h.lite ? 150 : 35); pts += s.length; seg[key] = { g: encode(s), km: +c.km.toFixed(1), min: c.min }; }
+  for (const [key, h] of hops) { const c = h.round || cache[key]; if (!c || c.error || (!h.round && !sane(h, c, false))) continue; const s = simplify(c.g, h.lite ? 150 : 35); pts += s.length; seg[key] = { g: encode(s), km: +c.km.toFixed(1), min: c.min }; }
   for (const [key, h] of walks) { const c = cache['w:' + key]; if (!c || c.error || !sane(h, c, true)) continue; const s = simplify(c.g, 8); pts += s.length; walk[key] = { g: encode(s), km: c.km, min: c.min }; }
   const pins = {}; Object.keys(PINS).forEach(k => { pins[k] = typeof PINS[k] === 'string' ? PINS[k] : Object.assign({ src: PIN_SRC }, PINS[k]); });
   const body = { built: new Date().toISOString().slice(0, 10), src: 'Road shapes and times: OSRM route service (router.project-osrm.org), walking shapes and times: FOSSGIS foot router (routing.openstreetmap.de), both on OpenStreetMap data, fetched 12 to 23 Dec 2026. Driving times are wheels turning only.', pins, seg, walk, ferry };
