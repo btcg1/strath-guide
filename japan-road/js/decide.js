@@ -212,7 +212,7 @@ window.NBD = function (C) {
       var done = dayDone(d), n = shown(d), foot = '<a class="btn quiet small" href="#/itinerary/days/' + d.d + '">See the day</a>';
       return card(d.id, d.q, N.fmt(d.d), done, n ? n.t : 'Changed on the day page', (n ? '' : '<p class="small">You changed this day yourself. Choosing here replaces your version.</p>') + '<ul class="plain dc-l">' + d.opts.map(function (o) {
         var v = num[dayKey(d, o)], free = o.items && !o.items.length;
-        return row(d.id, { t: o.t, s: o.s, ph: o.ph, on: !!n && n.id === o.id, picked: done && !!n && n.id === o.id, nk: d.id + '|' + o.id, n: free ? null : v || o.clk || o.rough === 2 ? clock(v, o, d.d) : '', more: o.src ? '<a class="dc-src" href="' + esc(o.src[1]) + '" target="_blank" rel="noopener">' + esc(o.src[0]) + '</a>' : '', act: 'data-dc="day" data-id="' + esc(d.id) + '" data-o="' + esc(o.id) + '"' });
+        return row(d.id, { t: o.t, s: o.s, ph: o.ph, on: !!n && n.id === o.id, picked: done && !!n && n.id === o.id, nk: d.id + '|' + o.id, n: free ? null : v || o.clk || o.rough === 2 ? clock(v, o, d.d) : '', more: o.src ? '<a class="dc-src" href="' + esc(o.src[1]) + '" target="_blank" rel="noopener">' + esc(o.src[0]) + '</a>' + (o.src2 ? '<a class="dc-src" href="' + esc(o.src2[1]) + '" target="_blank" rel="noopener">' + esc(o.src2[0]) + '</a>' : '') : '', act: 'data-dc="day" data-id="' + esc(d.id) + '" data-o="' + esc(o.id) + '"' });
       }).join('') + '</ul>', foot);
     }).join('');
   }

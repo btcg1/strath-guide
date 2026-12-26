@@ -1,4 +1,4 @@
-/* Built by handoff/nb18/mkshops.py. Open hours that stand on a page we opened on 26 December 2026.
+/* Built by handoff/nb18/mkshops.py. Open hours that stand on a page we opened on 26 December 2026, Haneda Airport on 27 December.
    h: id of an idea or a map place, then [hours, note, page]. Hours are minutes [open, close, last order]. One list is for every day, d has Sunday to Saturday. A 0 at the end means the last order differs by day or by dish, so the site does not print it.
    more: places with a street address on that page. Position from the address search of the Geospatial Information Authority of Japan. */
 window.NBSHOP = {
@@ -120,7 +120,11 @@ window.NBSHOP = {
     "x-kiki-kagoshima": [[[660,1440]],"Also closed on some other days","https://r.gnavi.co.jp/nhyz52fz0000/"],
     "x-himematsuya": [[[660,1140,1080]],"Closed on the second Tuesday","https://www.nagasaki-tabinet.com/eat/64346"],
     "x-aoba-ibusuki": [{"d":[[[660,900,870],[1050,1320,1290]],[[660,900,870],[1050,1320,1290]],[[660,900,870],[1050,1320,1290]],[],[[660,900,870],[1050,1320,1290]],[[660,900,870],[1050,1320,1290]],[[660,900,870],[1050,1320,1290]]]},"","https://aoba-ibusuki.com/"],
-    "x-yabukin": [{"d":[[[505,1050]],[[505,1025]],[[505,1025]],[[505,1025]],[[505,1025]],[[505,1025]],[[505,1050]]]},"It is on the boat, so eat while you cross","https://www.sakurajima.gr.jp/spot/4109.html"]
+    "x-yabukin": [{"d":[[[505,1050]],[[505,1025]],[[505,1025]],[[505,1025]],[[505,1025]],[[505,1025]],[[505,1050]]]},"It is on the boat, so eat while you cross","https://www.sakurajima.gr.jp/spot/4109.html"],
+    "x-hnd-lunchbox": [[[360,1140]],"Departure lobby on floor 2, before security","https://tokyo-haneda.com/text/shop_and_dine/detail/tenant_00040.html"],
+    "x-hnd-hitoshinaya": [[[330,1200,1170]],"Departure lobby on floor 2, before security","https://tokyo-haneda.com/text/shop_and_dine/detail/tenant_00003.html"],
+    "x-hnd-sora": [[[345,1200,1200]],"After security, by the south gates","https://tokyo-haneda.com/text/shop_and_dine/detail/tenant_00403.html"],
+    "x-hnd-azumino": [[[345,1200,1200]],"After security, by the north gates","https://tokyo-haneda.com/text/shop_and_dine/detail/tenant_00405.html"]
   },
   more: [
     {"i":"x-koko","n":"Izakaya Koko","ja":"居酒屋 呼呼","t":"Izakaya food and hatto soup","at":[38.92731,141.13736],"m":["dinner","supper"]},
@@ -146,6 +150,10 @@ window.NBSHOP = {
     {"i":"x-kiki-kagoshima","n":"Ramen Hakata Kiki","ja":"ラーメン博多 喜喜 中央駅前店","t":"Hakata ramen","at":[31.58593,130.54338],"m":["dinner","supper"]},
     {"i":"x-himematsuya","n":"Himematsuya","ja":"姫松屋 本店","t":"Guzoni, the local rice cake soup","at":[32.78791,130.36595],"m":["lunch"]},
     {"i":"x-aoba-ibusuki","n":"Aoba","ja":"黒豚と郷土料理 青葉 指宿","t":"Black pork and local dishes","at":[31.23819,130.64276],"m":["lunch","dinner"]},
-    {"i":"x-yabukin","n":"Yabukin udon on the ferry","ja":"やぶ金 桜島フェリー","t":"Udon and soba on the Sakurajima ferry, ready in time for the 15 minute crossing","at":[31.59082,130.59419],"m":["lunch"]}
+    {"i":"x-yabukin","n":"Yabukin udon on the ferry","ja":"やぶ金 桜島フェリー","t":"Udon and soba on the Sakurajima ferry, ready in time for the 15 minute crossing","at":[31.59082,130.59419],"m":["lunch"]},
+    {"i":"x-hnd-lunchbox","n":"Lunch Box at Haneda","ja":"ランチボックス 羽田空港第1ターミナル","t":"Rice balls, bento and pork cutlet sandwiches from old shops, to eat on the plane","at":[35.549461,139.78389],"m":["lunch"]},
+    {"i":"x-hnd-hitoshinaya","n":"Hitoshinaya at Haneda","ja":"Hitoshinaya 羽田空港第1ターミナル","t":"Japanese breakfast sets all day, rice bowls and soba, breakfast ¥1,700","at":[35.549461,139.78389],"m":["lunch"]},
+    {"i":"x-hnd-sora","n":"Soba Restaurant Sora at Haneda","ja":"そば処そら 南ウイング店 羽田空港","t":"Fresh soba and udon made fast, about ¥1,200","at":[35.549461,139.78389],"m":["lunch"]},
+    {"i":"x-hnd-azumino","n":"Stone Mill Soba Azumino at Haneda","ja":"石臼挽き蕎麦 あずみ野 羽田空港","t":"Stone-ground soba with prawn tempura, about ¥1,300","at":[35.549461,139.78389],"m":["lunch"]}
   ]
 };

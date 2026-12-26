@@ -6674,7 +6674,7 @@
          "to": "Kagoshima-Chuo Station",
          "dep": "15:07",
          "arr": "16:00",
-         "note": "Sightseeing train, book a seat. If it is full, the local at 15:53 arrives at 17:10."
+         "note": "Sightseeing train, every seat is reserved. It is ¥2,950 with the seat on a normal day. If it is full, the local at 15:53 arrives at 17:10."
         }
        ],
        "after": 10
@@ -8164,7 +8164,8 @@
    "p": "Kumamoto city adds a hotel tax."
   },
   "JR Kyushu Hotel Kagoshima": {
-   "p": "The cancel rule could not be read. Look at it before you book."
+   "c": 4,
+   "p": "This is the rule on Rakuten Travel, read on 27 December 2026. After that it costs 20%, then 50% the day before and 80% on the day. A plan can have its own rule."
   },
   "Tokyu Stay Monzen-nakacho": {
    "c": 3,
@@ -8503,6 +8504,11 @@
    ],
    "L": [
     [
+     "Road",
+     "A bridge on Route 135 in the middle of Ito (渚橋) is being rebuilt. Until about December 2028 there are two lanes in place of four, so allow for a queue.",
+     "https://www.pref.shizuoka.jp/machizukuri/dobokujimusho/atamidoboku/1086040/1086041.html"
+    ],
+    [
      "Stop",
      "Ito Marine Town (伊東マリンタウン). Shops 9:00 to 18:00, hot spring bath 5:00 to 21:00.",
      "https://ito-marinetown.co.jp/"
@@ -8573,6 +8579,19 @@
     "kumamoto-castle"
    ],
    "L": [
+    [
+     "News",
+     "A strong earthquake hit Kumamoto on 28 July 2026. The castle opened again on 13 August. Some of its stone walls fell, so a path can be shut.",
+     "https://www.city.kumamoto.jp/kiji00372239/3_72239_513934_up_387iwvl3.pdf",
+     [
+      "kumamoto-castle"
+     ]
+    ],
+    [
+     "News",
+     "JR Kyushu planned to have every line it stopped after the earthquake running again by 10 October 2026.",
+     "https://news.kotsu.co.jp/Contents/20260928/475a69d9-96a8-4a54-9784-6e609942970f"
+    ],
     [
      "Pay",
      "Kumamoto buses do not take Suica. Pay cash, or tap a bank card if the bus has a card reader.",
@@ -9960,6 +9979,60 @@
    "why": "The tea fields and the Oi valley stay. It is 210 km with all four."
   }
  ],
+ "watch": [
+  {
+   "id": "tamatebako",
+   "m": "2027-01",
+   "need": [
+    "ibusuki-nishi-oyama"
+   ],
+   "t": "Which days the Ibusuki no Tamatebako runs",
+   "l": "JR Kyushu says it will give the days from March 2027 around the middle of January. The plan takes the 15:07 back from Ibusuki.",
+   "u": "https://www.jrkyushu.co.jp/trains/ibusukinotamatebako/"
+  },
+  {
+   "id": "kumamoto-times",
+   "d": "2027-04-04",
+   "need": [
+    "kumamoto-castle"
+   ],
+   "t": "New bus and train times around Kumamoto",
+   "l": "The Sanko Bus times on this site end on 3 April 2027, and JR Kyushu changes its trains each March. Look up Misumi, Yamaga or Aso again if you chose one of them.",
+   "u": "https://gtfs-data.jp/search?target_feed=sankobus*sankobus"
+  },
+  {
+   "id": "kyushu-rooms",
+   "m": "2027-04",
+   "need": [
+    "kumamoto-castle",
+    "kagoshima-sakurajima"
+   ],
+   "t": "Is there a discount on rooms in Kyushu again?",
+   "l": "After the earthquake of July 2026 there was up to 60% off rooms in Kumamoto and Kagoshima. The dates that are out end in February 2027, so June is not covered. Look once more before you pay.",
+   "u": "https://www.mlit.go.jp/kankocho/page13_00002.html"
+  },
+  {
+   "id": "donden",
+   "m": "2027-05",
+   "need": [
+    "sado-donden"
+   ],
+   "t": "Is the Donden ridge road open?",
+   "l": "It is shut in winter and the 2027 date is not out. In 2026 the Umezu side opened on 22 April.",
+   "u": "https://www.pref.niigata.lg.jp/site/sado-seibi/"
+  },
+  {
+   "id": "fire-ito",
+   "m": "2027-05",
+   "need": [
+    "ito-jogasaki",
+    "izu-mt-omuro"
+   ],
+   "t": "When the fireflies come out in Ito",
+   "l": "In 2026 they were out at Maruyama Park from 30 May to 7 June. The 2027 dates are not out yet.",
+   "u": "https://itospa.com/event/detail_10015.html"
+  }
+ ],
  "decide": [
   {
    "id": "d0522",
@@ -10417,10 +10490,14 @@
     {
      "id": "misumi",
      "rough": 2,
-     "clk": "Last bus back to the train 17:59",
+     "clk": "Last bus 17:59, last train 21:33",
      "src": [
       "Bus times: Sanko Bus open timetable, CC BY 4.0",
       "https://gtfs-data.jp/search?target_feed=sankobus*sankobus"
+     ],
+     "src2": [
+      "Train times: JR Kyushu, for Tuesday 12 January 2027",
+      "https://www.jrkyushu-timetable.jp/cgi-bin/jr-k_time/tt_dep.cgi?c=28715"
      ],
      "t": "The castle and Misumi West Port",
      "s": "An old stone harbour. Take a train, then a bus for 7 minutes. The old houses are closed on Tuesdays, so you see them from outside.",
@@ -10431,7 +10508,7 @@
      "ph": "misumi-west-port",
      "title": "Kumamoto Castle and Misumi West Port",
      "short": "Kumamoto Castle and Misumi",
-     "note": "Weekday trains to Misumi left Kumamoto at 9:55, 11:30, 12:39 and 13:38 in November 2026. The bus from there costs ¥270 and left at 13:20 and 16:05 after the morning, so take the 11:30 train or an earlier one. Buses back to the train left at 13:14, 16:44 and 17:59. These are the Tuesday times in the Sanko Bus timetable for December 2026 to April 2027. Look up the last train back to Kumamoto, because that is not checked.",
+     "note": "Weekday trains to Misumi left Kumamoto at 9:55, 11:30, 12:39 and 13:38 in November 2026. The bus from there costs ¥270 and left at 13:20 and 16:05 after the morning, so take the 11:30 train or an earlier one. Buses back to the train left at 13:14, 16:44 and 17:59. These are the Tuesday times in the Sanko Bus timetable for December 2026 to April 2027. The 17:59 bus meets the 18:23 train to Kumamoto. The last train is at 21:33. JR Kyushu changes its times each March, so look again in April.",
      "startAt": "09:00"
     },
     {

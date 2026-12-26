@@ -1773,8 +1773,8 @@
     var q = sched ? (M.road || []).filter(function (r) { return r.d === x.date && !r.free === !!sched.isCarDay && r.need.some(function (id) { return (x.places || []).indexOf(id) >= 0; }); })[0] : null; if (!q) return '';
     /* A line can have its own condition: a stop that is still on, or @town for where you sleep. */
     var on = function (id) { return id[0] === '@' ? !!x.night && x.night.block === id.slice(1) : (x.places || []).indexOf(id) >= 0 && (state.stopStatus || {})[x.date + ':' + id] !== 'skip'; }, L = q.L.filter(function (l) { return !l[3] || l[3].some(on); }); if (!L.length) return '';
-    var ks = L.map(function (l) { return { Fuel: 'fuel', Stop: 'a place to stop', Road: 'tolls and closures', Car: 'the car pick-up', Eat: 'food', Bus: 'buses', Boat: 'the ferry', Pay: 'how to pay', Bag: 'bags', See: 'something to see' }[l[0]]; }).filter(function (k, i, a) { return a.indexOf(k) === i; }).join(', ');
-    return noteFold(x, 'road', q.free ? 'Getting around today' : 'On the road today', ks, '<ul class="plain ds-notes">' + L.map(function (l) { return '<li><span class="k">' + l[0] + '</span><span>' + esc(l[1]) + '<span class="ds-nl"><a href="' + ea(l[2]) + '" target="_blank" rel="noopener">Source<span class="vh"> for ' + esc(l[1].slice(0, 40)) + '</span></a></span></span></li>'; }).join('') + '</ul><p class="small muted">Read on 23 and 24 Dec 2026. ' + (q.free ? 'Times can change by 2027.' : 'Check closures again the week before.') + '</p>');
+    var ks = L.map(function (l) { return { Fuel: 'fuel', Stop: 'a place to stop', Road: 'tolls and closures', Car: 'the car pick-up', Eat: 'food', Bus: 'buses', Boat: 'the ferry', Pay: 'how to pay', Bag: 'bags', See: 'something to see', News: 'news' }[l[0]]; }).filter(function (k, i, a) { return a.indexOf(k) === i; }).join(', ');
+    return noteFold(x, 'road', q.free ? 'Getting around today' : 'On the road today', ks, '<ul class="plain ds-notes">' + L.map(function (l) { return '<li><span class="k">' + l[0] + '</span><span>' + esc(l[1]) + '<span class="ds-nl"><a href="' + ea(l[2]) + '" target="_blank" rel="noopener">Source<span class="vh"> for ' + esc(l[1].slice(0, 40)) + '</span></a></span></span></li>'; }).join('') + '</ul><p class="small muted">Read from 23 to 27 Dec 2026. ' + (q.free ? 'Times can change by 2027.' : 'Check closures again the week before.') + '</p>');
   }
   /* The planner's own guess for a train or bus leg, as there is no timetable behind it. */
   function rideMin(hp, id, sched, prev) {
@@ -2092,7 +2092,9 @@
       var mk = [], HS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19h11V9.5"/></svg>';
       var addMk = function (ll, cls, n, sz, title, z) { var x = L.marker(ll, { title: title, zIndexOffset: z || 0, icon: L.divIcon({ className: cls, html: '<span>' + n + '</span>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] }) }); x._cls = cls; x._n = n; x._sz = sz; mk.push(x); return x.addTo(m); };
       r.stops.forEach(function (s, i) { var sc = placeCategory(s.id, s.p, false, null); addMk(pts[i], 'rpin' + (sc ? ' cat-' + sc.key : ''), s.n, 30, s.p.name, 400).bindPopup('<b>' + s.n + '. ' + esc(s.p.name) + '</b>' + (s.p.ja ? '<br><span lang="ja">' + esc(s.p.ja) + '</span>' : '') + '<br><a href="' + ea(N.mapsUrl(s.p)) + '" target="_blank" rel="noopener">Open in Google Maps</a>' + (s.p.own ? '' : ' · <a href="' + placeHref(s.id) + '" target="_blank" rel="noopener">Full page</a>')); });
-      (r.late || []).forEach(function (q) { var p = P[q.id]; addMk([p.lat, p.lng], 'rpin cat-meal late', FD().fork, 30, p.name, 380).bindPopup('<b>' + (q.early ? 'Before the car: ' : q.meal === 'supper' ? 'Supper: ' : 'Dinner: ') + esc(p.name) + '</b><br><a href="' + ea(N.mapsUrl(p)) + '" target="_blank" rel="noopener">Open in Google Maps</a>'); });
+      /* A meal at Haneda before the flight is far from the day's map, so it stays off it. */
+      var lateL = (r.late || []).filter(function (q) { return !pts.length || N.km(P[q.id].lat, P[q.id].lng, pts[0][0], pts[0][1]) < 120; });
+      lateL.forEach(function (q) { var p = P[q.id]; addMk([p.lat, p.lng], 'rpin cat-meal late', FD().fork, 30, p.name, 380).bindPopup('<b>' + (q.early ? 'Before the car: ' : q.meal === 'supper' ? 'Supper: ' : 'Dinner: ') + esc(p.name) + '</b><br><a href="' + ea(N.mapsUrl(p)) + '" target="_blank" rel="noopener">Open in Google Maps</a>'); });
       if (dp) {
         var p0 = dp.pts[0], pz = dp.pts[dp.pts.length - 1], same = p0.kind === 'bed' && pz.kind === 'bed' && N.km(p0.lat, p0.lng, pz.lat, pz.lng) <= 0.05;
         dp.pts.forEach(function (p, i) {
@@ -2105,7 +2107,7 @@
       (r.opts || []).forEach(function (o) { var p = P[o.id], ox = L.marker([p.lat, p.lng], { title: 'Optional: ' + p.name, zIndexOffset: -100, icon: L.divIcon({ className: 'rpin opt' + (o.low ? ' low' : ''), html: '<span>' + PLUS + '</span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }); ox._cls = 'rpin opt' + (o.low ? ' low' : ''); ox._n = PLUS; ox._sz = 22; om.push(ox); ox.addTo(m).bindPopup('<b>Optional: ' + esc(p.name) + '</b><br>' + esc(o.text) + (isF() ? '' : '<br><button class="btn small" data-act="v-add" data-d="' + r.date + '" data-id="' + esc(o.id) + '">Add to this day</button>')); });
       var ti = -1; r.hops.forEach(function (hp, i) { if (hp.tr) ti = i; });
       var focus = dp ? pts.concat([dp.pts[0], dp.pts[dp.pts.length - 1]].map(function (p) { return [p.lat, p.lng]; })) : pts;
-      var all = (dp ? pts.concat(dp.pts.map(function (p) { return [p.lat, p.lng]; })) : pts).concat((r.opts || []).map(function (o) { return [P[o.id].lat, P[o.id].lng]; })).concat((r.late || []).map(function (q) { return [P[q.id].lat, P[q.id].lng]; })), fb = L.latLngBounds(focus).pad(0.15);
+      var all = (dp ? pts.concat(dp.pts.map(function (p) { return [p.lat, p.lng]; })) : pts).concat((r.opts || []).map(function (o) { return [P[o.id].lat, P[o.id].lng]; })).concat(lateL.map(function (q) { return [P[q.id].lat, P[q.id].lng]; })), fb = L.latLngBounds(focus).pad(0.15);
       var fit = function (q) { m.fitBounds(L.latLngBounds(q).pad(0.06), { maxZoom: 15, paddingTopLeft: [24, 52], paddingBottomRight: [24, 34] }); };
       var fitFocus = function () { fit(focus); var vb = m.getBounds().pad(0.25), fbb = L.latLngBounds(focus), near = all.filter(function (q) { return !fbb.contains(q) && vb.contains(q); }); if (near.length) { focus = focus.concat(near); fit(focus); } };
       var SP = { small: true, extra: om };
@@ -3590,20 +3592,24 @@
       var due = /due around (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/.exec(ev.note || '');
       if (due && days.length) out.push({ id: 'watch:' + ev.id, m: due[2] + '-' + String(MONS.indexOf(due[1]) + 1).padStart(2, '0'), k: 'Watch', title: 'The 2027 programme for the ' + ev.title, lines: [ev.note], st: ev.status, act: true });
     });
+    /* Facts that get an answer on a known date (days-1222.js, watch). */
+    (M.watch || []).forEach(function (w) {
+      if (route.days.some(function (x) { return x.date <= T1 && w.need.some(function (id) { return x.places.indexOf(id) >= 0; }); })) out.push({ id: 'look:' + w.id, d: w.d, m: w.m, k: 'Look again', title: w.t, lines: [w.l], url: w.u, act: true });
+    });
     if (!F) (M.calendar || []).forEach(function (c) { if (c.level === 'warn' && c.from && c.from >= T0 && c.from <= T1) out.push({ id: 'cal:' + c.id, d: c.from, k: 'Good to know', title: c.title, lines: [c.body], st: c.status }); });
     out.forEach(function (q) { q.key = (q.d || q.m + '-00') + ' ' + (q.t || '99:99'); if (q.act) { q.tick = q.bid || 'date:' + q.id; var bs = state.bookings[q.tick] || {}; q.done = bs.done == null ? !!(q.done || q.st === 'booked') : !!bs.done; } });
     out.sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : 0; });
     return { items: out, any: any, T0: T0, T1: T1 };
   }
   function dRel(td, d) { var n = N.diff(td, d); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n > 1 ? 'In ' + n + ' days' : n === -1 ? 'Yesterday' : (-n) + ' days ago'; }
-  var DK = { 'Booking opens': 'open', 'Paid booking': 'trip', 'Seats on sale': 'open', 'Send luggage': 'open', 'Free cancel ends': 'dead', 'Watch': 'watch', 'Rule change': 'watch', 'On the trip': 'trip', 'Event': 'ev', 'Good to know': 'watch' };
+  var DK = { 'Booking opens': 'open', 'Paid booking': 'trip', 'Seats on sale': 'open', 'Send luggage': 'open', 'Free cancel ends': 'dead', 'Watch': 'watch', 'Look again': 'watch', 'Rule change': 'watch', 'On the trip': 'trip', 'Event': 'ev', 'Good to know': 'watch' };
   function dRow(q, td, nx) {
     var f = q.d ? N.fmt(q.d).split(' ') : null, now = isOpen(q, td) && !q.done;
     var hasDet = q.lines.filter(Boolean).length || q.url || q.href || q.st;
     return '<li class="dt-row' + (q.done ? ' done' : '') + (q.id === nx ? ' next' : '') + '" id="dt-' + esc(q.id.replace(/[^\w-]/g, '-')) + '">' +
       '<div class="dt-date">' + (f ? '<b>' + f[1] + '</b><span>' + f[0] + '</span>' : '<span>About</span><b class="m">' + MONS[+q.m.slice(5, 7) - 1].slice(0, 3) + '</b>') + '</div>' +
       '<div class="dt-body"><p class="dt-meta">' + (q.id === nx ? '<span class="tag k-next">Next</span>' : '') + '<span class="tag k-' + (DK[q.k] || 'open') + '">' + esc(q.k) + '</span>' +
-      '<span class="dt-rel">' + (q.d ? (now ? 'Open now, since ' + N.fmt(q.d) : dRel(td, q.d)) : 'Sometime in ' + MONS[+q.m.slice(5, 7) - 1]) + (q.t ? ', ' + esc(q.t) : '') + '</span></p>' +
+      '<span class="dt-rel">' + (q.d ? (now ? (q.k === 'Look again' ? 'Look now, since ' : 'Open now, since ') + N.fmt(q.d) : dRel(td, q.d)) : 'Sometime in ' + MONS[+q.m.slice(5, 7) - 1]) + (q.t ? ', ' + esc(q.t) : '') + '</span></p>' +
       '<h4>' + esc(q.title) + '</h4>' +
       (hasDet ? '<details class="dt-row-more" data-optkey="dtrow:' + esc(q.id) + '"><summary>Details &amp; links</summary><div class="dt-more-in">' + q.lines.filter(Boolean).map(function (l) { return '<p class="small">' + esc(l) + '</p>'; }).join('') +
       (q.url || q.href || q.st ? '<p class="small dt-links">' + (q.url ? '<a href="' + ea(q.url) + '" target="_blank" rel="noopener">Official page \u2197</a>' : '') + (q.href ? '<a href="' + ea(q.href) + '">' + esc(q.hrefT) + '</a>' : '') + st(q.st) + '</p>' : '') + '</div></details>' : '') + '</div>' +
@@ -3635,7 +3641,7 @@
       '<p class="small muted">Includes ' + D.items.length + ' dated reminders and seat sale alerts for Google, Apple and Outlook calendars.</p></section>';
     if (nxq) {
       html += '<section class="panel dt-next-card"><p class="eyebrow">Next priority action</p><h3>' + esc(nxq.title) + '</h3><p class="small"><b>' + (nxq.d ? N.fmt(nxq.d, true) + ' (' + dRel(td, nxq.d) + ')' : 'About ' + MONS[+nxq.m.slice(5, 7) - 1] + ' ' + nxq.m.slice(0, 4)) + '</b>' + (nxq.t ? ', ' + esc(nxq.t) : '') + '</p>' +
-        (nxq.url ? '<p class="row"><a class="btn small primary" href="' + ea(nxq.url) + '" target="_blank" rel="noopener">Open booking page \u2197</a>' + (nxq.tick ? '<button class="btn small" data-act="bk-done" data-id="' + esc(nxq.tick) + '" aria-pressed="' + nxq.done + '">Mark done</button>' : '') + '</p>' : '') + '</section>';
+        (nxq.url ? '<p class="row"><a class="btn small primary" href="' + ea(nxq.url) + '" target="_blank" rel="noopener">' + (nxq.k === 'Look again' ? 'Open the page' : 'Open booking page') + ' \u2197</a>' + (nxq.tick ? '<button class="btn small" data-act="bk-done" data-id="' + esc(nxq.tick) + '" aria-pressed="' + nxq.done + '">Mark done</button>' : '') + '</p>' : '') + '</section>';
     }
     if (nowL.length) html += '<section class="panel dt-sec"><h3>Open now</h3><p class="small muted">These opened before today. Book them when you are ready.</p>' + dGroup(nowL, td, nx, true, 'now:') + '</section>';
     if (pre.length) html += '<section class="panel dt-sec"><h3>Before you fly</h3>' + dGroup(pre, td, nx, !nowL.length, 'pre:') + '</section>';
