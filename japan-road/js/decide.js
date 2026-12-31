@@ -205,7 +205,15 @@ window.NBD = function (C) {
   /* A day that ends at a new hotel says so, and warns when it is after the last check-in on the hotel page. */
   function newBed(D) { var x = C.dayOf(D), p = C.dayOf(N.add(D, -1)); return !!(x && x.night && !(p && p.night && p.night.block === x.night.block)); }
   function late(D, eta) { var x = C.dayOf(D), h = x && x.night && newBed(D) && N.stayOf(x.night.block, S()), r = h && (M.stayRules || {})[h.name]; return r && r.l && eta > r.l ? '. Last check-in is ' + C.fmtClock(r.l) : r && r.ld && eta > r.ld ? '. With dinner, check in by ' + C.fmtClock(r.ld) : ''; }
-  function clock(v, o, D) { return o.clk ? o.clk : o.rough === 2 ? 'Travel time not checked' : v && v.eta != null && o.rough ? 'Back by about ' + C.fmtClock(v.eta) + ', rough' : v && v.eta != null ? 'Leave ' + C.fmtClock(v.leave) + (newBed(D) ? ', hotel by ' : ', back by ') + C.fmtClock(v.eta) + late(D, v.eta) : '\u00a0'; }
+  function clock(v, o, D) {
+    if (o.clk) return o.clk;
+    if (o.rough === 2) return 'Travel time not checked';
+    if (!v || v.eta == null) return '\u00a0';
+    if (o.rough) return 'Back by about ' + C.fmtClock(v.eta) + ', rough';
+    var sun = v.sunsetMargin;
+    return 'Leave ' + C.fmtClock(v.leave) + (newBed(D) ? ', hotel by ' : ', back by ') + C.fmtClock(v.eta) +
+      (sun == null ? '' : sun === 0 ? '. Arrive at sunset' : '. Arrive ' + Math.abs(sun) + ' min' + (sun > 0 ? ' before' : ' after') + ' sunset') + late(D, v.eta);
+  }
   function daysTab() {
     var L = dayList(); if (!L.length) return '<p>No day choices on this route.</p>';
     return L.map(function (d) {

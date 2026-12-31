@@ -1254,7 +1254,7 @@
     "washer": "none",
     "rateYen": 11000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~9,000 to 14,000 yen/person for 3 adults in 40 m2 New Wing Deluxe Triple with 3 permanent Simmons semi-double beds, zero sofa bed, free parking with advance car booking). Wash at Numata (28 May) and Fujiyoshida (30 May). Coin-laundry alt: Hotel Rosso Karuizawa (2 rooms Twin + Single)."
+    "rateNote": "Planning estimate (~9,000 to 14,000 yen/person for 3 adults in 40 m2 New Wing Deluxe Triple with 3 permanent Simmons semi-double beds, zero sofa bed, free parking with advance car booking). Wash at Numata on 28 May and Kofu on 30 May. Coin-laundry alt: Hotel Rosso Karuizawa (2 rooms Twin + Single)."
    },
    "group": 3
   },
@@ -1329,7 +1329,7 @@
     "washer": "coin",
     "rateYen": 7500,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~7,000 to 8,500 yen/person for Non-smoking Twin, Mon 31 May, free flat parking, coin laundry). 2 min walk from Mt. Fuji World Heritage Centre."
+    "rateNote": "Planning estimate (~7,000 to 8,500 yen/person for Non-smoking Twin, Mon 31 May, coin laundry). 2 min walk from Mt. Fuji World Heritage Centre."
    },
    "group": 2
   },
@@ -1463,9 +1463,9 @@
     "place": "ito-hatoya",
     "room": "One adult (Ben alone)",
     "washer": "unknown",
-    "rateYen": 19800,
-    "rateStatus": "pub2027",
-    "rateNote": "Official June 2027 solo calendar (read 13 Dec 2026): 19,800 yen available Fri 4, Sat 5, Fri 11, Sat 12, Sun 13 June 2027 (unavailable Tue 1 to Thu 3 June). Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page, coin or dryer not stated).",
+    "rateYen": null,
+    "rateStatus": "unverified",
+    "rateNote": "The solo calendar showed availability for 4 June. The rate for that night is not checked. Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page, coin or dryer not stated).",
     "halfBoard": true
    },
    "group": 1
@@ -1754,7 +1754,7 @@
     "washer": "inroom",
     "rateYen": 12960,
     "rateStatus": "estimate",
-    "rateNote": "Uses the researched 2+ night continuous-stay rate (¥12,960/night instead of ¥14,400 single-night rack, saving ¥7,200 across 5 nights. Standard double without a washer is ¥51,000 for 5 nights). Based on 13 to 17 June 2027 pricing. Rakuten Travel: ¥57,600 for 13 to 17 Jun 2027, no-smoking moderate double with washer-dryer, 18 m2, standard room-only plan (checked 6 Dec 2026). ¥51,840 on the plan for 2 nights or more. ¥52,980 if booked 28 days ahead. A standard double without a washer is ¥52,300."
+    "rateNote": "Rakuten Travel: ¥57,600 for 13 to 17 Jun 2027, no-smoking moderate double with washer-dryer, 18 m2, standard room-only plan (checked 6 Dec 2026). ¥51,840 on the plan for 2 nights or more. ¥52,980 if booked 28 days ahead. A standard double without a washer is ¥52,300."
    }
   }
  },
@@ -3341,6 +3341,9 @@
       5
      ],
      "note": "Dinner is dine-in, Tuesday to Friday. Booking opens 7 days ahead at 00:00 JST. The Kachidoki Bridge museum is open on Tuesdays. The hotel is a short ride away, so rest there before dinner. You go in at 18:00, the food comes at 18:45 and the round ends at 19:45. The museum comes first in the morning because Sabouru in Jinbocho opens at 11:00.",
+     "earliest": {
+      "tokyo-jinbocho": "11:00"
+     },
      "stayMin": {
       "tokyo-jinbocho": 75,
       "tokyo-biryani-osawa": 105
@@ -3623,7 +3626,7 @@
      "hirosaki-apple-park",
      "tsugaru-tsuru-no-maihashi"
     ],
-    "note": "You reach Koganezaki Furofushi Onsen at about 18:35, some 20 minutes before sunset. Skip the Apple Park if you want time in the bath by the sea. Book a room with dinner and tell them your arrival time, or eat in Hirosaki first. There is very little open near the hotel at night.",
+    "note": "Skip the Apple Park if you want time in the bath by the sea. Book a room with dinner and tell them your arrival time, or eat in Hirosaki first. There is very little open near the hotel at night.",
     "driveKm": 208,
     "tollYen": 0,
     "startAt": "09:00",
@@ -3781,7 +3784,7 @@
      "sado-ogi-folk-museum",
      "sado-tarai-shukunegi"
     ],
-    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Skip Kitazawa by day if you saw it lit up last night. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
+    "note": "Follow the west coast of Sado. The old prison is a short stop. Skip Kitazawa by day if you saw it lit up last night. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
     "driveKm": 92,
     "tollYen": 0,
     "startAt": "08:00",
@@ -3817,6 +3820,10 @@
     "driveKm": 153,
     "tollYen": 1410,
     "ferry": "ogi",
+    "carQueue": {
+     "id": "sado-ogi-port",
+     "by": "09:35"
+    },
     "stayMin": {
      "sado-tarai-rikiya": 20,
      "matsunoyama-kiyotsu-gorge": 50,
@@ -4093,7 +4100,7 @@
      "hirosaki-apple-park",
      "tsugaru-tsuru-no-maihashi"
     ],
-    "note": "You reach Koganezaki Furofushi Onsen at about 18:35, some 20 minutes before sunset. Skip the Apple Park if you want time in the bath by the sea. Book a room with dinner and tell them your arrival time, or eat in Hirosaki first. There is very little open near the hotel at night.",
+    "note": "Skip the Apple Park if you want time in the bath by the sea. Book a room with dinner and tell them your arrival time, or eat in Hirosaki first. There is very little open near the hotel at night.",
     "driveKm": 208,
     "tollYen": 0,
     "startAt": "09:00",
@@ -4247,7 +4254,7 @@
      "sado-ogi-folk-museum",
      "sado-tarai-shukunegi"
     ],
-    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Skip Kitazawa by day if you saw it lit up last night. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
+    "note": "Follow the west coast of Sado. The old prison is a short stop. Skip Kitazawa by day if you saw it lit up last night. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
     "driveKm": 92,
     "tollYen": 0,
     "startAt": "08:00",
@@ -4282,6 +4289,10 @@
     "driveKm": 153,
     "tollYen": 1410,
     "ferry": "ogi",
+    "carQueue": {
+     "id": "sado-ogi-port",
+     "by": "09:35"
+    },
     "stayMin": {
      "sado-tarai-rikiya": 20,
      "matsunoyama-kiyotsu-gorge": 50,
@@ -4857,7 +4868,7 @@
      "sado-ogi-folk-museum",
      "sado-tarai-shukunegi"
     ],
-    "note": "A calm day down the west coast of Sado that ends at about 16:00. The old prison is a short stop. Skip Kitazawa by day if you saw it lit up last night. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
+    "note": "Follow the west coast of Sado. The old prison is a short stop. Skip Kitazawa by day if you saw it lit up last night. Go to Coffee Hiyoriyama in Ogi first, because it may close at 16:00. The folk museum and the tub boat at Shukunegi come after it. The tub boat runs until 18:00 when the sea is calm. Tokinomori Park and the Iwakubi terraces are on the other side of the island.",
     "driveKm": 92,
     "tollYen": 0,
     "startAt": "08:00",
@@ -4891,6 +4902,10 @@
     "driveKm": 153,
     "tollYen": 1410,
     "ferry": "ogi",
+    "carQueue": {
+     "id": "sado-ogi-port",
+     "by": "09:35"
+    },
     "stayMin": {
      "sado-tarai-rikiya": 20,
      "matsunoyama-kiyotsu-gorge": 50,
@@ -5728,7 +5743,22 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel. YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
+     "timed": {
+      "ito-komuroyama-misora": {
+       "prev": "bed",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Bus to Komuroyama",
+         "from": "Ito Station",
+         "to": "Komuroyama Lift",
+         "min": 30,
+         "note": "Allow about 30 min from the hotel. Check the bus time before you leave."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Fly to Nagasaki, Shinchi Chinatown and Mt. Inasa at night",
@@ -5740,12 +5770,19 @@
      "extras": [
       "nagasaki-dejima"
      ],
-     "startAt": "08:30",
+     "startAt": "08:00",
      "timed": {
       "nagasaki-shinchi": {
        "prev": "bed",
-       "pre": 195,
        "segs": [
+        {
+         "mode": "train",
+         "service": "Train to Haneda",
+         "from": "Ito Station",
+         "to": "Haneda Airport",
+         "min": 195,
+         "note": "Allow about 3 h 15 min from the hotel. Train times are not checked."
+        },
         {
          "mode": "flight",
          "service": "Flight",
@@ -5753,10 +5790,17 @@
          "to": "Nagasaki Airport",
          "dep": "12:30",
          "arr": "14:25",
-         "note": "JAL 609, on sale on 22 Dec 2026. Solaseed at 12:50 also fits. ANA at 10:55 needs a much earlier start from Ito."
+         "note": "JAL 609. Seen in a flight search on 22 December 2026. Look again before you book."
+        },
+        {
+         "mode": "bus",
+         "service": "Airport bus",
+         "from": "Nagasaki Airport",
+         "to": "Nagasaki Shinchi",
+         "min": 60,
+         "note": "Allow about an hour to leave the plane and take the bus. The bus time is not checked."
         }
-       ],
-       "after": 60
+       ]
       }
      }
     },
@@ -5844,7 +5888,22 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel. YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
+     "timed": {
+      "ito-komuroyama-misora": {
+       "prev": "bed",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Bus to Komuroyama",
+         "from": "Ito Station",
+         "to": "Komuroyama Lift",
+         "min": 30,
+         "note": "Allow about 30 min from the hotel. Check the bus time before you leave."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Fly to Kumamoto",
@@ -5933,7 +5992,22 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel. YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
+     "timed": {
+      "ito-komuroyama-misora": {
+       "prev": "bed",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Bus to Komuroyama",
+         "from": "Ito Station",
+         "to": "Komuroyama Lift",
+         "min": 30,
+         "note": "Allow about 30 min from the hotel. Check the bus time before you leave."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Fly to Nagasaki, Shinchi Chinatown and Mt. Inasa at night",
@@ -5945,12 +6019,19 @@
      "extras": [
       "nagasaki-megane-bridge"
      ],
-     "startAt": "08:30",
+     "startAt": "08:00",
      "timed": {
       "nagasaki-shinchi": {
        "prev": "bed",
-       "pre": 195,
        "segs": [
+        {
+         "mode": "train",
+         "service": "Train to Haneda",
+         "from": "Ito Station",
+         "to": "Haneda Airport",
+         "min": 195,
+         "note": "Allow about 3 h 15 min from the hotel. Train times are not checked."
+        },
         {
          "mode": "flight",
          "service": "Flight",
@@ -5958,10 +6039,17 @@
          "to": "Nagasaki Airport",
          "dep": "12:30",
          "arr": "14:25",
-         "note": "JAL 609, on sale on 22 Dec 2026. Solaseed at 12:50 also fits. ANA at 10:55 needs a much earlier start from Ito."
+         "note": "JAL 609. Seen in a flight search on 22 December 2026. Look again before you book."
+        },
+        {
+         "mode": "bus",
+         "service": "Airport bus",
+         "from": "Nagasaki Airport",
+         "to": "Nagasaki Shinchi",
+         "min": 60,
+         "note": "Allow about an hour to leave the plane and take the bus. The bus time is not checked."
         }
-       ],
-       "after": 60
+       ]
       }
      }
     },
@@ -6044,7 +6132,22 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel. YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
+     "timed": {
+      "ito-komuroyama-misora": {
+       "prev": "bed",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Bus to Komuroyama",
+         "from": "Ito Station",
+         "to": "Komuroyama Lift",
+         "min": 30,
+         "note": "Allow about 30 min from the hotel. Check the bus time before you leave."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Train to Shimoda",
@@ -6108,7 +6211,22 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel. YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
+     "timed": {
+      "ito-komuroyama-misora": {
+       "prev": "bed",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Bus to Komuroyama",
+         "from": "Ito Station",
+         "to": "Komuroyama Lift",
+         "min": 30,
+         "note": "Allow about 30 min from the hotel. Check the bus time before you leave."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Train to Kiryu",
@@ -6172,7 +6290,22 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel. YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
+     "timed": {
+      "ito-komuroyama-misora": {
+       "prev": "bed",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Bus to Komuroyama",
+         "from": "Ito Station",
+         "to": "Komuroyama Lift",
+         "min": 30,
+         "note": "Allow about 30 min from the hotel. Check the bus time before you leave."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Train to Hamamatsu",
@@ -6239,7 +6372,22 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel. YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
+     "timed": {
+      "ito-komuroyama-misora": {
+       "prev": "bed",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Bus to Komuroyama",
+         "from": "Ito Station",
+         "to": "Komuroyama Lift",
+         "min": 30,
+         "note": "Allow about 30 min from the hotel. Check the bus time before you leave."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Train to Kobe",
@@ -6308,12 +6456,27 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel. YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
      "extras": [
       "ito-mokutaro-museum",
       "ito-otonashi-shrine",
       "ito-marine-town"
      ],
+     "timed": {
+      "ito-komuroyama-misora": {
+       "prev": "bed",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Bus to Komuroyama",
+         "from": "Ito Station",
+         "to": "Komuroyama Lift",
+         "min": 30,
+         "note": "Allow about 30 min from the hotel. Check the bus time before you leave."
+        }
+       ]
+      }
+     },
      "short": "YR leaves, then Hatoya Hotel"
     },
     {
@@ -6327,12 +6490,19 @@
       "nagasaki-dejima",
       "nagasaki-megane-bridge"
      ],
-     "startAt": "08:30",
+     "startAt": "08:00",
      "timed": {
       "nagasaki-shinchi": {
        "prev": "bed",
-       "pre": 195,
        "segs": [
+        {
+         "mode": "train",
+         "service": "Train to Haneda",
+         "from": "Ito Station",
+         "to": "Haneda Airport",
+         "min": 195,
+         "note": "Allow about 3 h 15 min from the hotel. Train times are not checked."
+        },
         {
          "mode": "flight",
          "service": "Flight",
@@ -6340,10 +6510,17 @@
          "to": "Nagasaki Airport",
          "dep": "12:30",
          "arr": "14:25",
-         "note": "JAL 609, on sale on 22 Dec 2026. Solaseed at 12:50 also fits. ANA at 10:55 needs a much earlier start from Ito."
+         "note": "JAL 609. Seen in a flight search on 22 December 2026. Look again before you book."
+        },
+        {
+         "mode": "bus",
+         "service": "Airport bus",
+         "from": "Nagasaki Airport",
+         "to": "Nagasaki Shinchi",
+         "min": 60,
+         "note": "Allow about an hour to leave the plane and take the bus. The bus time is not checked."
         }
-       ],
-       "after": 60
+       ]
       }
      },
      "short": "Fly to Nagasaki"
@@ -6386,6 +6563,7 @@
      ],
      "eat": {
       "shimabara-castle": "Leave your bag at Shimabara Station first, 400 yen, open 6:25 to 19:50",
+      "shimabara-himematsuya": "Lunch here. Try the Shimabara rice cake soup.",
       "shimabara-port": "Buy the ticket and board. There is no time for more here"
      },
      "startAt": "08:00",
@@ -6693,7 +6871,22 @@
       "ito-sweet-house-wakaba",
       "ito-hatoya"
      ],
-     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel (19,800 yen, confirmed available Fri 4 June). YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00."
+     "note": "Note: YR returns the car at Narita by 13:30 and flies at 16:00 (airline and terminal unverified). Ben moves from Ito Station Hotel to Hatoya Hotel. YR leaves for Narita in the morning. Take the bus to the Komuroyama chairlift, which starts at 9:30, then eat at Marugen near the station. Walk the Matsukawa river and stop at Wakaba for soft serve. Hatoya check-in starts at 15:00. Its free shuttle leaves Ito Station every 30 minutes from 12:30 to 17:00.",
+     "timed": {
+      "ito-komuroyama-misora": {
+       "prev": "bed",
+       "segs": [
+        {
+         "mode": "bus",
+         "service": "Bus to Komuroyama",
+         "from": "Ito Station",
+         "to": "Komuroyama Lift",
+         "min": 30,
+         "note": "Allow about 30 min from the hotel. Check the bus time before you leave."
+        }
+       ]
+      }
+     }
     },
     {
      "title": "Fly Shizuoka (FSZ) or Haneda (HND) direct to Kagoshima (KOJ)",
@@ -7060,6 +7253,10 @@
     "driveKm": 153,
     "tollYen": 1410,
     "ferry": "ogi",
+    "carQueue": {
+     "id": "sado-ogi-port",
+     "by": "09:35"
+    },
     "stayMin": {
      "matsunoyama-kiyotsu-gorge": 50,
      "doai-station": 85
@@ -7218,7 +7415,7 @@
    "min": 390,
    "firm": false,
    "status": "estimate",
-   "note": "Flight ¥15,510 one way for Sat 5 June 2027 on ANA or JAL (SlickTrip, read 22 Dec 2026, 1 h 55 min). The train from Ito to Haneda (about ¥2,300) and the airport bus into Nagasaki (about ¥1,200) are planning estimates. Fares change. Direct flights on sale for that day on 22 Dec 2026 leave at 9:35, 10:05, 10:55, 12:30, 12:50 and 13:30."
+   "note": "The flight search showed ¥15,510 one way for 5 June. Seen in a flight search on 22 December 2026. Look again before you book. The train from Ito and the bus into Nagasaki are estimates."
   },
   "nagasaki>kumamoto": {
    "label": "Train to Shimabara + Ocean Arrow ferry to Kumamoto",
@@ -7232,11 +7429,11 @@
   "kumamoto>kagoshima": {
    "label": "Kyushu Shinkansen Kumamoto to Kagoshima-Chuo",
    "mode": "rail",
-   "yen": 7440,
+   "yen": null,
    "min": 80,
    "firm": false,
    "status": "estimate",
-   "note": "Non-reserved seat ¥7,440 (Ekitan, read 22 Dec 2026). About 45 minutes on the fastest trains and about an hour on the Tsubame."
+   "note": "The fastest trains take about 45 min. The Tsubame takes about an hour. Check the fare before you buy."
   },
   "kagoshima>tokyo": {
    "label": "Domestic flight Kagoshima (KOJ) to Tokyo Haneda (HND)",
@@ -7245,7 +7442,7 @@
    "min": 290,
    "firm": false,
    "status": "estimate",
-   "note": "The time is door to door: 40 min bus, 75 min at the airport, 105 min flight, 25 min to leave the plane and 45 min by train. Airport bus from Kagoshima-Chuo (1,500 yen, about 40 min, read 23 Dec 2026), advance domestic flight KOJ to HND (~13,000 to 16,000 yen on Solaseed, Skymark or JAL Explorer Pass, ~1 h 50 m) and Keikyu/Monorail into Tokyo. Direct flights on sale for Sat 12 June on 22 Dec 2026 leave at 9:10, 10:10, 10:55, 12:05, 12:50 and 14:15."
+   "note": "The search showed flights at 9:10, 10:10, 10:55, 12:05, 12:50 and 14:15 on 12 June. Seen in a flight search on 22 December 2026. Look again before you book. Allow about 5 hours door to door, including the airport bus and the train into Tokyo."
   },
   "ito>kagoshima": {
    "label": "Train to Shizuoka (FSZ) or Haneda (HND) + flight to Kagoshima (KOJ)",
@@ -8111,11 +8308,13 @@
   "Koganezaki Furofushi Onsen": {
    "l": 1260,
    "ld": 1140,
+   "tel": "0173-74-3500",
    "p": "A booking page gives 19:00 as the last check-in with dinner, and 21:00 without. Call them if you run late."
   },
   "Maruya Ryokan, Hijiori Onsen": {
    "c": 31,
    "l": 1080,
+   "tel": "0233-76-2021",
    "p": "After that you pay 10 percent, and 100 percent from two days before. Check in between 15:00 and 18:00. After 18:00 they add 10 to 20 percent."
   },
   "Toyoko Inn Niigata Ekimae": {
@@ -8125,6 +8324,7 @@
   },
   "Portside House Mame": {
    "l": 1080,
+   "tel": "080-2041-6540",
    "p": "Check in between 15:00 and 18:00."
   },
   "Hotel Route-Inn Numata": {
@@ -8139,6 +8339,8 @@
   },
   "Fujinomiya Fujikyu Hotel": {
    "c": 2,
+   "l": 1350,
+   "tel": "0544-23-6666",
    "p": "Parking is ¥600 a night."
   },
   "Toyoko Inn Shizuoka-eki Kita-guchi": {
@@ -8153,10 +8355,12 @@
   },
   "Ito Station Hotel": {
    "l": 1320,
+   "tel": "0557-37-2233",
    "p": "Last check-in is 22:00."
   },
   "Hatoya Hotel": {
-   "p": "The plan for one person starts at ¥15,700 with breakfast or ¥20,100 with dinner too."
+   "tel": "0557-37-4126",
+   "p": "Check the solo rate and included meals before you book."
   },
   "Toyoko Inn Kumamoto Ekimae": {
    "c": 0,
@@ -8745,15 +8949,6 @@
     "貝みそ焼き 深浦",
     "An old dish of this coast, cooked in a scallop shell. Look for it in Fukaura.",
     "https://fukadoko.jp/spot-1-15/index.html"
-   ]
-  ],
-  "hijiori": [
-   [
-    "Buy",
-    "Caldera tomato cider",
-    "カルデラトマトサイダー 肘折",
-    "Fizzy drink with tomato juice from the village.",
-    "https://yumegurance.goemonburo.com/We_Love_Hijiori_Onsen_4_karudera.htm"
    ]
   ],
   "niigata": [
@@ -9940,7 +10135,7 @@
    "skip": [
     "hirosaki-apple-park"
    ],
-   "why": "You get more than an hour at the sea bath before sunset."
+   "why": "You get more time at the sea bath before sunset."
   },
   {
    "d": "2027-05-24",
@@ -10091,13 +10286,11 @@
      "id": "park",
      "base": 1,
      "t": "Stop at Hirosaki Apple Park",
-     "s": "You reach the inn about 20 minutes before sunset. The last check-in with dinner is 19:00.",
      "ph": "hirosaki-apple-park"
     },
     {
      "id": "bath",
      "t": "Skip it and get to the sea bath early",
-     "s": "More than an hour by the sea before the sun goes down.",
      "skip": [
       "hirosaki-apple-park"
      ],
@@ -10225,6 +10418,7 @@
      "id": "both",
      "t": "Skip the tub boat and Doai",
      "s": "Only the ferry and Kiyotsu Gorge. The calmest version.",
+     "start": "09:20",
      "skip": [
       "sado-tarai-rikiya",
       "doai-station"
@@ -10235,6 +10429,7 @@
      "id": "tub",
      "t": "Skip the tub boat",
      "s": "You take one at Shukunegi the day before. Sleep in, then join the car queue by 09:35.",
+     "start": "09:20",
      "skip": [
       "sado-tarai-rikiya"
      ],
