@@ -2650,3 +2650,19 @@ details.stay { border: 0; margin: 0; padding: 0; }
   .stay > summary { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "a n p" ". d d" ". m m"; gap: 2px 10px; } .stay > summary::before { grid-area: a; } .sy-n { grid-area: n; } .sy-p { grid-area: p; align-self: start; } .sy-m { grid-area: m; } .sy-m:empty { display: none; }
   .sy-d { grid-area: d; display: flex; gap: 8px; align-items: baseline; font-size: .92rem; color: var(--muted); } .sy-d b { font-weight: 500 !important; } .sy-in { padding-left: 22px; }
 }
+/* After the blind design look (northbound-28) */
+.hero .tate { display: none; }
+.bk-card [data-act="bk-done"]:not(.st-use), .dt-next-card [data-act="bk-done"]:not(.st-use) { border-color: transparent; background: none; color: var(--sea); }
+.bk-card [data-act="bk-done"]:not(.st-use)::before, .dt-next-card [data-act="bk-done"]:not(.st-use)::before { content: ""; width: 14px; height: 14px; margin-right: 8px; border: 2px solid currentColor; border-radius: 50%; flex: none; }
+.rd-now .row:has(> .btn + .btn + .btn) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .rd-now .row:has(> .btn + .btn + .btn) > .btn { justify-content: center; text-align: center; }
+@media (min-width: 900px) {
+  .fd-top .plates { max-width: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .drive-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: start; } .drive-h > * { grid-column: 1; }
+  .drive-h > .stats { grid-column: 2; grid-row: 1 / span 6; align-self: center; display: grid; grid-template-columns: auto auto; gap: 18px 40px; margin: 0; padding-left: 40px; border-left: 1px solid var(--rule); }
+}
+@media (max-width: 639px) {
+  .rib ol, .rib ol.more-l, .rib ol.more-r, .rib ol.more-l.more-r { -webkit-mask-image: none; mask-image: none; scroll-snap-type: x mandatory; padding-inline: 0; } .rib li { flex: 0 0 20%; scroll-snap-align: center; }
+  .rd-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; padding: 2px 12px; -webkit-mask-image: none; mask-image: none; } .rd-jump .btn { padding: 4px 2px; justify-content: center; text-align: center; font-size: .86rem; }
+  .fd-top .plates .pl small:not(.pl-m) { -webkit-line-clamp: 3; }
+  .stay > summary { grid-template-areas: "a n n" ". d p" ". m m"; } .stay > summary .sy-p { align-self: baseline; } .stay > summary::before { align-self: start; margin-top: 6px; }
+}

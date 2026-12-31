@@ -1767,7 +1767,7 @@
     html += X().hero(first ? { href: '#/book', title: first.title, when: first.when } : null, (!isF() && todayIso() < route.days[0].date && DC().count().done < DC().count().n ? '<a class="btn at-go" href="#/decide">Make your choices</a>' + contBtn().replace('btn primary', 'btn at-ghost') : contBtn().replace('btn primary', first && todayIso() < route.days[0].date ? 'btn at-ghost' : 'btn at-go')));
     var dq = DC().count(), task = function (href, t, sub, a, b) { return '<li><a class="tk" href="' + href + '"><span><b>' + t + '</b><small>' + sub + '</small></span><span class="tk-s' + (b && a >= b ? ' done">Done' : '">' + a + ' of ' + b) + '</span><i class="tk-bar" aria-hidden="true"><u style="--v:' + (b ? Math.min(1, a / b).toFixed(3) : 0) + '"></u></i></a></li>'; };
     html += '<section class="panel tasks"><h3>Getting ready</h3><ul class="plain">' +
-      task('#/decide', 'Make your choices', 'Route, days, hotels and YR\'s flight', dq.done, dq.n) +
+      task('#/decide', 'Your choices', 'Route, days, hotels and YR\'s flight', dq.done, dq.n) +
       task('#/itinerary/days', 'Check each day', nights(route.total) + ' in ' + route.stays.length + ' places', g.dDone, g.nd) +
       task('#/book', 'Book rooms, ferries and tickets', 'In the order they open', g.bkDone, g.bk.length) +
       '<li><a class="tk" href="#/book/budget"><span><b>Budget</b><small>' + (B.allIn == null ? 'A price is missing' : over ? N.sgd(B.allIn - cap) + ' over ' + N.sgd(cap) : N.sgd(cap - B.allIn) + ' under ' + N.sgd(cap)) + '</small></span><span class="tk-s">' + (B.allIn == null ? 'Not complete' : N.sgd(B.allIn)) + '</span></a></li>' +
@@ -3913,7 +3913,7 @@
     return groups.map(function (g, idx) {
       var label = MONS[+g.k.slice(5, 7) - 1] + ' ' + g.k.slice(0, 4);
       var todo = g.items.filter(function (q) { return q.act && !q.done; }).length;
-      return '<details class="dt-folder" data-optkey="dtmon:' + esc((secPrefix || '') + g.k) + '"' + (openFirst && idx === 0 ? ' open' : '') + '><summary class="dt-mon"><span>' + esc(label) + '</span><small>' + g.items.length + ' item' + (g.items.length === 1 ? '' : 's') + (todo ? ' \u00b7 ' + todo + ' to act' : '') + '</small></summary><ul class="dt-list">' + g.items.map(function (q) { return dRow(q, td, nx); }).join('') + '</ul></details>';
+      return '<details class="dt-folder" data-optkey="dtmon:' + esc((secPrefix || '') + g.k) + '"' + '' + '><summary class="dt-mon"><span>' + esc(label) + '</span><small>' + g.items.length + ' item' + (g.items.length === 1 ? '' : 's') + (todo ? ' \u00b7 ' + todo + ' to act' : '') + '</small></summary><ul class="dt-list">' + g.items.map(function (q) { return dRow(q, td, nx); }).join('') + '</ul></details>';
     }).join('');
   }
   VIEWS.dates = function () {
