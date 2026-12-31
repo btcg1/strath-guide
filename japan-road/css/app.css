@@ -2533,7 +2533,6 @@ button.pl { cursor: pointer; transition: transform 140ms var(--ease), background
 
 /* northbound-22: a side bar that folds, days on the full width, one spacing scale (8, 16, 24, 32), edit controls only when asked. 1 Jan 2027 */
 .rail-b { display: none; }
-.rib-k { display: none; }
 .fd-meal .fd-acts { padding-left: 0; margin-top: 8px; }
 .disc-more > summary { width: fit-content; min-height: 44px; display: flex; align-items: center; color: var(--sea); font-weight: 600; cursor: pointer; } .disc-more .theme-bar { margin: 4px 0 0; }
 .add-own:not([open]) > summary { font-size: 1rem; color: var(--sea); }
@@ -2544,7 +2543,6 @@ button.pl { cursor: pointer; transition: transform 140ms var(--ease), background
 .day-sheet .ds-meter-row.calm { display: none; }
 .day-sheet .ds-edit-toggle { display: inline-flex !important; min-height: 44px; margin-left: auto; }
 body:not(.days-edit) .day-sheet :is(.ds-choice, .ds-tl-meta, .ds-mv-grp, .ds-status.ds-st-sel-none, .cat-sel, .ds-leave-inline, .ds-whatif, .ds-dbtn, .ds-rm, .ds-choice details, .ds-adjust:not([open])) { display: none; }
-.day-sheet .ds-l-last { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 body:not(.days-edit) .day-sheet .ds-food-toggle { display: none; }
 .day-sheet .ds-main { display: flex; flex-direction: column; } .day-sheet .ds-left { display: contents; } .day-sheet .ds-map-wrap { order: 1; } .day-sheet .ds-left > :not(.ds-timeline-wrap) { order: 2; }
 .ds-ideas > summary, .ds-mapnote > summary { width: fit-content; color: var(--sea); font-size: .95rem; }
@@ -2615,3 +2613,16 @@ body:not(.days-edit) .day-sheet .ds-food-toggle { display: none; }
 }
 /* northbound-23: the link inside the late arrival line is easy to tap */
 .link-btn[data-act="lighter"] { min-height: 28px; }
+/* northbound-24: leave and tonight first, whole names */
+.ds-now { display: grid; gap: 6px; margin: 0 0 8px; }
+.ds-now > div { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: baseline; }
+.ds-now dt { color: var(--muted); font-size: .95rem; }
+/* the route line sits below the date, where the meal dots were */
+.rib.no-m li b { margin-bottom: 9px; }
+.ds-now dd { margin: 0; display: grid; grid-template-columns: 4.9rem minmax(0, 1fr); align-items: baseline; }
+.ds-now dd b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.ds-now dd span { line-height: 1.35; overflow-wrap: anywhere; }
+.day-sheet .ds-l-dup { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.day-sheet .ds-l-last { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+.day-sheet .ds-scene .sgn li > span:first-child > * { white-space: normal; overflow: visible; }
+.day-sheet .plates .pl small:not(.pl-m) { -webkit-line-clamp: 3; }

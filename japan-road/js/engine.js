@@ -791,10 +791,11 @@
     }
     line('transfers', 'Trains and Sado car ferries, your share', rail, 'estimate', 'Ferries use a dated car fare divided by three.' + (r.days.some(function (x) { return x.transfer && x.transfer.mode !== 'ferry'; }) ? ' Solo trains use planning estimates, not researched yet.' : '') + (missingLegs.length ? ' Missing fares for ' + missingLegs.join(', ') + ' (counted as ¥0).' : ''), 'Travel');
     if (ikawaDay) line('ikawa', 'Ikawa Line, two trips', 7000, 'quoted', 'Official page, read 13 Dec 2026: a flat ¥3,500 per adult for each ride, booked ahead. Two rides, there and back.', 'Travel');
-    var outing = 0; r.days.forEach(function (x) { x.legs.forEach(function (l) { if (l.fareYen) outing += l.fareYen; }); if (x.type === 'karuizawa') kz = 1; });
+    var outing = 0; r.days.forEach(function (x) { x.legs.forEach(function (l) { if (l.fareYen) outing += l.fareYen; }); outing += outYen(x); if (x.type === 'karuizawa') kz = 1; });
+    var outNotes = (M.outFares || []).filter(function (o) { return r.days.some(function (x) { return x.places.indexOf(o.need) >= 0; }); }).map(function (o) { return o.t; });
     var stopY = 0, stopN = ''; r.days.forEach(function (x) { if (x.stopover) { stopY += x.stopover.extraYen + x.stopover.lockerYen; stopN = x.stopover.costNote || stopN; } });
     if (stopY) line('stopover', 'Karuizawa stop: split express ticket and locker', stopY, 'estimate', stopN || 'Planning estimate. Price the split ticket on Eki-net.', 'Travel');
-    line('outings', 'Day outing fares with a known fare', outing, 'estimate', 'Only outings whose research leg has a fare. Others are in local transport.', 'Travel');
+    line('outings', 'Day outing fares with a known fare', outing, 'estimate', (outNotes.length ? outNotes.join(' ') + ' ' : '') + 'Other outings are in local transport.', 'Travel');
     line('local', 'Local buses, metro and monorail (' + localNd + ' non-car days)', B.localPerDay * localNd, 'estimate', yen(B.localPerDay) + ' a day on car-free days only (4 to 17 June).', 'Travel');
     line('taxi', 'Taxis and contingency rides', B.taxiYen, 'estimate', 'No plan relies on a taxi. This is a reserve.', 'Travel');
     var hb = r.stays.filter(function (s) { return stayOf(s.block, state).halfBoard; }).reduce(function (a, s) { return a + s.nights; }, 0);
@@ -826,20 +827,28 @@
     ];
     var tk = r.stays.filter(function (s) { return s.block === 'tokyo'; })[0];
     if (tk) {
-      var tokyoStay = stayOf('tokyo', state), standard = /standard double without a washer is ¥([\d,]+)/.exec(tokyoStay.rateNote || '');
-      if (standard && tokyoStay.rateYen != null) cuts.push({ label: 'Tokyo standard double without a washer, with coin laundry', yen: Math.max(0, tokyoStay.rateYen * tk.nights - Number(standard[1].replace(/,/g, ''))) });
+      /* Both prices must be for the same nights and the same plan, so the saving is not stretched to nights without a price. */
+      var tokyoStay = stayOf('tokyo', state), q2 = /¥([\d,]+) for (\d+) to (\d+) Jun.*standard double without a washer is ¥([\d,]+)/.exec(tokyoStay.rateNote || ''), yn = function (s) { return Number(s.replace(/,/g, '')); };
+      if (q2) cuts.push({ label: 'Tokyo standard double without a washer, with coin laundry (the ' + (q2[3] - q2[2]) + ' nights with a price)', yen: yn(q2[1]) - yn(q2[4]) });
     }
+    var sp = southPass(r); if (sp) cuts.push({ label: 'JR Southern Kyushu pass, 3 days from ' + fmt(sp.from), yen: sp.save });
     if (kz) cuts.push({ label: 'Skip Karuizawa', yen: 11860 });
     cuts = cuts.filter(function (c) { return c.yen > 0; });
     var cutYen = cuts.reduce(function (a, c) { return a + c.yen; }, 0);
     return { lines: lines, fx: fx, groundYen: groundYen, groundSgd: total(fx), insurance: ins, flight: flight,
       allIn: flight == null ? null : total(fx) + flight, low: total(B.fxLow) + (flight || 0), high: total(B.fxHigh) + (flight || 0),
-      unknown: unknown, cuts: cuts, lowerYen: groundYen - cutYen, lowerSgd: (groundYen - cutYen) / fx + ins + (flight || 0), pass: passCheck(r) };
+      unknown: unknown, cuts: cuts, lowerYen: groundYen - cutYen, lowerSgd: (groundYen - cutYen) / fx + ins + (flight || 0), pass: passCheck(r), south: sp };
   }
 
   /* C9 (5 Dec 2026): the budget split by day. Same planning figures as budget(). A room figure you typed is
      spread over its nights. Trip-wide items (taxi reserve, luggage, data, contingency, insurance, flights) stay apart,
      and category figures you typed for other lines are not split by day, so the gap is shown, never hidden. */
+  function outYen(x) { return (M.outFares || []).reduce(function (a, o) { return a + (x.places.indexOf(o.need) >= 0 ? o.yen : 0); }, 0); }
+  /* The 3-day Southern Kyushu pass against the single tickets, when the Shinkansen and Ibusuki fall inside three days. */
+  function southPass(r) {
+    var q = M.southPass, a = q && r.days.filter(function (x) { return x.transfer && x.transfer.key === 'kumamoto>kagoshima' && x.transfer.yen; })[0], b = a && r.days.filter(function (x) { return outYen(x) && x.date >= a.date && diff(a.date, x.date) < q.days; })[0];
+    return b ? { from: a.date, to: add(a.date, q.days - 1), rail: a.transfer.yen, out: outYen(b), yen: q.yen, save: a.transfer.yen + outYen(b) - q.yen, u: q.u } : null;
+  }
   function budgetByDay(r, state) {
     var B = M.budget, act = state.budget.actual || {}, fx = +state.budget.fx || B.fx, seenP = {}, rows = [], run = 0, sum = 0, cov = {}, ukawaUsed = 0, fujiqUsed = 0;
     var full = budget(r, state), LY = {}; full.lines.forEach(function (l) { LY[l.id] = l.yen; });
@@ -865,7 +874,7 @@
       if (x.driveKm) p.travel += Math.round(x.driveKm / kmPerL * yenPerL / (x.date <= '2027-05-30' ? 3 : 2));
       if (x.date === '2027-05-18' && LY.car != null) p.travel += LY.car;
       if (hasIkawaRail(x) && LY.ikawa != null && !ukawaUsed) { p.travel += LY.ikawa; ukawaUsed = 1; }
-      x.legs.forEach(function (l) { if (l.fareYen) p.travel += l.fareYen; });
+      x.legs.forEach(function (l) { if (l.fareYen) p.travel += l.fareYen; }); p.travel += outYen(x);
       if (x.stopover) p.travel += x.stopover.extraYen + x.stopover.lockerYen;
       if (isLocalTransitDay(x)) p.travel += B.localPerDay;
       p.food = B.mealsPerDay - (nt && s.halfBoard ? B.dinnerYen : 0);
@@ -922,14 +931,19 @@
     });
     r.days.forEach(function (x) {
       var t = x.transfer; if (!t || t.missing || t.mode !== 'flight') return;
-      out.push({ id: 'flight:' + t.key, kind: 'Flight', title: t.label + ', ' + fmt(x.date), when: 'Seats for this date were already on sale on 22 Dec 2026. Compare fares early.', note: t.estNote || '', status: t.status });
+      out.push({ id: 'flight:' + t.key, kind: 'Flight', title: t.label + ', ' + fmt(x.date), opens: '2026-12-22', when: 'Seats for this date were already on sale on 22 Dec 2026. Compare fares early.', note: t.estNote || '', status: t.status });
     });
     var dayWith = function (id) { return r.days.filter(function (x) { return x.places.indexOf(id) >= 0; })[0]; };
+    var tb = dayWith('ibusuki-nishi-oyama'), bg = dayWith('aizu-nasu-buggy-park'), ag = dayWith('gunma-agattan-railbike');
+    var back = function (d, n) { var q = d.split('-'), t = new Date(Date.UTC(+q[0], +q[1] - 1 - n, +q[2])); return t.toISOString().slice(0, 10); };
+    if (tb) out.push({ id: 'tamatebako', kind: 'Rail', title: 'Seat on the Ibusuki no Tamatebako, ' + fmt(tb.date), when: 'JR seats open one month ahead at 10:00 JST, about ' + fmt(back(tb.date, 1)) + '.', date: back(tb.date, 1), opens: back(tb.date, 1), at: '10:00 JST', note: 'The 15:07 back to Kagoshima. Every seat is reserved, ¥2,950 with the seat. The local train at 15:53 needs no seat.', status: 'unverified', url: 'https://www.jrkyushu.co.jp/trains/ibusukinotamatebako/', urlText: 'Train page' });
+    if (bg) out.push({ id: 'buggy', kind: 'Activity', title: 'Nasu Buggy Park, ' + fmt(bg.date), when: 'Book by ' + fmt(add(bg.date, -1)) + ', the day before.', date: add(bg.date, -1), note: 'You added this stop. The park needs a booking.', status: 'judgement', url: 'https://buggypark.com/', urlText: 'Official page' });
+    if (ag) out.push({ id: 'agattan', kind: 'Activity', title: 'Agattan rail bikes, ' + fmt(ag.date), when: 'Bookings open up to three months ahead, about ' + fmt(back(ag.date, 3)) + '.', date: back(ag.date, 3), opens: back(ag.date, 3), note: 'You added this stop. Pick a ride time that fits the day.', status: 'judgement', url: 'https://agattan.com/', urlText: 'Official page' });
     var ml = dayWith('hokota-melon-no-mori'), tk = dayWith('yonezawa-beef-tokiwa');
     if (ml) out.push({ id: 'melon', kind: 'Activity', title: 'Melon picking at Melon-no-Mori, ' + fmt(ml.date), when: 'Once your landing time is fixed. The park asks for a booking in advance.', note: 'Only needed if you want to pick melons. The last picking entry is 17:00. The park itself is free to enter.', status: 'judgement', url: 'https://www.melonnomori.com/' });
     if (tk) out.push({ id: 'tokiwa', kind: 'Meal', title: 'Yonezawa beef at Tokiwa, ' + fmt(tk.date), when: 'Book online or call 0238-23-5400. How early it opens is not stated.', note: 'Read on 24 Dec 2026: open 11:00 to 21:00, last order 19:30, closed on 1 January. They may cancel your table if you are 15 minutes late and have not called. Same day bookings close 30 minutes before.', status: 'official-latest', url: 'https://www.tablecheck.com/ja/yonezawabeef-tokiwa/reserve/message', urlText: 'Book online' });
     var gk = r.days.filter(function (x) { return x.places.indexOf('nagasaki-gunkanjima-port') >= 0; })[0];
-    if (gk) out.push({ id: 'gunkanjima', kind: 'Activity', title: 'Gunkanjima landing cruise, ' + fmt(gk.date), when: 'Gunkanjima Concierge already takes bookings for 1 April to 31 August 2027. The other companies are not checked.', note: 'Seats are limited and landing depends on the sea. Keep the afternoon flexible in case the morning trip is moved.', status: 'judgement', url: 'https://www.gunkanjima-concierge.com/cgi/web/?c=reserve-1', urlText: 'Book online' });
+    if (gk) out.push({ id: 'gunkanjima', kind: 'Activity', title: 'Gunkanjima landing cruise, ' + fmt(gk.date), opens: '2026-12-22', when: 'Gunkanjima Concierge already takes bookings for 1 April to 31 August 2027. The other companies are not checked.', note: 'Seats are limited and landing depends on the sea. Keep the afternoon flexible in case the morning trip is moved.', status: 'judgement', url: 'https://www.gunkanjima-concierge.com/cgi/web/?c=reserve-1', urlText: 'Book online' });
     var hasIk = r.days.filter(hasIkawaRail)[0];
     if (hasIk) out.push({ id: 'ikawa', kind: 'Activity', title: 'Ikawa Line tourist train, ' + fmt(hasIk.date), when: 'Booking opens 90 days ahead, about 4 March 2027.', date: '2027-03-04', note: '¥3,500 per adult per trip. Book Senzu to Okuoikojo and the return (or skip and drive free weekday road to the Okuoikojo lookout).', status: 'official-latest', url: 'https://daitetsu.jp/abt' });
     var fq = r.days.filter(function (x) { return x.places.indexOf('fujiq-highland') >= 0; })[0];
@@ -941,7 +955,7 @@
       var rel = add(bir.date, -7), alarm = add(bir.date, -8);
       out.push({ id: 'biryani', kind: 'Restaurant', title: 'Biryani Osawa dine-in, ' + fmt(bir.date) + ' dinner, party of 1', when: 'Opens ' + fmt(rel) + ' 00:00 JST, which is ' + fmt(alarm) + ' 23:00 SGT. Be ready ' + fmt(alarm) + ' 23:55 JST (22:55 SGT).', date: alarm, opens: rel, at: '00:00 JST', note: 'TableCheck dine-in page. 50 percent fee from 48 h, 100 percent from 24 h. Backup: the next Tue to Fri dinner or Wed, Fri, Sat lunch.', status: 'official-latest', url: 'https://www.tablecheck.com/en/shops/biriyani-osawa/reserve' });
       var nxt = r.days.filter(function (x) { return x.type === 'tokyo' && x.date > bir.date && [2, 3, 4, 5].indexOf(x.wd) >= 0; })[0];
-      if (nxt) out.push({ id: 'biryani2', kind: 'Restaurant', title: 'Biryani Osawa backup, ' + fmt(nxt.date), when: 'Opens ' + fmt(add(nxt.date, -7)) + ' 00:00 JST (' + fmt(add(nxt.date, -8)) + ' 23:00 SGT)', date: add(nxt.date, -8), opens: add(nxt.date, -7), at: '00:00 JST', note: 'Only if the first try fails.', status: 'official-latest', url: 'https://www.tablecheck.com/en/shops/biriyani-osawa/reserve', urlText: 'Book online' });
+      if (nxt) out.push({ id: 'biryani2', kind: 'Restaurant', title: 'Biryani Osawa backup, ' + fmt(nxt.date), when: 'Opens ' + fmt(add(nxt.date, -7)) + ' 00:00 JST (' + fmt(add(nxt.date, -8)) + ' 23:00 SGT)', date: add(nxt.date, -8), opens: add(nxt.date, -7), at: '00:00 JST', note: 'Only if the first try fails. Then it is the dinner of that day.', status: 'official-latest', url: 'https://www.tablecheck.com/en/shops/biriyani-osawa/reserve', urlText: 'Book online' });
     }
     var ag = r.days.filter(function (x) { return x.places.indexOf('gunma-agattan-railbike') >= 0; })[0];
     if (ag) out.push({ id: 'agattan', kind: 'Activity', title: 'Agattan Agatsuma Gorge Railbike, ' + fmt(ag.date), when: 'Check 2027 operating calendar and reserve online (typically opens 1 month ahead).', date: addMonths(ag.date, -1), note: 'Book a railbike slot timed for your afternoon arrival from Doai Station and Hakoshima Spring. Weather cancellations apply.', status: 'unverified' });

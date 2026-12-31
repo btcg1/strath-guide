@@ -1254,7 +1254,7 @@
     "washer": "none",
     "rateYen": 11000,
     "rateStatus": "estimate",
-    "rateNote": "Planning estimate (~9,000 to 14,000 yen/person for 3 adults in 40 m2 New Wing Deluxe Triple with 3 permanent Simmons semi-double beds, zero sofa bed, free parking with advance car booking). Wash at Numata on 28 May and Kofu on 30 May. Coin-laundry alt: Hotel Rosso Karuizawa (2 rooms Twin + Single)."
+    "rateNote": "Planning estimate (~9,000 to 14,000 yen/person for 3 adults in 40 m2 New Wing Deluxe Triple with 3 permanent Simmons semi-double beds, zero sofa bed, free parking with advance car booking). Wash at Numata on 28 May and Kofu on 30 May. Another choice: Hotel Rosso Karuizawa (2 rooms, twin and single, laundry not checked)."
    },
    "group": 3
   },
@@ -1466,7 +1466,8 @@
     "rateYen": null,
     "rateStatus": "unverified",
     "rateNote": "The solo calendar showed availability for 4 June. The rate for that night is not checked. Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page, coin or dryer not stated).",
-    "halfBoard": true
+    "halfBoard": true,
+    "washNote": "Guest laundry inside the hot spring pool area. Coin or free is not stated."
    },
    "group": 1
   },
@@ -3596,7 +3597,7 @@
     ],
     "note": "Six stops and about 260 km, so keep each one short. Lunch is at Marukan in Hanamaki. The Kazuno Antler shop closes at 18:00.",
     "driveKm": 262,
-    "tollYen": 2200,
+    "tollYen": 3140,
     "startAt": "07:50",
     "stayMin": {
      "hiraizumi-chusonji": 60,
@@ -4075,7 +4076,7 @@
     ],
     "note": "Six stops and about 260 km, so keep each one short. Lunch is at Marukan in Hanamaki. The Kazuno Antler shop closes at 18:00.",
     "driveKm": 262,
-    "tollYen": 2200,
+    "tollYen": 3140,
     "startAt": "07:50",
     "stayMin": {
      "hiraizumi-chusonji": 60,
@@ -8230,7 +8231,7 @@
    "fuelKmPerL": 17.5,
    "fuelYenPerL": 174,
    "fuelNote": "Planning estimate. Based on 15 to 20 km a litre and 169 to 179 yen a litre, midpoint 17.5 km a litre at 174 yen.",
-   "tollNote": "ETC tolls per car planning estimates, split 3 ways to 30 May and 2 ways from 31 May to 3 June (excl. YR solo Narita return). Sat/Sun NEXCO ETC 30% holiday discount lowers weekend expressway legs."
+   "tollNote": "ETC tolls per car planning estimates, split 3 ways to 30 May and 2 ways from 31 May to 3 June (excl. YR solo Narita return). The 30 percent weekend discount is not counted, because no page gives the rule for May 2027 yet."
   },
   "luggageNote": "No forwarding is planned."
  },
@@ -8520,6 +8521,23 @@
    "tel": "0259-86-3110",
    "url": "https://www.sadokisen.co.jp/news/wp-content/uploads/sites/14/2026/10/timetable_2027.pdf"
   }
+ },
+ "outFares": [
+  {
+   "need": "ibusuki-saraku",
+   "yen": 4120,
+   "t": "Ibusuki: ¥1,170 out by local train and ¥2,950 back with the reserved seat (JR Kyushu and a Kagoshima travel guide, read 1 Jan 2027)."
+  },
+  {
+   "need": "ibusuki-nishi-oyama",
+   "yen": 700,
+   "t": "Ibusuki to Nishi-Oyama and back: about ¥350 each way, an estimate."
+  }
+ ],
+ "southPass": {
+  "yen": 12000,
+  "days": 3,
+  "u": "https://www.jrkyushu.co.jp/english/railpass/railpass.html"
  },
  "road": [
   {
@@ -10322,6 +10340,18 @@
   }
  ],
  "watch": [
+  {
+   "id": "niconico-shuttle",
+   "k": "Call",
+   "d": "2027-05-17",
+   "need": [
+    "narita-niconico",
+    "sawara-ono-canal"
+   ],
+   "t": "Ask Nico Nico for the Narita shuttle",
+   "l": "Call 0476-33-1515 by today. They need the airline, the flight number and how many you are. The pick-up is at 13:30 tomorrow.",
+   "u": "https://www.2525r.com/contents/data/dnr/narita/pop_narita.html"
+  },
   {
    "id": "ito-haneda",
    "d": "2027-03-13",
