@@ -100,7 +100,7 @@ window.NBF = function (C) {
   }
   function repText(D, L) {
     var by = {}; L.forEach(function (r) { (by[r.why] = by[r.why] || []).push(r.q); });
-    return Object.keys(by).map(function (w) { return w + ' again. Also ' + by[w].slice(0, 3).map(function (q) { return (q.d === D ? 'today' : 'on ' + N.fmt(q.d)) + ' (' + q.name + ')'; }).join(' and ') + (by[w].length > 3 ? ' and ' + (by[w].length - 3) + ' more' : '') + '.'; }).join(' ');
+    return Object.keys(by).map(function (w) { var S = by[w].map(function (q) { return q.d === D ? 'today' : N.fmt(q.d); }).filter(function (v, k, a) { return a.indexOf(v) === k; }); return w + ', also ' + S.slice(0, 3).join(' and ') + (S.length > 3 ? ' and ' + (S.length - 3) + ' more' : '') + '.'; }).join(' ');
   }
   function flag(D, id) { var p = P[id]; if (!isFood(p)) return ''; var L = repeats(D, id, tags(p)); return L.length ? ' <span class="fd-rep"><b>Repeat:</b> ' + esc(repText(D, L)) + '</span>' : ''; }
 
@@ -191,7 +191,7 @@ window.NBF = function (C) {
     if (ap && ap.dep) out.push({ key: 'air', kind: 'air', at: [ap.p], from: ap.t, to: ap.dep - 40, n: 'early', title: 'At Haneda Airport, before the flight', sub: 'Allow 30 min for lunch. Finish by ' + C.fmtClock(ap.dep - 40) + ', 40 min before the flight.' });
     var pv = x.type === 'arrival' ? air : h0, shown = false;
     pl.forEach(function (id, i) {
-      var p = P[id], s = by[id]; if (!p || p.lat == null) return; if (id === 'narita-t1') { if (x.type === 'flight' && ap) out.push({ key: 'air', kind: 'air', at: [p], from: ap.t, to: 930, n: 'early', title: 'At Narita Airport, before the flight', sub: 'Eat before you go through security. The counter shuts at 15:55.' }); return; }
+      var p = P[id], s = by[id]; if (!p || p.lat == null) return; if (id === 'narita-t1') { if (x.type === 'flight' && ap) out.push({ key: 'air', kind: 'air', at: [p], from: ap.t, to: 930, n: 'early', title: 'At Narita Airport, before the flight', sub: 'Eat before you go through security. The check-in counter for your flight closes at 15:55.' }); return; }
       if (!s) return;
       if (pv && cg.kind(i) === 'car' && s.arr - t >= 10) { var pick = x.type === 'arrival' && !shown; shown = true; out.push({ key: 'd' + i, kind: 'drive', a: pv, b: p, from: t, to: s.arr, n: i, pick: pick, title: pick ? 'After you pick up the car' : 'On the drive to ' + tiny(p), sub: (pick ? 'On the drive to ' + tiny(p) : 'From ' + (pv.bed ? 'the hotel' : tiny(pv))) + ', by car.' }); }
       var L = out[out.length - 1], near = L && L.kind === 'stop' && N.km(L.at[0].lat, L.at[0].lng, p.lat, p.lng) <= 1.5;
@@ -277,9 +277,15 @@ window.NBF = function (C) {
   function lateOn(o, D) { return o.w ? o.w[new Date(D + 'T00:00:00Z').getUTCDay()] || [] : null; }
   function lateText(o, D, at) { var w = lateOn(o, D); if (!w) return 'Hours not checked'; var q = w.filter(function (v) { return at >= v[0] && at < v[1]; })[0] || w[w.length - 1]; if (!q) return 'Hours not checked'; return (q[0] === 0 && q[1] === 1440 ? 'Open 24 hours' : 'Open until ' + toH(q[1] % 1440)) + ' on the map. Not checked'; }
   function slug(t) { return 'i-' + plain(t).replace(/ /g, '-').slice(0, 60); }
+  /* Hours that stand only in the text of an idea: "9:30 to 16:00", "11:00 to 18:00, last order 17:30". They only move or drop the suggested time. */
+  function textHours(t) {
+    var m = function (s) { var q = s.split(':'); return +q[0] * 60 + +q[1]; }, w = [];
+    String(t || '').replace(/(\d{1,2}:\d\d) (?:to|and|until) (\d{1,2}:\d\d|midnight)(?:,? \(?last (?:food )?orders? (\d{1,2}:\d\d))?/gi, function (_, a, b, c) { var o = m(a), e = b === 'midnight' ? 1440 : m(b); if (e < o) e += 1440; w.push(c ? [o, e, m(c) < o ? m(c) + 1440 : m(c)] : [o, e]); return _; });
+    return w.length ? [w, w, w, w, w, w, w] : null;
+  }
   function ideaPool() {
     if (pool) return pool; pool = []; var seen = {}, names = R.places.filter(isFood).map(function (p) { return plain(short(p)); });
-    var add = function (o) { var W1 = plain(o.n).split(' '), w = W1.slice(0, 2).join(' '), k = o.m + ':' + plain(o.n); if (seen[k] || VAGUE.test(o.n) || o.ja && pool.some(function (q) { return q.m === o.m && q.ja === o.ja; })) return; if (!o.src && (names.some(function (n) { return (' ' + n + ' ').indexOf(' ' + w + ' ') >= 0 || W1[0].length > 5 && !/^(?:restaurant|kaitenzushi|izakaya|bakery|trattoria|tonkatsu)$/.test(W1[0]) && n.split(' ').indexOf(W1[0]) >= 0; }) || pool.some(function (q) { return q.m === o.m && plain(q.n).split(' ')[0] === plain(o.n).split(' ')[0]; }))) return; seen[k] = 1; o.id = slug(o.n); o.tags = tagText(o.n + ' ' + (o.ja || ''), o.t); spotOn(o); pool.push(o); };
+    var add = function (o) { var W1 = plain(o.n).split(' '), w = W1.slice(0, 2).join(' '), k = o.m + ':' + plain(o.n); if (seen[k] || VAGUE.test(o.n) || /\bLook for it in\b/.test(o.t || '') || o.ja && pool.some(function (q) { return q.m === o.m && q.ja === o.ja; })) return; if (!o.src && (names.some(function (n) { return (' ' + n + ' ').indexOf(' ' + w + ' ') >= 0 || W1[0].length > 5 && !/^(?:restaurant|kaitenzushi|izakaya|bakery|trattoria|tonkatsu)$/.test(W1[0]) && n.split(' ').indexOf(W1[0]) >= 0; }) || pool.some(function (q) { return q.m === o.m && plain(q.n).split(' ')[0] === plain(o.n).split(' ')[0]; }))) return; seen[k] = 1; o.id = slug(o.n); o.tags = tagText(o.n + ' ' + (o.ja || ''), o.t); spotOn(o); pool.push(o); };
     Object.keys(M.food || {}).forEach(function (b) { M.food[b].forEach(function (l) { var c = R.centres.filter(function (z) { return z.block === b; })[0]; add({ n: l[1], ja: l[2], t: l[3], src: l[4], shut: l[5] || [], near: l[6] || '', m: { Morning: 'breakfast', Eat: 'dinner', Buy: 'snack' }[l[0]], block: b, area: c ? { name: N.name(b), lat: c.lat, lng: c.lng, r: 3.5 } : null }); }); });
     var CM = C.curatedAll(); Object.keys(CM).forEach(function (k) { ['lunch', 'dinner'].forEach(function (m) { (CM[k][m] || []).forEach(function (o) { var ar = AREA.filter(function (a) { return a.rx.test(o.q || ''); })[0]; if (ar) add({ n: o.name, ja: o.q, t: o.spec || '', src: o.src || '', shut: [], m: m, area: ar }); }); }); });
     SPOT.late.forEach(function (l) { pool.push(hoursOn({ id: l.i, n: l.n, ja: l.ja, t: l.t, src: '', shut: [], m: 'supper', w: l.w, shop: l.s, late: 1, area: { name: '', lat: l.at[0], lng: l.at[1], r: 1.2 }, pos: spotAt(l.i, l.n, l.ja, l.at[0], l.at[1]), tags: l.s ? [] : tagText(l.n + ' ' + l.ja, l.t) })); });
@@ -297,7 +303,7 @@ window.NBF = function (C) {
   function ideaAt(o, m, x) {
     var W = win(x, m), best = null; if (!o.area || o.shut.indexOf((new Date(x.date + 'T00:00:00Z').getUTCDay())) >= 0) return null;
     if (o.pos) {
-      var point = o.w && !o.ck ? Object.assign({}, o.pos, { wk: o.w }) : o.pos;
+      var tw = o.w ? !o.ck && o.w : textHours(o.t), point = tw ? Object.assign({}, o.pos, { wk: tw }) : o.pos;
       best = fit(point, m, x); if (!best) return null;
       if (o.hr && (best.at < o.hr[0] || best.at > o.hr[1])) return null;
       return { o: o, g: best.g, n: best.n, a: best.a, b: best.b, at: best.at, km: best.km, min: best.min, hasty: best.hasty, op: o.hr ? 'open' : o.ck ? best.op : 'unknown', sc: best.sc + (o.hr ? -4 : o.ck ? (o.shop ? 2 : m === 'supper' ? -1 : 2) : o.late ? (o.shop ? 3 : 0) : o.src ? 3 : o.map ? (o.w ? 5 : 8) : 7) };
@@ -306,7 +312,7 @@ window.NBF = function (C) {
       var sg = segOf(o.area, g), lo = Math.max(W[2], sg.from), hi = Math.min(W[3], sg.to); if (lo > hi || g.kind === 'near') return;
       if (o.block && g.block !== o.block && m !== 'snack') return; if (o.block && m === 'breakfast' && g.key !== 'start') return;
       var d = g.kind === 'drive' ? (Math.max(0, N.km(g.a.lat, g.a.lng, o.area.lat, o.area.lng) + N.km(o.area.lat, o.area.lng, g.b.lat, g.b.lng) - N.km(g.a.lat, g.a.lng, g.b.lat, g.b.lng))) : dist(o.area, g); if (d > (o.block && g.block === o.block ? 9 : o.area.r)) return;
-      var at = Math.min(hi, Math.max(lo, W[4])); if (o.ck && !isOpen(o.w, x.date, at)) { for (at = lo; at <= hi && !isOpen(o.w, x.date, at);) at += 15; if (at > hi) return; } var sc = d * 3 + Math.abs(at - W[4]) * 0.08 + (g.kind === 'drive' ? 3 : 0); if (!best || sc < best.sc) best = { o: o, g: g, n: sg.n, at: at, sc: sc + 10 + (o.src ? 0 : o.ck ? 2 : 6), op: o.ck ? 'open' : 'unknown', hasty: short4(m, g, sg, lo) };
+      var at = Math.min(hi, Math.max(lo, W[4])), hw = o.ck ? o.w : textHours(o.t); if (hw && !isOpen(hw, x.date, at)) { for (at = lo; at <= hi && !isOpen(hw, x.date, at);) at += 15; if (at > hi) return; } var sc = d * 3 + Math.abs(at - W[4]) * 0.08 + (g.kind === 'drive' ? 3 : 0); if (!best || sc < best.sc) best = { o: o, g: g, n: sg.n, at: at, sc: sc + 10 + (o.src ? 0 : o.ck ? 2 : 6), op: o.ck ? 'open' : 'unknown', hasty: short4(m, g, sg, lo) };
     });
     return best;
   }
@@ -318,6 +324,13 @@ window.NBF = function (C) {
     var put = function (f) { if (!f) return; var g = by[f.g.key] = by[f.g.key] || { g: f.g, L: [], lo: 1440, hi: 0 }; g.L.push(f); g.lo = Math.min(g.lo, f.at); g.hi = Math.max(g.hi, f.at); };
     R.places.forEach(function (p) { if (on[p.id] || (s.places[p.id] || {}).st === 'no' || !eats(p, mm)) return; put(fit(p, m, x)); });
     ideaPool().forEach(function (o) { if (o.m === m && !onN[o.n]) put(ideaAt(o, m, x)); });
+    /* Less than 8 minutes before the last order is too tight, and a shop stands in the list once. */
+    var all = Object.keys(by).flatMap(function (q) { return by[q].L; }).sort(function (a, b) { return a.sc - b.sc; });
+    all.forEach(function (f, i) {
+      var w = f.p ? f.p.wk : f.o.ck ? f.o.w : null, v = w && (w[dow(x.date)] || []).filter(function (q) { return f.at >= q[0] && f.at <= (q[2] || q[1]); })[0]; if (v && (v[2] || v[1] - 25) - f.at < 8) f.hasty = true;
+      var ja = (f.p || f.o).ja, at = f.p || f.o.pos; if (ja && all.some(function (h, j) { var ht = h.p || h.o.pos; return j < i && !h.dup && (h.p || h.o).ja === ja && (!at || !ht || at.lat == null || ht.lat == null || /店$/.test(ja) || N.km(at.lat, at.lng, ht.lat, ht.lng) < 0.3); })) f.dup = 1;
+    });
+    Object.keys(by).forEach(function (q) { by[q].L = by[q].L.filter(function (f) { return !f.dup; }); if (!by[q].L.length) delete by[q]; });
     var calmN = 0; Object.keys(by).forEach(function (q) { by[q].L.forEach(function (f) { if (!f.hasty) calmN++; }); }); if (calmN > 1) Object.keys(by).forEach(function (q) { by[q].L = by[q].L.filter(function (f) { return !f.hasty; }); if (!by[q].L.length) delete by[q]; });
     var chain = function (f) {
       var p = f.p || f.o.pos, n = f.p ? f.p.name : f.o.n;
@@ -366,7 +379,7 @@ window.NBF = function (C) {
   function ideaText(o, D, at) { var t = String(o.t || '').trim(), h = o.ck ? (/\d:\d\d/.test(t) && isOpen(o.w, D, at) ? '' : wkText(o, D)) : o.late || o.map ? lateText(o, D, at) : ''; return t && h ? t.replace(/\.$/, '').replace(/^[a-z]/, function (c) { return c.toUpperCase(); }) + '. ' + h : t || h || 'Not checked'; }
   function card(x, m, f) {
     var p = f.p, o = f.o, id = p ? p.id : o.id, nm = p ? p.name : o.n, ja = p ? p.ja : o.ja, D = x.date, tg = p ? tags(p) : o.tags, rp = repeats(D, id, tg), F0 = C.isF();
-    var hrs = p ? hoursOf(p, f.op, D) : ideaText(o, D, f.at || MN[m][4]);
+    var hrs = p ? hoursOf(p, f.op, D, f.at) : ideaText(o, D, f.at || MN[m][4]);
     return '<li class="fc' + (isShort(D, m, id) ? ' is-short' : '') + '" data-card="' + esc(id) + '">' + pic(p, o, tg) + heart(x, m, id, nm) + '<div class="fc-b">' + '<span class="fc-d">' + (tg.length ? tg.slice(0, 2).map(function (k) { return esc(dishName(k)); }).join(', ') : 'Place to eat') + '</span>' +
       (p ? '<button type="button" class="fc-n" data-act="place" data-id="' + esc(id) + '">' + esc(short(p)) + '</button>' : '<b class="fc-n">' + esc(nm) + '</b>') + (ja && ja !== nm ? '<span class="fc-ja" lang="ja">' + esc(ja) + '</span>' : '') +
       '<span class="fc-w">' + esc(mins(f)) + '</span><span class="fc-h' + (f.op === 'open' ? ' open' : '') + '">' + esc(hrs) + '</span>' + (o && !o.src && !o.late && !o.map && !o.ck ? '<span class="fc-u">' + (o.pos ? 'Hours not checked' : 'Only a name to look up') + '</span>' : '') +
@@ -392,7 +405,12 @@ window.NBF = function (C) {
     if (q.g.late) return q.ex < 0.15 ? 'Right by the hotel' : 'About ' + km + ' km from the hotel, in a straight line';
     return q.ex < 1 ? 'Right on the way' : 'About ' + km + ' km extra, in a straight line';
   }
-  function hoursOf(p, op, D) { var h = /^(akita-akai-bunko|shimabara-himematsuya)$/.test(p.id) && C.hours(p, D); if (p.id === 'akita-akai-bunko' && !h) return 'Hours not checked for this day'; var t = String(p.hours || '').split('. ')[0]; if (t.length > 80) t = t.slice(0, 80).replace(/[,;]?\s+\S*$/, ''); t = t.replace(/\s*\([^)]*$/, '').replace(/[,.\s]+$/, ''); if (h && h.openMin != null && h.closeMin != null) t = 'Open ' + toH(h.openMin) + ' to ' + toH(h.closeMin); return N.closedOn(p, D) ? 'Closed that day' : op === 'open' ? t : p.hours && op === 'closed' ? 'Shut at that time. ' + t : 'Hours not checked'; }
+  /* The sentence of the hours that covers this time, "Main service 11:00 to 18:00" at 10:55, else the first one. */
+  function hourPart(t, at) {
+    var S = t.split('. '), hit = function (s) { var w = textHours(s); return w && w[0].some(function (v) { return at >= v[0] - 15 && at <= (v[2] || v[1]); }); };
+    return at == null || !textHours(S[0]) || hit(S[0]) ? S[0] : S.filter(hit)[0] || S[0];
+  }
+  function hoursOf(p, op, D, at) { var h = /^(akita-akai-bunko|shimabara-himematsuya)$/.test(p.id) && C.hours(p, D); if (p.id === 'akita-akai-bunko' && !h) return 'Hours not checked for this day'; var t = hourPart(String(p.hours || ''), at); if (t.length > 80) t = t.slice(0, 80).replace(/[,;]?\s+\S*$/, ''); t = t.replace(/\s*\([^)]*$/, '').replace(/[,.\s]+$/, ''); if (h && h.openMin != null && h.closeMin != null) t = 'Open ' + toH(h.openMin) + ' to ' + toH(h.closeMin); return N.closedOn(p, D) ? 'Closed that day' : op === 'open' ? t : p.hours && op === 'closed' ? 'Shut at that time. ' + t : 'Hours not checked'; }
   function dishes(tg) { return tg.length ? '<span class="fd-d">' + tg.map(function (k) { return esc(dishName(k)); }).join(', ') + '</span>' : ''; }
 
   /* ---------- what is on the plan for each meal ---------- */
@@ -438,14 +456,14 @@ window.NBF = function (C) {
   /* Why a meal has no ideas: you may be on a train or a boat, or nothing we saved is close. */
   function nothing(x, m) {
     var q = C.dayPlan(x), t = q.leave, W = win(x, m), way = ''; q.stops.forEach(function (s) { if (t <= W[4] && s.arr > W[4] && s.arr - t > 40) way = tiny(P[s.id]); t = s.dep; }); if (!way && q.eta && t <= W[4] && q.eta > W[4] + 30) way = 'the hotel';
-    return way && !q.car ? 'You are on the way to ' + way + ' about then. Buy a lunch box or snacks before you board.' : way ? 'You are driving to ' + way + ' about then, and nothing we saved is on that road.' : m === 'supper' ? bare(x) ? BARE : 'Nothing we saved near the hotel is open this late.' : 'Nothing we saved fits this part of the day.';
+    return way && !q.car ? 'You are on the way to ' + way + ' about then. Buy something to eat before you set off.' : way ? 'You are driving to ' + way + ' about then, and nothing we saved is on that road.' : m === 'supper' ? bare(x) ? BARE : 'Nothing we saved near the hotel is open this late.' : 'Nothing we saved fits this part of the day.';
   }
   /* On the Food page a hearted card stays where it is. In the sheet on the Days page the shortlist you came with goes first (top = its ids). */
   function mealBody(x, m, max, top, food) {
     var B = board(x, m), onB = {}, seen = {}; B.forEach(function (g) { g.L.forEach(function (f) { onB[f.p ? f.p.id : f.o.id] = 1; }); });
     var sh = shortList(x, m).filter(function (f) { var id = f.p ? f.p.id : f.o.id; return top ? top.indexOf(id) >= 0 : !onB[id]; }); sh.forEach(function (f) { seen[f.p ? f.p.id : f.o.id] = 1; });
     var empty = !B.length && !sh.length, shops = m === 'supper' && bare(x);
-    var tail = shops && (food && !daytimeShops(x) || empty && !food) ? status(x, m).s === 'plan' ? '' : bareShops(x) : empty ? '<p class="fd-none">' + esc(nothing(x, m)) + '</p>' : '';
+    var tail = shops && (food && !daytimeShops(x) || empty && !food) ? status(x, m).s === 'plan' ? '' : bareShops(x) : empty && (inc(x, m) || {}).v !== true ? '<p class="fd-none">' + esc(nothing(x, m)) + '</p>' : '';
     return (sh.length ? '<section class="fg fg-short"><header class="fg-h"><span class="fg-i">' + HEART + '</span><div><h4>Your shortlist</h4><p>' + (C.isF() ? 'Ben is choosing between these.' : 'Add one and it joins the day.') + '</p></div></header><ul class="fcs" data-sx="' + m + '-short">' + sh.map(function (f) { return card(x, m, f); }).join('') + '</ul></section>' : '') +
       B.map(function (g, i) { var L = g.L.filter(function (f) { return !seen[f.p ? f.p.id : f.o.id]; }); return L.length ? groupHtml(x, m, { g: g.g, L: L, lo: g.lo, hi: g.hi, best: g.best }, i, max) : ''; }).join('') + tail;
   }
@@ -455,7 +473,7 @@ window.NBF = function (C) {
       '<section class="fd-top">' + plates(x, 'food') + '<p class="fd-lead">' + (F ? 'What Ben has in mind for each meal.' : 'Tap a heart to shortlist. It shows up on the day at the right time, and you pick the winner there.') + ' <a href="#/itinerary/days/' + D + '">Open this day</a></p></section>';
     H += MEALS.map(function (m) {
       var k = m[0], mine = on.filter(function (o) { return o.meal === k; }), st = status(x, k), W = win(x, k), na = st.s === 'na' && !board(x, k).length, body = na ? '' : mealBody(x, k, 0, null, true);
-      return '<section class="fd-meal" id="fd-' + k + '" data-s="' + st.s + '"><header class="fm-h"><b class="fm-j" lang="ja" aria-hidden="true">' + JA[k] + '</b><div><h3>' + mName(x, k) + '</h3><span class="fm-t">' + toH(W[2]) + ' to ' + toH(W[3]) + '</span></div>' + (st.sh.length ? '<a class="fm-n" href="#/itinerary/days/' + D + '" data-k="fmn-' + k + '">' + HEART + '<b>' + st.sh.length + '</b><span>' + (F ? 'shortlisted' : 'on your day') + '</span></a>' : '<span class="fm-n none" aria-hidden="true">' + HEART + '</span>') + '</header>' + (na ? '<p class="fd-none">' + (x.type === 'arrival' ? 'You are on the plane until 08:55. The first meal is below.' : 'You are on the plane.') + '</p>' : included(x, k) + onPlan(x, k, mine) + (st.s === 'inc' && board(x, k).length ? '<details class="fd-out" data-optkey="fdout:' + D + ':' + k + '"><summary>Eat out instead, ' + board(x, k).reduce(function (a, g) { return a + g.L.length; }, 0) + (board(x, k).reduce(function (a, g) { return a + g.L.length; }, 0) === 1 ? ' idea' : ' ideas') + '</summary>' + body + '</details>' : body)) +
+      return '<section class="fd-meal" id="fd-' + k + '" data-s="' + st.s + '"><header class="fm-h"><b class="fm-j" lang="ja" aria-hidden="true">' + JA[k] + '</b><div><h3>' + mName(x, k) + '</h3><span class="fm-t">' + toH(W[2]) + ' to ' + toH(W[3]) + '</span></div>' + (st.sh.length ? '<a class="fm-n" href="#/itinerary/days/' + D + '" data-k="fmn-' + k + '">' + HEART + '<b>' + st.sh.length + '</b><span>' + (F ? 'shortlisted' : 'on your day') + '</span></a>' : '<span class="fm-n none" aria-hidden="true">' + HEART + '</span>') + '</header>' + (na ? '<p class="fd-none">' + (x.type === 'arrival' ? 'You are on the plane until 08:55. The first meal is below.' : 'You are on the plane.') + '</p>' : included(x, k) + onPlan(x, k, mine) + ((st.s === 'inc' || st.s === 'plan' && !st.sh.length) && board(x, k).length ? '<details class="fd-out" data-optkey="fdout:' + D + ':' + k + '"><summary>' + (st.s === 'inc' ? 'Eat out instead' : 'Other places') + ', ' + board(x, k).reduce(function (a, g) { return a + g.L.length; }, 0) + (board(x, k).reduce(function (a, g) { return a + g.L.length; }, 0) === 1 ? ' idea' : ' ideas') + '</summary>' + body + '</details>' : body)) +
         (na ? '' : '<p class="fd-acts">' + (F ? '' : randBtn(x, k) + mapBtn(x, k) + openBtn(D, null, 'Add your own ' + W[1].toLowerCase(), k)) + searchHere(x, k) + '</p>') + '</section>';
     }).join('');
     if (daytimeShops(x)) H += '<section class="fd-meal"><h3>Buy food before the village shops close</h3>' + (H.indexOf(BARE) >= 0 ? lastShops(x) : bareShops(x)) + '</section>';
@@ -464,8 +482,8 @@ window.NBF = function (C) {
   function trip() {
     var all = planned(), by = {}, H = '', days = C.route().days; all.forEach(function (q) { q.tags.forEach(function (k) { if (DL[k] && DL[k][3]) return; (by[k] = by[k] || []).push(q); }); });
     var rep = Object.keys(by).filter(function (k) { return by[k].length > 1; }), lk = function (q) { return '<a href="#/food/' + q.d + '">' + N.fmt(q.d) + '</a> ' + esc(q.name); };
-    H += '<section class="fd-trip" id="fd-trip"><h3>Food on the plan, whole trip</h3>' + (rep.length ? '<div class="fd-warn"><b>You eat these more than once</b><ul>' + rep.map(function (k) { return '<li><b>' + esc(dishName(k)) + ':</b> ' + by[k].map(lk).join(', ') + '</li>'; }).join('') + '</ul></div>' : '<p>No dish is on the plan twice.</p>');
-    return H + '<ul class="fd-all">' + days.map(function (x) { var L = all.filter(function (q) { return q.d === x.date; }), n = MEALS.reduce(function (a, m) { return a + shortList(x, m[0]).length; }, 0); return '<li><a href="#/food/' + x.date + '">' + N.fmt(x.date) + '</a><span>' + (L.length ? L.map(function (q) { return esc(q.name) + (q.tags.length ? ' <i>' + q.tags.map(function (k) { return esc(dishName(k)); }).join(', ') + '</i>' : ''); }).join('<br>') : '<span class="muted">Nothing chosen yet</span>') + (n ? '<br><i>' + n + ' on the shortlist</i>' : '') + '</span></li>'; }).join('') + '</ul><p class="small muted">The dish is read from the name and the notes, so check a warning before you drop a place. Ice cream and coffee never warn.</p></section>';
+    H += '<details class="fd-trip" id="fd-trip" data-optkey="fdtrip"><summary><h3>Food on the plan, whole trip</h3></summary>' + (rep.length ? '<div class="fd-warn"><b>You eat these more than once</b><ul>' + rep.map(function (k) { return '<li><b>' + esc(dishName(k)) + ':</b> ' + by[k].map(lk).join(', ') + '</li>'; }).join('') + '</ul></div>' : '<p>No dish is on the plan twice.</p>');
+    return H + '<ul class="fd-all">' + days.map(function (x) { var L = all.filter(function (q) { return q.d === x.date; }), n = MEALS.reduce(function (a, m) { return a + shortList(x, m[0]).length; }, 0); return '<li><a href="#/food/' + x.date + '">' + N.fmt(x.date) + '</a><span>' + (L.length ? L.map(function (q) { return esc(q.name) + (q.tags.length ? ' <i>' + q.tags.map(function (k) { return esc(dishName(k)); }).join(', ') + '</i>' : ''); }).join('<br>') : '<span class="muted">Nothing chosen yet</span>') + (n ? '<br><i>' + n + ' on the shortlist</i>' : '') + '</span></li>'; }).join('') + '</ul><p class="small muted">The dish is read from the name and the notes, so check a warning before you drop a place. Ice cream and coffee never warn.</p></details>';
   }
 
   /* ---------- on the day page ---------- */

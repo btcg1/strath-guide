@@ -9320,7 +9320,10 @@
     "Atami Ginza Osakana Shokudo",
     "熱海銀座おさかな食堂",
     "Fish bowls, 17:00 to 21:00, last food order 20:00. Its days off are mostly Wednesdays, so check first.",
-    "https://www.atami-biz.jp/activity/143/"
+    "https://www.atami-biz.jp/activity/143/",
+    [
+     3
+    ]
    ],
    [
     "Buy",

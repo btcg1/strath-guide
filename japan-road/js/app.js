@@ -3087,7 +3087,7 @@
       ],
       dinner: [
         cmObj('Medetaiya Aizuwakamatsu', '', 'Aizu ramen + Sauce Katsudon', 'めでたいや 会津若松'),
-        cmObj('Aizu Izakaya Kagota', '', 'local sake & kozuyu', '籠太 会津若松'),
+        cmObj('Aizu Izakaya Kagota', '', 'local sake and kozuyu, a soup from Aizu', '籠太 会津若松'),
         cmObj('Tonkatsu Banban', '', 'Aizu Sauce Katsudon', 'とんかつ番番 会津若松')
       ]
     },
@@ -3160,8 +3160,8 @@
     's2-shimoda': { lunch: [cmObj('Dogashima Seaside Seafood', '', 'West Izu sashimi bowls', '堂ヶ島 海鮮')], dinner: [cmObj('Shimoda Hanamisaki Half-Board', '', 'included hotel dinner & breakfast', '下田伊東園ホテルはな岬')] },
     yaizu: { lunch: [cmObj('Kogawako Uogashi Shokudo', '', 'katsuo & tuna market canteen', '小川港魚河岸食堂 焼津'), cmObj('Shizuoka Oden Ogawa', '', 'black-broth oden', 'おがわ 静岡おでん')], dinner: [cmObj('Umibozu Honten (Shizuoka/Yaizu)', '', 'local oden & grilled bonito', '海ぼうず 静岡'), cmObj('Maguro Chaya', '', '', 'まぐろ茶屋 焼津')] },
     numazu: { lunch: [cmObj('Senzu Oigawa Mountain Soba', '', 'tea & soba by Senzu Station', '千頭駅 そば'), cmObj('KADODE OOIGAWA Green Tea Bar', '', '', 'KADODE OOIGAWA')], dinner: [cmObj('Numazu Fish Port Uogashi-zushi', '', 'fresh Suruga Bay sushi', '魚河岸鮨 沼津')] },
-    'ito-base': { lunch: [cmObj('Unagi Sakuraya (Mishima)', '', 'charcoal unagi', 'うなぎ 桜家 三島'), cmObj('Unagi Suminobo', '', 'Mt. Fuji spring-water eel', 'すみの坊 三島')], dinner: [cmObj('Rakumiya Marugen (Ito)', '', 'Ito station uzuwa & kinmedai', 'まるげん 伊東'), cmObj('Marutaka Ito', '', 'Ito kinmedai sashimi', 'まるたか 伊東')] },
-    ito: { lunch: [cmObj('Marutaka Ito', '', 'local sea-bream & uzuwa', 'まるたか 伊東')], dinner: [cmObj('Hatoya Hotel Kaiseki Dinner', '', 'half-board retro Showa dinner', 'ハトヤホテル 伊東')] },
+    'ito-base': { lunch: [cmObj('Unagi Sakuraya (Mishima)', '', 'charcoal unagi', 'うなぎ 桜家 三島'), cmObj('Unagi Suminobo', '', 'Mt. Fuji spring-water eel', 'すみの坊 三島')], dinner: [cmObj('Rakumiya Marugen (Ito)', '', 'Ito station uzuwa & kinmedai', 'まるげん 伊東'), cmObj('Marutaka Ito', '', 'raw golden eye snapper (kinmedai) from Ito', 'まるたか 伊東')] },
+    ito: { lunch: [cmObj('Marutaka Ito', '', 'local sea bream and uzuwa, the local soda bonito', 'まるたか 伊東')], dinner: [cmObj('Hatoya Hotel Kaiseki Dinner', '', 'half-board retro Showa dinner', 'ハトヤホテル 伊東')] },
     shimoda: { lunch: [cmObj('Shimoda Port Kinmedai Teishoku', '', 'braised splendid alfonsino', '下田 金目鯛')], dinner: [cmObj('Shimoda Station Izakaya', '', 'grilled local catch', '下田駅 居酒屋')] },
     hamamatsu: { lunch: [cmObj('Ishimatsu Gyoza', '', 'circular cabbage gyoza', '石松餃子 浜松'), cmObj('Unagi Maruhama', '', 'Hamana eel', 'うなぎ丸浜 浜松')], dinner: [cmObj('Fukumitsu Gyoza', '', 'crispy Hamamatsu gyoza', '福みつ 浜松')] },
     chichibu: { lunch: [cmObj('Chichibu Waraji Katsudon (Yasudaya)', '', 'twin pork cutlets', '安田屋 秩父')], dinner: [cmObj('Matsuri-no-Yu Food Court', '', 'miso potato & butadon by Seibu station', '祭の湯 秩父')] },
@@ -3172,7 +3172,7 @@
     miyazaki: { lunch: [cmObj('Aji no Ogura Honten', '', 'inventor of Miyazaki Chicken Nanban', '味のおぐら 本店 宮崎')], dinner: [cmObj('Maruman Yakitori Honten', '', 'charcoal momoyaki jidori', '丸万焼鳥 本店 宮崎'), cmObj('Gunkei Kakushigura', '', 'jidori charcoal tataki', 'ぐんけい 宮崎')] },
     '2027-06-03': { lunch: [cmObj('Unagi Sakuraya (Mishima)', '', 'charcoal unagi', 'うなぎ 桜家 三島'), cmObj('Unagi Suminobo', '', 'Fuji spring-water unagi', 'すみの坊 三島')], dinner: [cmObj('Rakumiya Marugen Ito', '', 'Ito local kinmedai & uzuwa', 'まるげん 伊東'), cmObj('Marutaka Ito', '', 'sashimi teishoku', 'まるたか 伊東')] },
     '2027-06-12': { lunch: [cmObj('Udon Maruka Jinbocho', '', 'Sanuki udon', 'うどん 丸香 神保町'), cmObj('Ootoya Etchujima', '', 'balanced teishoku near stay', '大戸屋 越中島')], dinner: [cmObj('Monzen Chaya (Fukagawa Meshi)', '', 'historic clam rice', '門前茶屋 門前仲町'), cmObj('Uosan Sakaba', '', 'Monzen-nakacho izakaya', '魚三酒場 富岡店')] },
-    '2027-06-13': { lunch: [cmObj('Nezu Kamachiku', '', 'kura storehouse udon', '根津 釜竹'), cmObj('Himitsudo (Yanaka)', '', 'natural ice kakigori', 'ひみつ堂 谷中'), cmObj('Kayaba Coffee', '', 'tamago sando kissaten', 'カヤバ珈琲 谷中')], dinner: [cmObj('Asakusa Unatetsu (Station Store)', '', 'charcoal hitsumabushi unagi', '浅草 うな鐵'), cmObj('Uosan Sakaba', '', 'Monzen-nakacho seafood', '魚三酒場 富岡店')] },
+    '2027-06-13': { lunch: [cmObj('Nezu Kamachiku', '', 'kura storehouse udon', '根津 釜竹'), cmObj('Himitsudo (Yanaka)', '', 'shaved ice made from natural ice', 'ひみつ堂 谷中'), cmObj('Kayaba Coffee', '', 'old coffee shop, known for its egg sandwiches', 'カヤバ珈琲 谷中')], dinner: [cmObj('Asakusa Unatetsu (Station Store)', '', 'charcoal hitsumabushi unagi', '浅草 うな鐵'), cmObj('Uosan Sakaba', '', 'Monzen-nakacho seafood', '魚三酒場 富岡店')] },
     '2027-06-14': { lunch: [cmObj('Monzen Chaya', '', 'Fukagawa clam rice', '門前茶屋 門前仲町'), cmObj('Biryani Osawa (or Tateishi motsuyaki)', '', '', 'ビリヤニ大澤')], dinner: [cmObj('Uosan Sakaba', '', 'Monzen-nakacho harbor izakaya', '魚三酒場 富岡店'), cmObj('Ootoya Etchujima', '', 'healthy teishoku dinner', '大戸屋 越中島')] },
     '2027-06-15': { lunch: [cmObj('Bondy Jinbocho Honten', '', 'European curry', 'ボンディ 神保町本店'), cmObj('Ethiopia Curry Honten', '', 'spiced chicken curry', 'エチオピア 神保町')], dinner: [cmObj('Biryani Osawa (1-15-12 Uchikanda)', '', 'mutton biryani (book 7d prior 00:00 JST)', 'ビリヤニ大澤 神田')] },
     '2027-06-16': { lunch: [cmObj('Udon Maruka Jinbocho', '', 'Sanuki udon', 'うどん 丸香 神保町'), cmObj('Koenji Ramen / Shotengai Diner', '', 'local Koenji lunch', '高円寺 ランチ')], dinner: [cmObj('Monzen Chaya / Ootoya Etchujima', '', 'relaxed farewell dinner near stay', '門前仲町 夕食')] },
