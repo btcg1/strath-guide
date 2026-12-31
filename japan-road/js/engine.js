@@ -77,7 +77,7 @@
       var o = d.opts.filter(function (q) { return q.id === w[d.id] && q.items; })[0] || d.opts.filter(function (q) { return q.items && q.items.length && q.items.join() === has.join(); })[0];
       if (!o || !d.need.every(function (id) { return b.indexOf(id) >= 0; })) return;
       if (!optHolds(o, b, has)) return;
-      x.plan = Object.assign({}, x.plan, { title: o.title, short: o.short, note: o.note || '', startAt: o.startAt || null, stayMin: Object.assign({}, x.plan.stayMin, o.stayMin), pause: null, timed: null, eat: null, moved: null });
+      x.plan = Object.assign({}, x.plan, { title: o.title, short: o.short, note: o.note || '', startAt: o.startAt || null, stayMin: Object.assign({}, x.plan.stayMin, o.stayMin), pause: null, timed: null, eat: null, lunchBefore: null, lunchAfter: null, moved: null });
     });
   }
   function buildRoute(state) {
@@ -550,7 +550,7 @@
         }
         else routeDay = M.daily.solo[solo][+dt.slice(8) - 4];
         if (routeDay) {
-          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note, extras: routeDay.extras || [], startAt: routeDay.startAt || null, driveIn: !!routeDay.driveIn, stayMin: routeDay.stayMin || null, timed: routeDay.timed || null, earliest: routeDay.earliest || null, carQueue: routeDay.carQueue || null, pause: routeDay.pause || null, eat: routeDay.eat || null, short: routeDay.short || null, moved: routeDay.moved || null, rain: routeDay.rain || null};
+          day.plan = {title: routeDay.title, places: routeDay.places, note: routeDay.note, extras: routeDay.extras || [], startAt: routeDay.startAt || null, driveIn: !!routeDay.driveIn, stayMin: routeDay.stayMin || null, timed: routeDay.timed || null, earliest: routeDay.earliest || null, carQueue: routeDay.carQueue || null, lunchBefore: routeDay.lunchBefore || null, lunchAfter: routeDay.lunchAfter || null, pause: routeDay.pause || null, eat: routeDay.eat || null, short: routeDay.short || null, moved: routeDay.moved || null, rain: routeDay.rain || null};
           day.driveKm = routeDay.driveKm;
           day.tollYen = routeDay.tollYen || 0;
           day.ferry = routeDay.ferry || null;
@@ -1046,7 +1046,7 @@
           return;
         }
         if (a) {
-          var d = km(a.lat, a.lng, q.p.lat, q.p.lng), k = q.how || (FERRY[a.id] === q.p.id ? 'ferry' : pickup ? (d <= 0.8 ? 'walk' : 'bus') : queue && q.p.id === queue.id ? 'car' : d <= 0.8 ? 'walk' : 'car');
+          var d = km(a.lat, a.lng, q.p.lat, q.p.lng), k = q.how || (FERRY[a.id] === q.p.id ? 'ferry' : pickup ? (d <= 0.8 ? 'walk' : 'bus') : q.p.kind === 'bed' || queue && q.p.id === queue.id ? 'car' : d <= 0.8 ? 'walk' : 'car');
           hops.push({ k: k, a: a, b: q.p, km: d, key: k === 'car' ? driveKey(a, q.p) : null });
         }
         pts.push(q.p);

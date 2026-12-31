@@ -204,7 +204,7 @@ window.NBD = function (C) {
   function dayKey(d, o) { return 'd|' + d.id + '|' + o.id + '|' + C.key(); }
   /* A day that ends at a new hotel says so, and warns when it is after the last check-in on the hotel page. */
   function newBed(D) { var x = C.dayOf(D), p = C.dayOf(N.add(D, -1)); return !!(x && x.night && !(p && p.night && p.night.block === x.night.block)); }
-  function late(D, eta) { var x = C.dayOf(D), h = x && x.night && newBed(D) && N.stayOf(x.night.block, S()), r = h && (M.stayRules || {})[h.name]; return r && r.l && eta > r.l ? '. Last check-in is ' + C.fmtClock(r.l) : r && r.ld && eta > r.ld ? '. With dinner, check in by ' + C.fmtClock(r.ld) : ''; }
+  function late(D, eta) { var x = C.dayOf(D), h = x && x.night && newBed(D) && N.stayOf(x.night.block, S()), r = h && (M.stayRules || {})[h.name]; return r && r.l && eta > r.l ? '. Last check-in is ' + C.fmtClock(r.l) : r && r.ld && eta >= r.ld - 30 ? '. With dinner, check in by ' + C.fmtClock(r.ld) : ''; }
   function clock(v, o, D) {
     if (o.clk) return o.clk;
     if (o.rough === 2) return 'Travel time not checked';

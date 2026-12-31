@@ -3344,6 +3344,7 @@
      "earliest": {
       "tokyo-jinbocho": "11:00"
      },
+     "lunchAfter": "tokyo-jinbocho",
      "stayMin": {
       "tokyo-jinbocho": 75,
       "tokyo-biryani-osawa": 105
@@ -3456,10 +3457,13 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle to the rental office, then walk about 10 minutes to Toho Shrine between the runways. Walk back to the office to pick up the car. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
+    "earliest": {
+     "narita-niconico": "13:30"
+    },
     "stayMin": {
      "narita-toho-shrine": 15,
      "narita-niconico": 15,
@@ -3630,6 +3634,7 @@
     "driveKm": 208,
     "tollYen": 0,
     "startAt": "09:00",
+    "lunchBefore": "hirosaki-tomita-shimizu",
     "stayMin": {
      "akita-inu-no-sato": 40,
      "oirase-hakka-pass": 20,
@@ -3834,7 +3839,7 @@
      "Tsutsuishi Station is optional. If you stop there first, you miss the 16:30 last entry at Kiyotsu Gorge.",
      "Misashima Station is optional. It adds about 70 minutes.",
      "Hoshitoge is optional. It is best at dawn, and you pass in the afternoon.",
-     "You sleep in Numata. Ikaho would mean check-in at about 19:40, after most inns stop serving dinner."
+     "You sleep in Numata. Allow about 20 minutes to walk back to the ropeway car park after Doai."
     ],
     "eat": {
      "sado-ogi-port": "Buy lunch before you board and eat it on the ferry"
@@ -3934,10 +3939,13 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle to the rental office, then walk about 10 minutes to Toho Shrine between the runways. Walk back to the office to pick up the car. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
+    "earliest": {
+     "narita-niconico": "13:30"
+    },
     "stayMin": {
      "narita-toho-shrine": 15,
      "narita-niconico": 15,
@@ -4104,6 +4112,7 @@
     "driveKm": 208,
     "tollYen": 0,
     "startAt": "09:00",
+    "lunchBefore": "hirosaki-tomita-shimizu",
     "stayMin": {
      "akita-inu-no-sato": 40,
      "oirase-hakka-pass": 20,
@@ -4303,7 +4312,7 @@
      "Tsutsuishi Station is optional. If you stop there first, you miss the 16:30 last entry at Kiyotsu Gorge.",
      "Misashima Station is optional. It adds about 70 minutes.",
      "Hoshitoge is optional. It is best at dawn, and you pass in the afternoon.",
-     "You sleep in Numata. Ikaho would mean check-in at about 19:40, after most inns stop serving dinner."
+     "You sleep in Numata. Allow about 20 minutes to walk back to the ropeway car park after Doai."
     ],
     "eat": {
      "sado-ogi-port": "Buy lunch before you board and eat it on the ferry"
@@ -4385,10 +4394,13 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle to the rental office, then walk about 10 minutes to Toho Shrine between the runways. Walk back to the office to pick up the car. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
+    "earliest": {
+     "narita-niconico": "13:30"
+    },
     "stayMin": {
      "narita-toho-shrine": 15,
      "narita-niconico": 15,
@@ -4617,10 +4629,13 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle to the rental office, then walk about 10 minutes to Toho Shrine between the runways. Walk back to the office to pick up the car. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
+    "earliest": {
+     "narita-niconico": "13:30"
+    },
     "stayMin": {
      "narita-toho-shrine": 15,
      "narita-niconico": 15,
@@ -4916,7 +4931,7 @@
      "Tsutsuishi Station is optional. If you stop there first, you miss the 16:30 last entry at Kiyotsu Gorge.",
      "Misashima Station is optional. It adds about 70 minutes.",
      "Hoshitoge is optional. It is best at dawn, and you pass in the afternoon.",
-     "You sleep in Numata. Ikaho would mean check-in at about 19:40, after most inns stop serving dinner."
+     "You sleep in Numata. Allow about 20 minutes to walk back to the ropeway car park after Doai."
     ],
     "eat": {
      "sado-ogi-port": "Buy lunch before you board and eat it on the ferry"
@@ -5246,7 +5261,7 @@
       "fujinomiya-makaino": 60,
       "fujinomiya-shiraito-falls": 35
      },
-     "rain": "Mt. Fuji hides in cloud. The World Heritage Centre in Fujinomiya is indoors and close to the hotel.",
+     "rain": "If Mt. Fuji is hidden by cloud, the World Heritage Centre in Fujinomiya is indoors.",
      "extras": [
       "yamanashi-shingen-mochi",
       "kawaguchiko-oshino-hakkai",
@@ -5279,7 +5294,7 @@
       "okuoikojo-station": 50,
       "shimizu-nihondaira": 45
      },
-     "rain": "Drop the two Oi valley stops. The World Heritage Centre in Fujinomiya is indoors and next to the hotel.",
+     "rain": "Drop the two Oi valley stops. The World Heritage Centre in Fujinomiya is indoors.",
      "extras": [
       "yaizu-shimada-horaibashi",
       "shizuoka-fujinomiya-whc",
@@ -5635,7 +5650,7 @@
       "fujinomiya-makaino": 60,
       "fujinomiya-shiraito-falls": 35
      },
-     "rain": "Mt. Fuji hides in cloud. The World Heritage Centre in Fujinomiya is indoors and close to the hotel.",
+     "rain": "If Mt. Fuji is hidden by cloud, the World Heritage Centre in Fujinomiya is indoors.",
      "extras": [
       "yamanashi-shingen-mochi",
       "kawaguchiko-oshino-hakkai",
@@ -5668,7 +5683,7 @@
       "okuoikojo-station": 50,
       "shimizu-nihondaira": 45
      },
-     "rain": "Drop the two Oi valley stops. The World Heritage Centre in Fujinomiya is indoors and next to the hotel.",
+     "rain": "Drop the two Oi valley stops. The World Heritage Centre in Fujinomiya is indoors.",
      "extras": [
       "yaizu-shimada-horaibashi",
       "shizuoka-fujinomiya-whc",
@@ -5780,8 +5795,8 @@
          "service": "Train to Haneda",
          "from": "Ito Station",
          "to": "Haneda Airport",
-         "min": 195,
-         "note": "Allow about 3 h 15 min from the hotel. Train times are not checked."
+         "min": 200,
+         "note": "On the weekend timetable that runs to 12 March 2027: Ito 08:52, Atami 09:19, change to the 09:26, Shinagawa 10:59, then about 18 min on the Keikyu line. That is Haneda between 11:20 and 11:30. For a calm lunch take the Kodama from Atami at 09:32. It is in Shinagawa at 10:11 and costs more. The June times come out in March, so look again."
         },
         {
          "mode": "flight",
@@ -5798,7 +5813,7 @@
          "from": "Nagasaki Airport",
          "to": "Nagasaki Shinchi",
          "min": 60,
-         "note": "Allow about an hour to leave the plane and take the bus. The bus time is not checked."
+         "note": "Allow about an hour to leave the plane and take the bus. The bus is ¥1,400 on the airport page. Its times are not checked. With big bags, ride on to Nagasaki Station and leave them at the hotel first, about 10 min on foot from the station."
         }
        ]
       }
@@ -6029,8 +6044,8 @@
          "service": "Train to Haneda",
          "from": "Ito Station",
          "to": "Haneda Airport",
-         "min": 195,
-         "note": "Allow about 3 h 15 min from the hotel. Train times are not checked."
+         "min": 200,
+         "note": "On the weekend timetable that runs to 12 March 2027: Ito 08:52, Atami 09:19, change to the 09:26, Shinagawa 10:59, then about 18 min on the Keikyu line. That is Haneda between 11:20 and 11:30. For a calm lunch take the Kodama from Atami at 09:32. It is in Shinagawa at 10:11 and costs more. The June times come out in March, so look again."
         },
         {
          "mode": "flight",
@@ -6047,7 +6062,7 @@
          "from": "Nagasaki Airport",
          "to": "Nagasaki Shinchi",
          "min": 60,
-         "note": "Allow about an hour to leave the plane and take the bus. The bus time is not checked."
+         "note": "Allow about an hour to leave the plane and take the bus. The bus is ¥1,400 on the airport page. Its times are not checked. With big bags, ride on to Nagasaki Station and leave them at the hotel first, about 10 min on foot from the station."
         }
        ]
       }
@@ -6500,8 +6515,8 @@
          "service": "Train to Haneda",
          "from": "Ito Station",
          "to": "Haneda Airport",
-         "min": 195,
-         "note": "Allow about 3 h 15 min from the hotel. Train times are not checked."
+         "min": 200,
+         "note": "On the weekend timetable that runs to 12 March 2027: Ito 08:52, Atami 09:19, change to the 09:26, Shinagawa 10:59, then about 18 min on the Keikyu line. That is Haneda between 11:20 and 11:30. For a calm lunch take the Kodama from Atami at 09:32. It is in Shinagawa at 10:11 and costs more. The June times come out in March, so look again."
         },
         {
          "mode": "flight",
@@ -6518,7 +6533,7 @@
          "from": "Nagasaki Airport",
          "to": "Nagasaki Shinchi",
          "min": 60,
-         "note": "Allow about an hour to leave the plane and take the bus. The bus time is not checked."
+         "note": "Allow about an hour to leave the plane and take the bus. The bus is ¥1,400 on the airport page. Its times are not checked. With big bags, ride on to Nagasaki Station and leave them at the hotel first, about 10 min on foot from the station."
         }
        ]
       }
@@ -6662,6 +6677,7 @@
       "misumi-west-port",
       "arao-manda-pit"
      ],
+     "lunchAfter": "kumamoto-suizenji",
      "eat": {
       "kumamoto-suizenji": "Lunch after this, then a free afternoon"
      }
@@ -6970,10 +6986,13 @@
      "sawara-ono-canal",
      "kashima-jingu"
     ],
-    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle, then walk about 10 minutes to Toho Shrine between the runways. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
+    "note": "You land at 08:55, so there is time for food in Terminal 1 first. Take the Nico Nico shuttle to the rental office, then walk about 10 minutes to Toho Shrine between the runways. Walk back to the office to pick up the car. Bring photo ID in case the police check. The car is yours from 13:30. The shop opens at 9:00, so you can ask for an earlier pick-up. You fly overnight, so the day ends early. Melon-no-Mori is optional: the last picking entry is 17:00, so go there straight from Sawara and skip Kashima Jingu.",
     "driveKm": 128,
     "tollYen": 2000,
     "startAt": "12:25",
+    "earliest": {
+     "narita-niconico": "13:30"
+    },
     "stayMin": {
      "narita-toho-shrine": 15,
      "narita-niconico": 15,
@@ -7411,7 +7430,7 @@
   "ito>nagasaki": {
    "label": "Train to Haneda (HND) + flight to Nagasaki (NGS)",
    "mode": "flight",
-   "yen": 19000,
+   "yen": 19200,
    "min": 390,
    "firm": false,
    "status": "estimate",
@@ -7429,11 +7448,11 @@
   "kumamoto>kagoshima": {
    "label": "Kyushu Shinkansen Kumamoto to Kagoshima-Chuo",
    "mode": "rail",
-   "yen": null,
+   "yen": 7970,
    "min": 80,
    "firm": false,
    "status": "estimate",
-   "note": "The fastest trains take about 45 min. The Tsubame takes about an hour. Check the fare before you buy."
+   "note": "The fastest trains take about 45 min. The Tsubame takes about an hour. Reserved seat in the normal season: fare ¥3,740 plus express ¥4,230, from the jr-shinkansen.net table of September 2026, opened 1 Jan 2027. JR does not run that site, so check the fare before you buy."
   },
   "kagoshima>tokyo": {
    "label": "Domestic flight Kagoshima (KOJ) to Tokyo Haneda (HND)",
@@ -7442,7 +7461,7 @@
    "min": 290,
    "firm": false,
    "status": "estimate",
-   "note": "The search showed flights at 9:10, 10:10, 10:55, 12:05, 12:50 and 14:15 on 12 June. Seen in a flight search on 22 December 2026. Look again before you book. Allow about 5 hours door to door, including the airport bus and the train into Tokyo."
+   "note": "For a 09:00 hotel departure, look at the 10:55, 12:05, 12:50 and 14:15 flights found for 12 June. Check how early you need to be at the airport. Seen in a flight search on 22 December 2026. Look again before you book. Allow about 5 hours door to door, including the airport bus and the train into Tokyo."
   },
   "ito>kagoshima": {
    "label": "Train to Shizuoka (FSZ) or Haneda (HND) + flight to Kagoshima (KOJ)",
@@ -8376,6 +8395,92 @@
    "now": 1
   }
  },
+ "stayPhones": {
+  "JR East Hotel Mets Mito": [
+   "029-222-3100",
+   "https://www.hotelmets.jp/mito/"
+  ],
+  "Hotel Route-Inn Aizuwakamatsu": [
+   "0242-28-3370",
+   "https://www.route-inn.co.jp/hotel_list/fukushima/index_hotel_id_233/"
+  ],
+  "Toyoko Inn Ichinoseki Ekimae": [
+   "0191-31-1045",
+   "https://www.toyoko-inn.com/search/detail/00114/"
+  ],
+  "Hotel Route-Inn Odate Eki Minami": [
+   "0186-44-6055",
+   "https://www.route-inn.co.jp/hotel_list/akita/index_hotel_id_535/price/"
+  ],
+  "Koganezaki Furofushi Onsen": [
+   "0173-74-3500",
+   "https://www.furofushi.com/access"
+  ],
+  "Maruya Ryokan, Hijiori Onsen": [
+   "0233-76-2021",
+   "https://maruya-ryokan.com/"
+  ],
+  "Toyoko Inn Niigata Ekimae": [
+   "025-241-1045",
+   "https://travel.rakuten.co.jp/HOTEL/70690/70690_std.html"
+  ],
+  "Hotel Mancho": [
+   "0259-74-3221",
+   "https://niigata-kankou.or.jp/spot/42758"
+  ],
+  "Portside House Mame": [
+   "080-2041-6540",
+   "https://mojibeya.com/mame/"
+  ],
+  "Hotel Route-Inn Numata": [
+   "0278-30-3181",
+   "https://www.route-inn.co.jp/hotel_list/gunma/index_hotel_id_718/parking/"
+  ],
+  "Hotel Grand Vert Kyukaruizawa": [
+   "0267-31-6644",
+   "https://www.grandvert-kyukaruizawa.jp/"
+  ],
+  "Dormy Inn Kofu": [
+   "055-226-5489",
+   "https://dormy-hotels.com/dormyinn/hotels/kofu/"
+  ],
+  "Fujinomiya Fujikyu Hotel": [
+   "0544-23-6666",
+   "https://travel.rakuten.co.jp/HOTEL/210/210_std.html"
+  ],
+  "Toyoko Inn Shizuoka-eki Kita-guchi": [
+   "054-653-1045",
+   "https://www.toyoko-inn.com/search/detail/00315/"
+  ],
+  "Toyoko Inn Atami Ekimae": [
+   "0557-86-1045",
+   "https://www.toyoko-inn.com/search/detail/00166/"
+  ],
+  "Ito Station Hotel": [
+   "0557-37-2233",
+   "https://ito-stationhotel.sakura.ne.jp/yoyaku.html"
+  ],
+  "Hatoya Hotel": [
+   "0557-37-4126",
+   "https://www.hatoyahotel.com/access/"
+  ],
+  "Toyoko Inn Kumamoto Ekimae": [
+   "096-351-1045",
+   "https://www.toyoko-inn.com/search/detail/00168/"
+  ],
+  "Tokyu Stay Monzen-nakacho": [
+   "03-5620-0109",
+   "https://www.tokyustay.co.jp/hotel/MON/"
+  ],
+  "Dormy Inn PREMIUM Nagasaki Ekimae": [
+   "095-822-5489",
+   "https://dormy-hotels.com/dormyinn/hotels/premium_nagasaki/access"
+  ],
+  "JR Kyushu Hotel Kagoshima": [
+   "099-213-8000",
+   "https://kagoshima-kankou.com/reserve/30528"
+  ]
+ },
  "road": [
   {
    "d": "2027-05-18",
@@ -8757,7 +8862,7 @@
    "L": [
     [
      "Bus",
-     "The Hatoya shuttle to Ito Station runs every 20 minutes from 8:50 to 10:30, and once more at 10:45.",
+     "Walk to Ito Station if leaving at 08:00. The Hatoya shuttle to Ito Station starts at 08:50, then runs every 20 minutes to 10:30 and once more at 10:45.",
      "https://www.hatoyahotel.com/access/"
     ]
    ]
@@ -8780,7 +8885,9 @@
    "d": "2027-06-08",
    "free": 1,
    "need": [
-    "kumamoto-castle"
+    "kumamoto-castle",
+    "aso-kusasenri",
+    "aso-shrine"
    ],
    "L": [
     [
@@ -10176,6 +10283,16 @@
  ],
  "watch": [
   {
+   "id": "ito-haneda",
+   "d": "2027-03-13",
+   "need": [
+    "nagasaki-shinchi"
+   ],
+   "t": "New train times from Ito to Haneda",
+   "l": "The times on 5 June are from the timetable that ends on 12 March 2027. Look up a train that leaves Ito before 09:00 on a Saturday.",
+   "u": "https://timetables.jreast.co.jp/timetable/list0143.html"
+  },
+  {
    "id": "tamatebako",
    "m": "2027-01",
    "need": [
@@ -10189,7 +10306,9 @@
    "id": "kumamoto-times",
    "d": "2027-04-04",
    "need": [
-    "kumamoto-castle"
+    "kumamoto-castle",
+    "aso-kusasenri",
+    "aso-shrine"
    ],
    "t": "New bus and train times around Kumamoto",
    "l": "The Sanko Bus times on this site end on 3 April 2027, and JR Kyushu changes its trains each March. Look up Misumi, Yamaga or Aso again if you chose one of them.",
@@ -10605,7 +10724,7 @@
      "id": "sat",
      "base": 1,
      "t": "On Saturday, the day you arrive",
-     "s": "You leave Ito at 08:30, so it is a long day.",
+     "s": "You leave the hotel at 08:00, so it is a long day.",
      "ph": "nagasaki-inasa"
     },
     {
