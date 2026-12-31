@@ -2626,3 +2626,10 @@ body:not(.days-edit) .day-sheet .ds-food-toggle { display: none; }
 .day-sheet .ds-l-last { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
 .day-sheet .ds-scene .sgn li > span:first-child > * { white-space: normal; overflow: visible; }
 .day-sheet .plates .pl small:not(.pl-m) { -webkit-line-clamp: 3; }
+/* Budget lines (northbound-25): room at the table edge, long notes folded */
+details.cn, .panel details.cn, .cost-group details.cn { margin: 0; padding: 0; border: 0; background: none; } .cn > summary { display: inline-flex; align-items: center; min-height: 32px; color: var(--sea); font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; }
+.cn > summary::-webkit-details-marker { display: none; }
+.cn > span { display: block; padding-bottom: 4px; max-width: 68ch; }
+.cost-group .tbl th, .cost-group .tbl td { vertical-align: top; }
+.share-sum { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 0; padding: 0 12px; font-size: 1.05rem; }
+@media (max-width: 639px) { .share-t tr { padding: 10px 12px; } .cn > summary { min-height: 40px; } }

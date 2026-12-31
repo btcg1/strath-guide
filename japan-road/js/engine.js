@@ -787,6 +787,8 @@
         line('fuel', 'Fuel, your share', fuel, 'estimate', cv.fuelNote || B.car.fuelNote || 'Planning estimate.', 'Travel');
         var tolls = r.days.reduce(function (sum, x) { return sum + (x.tollYen ? Math.round(x.tollYen / (x.date <= '2027-05-30' ? 3 : 2)) : 0); }, 0);
         line('tolls', 'ETC tolls, your share', tolls, 'estimate', cv.tollNote || B.car.tollNote || 'ETC tolls per car, split 3 ways to 30 May and 2 ways from 31 May to 3 June.', 'Travel');
+        var pk = r.days.reduce(function (a, x) { var q = parkYen(x, state); return a + (q ? Math.round(q / (x.date <= '2027-05-30' ? 3 : 2)) : 0); }, 0);
+        if (pk) line('parking', 'Parking, your share', pk, 'estimate', 'Hotels and stops with a fee on a page, split 3 ways to 30 May and 2 ways after. Stops marked "Fee not checked" are not in it.', 'Travel');
       }
     }
     line('transfers', 'Trains and Sado car ferries, your share', rail, 'estimate', 'Ferries use a dated car fare divided by three.' + (r.days.some(function (x) { return x.transfer && x.transfer.mode !== 'ferry'; }) ? ' Solo trains use planning estimates, not researched yet.' : '') + (missingLegs.length ? ' Missing fares for ' + missingLegs.join(', ') + ' (counted as ¥0).' : ''), 'Travel');
@@ -843,6 +845,11 @@
   /* C9 (5 Dec 2026): the budget split by day. Same planning figures as budget(). A room figure you typed is
      spread over its nights. Trip-wide items (taxi reserve, luggage, data, contingency, insurance, flights) stay apart,
      and category figures you typed for other lines are not split by day, so the gap is shown, never hidden. */
+  function parkYen(x, state) {
+    if (!M.budget.car || x.date > '2027-06-03') return 0;
+    var y = x.places.reduce(function (a, id) { return a + ((M.parkFees || {})[id] || 0); }, 0), s = x.night && stayOf(x.night.block, state), m = s && /Parking is ¥([\d,]+) a night/.exec(((M.stayRules || {})[s.name] || {}).p || '');
+    return y + (s ? (M.parkHotels || {})[s.name] || (m ? +m[1].replace(/,/g, '') : 0) : 0);
+  }
   function outYen(x) { return (M.outFares || []).reduce(function (a, o) { return a + (x.places.indexOf(o.need) >= 0 ? o.yen : 0); }, 0); }
   /* The 3-day Southern Kyushu pass against the single tickets, when the Shinkansen and Ibusuki fall inside three days. */
   function southPass(r) {
@@ -870,6 +877,7 @@
       if (x.transfer && !x.transfer.missing) p.travel += x.transfer.yen || 0;
       else if (x.transfer) unknown.push('transfer fare');
       var kmPerL = (B.car && B.car.fuelKmPerL) || 17.5, yenPerL = (B.car && B.car.fuelYenPerL) || 174;
+      p.travel += Math.round(parkYen(x, state) / (x.date <= '2027-05-30' ? 3 : 2));
       if (x.tollYen) p.travel += Math.round(x.tollYen / (x.date <= '2027-05-30' ? 3 : 2));
       if (x.driveKm) p.travel += Math.round(x.driveKm / kmPerL * yenPerL / (x.date <= '2027-05-30' ? 3 : 2));
       if (x.date === '2027-05-18' && LY.car != null) p.travel += LY.car;

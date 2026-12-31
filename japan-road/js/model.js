@@ -1462,12 +1462,12 @@
     "name": "Hatoya Hotel",
     "place": "ito-hatoya",
     "room": "One adult (Ben alone)",
-    "washer": "unknown",
+    "washer": "free shared washer",
     "rateYen": null,
     "rateStatus": "unverified",
-    "rateNote": "The solo calendar showed availability for 4 June. The rate for that night is not checked. Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page, coin or dryer not stated).",
+    "rateNote": "The solo calendar showed availability for 4 June. The rate for that night is not checked. Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page). The list on Rakuten Travel calls it free. A dryer is not named.",
     "halfBoard": true,
-    "washNote": "Guest laundry inside the hot spring pool area. Coin or free is not stated."
+    "washNote": "Self-service laundry corner in the hot spring pool area. The list on Rakuten Travel calls it free (a copy from December 2024). A dryer is not named."
    },
    "group": 1
   },
@@ -1827,19 +1827,19 @@
       ]
      ],
      "photo": "hijiori-onsen-market",
-     "verdict": "Audited zero-backtrack loop following your May plan: Toho Shrine, Sawara, Kashima, Mito/Hitachi, Nasu, Aizu, Yonezawa Beef, Zao Okama, Matsuo Mine, Sunday Akita dogs, Hirosaki Apple Park, Furofushi, Hijiori 05:30 market, Tsuruoka festival, 2 full Sado days (Aikawa + Ogi), 3 mole stations, Karuizawa and Yamanashi highlands into Kofu.",
+     "verdict": "Audited zero-backtrack loop after the May plan: Toho Shrine, Sawara, Kashima, Mito/Hitachi, Nasu, Aizu, Yonezawa Beef, Zao Okama, Matsuo Mine, Sunday Akita dogs, Hirosaki Apple Park, Furofushi, Hijiori 05:30 market, Tsuruoka festival, 2 full Sado days (Aikawa + Ogi), 3 mole stations, Karuizawa and Yamanashi highlands into Kofu.",
      "rec": true,
      "gains": [
-      "Follows your updated 18 to 31 May stops end-to-end while trimming the Day 7 inland zigzag and Day 11 overload",
+      "Follows the 18 to 31 May stops end-to-end while trimming the Day 7 inland zigzag and Day 11 overload",
       "Keeps Aikawa + Ogi split on Sado, all 3 mole stations, Usui/Onioshidashi in clean order and Hottarakashi sunset soak"
      ],
      "loses": [
       "Keeps Hoshitoge, Takayama Inari and Fuji-Q Highland in optional on their respective days so late cutoffs hold",
       "Moves Hatoya and Kyushu or mainland solo travel into Stage 3"
      ],
-     "bestIf": "You want your newly planned Northern Honshu, Sado, Karuizawa and Yamanashi route cleanly ordered and timed.",
+     "bestIf": "You want the Northern Honshu, Sado, Karuizawa and Yamanashi route cleanly ordered and timed.",
      "cost": "See the budget. Rates for other dates are marked.",
-     "time": "~2,700 km across 14 drive days into Tokyo",
+     "time": "About 2,270 km by car to Kofu on 30 May, over 14 days",
      "moves": 13,
      "weak": "Day 1 after 13:30 pickup and Day 11 after the 13:15 Naoetsu ferry remain tight if morning stops overrun.",
      "later": "",
@@ -3493,7 +3493,7 @@
      "hitachi-ryujin-bridge",
      "hitachi-fukuroda-falls"
     ],
-    "note": "All six of your stops fit in your order, plus the sea torii from the evening before, if you leave Mito at 07:00. Lunch is at Sea Birds Cafe inside Hitachi Station. At Oiwa Shrine there is time for the main shrine and the big cedar. The summit trail needs longer. Dinner is a buffet at Hotel Okukujikan in Daigo.",
+    "note": "All six stops fit in this order, plus the sea torii from the evening before, if you leave Mito at 07:00. Lunch is at Sea Birds Cafe inside Hitachi Station. At Oiwa Shrine there is time for the main shrine and the big cedar. The summit trail needs longer. Dinner is a buffet at Hotel Okukujikan in Daigo.",
     "driveKm": 122,
     "tollYen": 0,
     "startAt": "07:00",
@@ -3866,7 +3866,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
+    "note": "The May list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -3975,7 +3975,7 @@
      "hitachi-ryujin-bridge",
      "hitachi-fukuroda-falls"
     ],
-    "note": "All six of your stops fit in your order, plus the sea torii from the evening before, if you leave Mito at 07:00. Lunch is at Sea Birds Cafe inside Hitachi Station. At Oiwa Shrine there is time for the main shrine and the big cedar. The summit trail needs longer. Dinner is a buffet at Hotel Okukujikan in Daigo.",
+    "note": "All six stops fit in this order, plus the sea torii from the evening before, if you leave Mito at 07:00. Lunch is at Sea Birds Cafe inside Hitachi Station. At Oiwa Shrine there is time for the main shrine and the big cedar. The summit trail needs longer. Dinner is a buffet at Hotel Okukujikan in Daigo.",
     "driveKm": 122,
     "tollYen": 0,
     "startAt": "07:00",
@@ -4338,7 +4338,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
+    "note": "The May list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -4430,7 +4430,7 @@
      "hitachi-ryujin-bridge",
      "hitachi-fukuroda-falls"
     ],
-    "note": "All six of your stops fit in your order, plus the sea torii from the evening before, if you leave Mito at 07:00. Lunch is at Sea Birds Cafe inside Hitachi Station. At Oiwa Shrine there is time for the main shrine and the big cedar. The summit trail needs longer. Dinner is a buffet at Hotel Okukujikan in Daigo.",
+    "note": "All six stops fit in this order, plus the sea torii from the evening before, if you leave Mito at 07:00. Lunch is at Sea Birds Cafe inside Hitachi Station. At Oiwa Shrine there is time for the main shrine and the big cedar. The summit trail needs longer. Dinner is a buffet at Hotel Okukujikan in Daigo.",
     "driveKm": 122,
     "tollYen": 0,
     "startAt": "07:00",
@@ -4665,7 +4665,7 @@
      "hitachi-ryujin-bridge",
      "hitachi-fukuroda-falls"
     ],
-    "note": "All six of your stops fit in your order, plus the sea torii from the evening before, if you leave Mito at 07:00. Lunch is at Sea Birds Cafe inside Hitachi Station. At Oiwa Shrine there is time for the main shrine and the big cedar. The summit trail needs longer. Dinner is a buffet at Hotel Okukujikan in Daigo.",
+    "note": "All six stops fit in this order, plus the sea torii from the evening before, if you leave Mito at 07:00. Lunch is at Sea Birds Cafe inside Hitachi Station. At Oiwa Shrine there is time for the main shrine and the big cedar. The summit trail needs longer. Dinner is a buffet at Hotel Okukujikan in Daigo.",
     "driveKm": 122,
     "tollYen": 0,
     "startAt": "07:00",
@@ -4954,7 +4954,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
+    "note": "The May list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -5280,7 +5280,7 @@
       "okuoikojo-station",
       "shimizu-nihondaira"
      ],
-     "note": "Your 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Leave Okuoikojo by 14:15, because the Nihondaira terrace has its last entry at 16:30 today.",
+     "note": "The 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Leave Okuoikojo by 14:15, because the Nihondaira terrace has its last entry at 16:30 today.",
      "driveKm": 209,
      "tollYen": 1010,
      "startAt": "07:30",
@@ -5339,7 +5339,7 @@
       "ito-jogasaki",
       "ito-tokaikan"
      ],
-     "note": "The last day with YR. The Mt. Omuro lift closes for its yearly check on some days in June, so look at the notices first. In 2026 it was shut from 15 to 25 June. Take the chairlift up, walk the Jogasaki cliffs and see the old wooden Tokaikan inn. Both sleep in Ito. YR leaves by 07:00 on 4 June. It is about 197 km to the Nico Nico office and the car is due at 13:30.",
+     "note": "The last day together. The Mt. Omuro lift closes for its yearly check on some days in June, so look at the notices first. In 2026 it was shut from 15 to 25 June. Take the chairlift up, walk the Jogasaki cliffs and see the old wooden Tokaikan inn. Both sleep in Ito. YR leaves by 07:00 on 4 June. It is about 197 km to the Nico Nico office and the car is due at 13:30.",
      "driveKm": 49,
      "tollYen": 0,
      "startAt": "09:00",
@@ -5669,7 +5669,7 @@
       "okuoikojo-station",
       "shimizu-nihondaira"
      ],
-     "note": "Your 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Leave Okuoikojo by 14:15, because the Nihondaira terrace has its last entry at 16:30 today.",
+     "note": "The 1 June list in the same order. It is a long drive of about 210 km with narrow roads in the Oi valley. Drive to the Okuoikojo Station car park, so you do not need the train. From there it is 10 to 15 minutes on foot to the station, with steep stairs. Leave Okuoikojo by 14:15, because the Nihondaira terrace has its last entry at 16:30 today.",
      "driveKm": 209,
      "tollYen": 1010,
      "startAt": "07:30",
@@ -5728,7 +5728,7 @@
       "ito-jogasaki",
       "ito-tokaikan"
      ],
-     "note": "The last day with YR. The Mt. Omuro lift closes for its yearly check on some days in June, so look at the notices first. In 2026 it was shut from 15 to 25 June. Take the chairlift up, walk the Jogasaki cliffs and see the old wooden Tokaikan inn. Both sleep in Ito. YR leaves by 07:00 on 4 June. It is about 197 km to the Nico Nico office and the car is due at 13:30.",
+     "note": "The last day together. The Mt. Omuro lift closes for its yearly check on some days in June, so look at the notices first. In 2026 it was shut from 15 to 25 June. Take the chairlift up, walk the Jogasaki cliffs and see the old wooden Tokaikan inn. Both sleep in Ito. YR leaves by 07:00 on 4 June. It is about 197 km to the Nico Nico office and the car is due at 13:30.",
      "driveKm": 49,
      "tollYen": 0,
      "startAt": "09:00",
@@ -7331,7 +7331,7 @@
      "karuizawa-oginoya-yokokawa",
      "gunma-usui-railway-park"
     ],
-    "note": "Your list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
+    "note": "The May list in reverse order. The railway park is down the pass, so you drive back up to Karuizawa at the end. It is a Saturday, so old Karuizawa will be busy at lunch. The railway park has its last entry at 16:30.",
     "driveKm": 125,
     "tollYen": 0,
     "startAt": "07:45",
@@ -8376,6 +8376,9 @@
    "now": 1,
    "p": "Free parking for 148 cars."
   },
+  "Dormy Inn Kofu": {
+   "p": "Parking is ¥1,000 a night from 15:00 to 11:00, 70 spaces in the building next door, first come."
+  },
   "Hotel Grand Vert Kyukaruizawa": {
    "c": 4,
    "now": 1,
@@ -8504,6 +8507,10 @@
   "JR Kyushu Hotel Kagoshima": [
    "099-213-8000",
    "https://kagoshima-kankou.com/reserve/30528"
+  ],
+  "Hotel Okukujikan (Itoen Hotels)": [
+   "0295-72-0650",
+   "https://www.daigo-kanko.jp/stay.html"
   ]
  },
  "ferryNext": {
@@ -8538,6 +8545,25 @@
   "yen": 12000,
   "days": 3,
   "u": "https://www.jrkyushu.co.jp/english/railpass/railpass.html"
+ },
+ "parkFees": {
+  "nakaminato-market": 100,
+  "hitachi-station": 100,
+  "yunokami-ouchijuku": 500,
+  "yunokami-tsuruga-castle": 200,
+  "hiraizumi-chusonji": 400,
+  "osawa-marukan-shokudo": 200,
+  "morioka-daiji-shimizu": 200,
+  "tsuruoka-tenjin": 400,
+  "niigata-bandai-curry": 440,
+  "doai-station": 500,
+  "karuizawa-ginza": 700,
+  "mishima-kakitagawa": 200,
+  "ito-jogasaki": 500
+ },
+ "parkHotels": {
+  "Dormy Inn Kofu": 1000,
+  "Ito Station Hotel": 500
  },
  "road": [
   {
@@ -8666,8 +8692,8 @@
    "L": [
     [
      "Road",
-     "Come to Hijiori from the north, through Shinjo. Route 458 south of Hijiori shuts for the winter, and its 2027 opening day is not out yet.",
-     "https://www.pref.yamagata.jp/doro/",
+     "Come to Hijiori from the north, through Shinjo. Route 458 south of Hijiori has been shut since heavy rain in July 2024, and there is no opening date.",
+     "https://www.pref.yamagata.jp/020026/kensei/joho/kocho/namanokoe/2026nen/6gatsu/0810335.html",
      [
       "@hijiori"
      ]
