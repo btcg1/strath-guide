@@ -2638,3 +2638,15 @@ details.cn, .panel details.cn, .cost-group details.cn { margin: 0; padding: 0; b
 .fc .fd-rep, .fd-on .fd-rep { background: none; color: var(--ink); padding: 0 0 0 9px; border-left: 4px solid #FFDD00; border-radius: 0; margin: 6px 0 2px; }
 .fd-acts .fd-open, .fd-acts > a.btn { border-color: transparent; background: none; padding-left: 0; padding-right: 0; margin: 0 14px 0 -1px; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
 details.fd-trip > summary { min-height: 52px; } details.fd-trip > summary h3 { margin: 0; } details.fd-trip[open] > summary { margin-bottom: 12px; }
+/* Rooms and Bookings (northbound-27): one line per stay, later booking groups folded */
+.stays { list-style: none; margin: 8px 0 0; padding: 0; } .stays > li { border-top: 1px solid var(--rule); } .stays > li:last-child { border-bottom: 1px solid var(--rule); }
+details.stay { border: 0; margin: 0; padding: 0; }
+.stay > summary { display: grid; grid-template-columns: auto 118px minmax(0, 1fr) minmax(0, 220px) 150px; align-items: center; gap: 4px 14px; min-height: 64px; padding: 10px 4px; cursor: pointer; font-weight: 400; }
+.stay > summary small { display: block; font-size: .9rem; color: var(--muted); font-weight: 400; } .stay > summary b { font-weight: 600; } .sy-n small { overflow-wrap: anywhere; } .sy-p { text-align: right; }
+.stay > summary:hover { background: var(--wash, rgba(0, 0, 0, .03)); }
+.sy-in { padding: 4px 4px 18px 30px; } .sy-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; margin: 0 0 12px; } .sy-dl dt { font-size: .86rem; color: var(--muted); } .sy-dl dd { margin: 0; } .sy-card { margin: 0 0 10px; } .sy-in > br { display: none; }
+.bk-list { display: grid; gap: 16px; } .bk-list > .stack { min-width: 0; } details.bk-later { border: 0; margin: 0; padding: 0; min-width: 0; } .bk-later > summary { min-height: 52px; } .bk-later > summary h4 { margin: 0; flex: 1; } .bk-later[open] > summary { margin-bottom: 8px; }
+@media (max-width: 639px) {
+  .stay > summary { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "a n p" ". d d" ". m m"; gap: 2px 10px; } .stay > summary::before { grid-area: a; } .sy-n { grid-area: n; } .sy-p { grid-area: p; align-self: start; } .sy-m { grid-area: m; } .sy-m:empty { display: none; }
+  .sy-d { grid-area: d; display: flex; gap: 8px; align-items: baseline; font-size: .92rem; color: var(--muted); } .sy-d b { font-weight: 500 !important; } .sy-in { padding-left: 22px; }
+}
