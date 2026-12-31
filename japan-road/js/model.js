@@ -3751,7 +3751,7 @@
      "sado-benkei-rock",
      "sado-senjojiki"
     ],
-    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west, so it is a good place for the sunset. After dinner, see Kitazawa lit up in the same town. In 2026 the lights were on from 19:00 to 22:00, April to September.",
+    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west. The sun sets at about 18:58, so stay about half an hour longer if you want to see it. After dinner, see Kitazawa lit up in the same town. In 2026 the lights were on from 19:00 to 22:00, April to September.",
     "driveKm": 92,
     "tollYen": 0,
     "ferry": "niigata",
@@ -3763,7 +3763,7 @@
      "sado-senjojiki": 15
     },
     "moved": [
-     "Donden is optional. It would push the hotel to about 19:25. The ridge road is shut in winter, and its opening day in 2027 is not out yet."
+     "Donden is optional. It makes the check-in about 2 hours later. The ridge road is shut in winter, and its opening day in 2027 is not out yet."
     ],
     "eat": {
      "niigata-port-terminal": "Join the car queue first. Then buy lunch to eat on the ferry"
@@ -4226,7 +4226,7 @@
      "sado-benkei-rock",
      "sado-senjojiki"
     ],
-    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west, so it is a good place for the sunset. After dinner, see Kitazawa lit up in the same town. In 2026 the lights were on from 19:00 to 22:00, April to September.",
+    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west. The sun sets at about 18:58, so stay about half an hour longer if you want to see it. After dinner, see Kitazawa lit up in the same town. In 2026 the lights were on from 19:00 to 22:00, April to September.",
     "driveKm": 92,
     "tollYen": 0,
     "ferry": "niigata",
@@ -4238,7 +4238,7 @@
      "sado-senjojiki": 15
     },
     "moved": [
-     "Donden is optional. It would push the hotel to about 19:25. The ridge road is shut in winter, and its opening day in 2027 is not out yet."
+     "Donden is optional. It makes the check-in about 2 hours later. The ridge road is shut in winter, and its opening day in 2027 is not out yet."
     ],
     "eat": {
      "niigata-port-terminal": "Join the car queue first. Then buy lunch to eat on the ferry"
@@ -5781,21 +5781,29 @@
       "nagasaki-shinchi",
       "nagasaki-inasa"
      ],
-     "note": "Train from Ito to Haneda, then fly to Nagasaki. Drop the bag at the hotel, eat in Chinatown and take the ropeway up Mt. Inasa for the night view. The ropeway stops in bad weather.",
+     "note": "Train to Haneda, the 12:30 flight, then the airport bus. Drop your bags at the hotel, see Chinatown, and go up Mt. Inasa for the night view.",
      "extras": [
       "nagasaki-dejima"
      ],
-     "startAt": "08:00",
+     "startAt": "08:15",
      "timed": {
       "nagasaki-shinchi": {
        "prev": "bed",
        "segs": [
         {
+         "mode": "walk",
+         "service": "To Ito Station with your bags",
+         "from": "Hatoya Hotel",
+         "to": "Ito Station",
+         "min": 30,
+         "note": "About 1.2 km in a straight line. The hotel shuttle starts at 08:50, too late for the 08:52 train, so walk or ask the hotel for a taxi."
+        },
+        {
          "mode": "train",
          "service": "Train to Haneda",
          "from": "Ito Station",
          "to": "Haneda Airport",
-         "min": 200,
+         "min": 155,
          "note": "On the weekend timetable that runs to 12 March 2027: Ito 08:52, Atami 09:19, change to the 09:26, Shinagawa 10:59, then about 18 min on the Keikyu line. That is Haneda between 11:20 and 11:30. For a calm lunch take the Kodama from Atami at 09:32. It is in Shinagawa at 10:11 and costs more. The June times come out in March, so look again."
         },
         {
@@ -5813,7 +5821,7 @@
          "from": "Nagasaki Airport",
          "to": "Nagasaki Shinchi",
          "min": 60,
-         "note": "Allow about an hour to leave the plane and take the bus. The bus is ¥1,400 on the airport page. Its times are not checked. With big bags, ride on to Nagasaki Station and leave them at the hotel first, about 10 min on foot from the station."
+         "note": "Allow about an hour to leave the plane and take the bus. The bus is ¥1,400 on the airport page. Its times are not checked. With big bags, ride on to Nagasaki Station and leave them at the hotel first, about 10 min on foot from the station. Then take the tram back to Chinatown. Allow about 45 min more, an estimate."
         }
        ]
       }
@@ -6030,21 +6038,29 @@
       "nagasaki-shinchi",
       "nagasaki-inasa"
      ],
-     "note": "Train from Ito to Haneda, then fly to Nagasaki. Eat in Chinatown and take the ropeway up Mt. Inasa for the night view.",
+     "note": "Train to Haneda, the 12:30 flight, then the airport bus. Drop your bags at the hotel, see Chinatown, and go up Mt. Inasa for the night view.",
      "extras": [
       "nagasaki-megane-bridge"
      ],
-     "startAt": "08:00",
+     "startAt": "08:15",
      "timed": {
       "nagasaki-shinchi": {
        "prev": "bed",
        "segs": [
         {
+         "mode": "walk",
+         "service": "To Ito Station with your bags",
+         "from": "Hatoya Hotel",
+         "to": "Ito Station",
+         "min": 30,
+         "note": "About 1.2 km in a straight line. The hotel shuttle starts at 08:50, too late for the 08:52 train, so walk or ask the hotel for a taxi."
+        },
+        {
          "mode": "train",
          "service": "Train to Haneda",
          "from": "Ito Station",
          "to": "Haneda Airport",
-         "min": 200,
+         "min": 155,
          "note": "On the weekend timetable that runs to 12 March 2027: Ito 08:52, Atami 09:19, change to the 09:26, Shinagawa 10:59, then about 18 min on the Keikyu line. That is Haneda between 11:20 and 11:30. For a calm lunch take the Kodama from Atami at 09:32. It is in Shinagawa at 10:11 and costs more. The June times come out in March, so look again."
         },
         {
@@ -6062,7 +6078,7 @@
          "from": "Nagasaki Airport",
          "to": "Nagasaki Shinchi",
          "min": 60,
-         "note": "Allow about an hour to leave the plane and take the bus. The bus is ¥1,400 on the airport page. Its times are not checked. With big bags, ride on to Nagasaki Station and leave them at the hotel first, about 10 min on foot from the station."
+         "note": "Allow about an hour to leave the plane and take the bus. The bus is ¥1,400 on the airport page. Its times are not checked. With big bags, ride on to Nagasaki Station and leave them at the hotel first, about 10 min on foot from the station. Then take the tram back to Chinatown. Allow about 45 min more, an estimate."
         }
        ]
       }
@@ -6500,22 +6516,30 @@
       "nagasaki-shinchi",
       "nagasaki-inasa"
      ],
-     "note": "Take JR + Keikyu from Ito to Haneda (~2 h 15 m, ~2,300 yen local or ~5,200 yen Odoriko), fly HND to Nagasaki (JAL Explorer Pass, Solaseed or ANA, ~1 h 45 m) and bus to Nagasaki Station for Chinatown dinner and Mt. Inasa night view.",
+     "note": "Train to Haneda, the 12:30 flight, then the airport bus. Drop your bags at the hotel, see Chinatown, and go up Mt. Inasa for the night view.",
      "extras": [
       "nagasaki-dejima",
       "nagasaki-megane-bridge"
      ],
-     "startAt": "08:00",
+     "startAt": "08:15",
      "timed": {
       "nagasaki-shinchi": {
        "prev": "bed",
        "segs": [
         {
+         "mode": "walk",
+         "service": "To Ito Station with your bags",
+         "from": "Hatoya Hotel",
+         "to": "Ito Station",
+         "min": 30,
+         "note": "About 1.2 km in a straight line. The hotel shuttle starts at 08:50, too late for the 08:52 train, so walk or ask the hotel for a taxi."
+        },
+        {
          "mode": "train",
          "service": "Train to Haneda",
          "from": "Ito Station",
          "to": "Haneda Airport",
-         "min": 200,
+         "min": 155,
          "note": "On the weekend timetable that runs to 12 March 2027: Ito 08:52, Atami 09:19, change to the 09:26, Shinagawa 10:59, then about 18 min on the Keikyu line. That is Haneda between 11:20 and 11:30. For a calm lunch take the Kodama from Atami at 09:32. It is in Shinagawa at 10:11 and costs more. The June times come out in March, so look again."
         },
         {
@@ -6533,7 +6557,7 @@
          "from": "Nagasaki Airport",
          "to": "Nagasaki Shinchi",
          "min": 60,
-         "note": "Allow about an hour to leave the plane and take the bus. The bus is ¥1,400 on the airport page. Its times are not checked. With big bags, ride on to Nagasaki Station and leave them at the hotel first, about 10 min on foot from the station."
+         "note": "Allow about an hour to leave the plane and take the bus. The bus is ¥1,400 on the airport page. Its times are not checked. With big bags, ride on to Nagasaki Station and leave them at the hotel first, about 10 min on foot from the station. Then take the tram back to Chinatown. Allow about 45 min more, an estimate."
         }
        ]
       }
@@ -6572,14 +6596,14 @@
       "shimabara-carp-street",
       "shimabara-port"
      ],
-     "note": "Take the yellow Shimabara Railway along the sea and stop at Omisaki, the station on the shore. Then see the castle, eat guzoni soup in front of it and walk the street with carp in the water. There is free time before the ferry to Kumamoto.",
+     "note": "Take the yellow Shimabara Railway along the sea and stop at Omisaki, the station on the shore. Then see the castle, eat guzoni soup in front of it and walk the street with carp in the water.",
      "extras": [
       "shimabara-shimeiso"
      ],
      "eat": {
       "shimabara-castle": "Leave your bag at Shimabara Station first, 400 yen, open 6:25 to 19:50",
       "shimabara-himematsuya": "Lunch here. Try the Shimabara rice cake soup.",
-      "shimabara-port": "Buy the ticket and board. There is no time for more here"
+      "shimabara-port": "Buy the ticket and board."
      },
      "startAt": "08:00",
      "stayMin": {
@@ -6630,7 +6654,7 @@
          "to": "Shimabarako Station",
          "dep": "15:00",
          "arr": "15:10",
-         "note": "Trains leave every hour. The 13:00 train also makes the 13:50 ferry."
+         "note": "Take your bag from Shimabara Station first. Trains leave every hour. The 13:00 train also makes the 13:50 ferry."
         }
        ],
        "after": 5
@@ -6859,7 +6883,7 @@
          "to": "Ibusuki Station",
          "dep": "14:34",
          "arr": "14:52",
-         "note": "Do not miss this one. The next is 16:59."
+         "note": "Do not miss this one. The next train leaves Nishi-Oyama at about 17:00."
         },
         {
          "mode": "train",
@@ -6868,7 +6892,7 @@
          "to": "Kagoshima-Chuo Station",
          "dep": "15:07",
          "arr": "16:00",
-         "note": "Sightseeing train, every seat is reserved. It is ¥2,950 with the seat on a normal day. If it is full, the local at 15:53 arrives at 17:10."
+         "note": "Sightseeing train, every seat is reserved. It is ¥2,950 with the seat on a normal day. If it is full, take the local train at 15:53 from Ibusuki. It arrives at 17:10."
         }
        ],
        "after": 10
@@ -7208,7 +7232,7 @@
      "ryotsu-futatsugame",
      "sado-senjojiki"
     ],
-    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west, so it is a good place for the sunset. After dinner, see Kitazawa lit up in the same town. In 2026 the lights were on from 19:00 to 22:00, April to September.",
+    "note": "The 09:25 car ferry reaches Ryotsu at 11:55. Then drive the north coast in one direction to Aikawa. Senjojiki faces west. The sun sets at about 18:58, so stay about half an hour longer if you want to see it. After dinner, see Kitazawa lit up in the same town. In 2026 the lights were on from 19:00 to 22:00, April to September.",
     "driveKm": 92,
     "tollYen": 0,
     "ferry": "niigata",
@@ -7461,7 +7485,7 @@
    "min": 290,
    "firm": false,
    "status": "estimate",
-   "note": "For a 09:00 hotel departure, look at the 10:55, 12:05, 12:50 and 14:15 flights found for 12 June. Check how early you need to be at the airport. Seen in a flight search on 22 December 2026. Look again before you book. Allow about 5 hours door to door, including the airport bus and the train into Tokyo."
+   "note": "For a 09:00 hotel departure, look at the 10:55, 12:05, 12:50 and 14:15 flights found for 12 June. The stops in Tokyo fit a flight at about 10:55. A later flight moves them too. Check how early you need to be at the airport. Seen in a flight search on 22 December 2026. Look again before you book. Allow about 5 hours door to door, including the airport bus and the train into Tokyo."
   },
   "ito>kagoshima": {
    "label": "Train to Shizuoka (FSZ) or Haneda (HND) + flight to Kagoshima (KOJ)",
@@ -8266,8 +8290,8 @@
  ],
  "backups": {
   "zao-okama": "Cloud can hide the crater. If the top is covered, skip the road up and go to the hotel early.",
-  "niigata-port-terminal": "If the ferry is cancelled, stay one more night in Niigata and call the Sado hotel the same morning. Then do Sado as a one night trip.",
-  "sado-ogi-port": "If this ferry is cancelled, the other way off the island is Ryotsu to Niigata. Skip Kiyotsu Gorge that day and drive straight to the hotel.",
+  "niigata-port-terminal": "If you miss the 09:25, the next car ferry leaves at 12:35 and is in Ryotsu at 15:05. Call the port on 025-245-5111. If the ferry is cancelled, stay one more night in Niigata and call the Sado hotel the same morning. Then do Sado as a one night trip.",
+  "sado-ogi-port": "If you miss the 10:35, the next one leaves at 17:25 and is in Naoetsu at 20:05. Call the port on 0259-86-3110, then tell the hotel. If this ferry is cancelled, the other way off the island is Ryotsu to Niigata. Skip Kiyotsu Gorge that day and drive straight to the hotel.",
   "sado-tarai-rikiya": "Tub boats can stop in strong wind. Ask before you pay, and have a slow coffee at the port if they are not running.",
   "nagasaki-gunkanjima-port": "Rough sea can stop the landing or the whole cruise. Then do Glover Garden first and add Dejima. You can cancel for free until 8 days before.",
   "shimabara-port": "If the ferry stops for bad weather, ride the same railway back to Isahaya and take JR trains to Kumamoto. It is a longer way, so check the ferry site in the morning.",
@@ -8480,6 +8504,22 @@
    "099-213-8000",
    "https://kagoshima-kankou.com/reserve/30528"
   ]
+ },
+ "ferryNext": {
+  "niigata-port-terminal": {
+   "dep": "09:25",
+   "next": "12:35",
+   "arr": "15:05",
+   "tel": "025-245-5111",
+   "url": "https://www.sadokisen.co.jp/news/wp-content/uploads/sites/14/2026/10/timetable_2027.pdf"
+  },
+  "sado-ogi-port": {
+   "dep": "10:35",
+   "next": "17:25",
+   "arr": "20:05",
+   "tel": "0259-86-3110",
+   "url": "https://www.sadokisen.co.jp/news/wp-content/uploads/sites/14/2026/10/timetable_2027.pdf"
+  }
  },
  "road": [
   {
@@ -8862,7 +8902,7 @@
    "L": [
     [
      "Bus",
-     "Walk to Ito Station if leaving at 08:00. The Hatoya shuttle to Ito Station starts at 08:50, then runs every 20 minutes to 10:30 and once more at 10:45.",
+     "For the 08:52 train, walk to Ito Station or take a taxi. The Hatoya shuttle to Ito Station starts at 08:50, then runs every 20 minutes to 10:30 and once more at 10:45.",
      "https://www.hatoyahotel.com/access/"
     ]
    ]

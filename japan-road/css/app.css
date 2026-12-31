@@ -2613,3 +2613,5 @@ body:not(.days-edit) .day-sheet .ds-food-toggle { display: none; }
   .day-sheet .ds-side .plates { max-width: 720px; }
   .day-sheet .ds-map-wrap .rmap { height: calc(100vh - var(--hh, 64px) - 184px); min-height: 440px; max-height: 860px; }
 }
+/* northbound-23: the link inside the late arrival line is easy to tap */
+.link-btn[data-act="lighter"] { min-height: 28px; }

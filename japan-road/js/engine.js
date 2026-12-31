@@ -632,7 +632,7 @@
         var hit = ev.date ? (dt >= ev.date && dt <= (ev.dateEnd || ev.date)) : (ev.weekday === day.wd && nb && ev.near.indexOf(nb.block) >= 0);
         if (!hit) return;
         var base = nb ? nb.block : 'tokyo';
-        day.events.push({ ev: ev, here: ev.near.indexOf(base) >= 0, base: base });
+        day.events.push({ ev: ev, here: ev.near.indexOf(base) >= 0 || day.places.indexOf(ev.place) >= 0, base: base });
       });
       day.cal = [];
       (M.calendar || []).forEach(function (c) {

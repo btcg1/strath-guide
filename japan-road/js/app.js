@@ -1453,18 +1453,22 @@
   function dayPlan(x) {
     var places = x.places || [], t = x.transfer, prev = route.days[x.i - 1], stay = x.night ? N.stayOf(x.night.block, state) : null, prior = prev && prev.night ? N.stayOf(prev.night.block, state) : null;
     var sc = buildDaySchedule(x, x.plan || {}, places, t && t.leg ? t.leg.steps : [], prior, stay, dayRoute(x).dp, optStops(x)), b = sc.confCount ? sc.main : sc.all;
-    return { leave: sc.startMin, stops: places.filter(function (id) { return b.byId[id] && P[id]; }).map(function (id) { return { id: id, arr: b.byId[id].arr, dep: b.byId[id].dep }; }), lunch: b.lunch, idle: b.idle || 0, eta: b.hotelEta, stay: stay, car: sc.isCarDay, sunsetMargin: sunsetMargin(x, b.hotelEta) };
+    return { leave: sc.startMin, stops: places.filter(function (id) { return b.byId[id] && P[id]; }).map(function (id) { return { id: id, arr: b.byId[id].arr, dep: b.byId[id].dep }; }), lunch: b.lunch, noon: b.noon || '', idle: b.idle || 0, eta: b.hotelEta, stay: stay, car: sc.isCarDay, sunsetMargin: sunsetMargin(x, b.hotelEta) };
   }
-  /* Which stop to drop on a full day, and how much earlier you reach the hotel. Uses the same clock as the day page. */
-  function lighterSheet(D) {
-    var x = route.days.filter(function (q) { return q.date === D; })[0]; if (!x) return '';
-    var now = dayPlan(x), keep = state.stopStatus || {}, bed = now.stay && now.stay.place;
-    var rows = (x.places || []).filter(function (id) { return P[id] && id !== bed && !(P[id].types || []).some(function (t) { return t === 'transport'; }); }).map(function (id) {
+  function skipRows(x, now) {
+    var D = x.date, keep = state.stopStatus || {}, bed = now.stay && now.stay.place;
+    return (x.places || []).filter(function (id) { return P[id] && id !== bed && !(P[id].types || []).some(function (t) { return t === 'transport'; }); }).map(function (id) {
       var k = D + ':' + id, off = keep[k] === 'skip', had = keep[k];
       state.stopStatus = Object.assign({}, keep); if (off) delete state.stopStatus[k]; else state.stopStatus[k] = 'skip';
       var e; try { e = dayPlan(x).eta; } catch (er) { e = null; } state.stopStatus = keep; if (!had) delete keep[k];
       return { id: id, off: off, gain: e == null || now.eta == null ? 0 : off ? e - now.eta : now.eta - e };
     }).sort(function (a, b) { return (b.off - a.off) || b.gain - a.gain; });
+  }
+  /* Which stop to drop on a full day, and how much earlier you reach the hotel. Uses the same clock as the day page. */
+  function lighterSheet(D) {
+    var x = route.days.filter(function (q) { return q.date === D; })[0]; if (!x) return '';
+    var now = dayPlan(x);
+    var rows = skipRows(x, now);
     var out = now.eta != null ? now.eta - now.leave : null;
     return sheetHead('A lighter ' + N.fmt(D)) + '<div class="sheet-body"><div class="lt-top"><p><small class="muted">Leave</small><b class="num">' + fmtClock(now.leave) + '</b></p><p><small class="muted">At the hotel</small><b class="num">' + (now.eta != null ? fmtClock(now.eta) : 'n/a') + '</b></p><p><small class="muted">Time out</small><b class="num">' + (out != null ? fmtDur(out) : 'n/a') + '</b></p></div><p>Turn a stop off to see the new times. Turn it on again whenever you like.</p><ul class="plain lt-l">' + rows.map(function (r) {
       return '<li' + (r.off ? ' class="off"' : '') + '><span><b>' + esc(P[r.id].name.replace(/\s*\(.*$/, '')) + '</b>' + (easySkip(r.id, D) ? ' <em class="lt-s">Suggested</em>' : '') + '<small class="muted">' + (r.off ? 'Skipped' + (r.gain > 0 ? ', gives you ' + fmtDur(r.gain) : '') : r.gain >= 5 ? 'Skip it to arrive ' + fmtDur(r.gain) + ' earlier' : 'Hardly changes the day') + '</small></span><button class="sw" role="switch" aria-checked="' + !r.off + '" data-act="lighter-skip" data-d="' + D + '" data-id="' + esc(r.id) + '" aria-label="Keep ' + esc(P[r.id].name) + '"><i></i></button></li>';
@@ -1752,7 +1756,7 @@
     var g = progress(), B = N.budget(route, state), cap = (M.budget && M.budget.ceilingSgd) || 7000, html = '', over = B.allIn != null && B.allIn > cap;
     var D = driveDays(), kmT = 0, drv = 0; D.forEach(function (x) { kmT += x.km; drv += x.drive; });
     var td = todayIso(), todo = g.bk.filter(function (b) { return !b.done; }).sort(function (a, b) { return (a.date || '9999') < (b.date || '9999') ? -1 : (a.date || '9999') > (b.date || '9999') ? 1 : 0; });
-    var soon = todo.filter(function (b) { return !b.date || b.date >= td; }), first = (soon.length ? soon : todo)[0];
+    var soon = todo.filter(function (b) { return !b.date || b.date >= td; }), next1 = (soon.length ? soon : todo)[0], openN = openNow(g.bk), first = openN && next1 ? { title: openN + (openN === 1 ? ' booking is' : ' bookings are') + ' open now', when: DC().count().done < DC().count().n ? 'Choose your route and hotels first, because they change the list.' : 'Next to open: ' + next1.title + '. ' + next1.when } : next1;
     html += X().hero(first ? { href: '#/book', title: first.title, when: first.when } : null, (!isF() && todayIso() < route.days[0].date && DC().count().done < DC().count().n ? '<a class="btn at-go" href="#/decide">Make your choices</a>' + contBtn().replace('btn primary', 'btn at-ghost') : contBtn().replace('btn primary', first && todayIso() < route.days[0].date ? 'btn at-ghost' : 'btn at-go')));
     var dq = DC().count(), task = function (href, t, sub, a, b) { return '<li><a class="tk" href="' + href + '"><span><b>' + t + '</b><small>' + sub + '</small></span><span class="tk-s' + (b && a >= b ? ' done">Done' : '">' + a + ' of ' + b) + '</span><i class="tk-bar" aria-hidden="true"><u style="--v:' + (b ? Math.min(1, a / b).toFixed(3) : 0) + '"></u></i></a></li>'; };
     html += '<section class="panel tasks"><h3>Getting ready</h3><ul class="plain">' +
@@ -1841,25 +1845,34 @@
     var pt = stay && stay.name === 'Koganezaki Furofushi Onsen' && (P[stay.place] || basePt(x.night.block));
     return pt && eta != null ? Math.round(X().sun(x.date, pt.lat, pt.lng).set) - Math.round(eta) : null;
   }
+  /* The one stop that would bring you there in time, never taken off by itself. */
+  function lateFix(x, late) {
+    var now = dayPlan(x), rows = skipRows(x, now).filter(function (r) { return !r.off && r.gain >= late; }), q = rows.filter(function (r) { return easySkip(r.id, x.date); })[0] || rows[rows.length - 1];
+    return (q ? ' Without ' + esc(P[q.id].name.replace(/\s*\(.*$/, '')) + ' you arrive at about ' + fmtClock(now.eta - q.gain) + '.' : '') + ' <button class="link-btn" data-act="lighter" data-d="' + x.date + '">See what you can skip</button>';
+  }
   function hotelArrival(x, eta) {
     var r = lastIn(x), sun = sunsetMargin(x, eta);
     if (!newBed(x)) r = { tel: r.tel };
     var details = (r.l ? 'Last check-in is ' + fmtClock(r.l) + '. ' : '') +
-      (r.ld ? 'Check in by ' + fmtClock(r.ld) + ' for dinner. ' : '') +
+      (r.ld ? 'Check in by ' + fmtClock(r.ld) + (/dinner optional/.test(stayMeals(N.stayOf(x.night.block, state)).stayBadge || '') ? ' if you book dinner there. ' : ' for dinner. ') : '') +
       (r.tel ? '<a href="tel:' + esc(r.tel) + '">Call ' + esc(r.tel) + '</a>' : '');
     var warnings = [[r.ld, 'dinner'], [r.l, 'last check-in']].map(function (entry) {
       var margin = entry[0] - eta;
       if (eta == null || !entry[0] || margin > 30) return '';
-      return '<p role="status" class="ds-ferry-warn">' + (margin < 0 ? 'Arrival is ' + fmtDur(-margin) + ' after' : margin === 0 ? 'Arrival is at' : 'Only ' + fmtDur(margin) + ' before') + ' the ' + entry[1] + ' deadline.</p>';
+      return '<p role="status" class="ds-ferry-warn">' + (margin < 0 ? 'Arrival is ' + fmtDur(-margin) + ' after' : margin === 0 ? 'Arrival is at' : 'Only ' + fmtDur(margin) + ' before') + ' the ' + entry[1] + ' deadline.' + (margin < 0 && !isF() ? lateFix(x, -margin) : '') + '</p>';
     }).join('');
     return (details ? '<p class="small ds-check-in">' + details + '</p>' : '') + warnings +
       (sun == null ? '' : '<p class="small">Arrival at ' + fmtClock(eta) + (sun === 0 ? ' is at sunset.' : ' is ' + Math.abs(sun) + ' min' + (sun > 0 ? ' before' : ' after') + ' sunset.') + '</p>');
   }
   function noteFold(x, id, title, small, body) { return '<details class="ds-fold" id="ds-' + x.date + '-' + id + '" data-optkey="fold:' + esc(x.date) + ':' + id + '"><summary><span>' + title + '</span><small>' + small + '</small></summary><div class="ds-in">' + body + '</div></details>'; }
-  function roadFold(x, sched) {
-    var q = sched ? (M.road || []).filter(function (r) { return r.d === x.date && !r.free === !!sched.isCarDay && r.need.some(function (id) { return (x.places || []).indexOf(id) >= 0; }); })[0] : null; if (!q) return '';
+  function fillUp(l) { return l[0] === 'Fuel' && /Fill up/.test(l[1]); }
+  function roadLines(x, sched) {
+    var q = sched ? (M.road || []).filter(function (r) { return r.d === x.date && !r.free === !!sched.isCarDay && r.need.some(function (id) { return (x.places || []).indexOf(id) >= 0; }); })[0] : null; if (!q) return [];
     /* A line can have its own condition: a stop that is still on, or @town for where you sleep. */
-    var on = function (id) { return id[0] === '@' ? !!x.night && x.night.block === id.slice(1) : (x.places || []).indexOf(id) >= 0 && (state.stopStatus || {})[x.date + ':' + id] !== 'skip'; }, L = q.L.filter(function (l) { return !l[3] || l[3].some(on); }); if (!L.length) return '';
+    var on = function (id) { return id[0] === '@' ? !!x.night && x.night.block === id.slice(1) : (x.places || []).indexOf(id) >= 0 && (state.stopStatus || {})[x.date + ':' + id] !== 'skip'; }, L = q.L.filter(function (l) { return !l[3] || l[3].some(on); }); L.free = q.free; return L;
+  }
+  function roadFold(x, sched) {
+    var L0 = roadLines(x, sched), L = L0.filter(function (l) { return !fillUp(l); }), q = { free: L0.free }; if (!L.length) return '';
     var ks = L.map(function (l) { return { Fuel: 'fuel', Stop: 'a place to stop', Road: 'tolls and closures', Car: 'the car pick-up', Eat: 'food', Bus: 'buses', Boat: 'the ferry', Pay: 'how to pay', Bag: 'bags', See: 'something to see', News: 'news' }[l[0]]; }).filter(function (k, i, a) { return a.indexOf(k) === i; }).join(', ');
     return noteFold(x, 'road', q.free ? 'Getting around today' : 'On the road today', ks, '<ul class="plain ds-notes">' + L.map(function (l) { return '<li><span class="k">' + l[0] + '</span><span>' + esc(l[1]) + '<span class="ds-nl"><a href="' + ea(l[2]) + '" target="_blank" rel="noopener">Source<span class="vh"> for ' + esc(l[1].slice(0, 40)) + '</span></a></span></span></li>'; }).join('') + '</ul><p class="small muted">Read from 23 to 27 Dec 2026. ' + (q.free ? 'Times can change by 2027.' : 'Check closures again the week before.') + '</p>');
   }
@@ -2704,8 +2717,10 @@
     if (mode.lunchStop && s.byId[mode.lunchStop]) {
       return seq.some(function (it) { return it.id === mode.chosenLunch; }) ? s : simRun(seq, startMin, startPt, endPt, isCarDay, mode, ferryInfo, true);
     }
+    if (s.rideNoon && ferryInfo) s.noon = 'ferry';
     if (startMin > 690 || s.hotelEta < 810 || s.rideNoon) return s;
-    if (seq.some(function (it) { var q = s.byId[it.id]; return it.meal && q && (q.arr >= 630 || q.dep >= 720) && q.arr <= 870; })) return s;
+    var eatAt = seq.filter(function (it) { var q = s.byId[it.id]; return it.meal && q && (q.arr >= 630 || q.dep >= 720) && q.arr <= 870; })[0];
+    if (eatAt) { s.noon = eatAt.id; return s; }
     return simRun(seq, startMin, startPt, endPt, isCarDay, mode, ferryInfo, true);
   }
   /* A leg with a real timetable: get to the platform, wait for the departure, ride, walk on. */
@@ -2885,7 +2900,7 @@
     if (trimMin > 0) parts.push('trim ' + trims.length + ' stay' + (trims.length === 1 ? '' : 's') + ' (-' + fmtDur(trimMin) + ')');
     if (!parts.length && !skipCand) return null;
     var endTxt = fmtClock(sim.lastActEnd || sim.hotelEta);
-    parts.push(sim.over6pmCount === 0 && sim.closeFailCount === 0 ? 'finishes ' + endTxt + ' (fits 6pm cutoff)' : (skipCand ? 'finishes ' + endTxt + ' (or skip ' + skipCand.name + ')' : 'finishes ' + endTxt));
+    parts.push(sim.over6pmCount === 0 && sim.closeFailCount === 0 ? 'finishes ' + endTxt + ' (before 18:00)' : (skipCand ? 'finishes ' + endTxt + ' (or skip ' + skipCand.name + ')' : 'finishes ' + endTxt));
     return {
       newStartMin: candStart,
       newStartStr: fmtClock(candStart).slice(0, 5),
@@ -3019,7 +3034,7 @@
         o.preview = {
           arr: res.arr, dep: res.dep, deltaMin: delta, hotelEta: wi.hotelEta, over6pm: over, overEnd: endAt,
           closeBad: oCloseBad, closeMsg: oCloseMsg, over: over || oCloseBad,
-          text: 'If added: ' + fmtClock(res.arr) + ' to ' + fmtClock(res.dep) + (oCloseBad ? ' (' + oCloseMsg + ')' : over ? ' (pushes daytime stop to ' + fmtClock(endAt) + ', past 6pm cutoff)' : ' (' + (delta ? fmtDur(Math.abs(delta)) + (delta > 0 ? ' later' : ' earlier') : 'no extra time') + ', check-in ' + fmtClock(wi.hotelEta) + ')')
+          text: 'If added: ' + fmtClock(res.arr) + ' to ' + fmtClock(res.dep) + (oCloseBad ? ' (' + oCloseMsg + ')' : over ? ' (the last stop then ends at ' + fmtClock(endAt) + ', after 18:00)' : ' (' + (delta ? fmtDur(Math.abs(delta)) + (delta > 0 ? ' later' : ' earlier') : 'no extra time') + ', check-in ' + fmtClock(wi.hotelEta) + ')')
         };
       }
     });
@@ -3219,10 +3234,16 @@
     var otherLegs = (x.legs || []).filter(function (l) { return l.id !== seenLeg; });
     if (t && t.missing) tag('Check', 'No transfer data for ' + esc(t.label) + '. This pairing is not part of a researched route. Check the stage choices.');
     stepList.forEach(function (s) { if (s.note && /check.in|due back|counter cutoff/i.test(s.note)) { var ci = s.note.match(/check.in by (\d{1,2}:\d\d)/i); tag('Time', ci ? 'Ferry check-in closes ' + ci[1] : esc(s.note)); } });
+    var fnId = Object.keys(M.ferryNext || {}).filter(function (id) { return places.indexOf(id) >= 0; })[0];
+    if (sched.ferryCheckInMin && fnId) {
+      var fn = M.ferryNext[fnId];
+      tag('Time', '<b>' + (sched.mode.queueId ? 'Be in the car queue by ' : 'Check the car in by ') + fmtClock(sched.ferryCheckInMin) + ' for the ' + fn.dep + ' ferry.</b>' + (' If you miss it, the next one leaves at ' + fn.next + ' and lands at ' + fn.arr + '. Port: <a href="tel:' + fn.tel + '">' + fn.tel + '</a>. <a href="' + ea(fn.url) + '" target="_blank" rel="noopener">2027 timetable</a>'));
+    }
+    roadLines(x, sched).filter(fillUp).forEach(function (l) { tag('Fuel', esc(l[1]) + ' <a href="' + ea(l[2]) + '" target="_blank" rel="noopener">Source</a>'); });
     if (x.type === 'flight') tag('Time', '<b>Target arrival 14:00 to 14:15.</b> Counter cutoff 15:55. Backup: Skyliner from Ueno or the limousine bus.');
     if (x.editStale) tag('Check', '<b>Your edit for this date was made for another route</b> (' + esc((String(x.editStale.ctx || '').split(':')[1] || '').split(',').map(N.name).join(', ')) + '), so the planner\'s plan shows here. Your picks are kept as unassigned. <button class="btn small" data-act="ed-discard" data-d="' + D + '">Discard the old edit</button>');
     (x.closures || []).forEach(function (c) { tag('Closed', '<b>Closed that day:</b> ' + esc(c.text) + (c.id === 'kosaka-rail-park' ? ' Fix: Stage 6 draft gives Odate three nights so the railbike falls on Thursday.' : '')); });
-    (x.events || []).forEach(function (e) { tag('Event', '<b>' + esc(e.ev.title) + '.</b> ' + esc(e.ev.note) + ' ' + (e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '<span class="ds-watch-status">' + st(e.ev.status) + '</span>'); });
+    (x.events || []).forEach(function (e) { tag('Event', '<b>' + esc(e.ev.title) + '.</b> ' + esc(e.ev.note) + ' ' + (places.indexOf(e.ev.place) >= 0 ? 'It is on the plan for this day.' : e.here ? 'You are nearby.' : 'You are in ' + esc(N.name(e.base)) + ' that day. ' + esc(e.ev.fix)) + '<span class="ds-watch-status">' + st(e.ev.status) + '</span>'); });
     (x.cal || []).forEach(function (k) { tag('Holiday', k.full ? '<b>' + esc(k.c.title) + '.</b> ' + esc(k.c.body) + '<span class="ds-watch-status">' + st(k.c.status) + '</span>' : esc(k.c.short) + ' <a href="#/itinerary/days" data-act="jump" data-d="hol">More</a>'); });
     (bk || []).filter(function (b) { return b.date === D && b.id !== 'car'; }).forEach(function (b) { tag('Book', '<b>Booking action:</b> ' + esc(b.title) + '. ' + esc(b.when)); });
     (bk || []).filter(function (b) { return (b.id === 'car' && x.type === 'arrival') || (b.id === 'tatakokan' && places.indexOf('sado-tatakokan') >= 0) || (b.id === 'fujiq' && places.indexOf('fujiq-highland') >= 0) || (b.id.indexOf('ferry:') === 0 && (b.title.indexOf(N.fmt(D)) >= 0 || b.id === 'ferry:ogi' && D === '2027-05-22')); }).forEach(function (b) { tag(b.id === 'car' ? 'Time' : 'Book', '<b>' + esc(b.title) + '.</b> ' + esc(b.when)); });
@@ -3326,14 +3347,14 @@
           tmVal = '~' + fmtClock(as.arr); tmQual = 'est.';
           var asBad = as.over6pm || (as.closeStatus && as.closeStatus !== 'early');
           var asTail = (as.closeStatus && as.closeStatus !== 'early')
-            ? 'Warning: ' + esc(as.closeMsg) + (as.over6pm ? ' \u00b7 past 6pm cutoff' : '')
-            : (as.over6pm ? 'past 6pm cutoff (ends ' + esc(fmtClock(as.dep)) + ')' : (as.closeMin != null ? 'closes ' + esc(fmtClock(as.closeMin)) : ''));
+            ? 'Warning: ' + esc(as.closeMsg) + (as.over6pm ? ' \u00b7 ends after 18:00' : '')
+            : (as.over6pm ? 'ends after 18:00 (ends ' + esc(fmtClock(as.dep)) + ')' : (as.closeMin != null ? 'closes ' + esc(fmtClock(as.closeMin)) : ''));
           extraRow = '<div class="' + (asBad ? 'ds-whatif over' : 'ds-stay') + '"><b>' + esc(fmtDur(as.dur)) + ' here</b>, until ' + esc(fmtClock(as.dep)) + (asTail ? ' \u00b7 ' + asTail : '') + '</div>' + (plan.eat && plan.eat[id] ? '<div class="ds-eat">' + esc(plan.eat[id]) + '</div>' : '');
         } else {
           rowCls += ' ds-est';
           tmVal = 'maybe'; tmQual = '';
           var wiWarn = wi.over6pm || wi.closeBad;
-          var wiTail = wi.closeBad ? 'Warning: ' + esc(wi.closeMsg) + (wi.over6pm ? ' \u00b7 past 6pm cutoff' : '') : (wi.over6pm ? 'pushes daytime stop to ' + esc(fmtClock(wi.overEnd)) + ' (past 6pm cutoff)' : 'adds +' + esc(fmtDur(wi.deltaMin)) + ', check-in ' + esc(fmtClock(wi.hotelEta)));
+          var wiTail = wi.closeBad ? 'Warning: ' + esc(wi.closeMsg) + (wi.over6pm ? ' \u00b7 ends after 18:00' : '') : (wi.over6pm ? 'moves the last stop to ' + esc(fmtClock(wi.overEnd)) + ' (ends after 18:00)' : 'adds +' + esc(fmtDur(wi.deltaMin)) + ', check-in ' + esc(fmtClock(wi.hotelEta)));
           extraRow = '<div class="ds-whatif' + (wiWarn ? ' over' : '') + '"><b>If confirmed:</b> ' + esc(fmtClock(wi.arr)) + ' to ' + esc(fmtClock(wi.dep)) + ' \u00b7 ' + wiTail + '</div>';
         }
       }
@@ -3456,10 +3477,10 @@
         cCls += ' ds-est';
         if (sched.confCount === 0 && cas) {
           cTm = '~' + fmtClock(cas.arr); cQual = 'est.';
-          cExtra = '<div class="ds-whatif' + (cas.over6pm ? ' over' : '') + '"><b>If you keep everything:</b> ' + esc(fmtClock(cas.arr)) + ' to ' + esc(fmtClock(cas.dep)) + ' \u00b7 ' + (cas.over6pm ? 'past 6pm cutoff' : esc(fmtDur(cas.dur)) + ' stay') + '</div>';
+          cExtra = '<div class="ds-whatif' + (cas.over6pm ? ' over' : '') + '"><b>If you keep everything:</b> ' + esc(fmtClock(cas.arr)) + ' to ' + esc(fmtClock(cas.dep)) + ' \u00b7 ' + (cas.over6pm ? 'ends after 18:00' : esc(fmtDur(cas.dur)) + ' stay') + '</div>';
         } else {
           cTm = 'maybe'; cQual = '';
-          cExtra = '<div class="ds-whatif' + (cwi.over6pm ? ' over' : '') + '"><b>If confirmed:</b> ' + esc(fmtClock(cwi.arr)) + ' to ' + esc(fmtClock(cwi.dep)) + ' \u00b7 ' + (cwi.over6pm ? 'pushes daytime stop to ' + esc(fmtClock(cwi.overEnd)) + ' (past 6pm cutoff)' : 'adds +' + esc(fmtDur(cwi.deltaMin)) + ', check-in ' + esc(fmtClock(cwi.hotelEta))) + '</div>';
+          cExtra = '<div class="ds-whatif' + (cwi.over6pm ? ' over' : '') + '"><b>If confirmed:</b> ' + esc(fmtClock(cwi.arr)) + ' to ' + esc(fmtClock(cwi.dep)) + ' \u00b7 ' + (cwi.over6pm ? 'moves the last stop to ' + esc(fmtClock(cwi.overEnd)) + ' (ends after 18:00)' : 'adds +' + esc(fmtDur(cwi.deltaMin)) + ', check-in ' + esc(fmtClock(cwi.hotelEta))) + '</div>';
         }
       }
       timeline += lunchRow(c.id, true) + daySheetRow(cCls, cTm, cQual, cName, (cCat ? catCtrlHtml(c.id, cCat, c.name) + ' ' : '') + 'My place ' + parkPillHtml(cPk, false) + stopCue(c.id), cExtra, null, 'custom:' + c.id) + lunchRow(c.id);
@@ -3510,7 +3531,7 @@
       ? '<b>Confirmed:</b> ' + esc(fmtDur(ms.totalDriveMin + ms.totalBufferMin)) + ' drive & delays' +
         (ms.lastActEnd != null ? ' \u00b7 last daytime activity <b class="' + mCls + '">' + esc(fmtClock(ms.lastActEnd)) + '</b>' : '') +
         (stay ? ' \u00b7 check-in <b>' + esc(fmtClock(ms.hotelEta)) + '</b>' : '') +
-        (sched.activeCount > cDone ? '<span class="ds-all-hint">If all ' + sched.activeCount + ' confirmed: last stop ' + esc(fmtClock(al.lastStopEnd)) + (al.over6pmCount ? ' (past 6pm cutoff)' : stay ? ', check-in ' + esc(fmtClock(al.hotelEta)) : '') + (al.closeFailCount ? ' \u00b7 ' + al.closeFailCount + ' close warning' : '') + '</span>' : '')
+        (sched.activeCount > cDone ? '<span class="ds-all-hint">If all ' + sched.activeCount + ' confirmed: last stop ' + esc(fmtClock(al.lastStopEnd)) + (al.over6pmCount ? ' (ends after 18:00)' : stay ? ', check-in ' + esc(fmtClock(al.hotelEta)) : '') + (al.closeFailCount ? ' \u00b7 ' + al.closeFailCount + ' close warning' : '') + '</span>' : '')
       : '<b>No stops confirmed yet</b>' +
         (sched.activeCount > 0 ? ' <span class="ds-all-pill">If all ' + sched.activeCount + ' active: end ' + esc(fmtClock(al.lastStopEnd)) + (stay ? ', check-in ' + esc(fmtClock(al.hotelEta)) : '') + (al.closeFailCount ? ', ' + al.closeFailCount + ' close warning' + (al.closeFailCount === 1 ? '' : 's') : '') + '</span>' : '') +
         '<span class="ds-all-hint">Drag stops or tap arrows to reorder, adjust leave time, or fit by 6:00 PM</span>';
@@ -3566,7 +3587,7 @@
     var wetH = wetL.length ? '<p><b>' + esc(wetQ.when) + ', go here:</b></p><ul class="plain rain-l wet-l">' + wetL.map(function (l) { return '<li>' + (l[4] && P[l[4]] ? '<button class="link-btn" data-act="place" data-id="' + esc(l[4]) + '">' + esc(l[0]) + '</button>' : '<b>' + esc(l[0]) + '</b>') + '<span class="small">' + esc(l[2]) + '</span><span class="ds-nl"><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l[1]) + '" target="_blank" rel="noopener">Map<span class="vh"> of ' + esc(l[0]) + '</span></a> <a href="' + ea(l[3]) + '" target="_blank" rel="noopener">Source<span class="vh"> for ' + esc(l[0]) + '</span></a></span></li>'; }).join('') + '</ul>' : '';
     var movedHtml = movedL.length && !isF() && !x.edited ? '<section id="ds-' + D + '-moved"><h4>What moved and why</h4><ul class="ticks">' + movedL.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></section>' : '';
     var bkL = places.filter(function (id) { return (M.backups || {})[id]; }), bkH = bkL.map(function (id) { return '<p><b>' + esc(P[id].name.replace(/\s*\(.*$/, '')) + ':</b> ' + esc(M.backups[id]) + '</p>'; }).join('');
-    var rainFold = plan.rain || rainB || bkH || wetH ? fold('rain', bkH ? 'If plans break' : 'If it rains', wetH + bkH + (plan.rain ? '<p>' + esc(plan.rain) + '</p>' : '') + (rainB ? rainB.html : ''), (bkH ? 'boats, cloud, missed trains' + (rainB && rainB.n ? ', ' : '') : '') + (rainB && rainB.n ? rainB.n + ' indoor place' + (rainB.n === 1 ? '' : 's') + ' nearby' : bkH ? '' : 'what to change')) : '';
+    var rainFold = plan.rain || rainB || bkH || wetH ? fold('rain', bkH ? 'If it rains or plans break' : 'If it rains', wetH + bkH + (plan.rain ? '<p>' + esc(plan.rain) + '</p>' : '') + (rainB ? rainB.html : ''), (bkH ? 'what to do instead' + (rainB && rainB.n ? ', ' : '') : '') + (rainB && rainB.n ? rainB.n + ' indoor place' + (rainB.n === 1 ? '' : 's') + ' nearby' : bkH ? '' : 'what to change')) : '';
     return '<article class="day dcard day-sheet" id="d-' + D + '"' + (D === curDay ? '' : ' hidden') + '>' + header + '<div class="ds-top">' + top + tools + FD().dayMeals(x) + '</div></div>' + (watch.length ? '<section class="ds-section" id="ds-' + D + '-watch"><h4>Watch today</h4><div class="ds-watch">' + watch.join('') + '</div></section>' : '') + (decisions ? '<section class="ds-section" id="ds-' + D + '-decisions">' + decisions + '</section>' : '') + '<div class="ds-main"><div class="ds-left"><section class="ds-section ds-timeline-wrap" id="ds-' + D + '-timeline">' + tlHead + schedHtml + timeline + '</section>' + FD().savedNear(x) + adjustHtml + roadFold(x, sched) + (transfer && !(t && tmKind(t.mode) === 'car' && !otherLegs.length && !omittedSteps.length) ? fold('move', 'Ferry, train and fare details', transfer, 'fare, backups, sources') : '') + rainFold + (x.type === 'flight' ? '' : fold('tonight', 'Tonight', tonight, 'bed, 5 km base zone, custom stay, laundry')) + (isF() ? '' : fold('change', 'Add or change', changes + '<section id="ds-' + D + '-options"><h4>Day options</h4>' + options + '</section>', 'edit, note, status')) + fold('notes', 'Background notes', movedHtml + notes, 'plan, walks' + (movedHtml ? ', ' + movedL.length + ' change' + (movedL.length === 1 ? '' : 's') + ' from your file' : '')) + '<div class="ds-footer">' + foot + '</div></div>' + (mapHtml ? '<section class="ds-map-wrap" id="ds-' + D + '-map"><h4>Map of the day</h4>' + mapNote(mapHtml) + '</section>' : '') + '</div></article>';
   }
   /* The long note under the map opens on request. */
@@ -3610,12 +3631,12 @@
   }
   IT.budget = function () {
     var B = N.budget(route, state), ceil = M.budget.ceilingSgd, pct = B.allIn == null ? 0 : Math.min(100, B.allIn / 8000 * 100);
-    var groups = {}; B.lines.forEach(function (l) { (groups[l.group] = groups[l.group] || []).push(l); });
+    var groups = {}; B.lines.filter(function (l) { return l.yen !== 0 || ((state.budget.actual || {})[l.id] != null); }).forEach(function (l) { (groups[l.group] = groups[l.group] || []).push(l); });
     var gSum = Object.keys(groups).map(function (g) { return [g, groups[g].reduce(function (a, l) { return a + (l.yen || 0); }, 0)]; }).concat(B.insurance ? [['Insurance', B.insurance * B.fx]] : []).concat(state.budget.flightSgd == null ? [] : [['Flights', state.budget.flightSgd * B.fx]]).sort(function (a, b) { return b[1] - a[1]; }), gMax = gSum[0] ? gSum[0][1] : 1;
     var h = '<section class="panel"><h3>All in</h3><p class="tot">' + (B.allIn == null ? 'Not complete' : N.sgd(B.allIn)) + '</p>' +
       (B.allIn == null ? '<p class="flag warn">Flight cost is unknown, which is not the same as zero. Ground cost is ' + N.sgd(B.groundSgd) + '.</p>' : '<div class="bar" role="img" aria-label="' + N.sgd(B.allIn) + ' against a S$7,000 ceiling"><i style="width:' + pct + '%"></i><span class="lim" style="left:' + (ceil / 8000 * 100) + '%"></span></div><p class="small">' + (B.allIn <= ceil ? N.sgd(ceil - B.allIn) + ' under the S$7,000 ceiling.' : N.sgd(B.allIn - ceil) + ' over the S$7,000 ceiling.') + ' Range ' + N.sgd(B.high) + ' at ¥' + M.budget.fxHigh + ' to ' + N.sgd(B.low) + ' at ¥' + M.budget.fxLow + ' per S$1.</p>') +
       (B.unknown.length ? '<p class="flag warn small">Unknown and left out of the total: ' + esc(B.unknown.join(', ')) + '.</p>' : '') +
-      '<ul class="plain sp-cat bud-cat">' + gSum.map(function (g) { return '<li><span>' + esc(g[0] === 'Daily' ? 'Food, daily' : g[0]) + '</span><span class="sp-t one" aria-hidden="true"><i style="width:' + Math.max(1, Math.round(g[1] / gMax * 100)) + '%"></i></span><b class="num">' + N.sgd(g[1] / B.fx) + '</b></li>'; }).join('') + '</ul><p class="small muted">Your own share. Shared bills go in <a href="#/book/split">Split</a>.</p></section>' +
+      '<ul class="plain sp-cat bud-cat">' + gSum.map(function (g) { return '<li><span>' + esc(g[0] === 'Daily' ? 'Food, daily' : g[0]) + '</span><span class="sp-t one" aria-hidden="true"><i style="width:' + Math.max(1, Math.round(g[1] / gMax * 100)) + '%"></i></span><b class="num">' + N.sgd(g[1] / B.fx) + '</b></li>'; }).join('') + '</ul><p class="small muted">Your own share. Shopping and souvenirs are not in it. Shared bills go in <a href="#/book/split">Split</a>.</p></section>' +
       '<details class="panel bk-fold" data-optkey="bud:rate"><summary><span>Exchange rate and flights</span><small>¥' + esc(state.budget.fx) + ' to S$1' + (state.budget.flightSgd == null ? ', flights unknown' : ', flights ' + N.sgd(+state.budget.flightSgd)) + '</small></summary><div class="bk-fold-in"><div class="two"><div><label class="f" for="fx">Yen per S$1</label><input id="fx" type="number" step="0.1" min="50" max="200" data-bind="fx" value="' + esc(state.budget.fx) + '"><p class="small muted">' + esc(M.budget.fxNote) + '</p></div>' +
       '<div><label class="f" for="fl">Flights, S$ (both legs)</label><input id="fl" type="number" step="0.01" min="0" data-bind="flight" value="' + (state.budget.flightSgd == null ? '' : esc(state.budget.flightSgd)) + '" placeholder="unknown"><p class="small muted">' + (state.budget.flightSgd == null ? 'Unknown.' : 'Actual. ' + esc(M.budget.flightNote)) + '</p><button class="btn small" data-act="flight-unknown">Mark flight cost unknown</button></div></div></div></details>';
     h += '<details class="panel bk-fold bk-save-panel" data-optkey="bud:less"><summary><span>Ways to spend less</span><small>down to about ' + N.sgd(B.lowerSgd) + '</small></summary><div class="bk-fold-in"><p>Do all of these and the total drops to about <b>' + N.sgd(B.lowerSgd) + '</b>.</p><p class="small">At ¥' + B.fx + ' per S$1, these cuts still keep Sado, the wagyu and other food you want, Hatoya and Tokyo.</p><ul class="ticks">' + B.cuts.map(function (c) { return '<li>' + esc(c.label) + ': saves about ' + N.yen(c.yen) + '</li>'; }).join('') + '</ul></div></details>';
@@ -3650,6 +3671,7 @@
     else if (r.c) { var d = new Date(s.checkIn + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - r.c); t = 'Free to cancel until <b>' + N.fmt(d.toISOString().slice(0, 10)) + '</b>. '; }
     return '<p class="bk-rule">' + t + esc(r.p || '') + '</p>';
   }
+  function openNow(L) { return L.filter(function (b) { return !b.done && bkGroup(b) === 'Open now'; }).length; }
   /* The heading a booking sits under: open now, the month it opens, or done. */
   function bkGroup(b) {
     var d = b.opens || b.date; if (b.done) return 'Done'; if (!d) return (bkRule(b) || {}).now ? 'Open now' : 'Any time'; if (d <= todayIso()) return 'Open now';
@@ -3884,7 +3906,8 @@
       '<div class="row"><button class="btn primary" data-act="dates-ics">Download dated reminders (.ics)</button><a class="btn quiet" href="#/book">All bookings</a></div>' +
       '<p class="small muted">Includes ' + D.items.length + ' dated reminders and seat sale alerts for Google, Apple and Outlook calendars.</p></section>';
     if (nxq) {
-      html += '<section class="panel dt-next-card"><p class="eyebrow">Next priority action</p><h3>' + esc(nxq.title) + '</h3><p class="small"><b>' + (nxq.d ? N.fmt(nxq.d, true) + ' (' + dRel(td, nxq.d) + ')' : 'About ' + MONS[+nxq.m.slice(5, 7) - 1] + ' ' + nxq.m.slice(0, 4)) + '</b>' + (nxq.t ? ', ' + esc(nxq.t) : '') + '</p>' +
+      var opn = isF() ? 0 : openNow(myBookings()); if (opn) html += '<section class="panel dt-next-card"><p class="eyebrow">Open now</p><h3>' + opn + (opn === 1 ? ' booking' : ' bookings') + ' you can make today</h3><p class="small">Choose your route and hotels first, because they change this list.</p><p class="row"><a class="btn small primary" href="#/book">Open bookings</a></p></section>';
+      html += '<section class="panel dt-next-card"><p class="eyebrow">Next date</p><h3>' + esc(nxq.title) + '</h3><p class="small"><b>' + (nxq.d ? N.fmt(nxq.d, true) + ' (' + dRel(td, nxq.d) + ')' : 'About ' + MONS[+nxq.m.slice(5, 7) - 1] + ' ' + nxq.m.slice(0, 4)) + '</b>' + (nxq.t ? ', ' + esc(nxq.t) : '') + '</p>' +
         (nxq.url ? '<p class="row"><a class="btn small primary" href="' + ea(nxq.url) + '" target="_blank" rel="noopener">' + (nxq.k === 'Look again' ? 'Open the page' : 'Open booking page') + '\u00a0\u2197</a>' + (nxq.tick ? '<button class="btn small" data-act="bk-done" data-id="' + esc(nxq.tick) + '" aria-pressed="' + nxq.done + '">Mark done</button>' : '') + '</p>' : '') + '</section>';
     }
     if (nowL.length) html += '<section class="panel dt-sec"><h3>Open now</h3><p class="small muted">These opened before today. Book them when you are ready.</p>' + dGroup(nowL, td, nx, true, 'now:') + '</section>';
