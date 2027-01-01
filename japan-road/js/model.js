@@ -1463,9 +1463,9 @@
     "place": "ito-hatoya",
     "room": "One adult (Ben alone)",
     "washer": "free shared washer",
-    "rateYen": null,
-    "rateStatus": "unverified",
-    "rateNote": "The solo calendar showed availability for 4 June. The rate for that night is not checked. Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page). The list on Rakuten Travel calls it free. A dryer is not named.",
+    "rateYen": 19800,
+    "rateStatus": "estimate",
+    "rateNote": "From ¥19,800 a night for one with dinner and breakfast, tax included, on the official booking page (read 1 Jan 2027, dates in January and February). The solo calendar showed availability for 4 June. The rate for that night is not checked. Laundry: guest laundry inside the indoor hot-spring pool area (official facilities page). The list on Rakuten Travel calls it free. A dryer is not named.",
     "halfBoard": true,
     "washNote": "Self-service laundry corner in the hot spring pool area. The list on Rakuten Travel calls it free (a copy from December 2024). A dryer is not named."
    },
@@ -8539,6 +8539,11 @@
    "need": "ibusuki-nishi-oyama",
    "yen": 700,
    "t": "Ibusuki to Nishi-Oyama and back: about ¥350 each way, an estimate."
+  },
+  {
+   "leg": "kagoshima>tokyo",
+   "yen": 1500,
+   "t": "Bus from Kagoshima-Chuo to the airport on 12 June, ¥1,500."
   }
  ],
  "southPass": {
@@ -8549,7 +8554,8 @@
  "parkFees": {
   "nakaminato-market": 100,
   "hitachi-station": 100,
-  "yunokami-ouchijuku": 500,
+  "yunokami-ouchijuku": 1000,
+  "fujinomiya-shiraito-falls": 500,
   "yunokami-tsuruga-castle": 200,
   "hiraizumi-chusonji": 400,
   "osawa-marukan-shokudo": 200,
@@ -8560,6 +8566,18 @@
   "karuizawa-ginza": 700,
   "mishima-kakitagawa": 200,
   "ito-jogasaki": 500
+ },
+ "stopTolls": {
+  "zao-okama": 600,
+  "karuizawa-shiraito-falls": 500
+ },
+ "feeElsewhere": {
+  "yunokami-ouchijuku": 1,
+  "zao-okama": 1,
+  "tsugaru-tsuru-no-maihashi": 1,
+  "hijiori-onsen-market": 1,
+  "shimabara-port": 1,
+  "ichinoseki-genbikei-kakko": 1
  },
  "parkHotels": {
   "Dormy Inn Kofu": 1000,

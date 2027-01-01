@@ -785,8 +785,8 @@
         var kmPerL = (cv.fuelKmPerL || B.car.fuelKmPerL) || 17.5, yenPerL = (cv.fuelYenPerL || B.car.fuelYenPerL) || 174;
         var fuel = r.days.reduce(function (sum, x) { return sum + (x.driveKm ? Math.round(x.driveKm / kmPerL * yenPerL / (x.date <= '2027-05-30' ? 3 : 2)) : 0); }, 0);
         line('fuel', 'Fuel, your share', fuel, 'estimate', cv.fuelNote || B.car.fuelNote || 'Planning estimate.', 'Travel');
-        var tolls = r.days.reduce(function (sum, x) { return sum + (x.tollYen ? Math.round(x.tollYen / (x.date <= '2027-05-30' ? 3 : 2)) : 0); }, 0);
-        line('tolls', 'ETC tolls, your share', tolls, 'estimate', cv.tollNote || B.car.tollNote || 'ETC tolls per car, split 3 ways to 30 May and 2 ways from 31 May to 3 June.', 'Travel');
+        var tolls = r.days.reduce(function (sum, x) { return sum + Math.round(tollOf(x, state) / (x.date <= '2027-05-30' ? 3 : 2)); }, 0);
+        line('tolls', 'ETC tolls, your share', tolls, 'estimate', cv.tollNote || B.car.tollNote || 'ETC tolls per car, split 3 ways to 30 May and 2 ways from 31 May to 3 June. Cash tolls at the Zao Highline (¥600) and the Shiraito road (¥500) are in it.', 'Travel');
         var pk = r.days.reduce(function (a, x) { var q = parkYen(x, state); return a + (q ? Math.round(q / (x.date <= '2027-05-30' ? 3 : 2)) : 0); }, 0);
         if (pk) line('parking', 'Parking, your share', pk, 'estimate', 'Hotels and stops with a fee on a page, split 3 ways to 30 May and 2 ways after. Stops marked "Fee not checked" are not in it.', 'Travel');
       }
@@ -794,7 +794,7 @@
     line('transfers', 'Trains and Sado car ferries, your share', rail, 'estimate', 'Ferries use a dated car fare divided by three.' + (r.days.some(function (x) { return x.transfer && x.transfer.mode !== 'ferry'; }) ? ' Solo trains use planning estimates, not researched yet.' : '') + (missingLegs.length ? ' Missing fares for ' + missingLegs.join(', ') + ' (counted as ¥0).' : ''), 'Travel');
     if (ikawaDay) line('ikawa', 'Ikawa Line, two trips', 7000, 'quoted', 'Official page, read 13 Dec 2026: a flat ¥3,500 per adult for each ride, booked ahead. Two rides, there and back.', 'Travel');
     var outing = 0; r.days.forEach(function (x) { x.legs.forEach(function (l) { if (l.fareYen) outing += l.fareYen; }); outing += outYen(x); if (x.type === 'karuizawa') kz = 1; });
-    var outNotes = (M.outFares || []).filter(function (o) { return r.days.some(function (x) { return x.places.indexOf(o.need) >= 0; }); }).map(function (o) { return o.t; });
+    var outNotes = (M.outFares || []).filter(function (o) { return r.days.some(function (x) { return outOn(o, x); }); }).map(function (o) { return o.t; });
     var stopY = 0, stopN = ''; r.days.forEach(function (x) { if (x.stopover) { stopY += x.stopover.extraYen + x.stopover.lockerYen; stopN = x.stopover.costNote || stopN; } });
     if (stopY) line('stopover', 'Karuizawa stop: split express ticket and locker', stopY, 'estimate', stopN || 'Planning estimate. Price the split ticket on Eki-net.', 'Travel');
     line('outings', 'Day outing fares with a known fare', outing, 'estimate', (outNotes.length ? outNotes.join(' ') + ' ' : '') + 'Other outings are in local transport.', 'Travel');
@@ -803,8 +803,8 @@
     var hb = r.stays.filter(function (s) { return stayOf(s.block, state).halfBoard; }).reduce(function (a, s) { return a + s.nights; }, 0);
     line('meals', 'Meals, cafés and snacks', B.mealsPerDay * nd - B.dinnerYen * hb, 'estimate', yen(B.mealsPerDay) + ' a day' + (hb ? ', minus ' + yen(B.dinnerYen) + ' dinner on ' + hb + ' half-board night' + (hb > 1 ? 's' : '') + ' so it is not counted twice' : '') + '.', 'Daily');
     var fees = 0, seenP = {};
-    r.days.forEach(function (x) { x.places.forEach(function (id) { if (!seenP[id] && P[id].feeYen && !skipped(state, x, id)) { fees += P[id].feeYen; seenP[id] = 1; } }); });
-    line('fees', 'Admissions, boats, railbike and baths', fees, 'estimate', 'Sum of fees for places on your day plans and picks.', 'Daily');
+    r.days.forEach(function (x) { x.places.forEach(function (id) { if (!seenP[id] && feeOf(id) && !skipped(state, x, id)) { fees += feeOf(id); seenP[id] = 1; } }); });
+    line('fees', 'Admissions, boats, railbike and baths', fees, 'estimate', 'Sum of fees for places on your day plans and picks. Meals, parking and tolls are in their own lines.', 'Daily');
     if (r.days.some(function (x) { return x.places.indexOf('fujiq-highland') >= 0; })) line('fujiq', 'Fuji-Q Highland One Day Pass', 7900, 'estimate', 'One Day Pass 6,000 to 7,900 yen by date (official page, 13 Dec 2026). The May 2027 price is not out yet.', 'Daily');
     line('luggage', 'Luggage forwarding and lockers', B.luggageYen, 'estimate', B.luggageNote || 'Yamato to Niigata plus station lockers.', 'Daily');
     line('data', 'Mobile data (eSIM)', B.dataYen, 'estimate', '', 'Daily');
@@ -852,7 +852,11 @@
     var y = x.places.reduce(function (a, id) { var f = skipped(state, x, id) ? 0 : (M.parkFees || {})[id]; return a + (typeof f === 'number' ? f : 0); }, 0), s = x.night && stayOf(x.night.block, state), m = s && /Parking is ¥([\d,]+) a night/.exec(((M.stayRules || {})[s.name] || {}).p || '');
     var h = s && (M.parkHotels || {})[s.name]; return y + (s ? (typeof h === 'number' && h) || (m ? +m[1].replace(/,/g, '') : 0) : 0);
   }
-  function outYen(x) { return (M.outFares || []).reduce(function (a, o) { return a + (x.places.indexOf(o.need) >= 0 ? o.yen : 0); }, 0); }
+  function outOn(o, x) { return o.leg ? !!x.transfer && x.transfer.key === o.leg : x.places.indexOf(o.need) >= 0; }
+  function outYen(x) { return (M.outFares || []).reduce(function (a, o) { return a + (outOn(o, x) ? o.yen : 0); }, 0); }
+  /* Meals at a food stop are in the daily meal money, and some fees are in another line, so they are not added twice. */
+  function feeOf(id) { var p = P[id]; return !p || (M.feeElsewhere || {})[id] || (p.types || [])[0] === 'food' ? 0 : p.feeYen || 0; }
+  function tollOf(x, state) { return (x.tollYen || 0) + (M.budget.car && x.date <= '2027-06-03' ? x.places.reduce(function (a, id) { return a + (skipped(state, x, id) ? 0 : (M.stopTolls || {})[id] || 0); }, 0) : 0); }
   /* The 3-day Southern Kyushu pass against the single tickets, when the Shinkansen and Ibusuki fall inside three days. */
   function southPass(r) {
     var q = M.southPass, a = q && r.days.filter(function (x) { return x.transfer && x.transfer.key === 'kumamoto>kagoshima' && x.transfer.yen; })[0], b = a && r.days.filter(function (x) { return outYen(x) && x.date >= a.date && diff(a.date, x.date) < q.days; })[0];
@@ -880,7 +884,7 @@
       else if (x.transfer) unknown.push('transfer fare');
       var kmPerL = (B.car && B.car.fuelKmPerL) || 17.5, yenPerL = (B.car && B.car.fuelYenPerL) || 174;
       p.travel += Math.round(parkYen(x, state) / (x.date <= '2027-05-30' ? 3 : 2));
-      if (x.tollYen) p.travel += Math.round(x.tollYen / (x.date <= '2027-05-30' ? 3 : 2));
+      p.travel += Math.round(tollOf(x, state) / (x.date <= '2027-05-30' ? 3 : 2));
       if (x.driveKm) p.travel += Math.round(x.driveKm / kmPerL * yenPerL / (x.date <= '2027-05-30' ? 3 : 2));
       if (x.date === '2027-05-18' && LY.car != null) p.travel += LY.car;
       if (hasIkawaRail(x) && LY.ikawa != null && !ukawaUsed) { p.travel += LY.ikawa; ukawaUsed = 1; }
@@ -888,7 +892,7 @@
       if (x.stopover) p.travel += x.stopover.extraYen + x.stopover.lockerYen;
       if (isLocalTransitDay(x)) p.travel += B.localPerDay;
       p.food = B.mealsPerDay - (nt && s.halfBoard ? B.dinnerYen : 0);
-      x.places.forEach(function (id) { if (!seenP[id] && P[id] && P[id].feeYen && !skipped(state, x, id)) { p.fees += P[id].feeYen; seenP[id] = 1; } });
+      x.places.forEach(function (id) { if (!seenP[id] && feeOf(id) && !skipped(state, x, id)) { p.fees += feeOf(id); seenP[id] = 1; } });
       if (x.places.indexOf('fujiq-highland') >= 0 && !fujiqUsed) { p.fees += LY.fujiq != null ? LY.fujiq : 7900; fujiqUsed = 1; }
       if (coin[x.date]) p.fees += B.washYen;
       if (nt) cov['room:' + nt.block] = (cov['room:' + nt.block] || 0) + p.room;

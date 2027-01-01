@@ -220,7 +220,7 @@ window.NBX = function (C) {
     wait(15000);
     navigator.serviceWorker.onmessage = function (e) {
       var d = e.data || {}; if (d.type !== 'saving' && d.type !== 'saved') return;
-      if (d.type === 'saving') { over = false; wait(45000); label('Saving ' + d.done + ' of ' + d.all); return; }
+      if (d.type === 'saving') { over = false; wait(45000); label('Saving ' + d.done + ' of ' + d.all); if (d.done % 130 === 0) C.say('Saving ' + d.done + ' of ' + d.all); return; }
       if (!d.all) d.all = L.length;
       over = true; saving = false; clearTimeout(watch); var ok = d.all > 0 && d.n === d.all;
       if (ok) C.lsSet('northbound-offline', C.todayIso());

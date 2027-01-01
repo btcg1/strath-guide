@@ -3,7 +3,7 @@
 /* Photos and fonts stay in their own store, so a new release does not delete what was saved for offline use.
    A replaced picture needs a new file name, or a new number here. */
 var K = 'northbound-photos-1';
-var V = 'northbound-32', CORE = ['./', 'index.html', 'css/app.css', 'fonts/overpass.woff2', 'js/model.js', 'js/engine.js', 'js/extras.js', 'js/onroad.js', 'js/split.js', 'js/tripline.js', 'js/stamps.js', 'js/decide.js', 'js/dishes.js', 'js/scenes.js', 'js/spots.js', 'js/shops.js', 'js/food.js', 'js/motion.js', 'manifest.webmanifest', 'manifest-friends.webmanifest', 'photos/icon/icon-192.png', 'js/app.js', 'data/research.js', 'data/drive-geo.js', 'data/coast.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'favicon.svg'];
+var V = 'northbound-33', CORE = ['./', 'index.html', 'css/app.css', 'fonts/overpass.woff2', 'js/model.js', 'js/engine.js', 'js/extras.js', 'js/onroad.js', 'js/split.js', 'js/tripline.js', 'js/stamps.js', 'js/decide.js', 'js/dishes.js', 'js/scenes.js', 'js/spots.js', 'js/shops.js', 'js/food.js', 'js/motion.js', 'manifest.webmanifest', 'manifest-friends.webmanifest', 'photos/icon/icon-192.png', 'js/app.js', 'data/research.js', 'data/drive-geo.js', 'data/coast.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'favicon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return Promise.all(CORE.map(function (u) {
     return fetch(u + '?v=' + V, { cache: 'reload' }).then(function (s) { if (!s.ok) throw new Error(u); return c.put(u, s); });
