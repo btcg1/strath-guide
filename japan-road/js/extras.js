@@ -187,21 +187,42 @@ window.NBX = function (C) {
 
   /* ---------- offline copy ---------- */
   var canSw = 'serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search));
-  function startOffline() { if (canSw) navigator.serviceWorker.register('sw.js').catch(function () { /* the planner still works online */ }); }
+  var reg = null, moving = false, saving = false;
+  /* A new release that is ready takes over at the next opening, or with the Reload button. */
+  function takeNew() {
+    if (!reg || !reg.waiting || moving) return false; moving = true;
+    navigator.serviceWorker.addEventListener('controllerchange', function () { location.reload(); });
+    reg.waiting.postMessage({ type: 'go' }); return true;
+  }
+  function startOffline() {
+    if (!canSw) return;
+    navigator.serviceWorker.register('sw.js').then(function (r) {
+      reg = r; var last = Date.now();
+      if (r.waiting && navigator.serviceWorker.controller) { takeNew(); return; }
+      r.addEventListener('updatefound', function () {
+        var w = r.installing; if (!w) return;
+        w.addEventListener('statechange', function () { if (w.state === 'installed' && navigator.serviceWorker.controller) C.toast('A newer version of the site is ready.', 'reload'); });
+      });
+      /* An app on the Home Screen can stay open for days, so it looks again when it comes back to the front. */
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && Date.now() - last > 3600000) { last = Date.now(); r.update().catch(function () { /* no signal */ }); } });
+    }).catch(function () { /* the planner still works online */ });
+  }
   function saveOffline() {
     if (!canSw) { C.toast('Offline saving works on the live site only.'); return; }
+    if (saving) return; saving = true;
     var u = {}; Object.keys(R.photos).forEach(function (id) { var ph = R.photos[id]; if (ph && ph.local) u[ph.local.card] = 1; });
     var L = Object.keys(u).filter(Boolean); C.toast('Saving ' + L.length + ' photos for offline use.');
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { /* the browser decides */ });
     var watch, over = false;
     function label(t) { var b = document.querySelector('[data-act="offline"]'); if (b) b.textContent = t; }
     /* No word from the worker for a while means it was stopped. What is saved stays, and the next press goes on from there. */
-    function wait(ms) { clearTimeout(watch); watch = setTimeout(function () { if (over) return; over = true; label('Save the rest'); C.toast('Saving stopped early. Press the button again on Wi-Fi, it goes on from here.'); }, ms); }
+    function wait(ms) { clearTimeout(watch); watch = setTimeout(function () { if (over) return; over = true; saving = false; label('Save the rest'); C.toast('Saving stopped early. Press the button again on Wi-Fi, it goes on from here.'); }, ms); }
     wait(15000);
     navigator.serviceWorker.onmessage = function (e) {
       var d = e.data || {}; if (d.type !== 'saving' && d.type !== 'saved') return;
       if (d.type === 'saving') { over = false; wait(45000); label('Saving ' + d.done + ' of ' + d.all); return; }
-      over = true; clearTimeout(watch); var ok = d.all > 0 && d.n === d.all;
+      if (!d.all) d.all = L.length;
+      over = true; saving = false; clearTimeout(watch); var ok = d.all > 0 && d.n === d.all;
       if (ok) C.lsSet('northbound-offline', C.todayIso());
       label(ok ? 'Refresh the offline copy' : 'Save the rest');
       C.toast(ok ? d.n + ' photos saved. The planner now opens without signal.' : d.n + ' of ' + d.all + ' photos saved. ' + (d.full ? 'The phone has no room for more.' : 'Press the button again when the signal is better.'));
@@ -217,5 +238,5 @@ window.NBX = function (C) {
     var on = C.lsGet('northbound-offline');
     return '<section class="panel offline quiet"><h3>Use it without signal</h3><p>Save a copy on Wi-Fi before you drive, about 35 MB. The street map and Google links still need signal.</p>' + (iosTab() ? '<p><b>On an iPhone, add the site to the Home Screen.</b> Safari deletes what a site has saved after 7 days without use.</p><p>' + (C.isF() ? 'The app starts empty, so press the button again there.' : 'The app starts empty. Load your backup file there (On the road page) and press this button again.') + '</p>' : '') + '<div class="row"><button class="btn" data-act="offline">' + (on ? 'Refresh the offline copy' : 'Save for offline') + '</button>' + (on ? '<span class="small muted">Last saved ' + esc(N.fmt(on)) + '</span>' : '') + '</div></section>';
   }
-  return { hero: hero, bindTip: bindTip, posterSheet: posterSheet, posterPng: posterPng, posterSvg: posterSvg, sun: sun, rainHtml: rainHtml, listView: listView, listRows: listRows, startOffline: startOffline, saveOffline: saveOffline, offlinePanel: offlinePanel, iosTab: iosTab };
+  return { hero: hero, bindTip: bindTip, posterSheet: posterSheet, posterPng: posterPng, posterSvg: posterSvg, sun: sun, rainHtml: rainHtml, listView: listView, listRows: listRows, startOffline: startOffline, saveOffline: saveOffline, offlinePanel: offlinePanel, iosTab: iosTab, takeNew: takeNew };
 };

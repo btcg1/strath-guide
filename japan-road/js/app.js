@@ -367,6 +367,7 @@
     html += '<section class="panel"><h3>What to book</h3>' + (todo.length ? '<ul class="plain next-bk">' + todo.slice(0, 4).map(function (b) { return '<li><span class="tag">' + esc(b.kind) + '</span> <b>' + esc(b.title) + '</b><br><span class="small muted">' + esc(b.when) + '</span></li>'; }).join('') + '</ul>' : '<p>All booked.</p>') +
       '<div class="row"><a class="btn primary" href="#/book">All bookings</a><a class="btn quiet" href="#/dates">Important dates</a><a class="btn quiet" href="#/book/stays">Where you sleep</a><a class="btn quiet" href="#/book/tickets">Cheaper tickets</a></div></section>';
     html += '<section class="panel"><h3>Good to know</h3><ul class="plain also"><li>' + (syncUrl() ? 'This page pulls Ben\'s live plan automatically when opened. Reload or switch back to see the latest updates.' : 'This page shows Ben\'s plan from a shared link. Ask Ben for a new link when the route changes.') + '</li><li>Ticks, prices and notes you type stay on this phone only.</li><li><a href="#/discover">Explore places</a>: every sight, meal and bath on the way.</li></ul></section>';
+    html += X().offlinePanel();
     return '<h2 class="vh">YR and JZ\'s plan</h2>' + html;
   }
   /* A long note of a budget line stays folded, a short one shows. */
@@ -558,8 +559,8 @@
     return { view: view, arg: arg, arg2: arg2 };
   }
   function toast(msg, withUndo) {
-    toastEl.innerHTML = '<span>' + esc(msg) + '</span>' + (withUndo ? '<button class="btn small" data-act="undo">Undo</button>' : '');
-    toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 6000);
+    toastEl.innerHTML = '<span>' + esc(msg) + '</span>' + (withUndo === 'reload' ? '<button class="btn small" data-act="new-version">Reload</button>' : withUndo ? '<button class="btn small" data-act="undo">Undo</button>' : '');
+    toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, withUndo === 'reload' ? 15000 : 6000);
   }
   function stageStays(sid) { return route.stays.filter(function (s) { return s.stage === sid; }); }
   function blocksOf(o) { return o.blocks.map(function (b) { return b[0]; }); }
@@ -1452,7 +1453,7 @@
   /* js/onroad.js: the On the road page */
   var NBRI = null;
   function RD() {
-    return NBRI || (NBRI = window.NBR({ costs: function () { return isF() ? '' : SP().quick(); }, N: N, M: M, R: R, P: P, esc: esc, live: function (p) { return placeRegionGroup(p).key !== 'archive'; }, isF: isF, basePt: basePt, todayIso: todayIso, toast: toast, sheetHead: sheetHead, openSheet: openSheet, lsGet: lsGet, lsSet: lsSet, download: download, render: render, pageUrl: pageUrl, dayPlan: dayPlan, kind: function (p) { return (placeCategory(p.id, p, false, null) || {}).key; },
+    return NBRI || (NBRI = window.NBR({ state: function () { return state; }, loaded: function () { if (getSyncKey()) setSyncDirty(true); }, costs: function () { return isF() ? '' : SP().quick(); }, N: N, M: M, R: R, P: P, esc: esc, live: function (p) { return placeRegionGroup(p).key !== 'archive'; }, isF: isF, basePt: basePt, todayIso: todayIso, toast: toast, sheetHead: sheetHead, openSheet: openSheet, lsGet: lsGet, lsSet: lsSet, download: download, render: render, pageUrl: pageUrl, dayPlan: dayPlan, kind: function (p) { return (placeCategory(p.id, p, false, null) || {}).key; },
       route: function () { return route; }, state: function () { return state; }, hotelArrival: hotelArrival, optIds: function (x) { return (x.extras || []).filter(function (id) { return (x.places || []).indexOf(id) < 0; }); },
       dayUrl: function (d) { return (d <= '2027-06-03' ? friendsUrlBase() : pageUrl()) + '#/itinerary/days/' + d; } }));
   }
@@ -4270,7 +4271,12 @@
 
   /* ---------- downloads ---------- */
   function download(name, text, type) {
-    try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('Downloaded ' + name + '.'); }
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    /* The Home Screen app has no download list, so it offers the share sheet with Save to Files where the phone allows it. */
+    if (ios && navigator.standalone && navigator.canShare && window.File) {
+      try { var f = new File([text], name, { type: type }); if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).then(function () { toast('Shared ' + name + '.'); }, function () { toast('Nothing was saved.'); }); return; } } catch (e) { /* the link below */ }
+    }
+    try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000); toast(ios ? 'Look for ' + name + ' in the Files app, under Downloads.' : 'Downloaded ' + name + '.'); }
     catch (e) { toast('Download blocked. Use the preview box instead.'); }
   }
   function validImport(o) {
@@ -4523,6 +4529,7 @@
       case 'poster-png': X().posterPng(); break;
       case 'poster-svg': { var su0 = URL.createObjectURL(new Blob([X().posterSvg()], { type: 'image/svg+xml' })), sa = document.createElement('a'); sa.href = su0; sa.download = 'northbound-2027-poster.svg'; sa.click(); setTimeout(function () { URL.revokeObjectURL(su0); }, 4000); break; }
       case 'offline': X().saveOffline(); break;
+      case 'new-version': if (!X().takeNew()) location.reload(); break;
       case 'alldays': { var ad = document.getElementById('alldays'); if (ad) { ad.hidden = !ad.hidden; b.setAttribute('aria-expanded', String(!ad.hidden)); } break; }
       case 'qopen': {
         var qf = document.getElementById(b.getAttribute('aria-controls')); if (!qf) break;

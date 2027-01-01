@@ -153,26 +153,28 @@ window.NBR = function (C) {
   }
 
   /* ---------- move the plan to another device ---------- */
-  var MAIN = 'nb-japan-2027-road-v1', KEYS = [MAIN, 'northbound-split-v1', PK], OLD = 'northbound-before-move', MAXB = 400000;
-  function bundle() { var o = { app: 'northbound', v: 1, at: new Date().toISOString(), keys: {} }; KEYS.forEach(function (k) { var v = C.lsGet(k); if (v) o.keys[k] = v; }); return JSON.stringify(o); }
+  var MAIN = 'nb-japan-2027-road-v1', KEYS = [MAIN, 'northbound-split-v1', PK, 'northbound-stamps-v1'], OLD = 'northbound-before-move', MAXB = 400000;
+  function bundle() { var o = { app: 'northbound', v: 1, at: new Date().toISOString(), keys: {} }; KEYS.forEach(function (k) { o.keys[k] = C.lsGet(k) || null; }); if (!o.keys[MAIN]) o.keys[MAIN] = JSON.stringify(C.state()); return JSON.stringify(o); }
   function clean(v) {
     if (typeof v === 'string') return /^(javascript|vbscript|data:(text|image|application)\/)/i.test(v.replace(/[\u0000-\u0020]/g, '').replace(/^((?:java|vb)script)(?!:).*$/i, '')) ? '' : v;
     if (Array.isArray(v)) return v.map(clean);
     if (v && typeof v === 'object') { var o = {}; Object.keys(v).forEach(function (k) { if (k !== '__proto__' && k !== 'constructor' && k !== 'prototype') o[k] = clean(v[k]); }); return o; }
     return v;
   }
-  function readBundle(t) {
-    if (t.length > MAXB) throw new Error('big'); var o = JSON.parse(t), out = {}; if (!o || o.app !== 'northbound' || o.v !== 1 || !o.keys) throw new Error('not ours');
-    KEYS.forEach(function (k) { if (typeof o.keys[k] !== 'string') return; var v = JSON.parse(o.keys[k]); if (!v || typeof v !== 'object' || (k === 'northbound-split-v1') !== Array.isArray(v)) return; out[k] = JSON.stringify(clean(v)); });
-    if (!out[MAIN] || !JSON.parse(out[MAIN]).choice) throw new Error('no plan'); return { at: String(o.at || '').slice(0, 10), keys: out };
+  /* A part that the file does not name stays as it is here. A part named as null was empty. The file from Book, Export holds the plan alone. */
+  function readBundle(t, max) {
+    if (t.length > (max || MAXB)) throw new Error('big'); var o = JSON.parse(t), out = {};
+    if (o && o.v === 1 && !o.app && o.choice) { var q = { app: 'northbound', v: 1, at: '', keys: {} }; q.keys[MAIN] = t; o = q; } if (!o || o.app !== 'northbound' || o.v !== 1 || !o.keys) throw new Error('not ours');
+    KEYS.forEach(function (k) { if (o.keys[k] === null) out[k] = null; if (typeof o.keys[k] !== 'string') return; var v = JSON.parse(o.keys[k]); if (!v || typeof v !== 'object' || (k === 'northbound-split-v1') !== Array.isArray(v)) return; out[k] = JSON.stringify(clean(v)); });
+    if (!out[MAIN] || !JSON.parse(out[MAIN]).choice) throw new Error('no plan'); return { at: String(o.at || '').slice(0, 10) || 'this file', keys: out };
   }
   /* A load replaces all three saved parts. What was here is kept first, and put back if the browser refuses a write. */
-  function setAll(m) { return KEYS.every(function (k) { try { if (m[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, m[k]); return true; } catch (e) { return false; } }); }
+  function setAll(m) { return KEYS.every(function (k) { try { if (m[k] === undefined) return true; if (m[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, m[k]); return true; } catch (e) { return false; } }); }
   function snapshot() { var m = {}; KEYS.forEach(function (k) { m[k] = C.lsGet(k) || null; }); return m; }
   function apply(m) {
     var before = snapshot(), kept = true; try { localStorage.setItem(OLD, JSON.stringify(before)); } catch (e) { kept = false; }
-    if (!kept || !setAll(m)) { setAll(before); C.toast('This browser has no room to save the plan. Nothing was changed.'); return; }
-    location.hash = '#/start'; location.reload();
+    if (!kept || !setAll(m)) { KEYS.forEach(function (k) { if (m[k] !== undefined) localStorage.removeItem(k); }); setAll(before); C.toast('This browser has no room to save the plan. Nothing was changed.'); return; }
+    C.loaded(); location.hash = '#/start'; location.reload();
   }
   function b64(u) { var s = ''; u.forEach(function (c) { s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   /* Stops reading once the text is larger than a real plan can be. */
@@ -249,7 +251,7 @@ window.NBR = function (C) {
     var t = e.target; if (!t.hasAttribute) return;
     if (t.hasAttribute('data-rd-day')) { pickDay = t.value; if (near && near.hotel) nearHotel(); C.render(); }
     else if (t.hasAttribute('data-rd-pack')) { var a = packed(), k = t.getAttribute('data-rd-pack'); if (t.checked) a[k] = 1; else delete a[k]; C.lsSet(PK, JSON.stringify(a)); var all = document.querySelectorAll('[data-rd-pack]'), n = document.querySelectorAll('[data-rd-pack]:checked').length, pr = document.querySelector('.rd-bar progress'); if (pr) pr.value = n; var pn = document.getElementById('rd-pn'); if (pn) pn.textContent = n + ' of ' + all.length + ' packed'; }
-    else if (t.hasAttribute('data-rd-file') && t.files[0]) { var f = t.files[0]; if (f.size > 400000) { C.toast('This file is too big to be a Northbound backup.'); return; } f.text().then(function (s) { var b = readBundle(s); if (confirm('Load the backup from ' + b.at + '? It replaces the plan in this browser.')) apply(b.keys); }).catch(function () { C.toast('This is not a Northbound backup file.'); }); t.value = ''; }
+    else if (t.hasAttribute('data-rd-file') && t.files[0]) { var f = t.files[0]; if (f.size > 1500000) { C.toast('This file is too big to be a Northbound backup.'); return; } f.text().then(function (s) { var b = readBundle(s, 1500000); if (confirm('Load the backup from ' + b.at + '? It replaces the plan in this browser.')) apply(b.keys); }).catch(function () { C.toast('This is not a Northbound backup file.'); }); t.value = ''; }
   });
   return { view: view, moveView: moveView, homePanel: homePanel, placeCard: placeCard, kml: kml, ics: ics, dayText: dayText, bundle: bundle, readBundle: readBundle, SAY: SAY };
 };
