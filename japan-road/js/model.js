@@ -8556,6 +8556,8 @@
   "hitachi-station": 100,
   "yunokami-ouchijuku": 1000,
   "fujinomiya-shiraito-falls": 500,
+  "yunokami-to-no-hetsuri": 500,
+  "fujiq-highland": 2000,
   "yunokami-tsuruga-castle": 200,
   "hiraizumi-chusonji": 400,
   "osawa-marukan-shokudo": 200,
