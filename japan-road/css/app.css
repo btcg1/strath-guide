@@ -2668,3 +2668,7 @@ details.stay { border: 0; margin: 0; padding: 0; }
 }
 /* Safari carries a margin over a column break, an inline block keeps it (northbound-30) */
 @media (min-width: 900px) { .rd-grid > .panel, .rd-grid > .panel + .panel { display: inline-block; vertical-align: top; width: 100%; margin: 0 0 14px; } }
+
+/* northbound-35: names above the fields of the own hotel */
+.ch-f { display: grid; gap: 4px; align-content: start; min-width: 0; font-size: .86rem; font-weight: 600; }
+.ch-f input, .ch-f select { font-size: 1rem; font-weight: 400; min-height: 44px; border-color: var(--d7c8c99); }

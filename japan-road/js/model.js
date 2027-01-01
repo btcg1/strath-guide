@@ -8562,6 +8562,7 @@
   "hiraizumi-chusonji": 400,
   "osawa-marukan-shokudo": 200,
   "morioka-daiji-shimizu": 200,
+  "morioka-azumaya-ekimae": 200,
   "tsuruoka-tenjin": 400,
   "niigata-bandai-curry": 440,
   "doai-station": 500,

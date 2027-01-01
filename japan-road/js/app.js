@@ -567,7 +567,8 @@
     return a ? el.tagName.toLowerCase() + a : '';
   }
   function refocus(root, sel) { var n = null; try { n = sel && root.querySelector(sel); } catch (e) { /* no match */ } if (n) n.focus({ preventScroll: true }); return !!n; }
-  function drawSheet() { var k = sheet.contains(document.activeElement) ? keySel(document.activeElement) : ''; sheet.innerHTML = sheetFn(); if (k && !sheet.contains(document.activeElement)) refocus(sheet, k); }
+  function sheetLevels(root) { var up = []; root.querySelectorAll('h2,h3,h4,h5,h6').forEach(function (h) { var n = +h.tagName.charAt(1); while (up.length && up[up.length - 1] >= n) up.pop(); var l = 2 + up.length; up.push(n); if (l !== n) h.setAttribute('aria-level', l); }); }
+  function drawSheet() { var k = sheet.contains(document.activeElement) ? keySel(document.activeElement) : ''; sheet.innerHTML = sheetFn(); sheetLevels(sheet); if (k && !sheet.contains(document.activeElement)) refocus(sheet, k); }
   document.addEventListener('click', function (e) { var k = e.target.closest && e.target.closest('a.skip'); if (k) { e.preventDefault(); main.setAttribute('tabindex', '-1'); main.focus(); } });
   function toast(msg, withUndo) {
     toastEl.innerHTML = '<span>' + esc(msg) + '</span>' + (withUndo === 'reload' ? '<button class="btn small" data-act="new-version">Reload</button>' : withUndo ? '<button class="btn small" data-act="undo">Undo</button>' : '');
@@ -1295,14 +1296,14 @@
     var wk = optKey || ('ch:' + block);
     return '<details class="ch-form-wrap" data-optkey="' + esc(wk) + '"' + (on ? ' open' : '') + '><summary>' + (on ? '\u2713 Custom stay: ' + esc(ch.name) : '+ Use my own hotel / Google Maps link') + '</summary>' +
       '<form class="ch-form" data-b="' + esc(block) + '">' +
-      '<input name="name" type="text" required aria-label="Hotel name" placeholder="Hotel / ryokan / Airbnb name" value="' + esc(ch.name || '') + '">' +
-      '<input name="url" type="url" aria-label="Google Maps link" placeholder="Paste Google Maps link (auto-reads @lat,lng)" value="' + esc(ch.url || '') + '">' +
-      '<div class="ch-row2"><input name="lat" type="number" step="any" aria-label="Latitude, optional" placeholder="Lat (optional)" value="' + (ch.lat != null ? esc(ch.lat) : '') + '"><input name="lng" type="number" step="any" aria-label="Longitude, optional" placeholder="Lng (optional)" value="' + (ch.lng != null ? esc(ch.lng) : '') + '"></div>' +
-      '<div class="ch-row2"><input name="rateYen" type="number" min="0" step="100" aria-label="Yen for each person and night" placeholder="Yen/person/night" value="' + (ch.rateYen != null ? esc(ch.rateYen) : '') + '">' +
-      '<select name="washer" aria-label="Laundry type"><option value="unknown"' + (!ch.washer || ch.washer === 'unknown' ? ' selected' : '') + '>Laundry: unknown</option><option value="inroom"' + (ch.washer === 'inroom' ? ' selected' : '') + '>In-room washer</option><option value="coin"' + (ch.washer === 'coin' ? ' selected' : '') + '>Coin laundry</option><option value="none"' + (ch.washer === 'none' ? ' selected' : '') + '>No laundry</option></select></div>' +
+      '<label class="ch-f"><span>Hotel name</span><input name="name" type="text" required value="' + esc(ch.name || '') + '"></label>' +
+      '<label class="ch-f"><span>Google Maps link</span><input name="url" type="url" value="' + esc(ch.url || '') + '"></label>' +
+      '<div class="ch-row2"><label class="ch-f"><span>Latitude, optional</span><input name="lat" type="number" step="any" value="' + (ch.lat != null ? esc(ch.lat) : '') + '"></label><label class="ch-f"><span>Longitude, optional</span><input name="lng" type="number" step="any" value="' + (ch.lng != null ? esc(ch.lng) : '') + '"></label></div>' +
+      '<div class="ch-row2"><label class="ch-f"><span>Yen each, per night</span><input name="rateYen" type="number" min="0" step="100" value="' + (ch.rateYen != null ? esc(ch.rateYen) : '') + '"></label>' +
+      '<label class="ch-f"><span>Laundry</span><select name="washer"><option value="unknown"' + (!ch.washer || ch.washer === 'unknown' ? ' selected' : '') + '>Not known</option><option value="inroom"' + (ch.washer === 'inroom' ? ' selected' : '') + '>In-room washer</option><option value="coin"' + (ch.washer === 'coin' ? ' selected' : '') + '>Coin laundry</option><option value="none"' + (ch.washer === 'none' ? ' selected' : '') + '>No laundry</option></select></label></div>' +
       '<label class="small ch-hb"><input type="checkbox" name="halfBoard" value="1"' + (ch.halfBoard ? ' checked' : '') + '> Half-board dinner &amp; breakfast included</label>' +
       '<div class="row"><button type="submit" class="btn small primary">Save custom stay</button>' + (on ? '<button type="button" class="btn small danger" data-act="custom-hotel-del" data-b="' + esc(block) + '">Revert to default</button>' : '') + '</div>' +
-      '<p class="small muted">Short maps.app.goo.gl links do not carry coordinates in the link text: paste Lat/Lng from Maps if you want it pinned on the route map.</p>' +
+      '<p class="small muted">A long Google Maps link fills in the position by itself. A short maps.app.goo.gl link does not, so type the latitude and longitude to see the hotel on the route map.</p>' +
       '</form></details>';
   }
   function hotelSelect(block) {
@@ -1335,7 +1336,7 @@
 
   /* ---------- sheet ---------- */
   function sheetHead(title, sub) { return '<div class="sheet-head"><h2 id="sheet-title">' + esc(title) + (sub ? ' <span class="small muted" style="font-weight:400">' + sub + '</span>' : '') + '</h2><button class="btn" data-act="close" aria-label="Close">Close</button></div>'; }
-  function openSheet(fn) { if (!sheet.open) sheetFrom = keySel(document.activeElement); sheetFn = fn; sheet.innerHTML = fn(); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; mountMaps(sheet); var f = sheet.querySelector('h2'); if (f) { f.setAttribute('tabindex', '-1'); f.focus(); } }
+  function openSheet(fn) { if (!sheet.open) sheetFrom = keySel(document.activeElement); sheetFn = fn; sheet.innerHTML = fn(); sheetLevels(sheet); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; mountMaps(sheet); var f = sheet.querySelector('h2'); if (f) { f.setAttribute('tabindex', '-1'); f.focus(); } }
   var sheetFrom = '';
   function closeSheet() { if (sheet.open) sheet.close(); sheetFn = null; pending = null; }
   sheet.addEventListener('close', function () { sheetFn = null; pending = null; sheetPrev = null; var k = sheetFrom; sheetFrom = ''; if (k) setTimeout(function () { if (!sheet.open && (!document.activeElement || document.activeElement === document.body)) refocus(main, k); }, 0); });
@@ -4714,8 +4715,8 @@
       case 'ed-all': edAll = t.checked; drawSheet(); break;
       case 'ed-slot': if (isF()) break; editDay(t.dataset.d, function (ed) { var i = ed.items.findIndex(function (it) { return it.id === t.dataset.id; }); if (i < 0) return; var it = ed.items.splice(i, 1)[0]; it.slot = t.value; ed.items.push(it); sortSlot(ed.items, it.slot); }); break;
       case 'ed-time': if (isF()) break; editDay(t.dataset.d, function (ed) { var it = ed.items.filter(function (x) { return x.id === t.dataset.id; })[0]; if (!it) return; if (t.value) it.time = t.value; else delete it.time; sortSlot(ed.items, it.slot); }); break;
-      case 'pv-port': pending.usePort = t.checked; sheet.innerHTML = previewSheet(); break;
-      case 'pv-bal': pending.useBal = t.checked; sheet.innerHTML = previewSheet(); break;
+      case 'pv-port': pending.usePort = t.checked; sheet.innerHTML = previewSheet(); sheetLevels(sheet); break;
+      case 'pv-bal': pending.useBal = t.checked; sheet.innerHTML = previewSheet(); sheetLevels(sheet); break;
       case 'import': {
         var file = t.files && t.files[0]; if (!file) return;
         file.text().then(function (txt) {
