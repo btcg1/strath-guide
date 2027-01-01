@@ -2666,3 +2666,5 @@ details.stay { border: 0; margin: 0; padding: 0; }
   .fd-top .plates .pl small:not(.pl-m) { -webkit-line-clamp: 3; }
   .stay > summary { grid-template-areas: "a n n" ". d p" ". m m"; } .stay > summary .sy-p { align-self: baseline; } .stay > summary::before { align-self: start; margin-top: 6px; }
 }
+/* Safari carries a margin over a column break, an inline block keeps it (northbound-30) */
+@media (min-width: 900px) { .rd-grid > .panel, .rd-grid > .panel + .panel { display: inline-block; vertical-align: top; width: 100%; margin: 0 0 14px; } }

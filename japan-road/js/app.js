@@ -567,7 +567,9 @@
 
   /* ---------- render loop ---------- */
   /* The header grows when it wraps on phones, so sticky offsets follow its real height. */
-  function setHH() { var t = document.querySelector('.top'); if (t) document.documentElement.style.setProperty('--hh', t.offsetHeight + 'px'); return t ? t.offsetHeight : 64; }
+  /* Safari can run this before the styles are there and would keep an unstyled bar of 448 px, so the bar is measured again whenever its size changes. */
+  var hhWatch = null;
+  function setHH() { var t = document.querySelector('.top'); if (t && !hhWatch && window.ResizeObserver) { hhWatch = new ResizeObserver(function () { if (t.offsetHeight) document.documentElement.style.setProperty('--hh', t.offsetHeight + 'px'); }); hhWatch.observe(t); } if (t) document.documentElement.style.setProperty('--hh', t.offsetHeight + 'px'); return t ? t.offsetHeight : 64; }
   function plainSheetText(root) {
     root.querySelectorAll('.day-sheet').forEach(function (card) {
       var walk = document.createTreeWalker(card, NodeFilter.SHOW_TEXT), nodes = [], node;

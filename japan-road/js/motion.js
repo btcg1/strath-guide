@@ -5,6 +5,8 @@ window.NBMOTION = (function () {
   var OUT = 'cubic-bezier(0.23, 1, 0.32, 1)', INOUT = 'cubic-bezier(0.77, 0, 0.175, 1)', TABS = ['start', 'decide', 'route', 'options', 'list', 'itinerary', 'food', 'drive', 'road', 'move', 'book', 'dates', 'discover', 'place', 'research'];
   function calm() { return still.matches; }
   function $(s, r) { return (r || document).querySelector(s); }
+  /* Safari's engine (every browser on an iPhone) crashed on the third page change in a row through Book and More, so it changes page without this effect. */
+  var UA = navigator.userAgent, VT = !!document.startViewTransition && !(/AppleWebKit\//.test(UA) && !/Chrome\//.test(UA));
   function all(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
 
   /* ---------- day and night ---------- */
@@ -17,7 +19,7 @@ window.NBMOTION = (function () {
   function paint() { var d = dark(pref()), m = $('meta[name="theme-color"]'); root.dataset.theme = d ? 'dark' : 'light'; if (m) m.content = d ? '#0E141A' : '#0066B3'; mark(); }
   function setTheme(p, x, y) {
     var was = root.dataset.theme; try { localStorage.setItem(KEY, p); } catch (e) { /* private window */ }
-    if (calm() || !document.startViewTransition || (dark(p) ? 'dark' : 'light') === was) { paint(); return; }
+    if (calm() || !VT || (dark(p) ? 'dark' : 'light') === was) { paint(); return; }
     root.classList.add('vt-theme'); var t = document.startViewTransition(paint), end = function () { root.classList.remove('vt-theme'); };
     t.ready.then(function () { var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)); root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 420, easing: INOUT, pseudoElement: '::view-transition-new(root)' }); }).catch(function () { /* skipped */ });
     t.finished.then(end, end);
@@ -34,7 +36,7 @@ window.NBMOTION = (function () {
   var lastHash = location.hash;
   function page(go) {
     var a = viewOf(lastHash), b = viewOf(location.hash), i = TABS.indexOf(a), j = TABS.indexOf(b); lastHash = location.hash;
-    if (a === b || calm() || !document.startViewTransition || document.hidden) { go(); return; }
+    if (a === b || calm() || !VT || document.hidden) { go(); return; }
     root.dataset.vt = j >= i ? 'fwd' : 'back'; var t = document.startViewTransition(go), end = function () { delete root.dataset.vt; }; t.ready.catch(function () { /* skipped */ }); t.finished.then(end, end);
   }
 
