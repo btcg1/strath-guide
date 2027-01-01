@@ -1427,7 +1427,7 @@
   /* ---------- views ---------- */
   var VIEWS = {}, NBXI = null;
   function X() {
-    return NBXI || (NBXI = window.NBX({ N: N, M: M, R: R, P: P, esc: esc, decodeLine: decodeLine, driveDays: driveDays, basePt: basePt, tmKind: tmKind, jaName: jaName, nights: nights, wide: wide, todayIso: todayIso, toast: toast, sheetHead: sheetHead, lsGet: lsGet, lsSet: lsSet,
+    return NBXI || (NBXI = window.NBX({ isF: isF, N: N, M: M, R: R, P: P, esc: esc, decodeLine: decodeLine, driveDays: driveDays, basePt: basePt, tmKind: tmKind, jaName: jaName, nights: nights, wide: wide, todayIso: todayIso, toast: toast, sheetHead: sheetHead, lsGet: lsGet, lsSet: lsSet,
       route: function () { return route; }, state: function () { return state; }, optIds: function (x) { return (x.extras || []).filter(function (id) { return (x.places || []).indexOf(id) < 0; }); } }));
   }
   function dayPhotoId(places, plan) { return firstPhoto(places.filter(function (id) { return !/^(narita-(t1|niconico)|mito-kairakuen)$/.test(id); })) || firstPhoto(places) || firstPhoto(plan.places || []); }
@@ -1510,7 +1510,7 @@
   /* js/decide.js: every open decision in one place */
   var NBDI = null;
   function DC() {
-    return NBDI || (NBDI = window.NBD({ N: N, M: M, P: P, R: R, esc: esc, isF: isF, yrAway: yrAway, state: function () { return state; }, route: function () { return route; }, commit: commit, render: render, dayOf: dayOf, seed: seedItems, pimg: pimg, icon: icon,
+    return NBDI || (NBDI = window.NBD({ iosTab: function () { return X().iosTab(); }, N: N, M: M, P: P, R: R, esc: esc, isF: isF, yrAway: yrAway, state: function () { return state; }, route: function () { return route; }, commit: commit, render: render, dayOf: dayOf, seed: seedItems, pimg: pimg, icon: icon,
       hotelSelect: hotelSelect, easyKeys: easyKeys, easyData: easyData, use: startUse, key: function () { return TL().key(); }, stageNums: glanceData, listRows: function () { return X().listRows(); }, fmtClock: fmtClock, fmtDur: fmtDur,
       simDay: function (D, fn) { var was = state, wr = route, x; try { state = JSON.parse(JSON.stringify(state)); fn(state); route = N.buildRoute(state); x = dayOf(D); return x ? dayPlan(x) : null; } finally { state = was; route = wr; } } }));
   }

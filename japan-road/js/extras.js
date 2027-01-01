@@ -190,14 +190,32 @@ window.NBX = function (C) {
   function startOffline() { if (canSw) navigator.serviceWorker.register('sw.js').catch(function () { /* the planner still works online */ }); }
   function saveOffline() {
     if (!canSw) { C.toast('Offline saving works on the live site only.'); return; }
-    var u = {}; C.route().days.forEach(function (x) { (x.places || []).concat(C.optIds(x)).forEach(function (id) { var ph = R.photos[id]; if (ph && ph.local) { u[ph.local.card] = 1; } }); });
+    var u = {}; Object.keys(R.photos).forEach(function (id) { var ph = R.photos[id]; if (ph && ph.local) u[ph.local.card] = 1; });
     var L = Object.keys(u).filter(Boolean); C.toast('Saving ' + L.length + ' photos for offline use.');
-    navigator.serviceWorker.ready.then(function (r) { r.active.postMessage({ type: 'save', urls: L }); });
-    navigator.serviceWorker.onmessage = function (e) { if (e.data && e.data.type === 'saved') { C.lsSet('northbound-offline', C.todayIso()); C.toast(e.data.n + ' photos saved. The planner now opens without signal.'); } };
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { /* the browser decides */ });
+    var watch, over = false;
+    function label(t) { var b = document.querySelector('[data-act="offline"]'); if (b) b.textContent = t; }
+    /* No word from the worker for a while means it was stopped. What is saved stays, and the next press goes on from there. */
+    function wait(ms) { clearTimeout(watch); watch = setTimeout(function () { if (over) return; over = true; label('Save the rest'); C.toast('Saving stopped early. Press the button again on Wi-Fi, it goes on from here.'); }, ms); }
+    wait(15000);
+    navigator.serviceWorker.onmessage = function (e) {
+      var d = e.data || {}; if (d.type !== 'saving' && d.type !== 'saved') return;
+      if (d.type === 'saving') { over = false; wait(45000); label('Saving ' + d.done + ' of ' + d.all); return; }
+      over = true; clearTimeout(watch); var ok = d.all > 0 && d.n === d.all;
+      if (ok) C.lsSet('northbound-offline', C.todayIso());
+      label(ok ? 'Refresh the offline copy' : 'Save the rest');
+      C.toast(ok ? d.n + ' photos saved. The planner now opens without signal.' : d.n + ' of ' + d.all + ' photos saved. ' + (d.full ? 'The phone has no room for more.' : 'Press the button again when the signal is better.'));
+    };
+    navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (r) { wait(45000); r.active.postMessage({ type: 'save', urls: L }); }).catch(function () { wait(0); });
+  }
+  /* Safari on an iPhone deletes what a site saved after 7 days without use. Sites on the Home Screen are exempt (webkit.org/tracking-prevention). */
+  function iosTab() {
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    return ios && navigator.standalone !== true && !matchMedia('(display-mode: standalone)').matches;
   }
   function offlinePanel() {
     var on = C.lsGet('northbound-offline');
-    return '<section class="panel offline quiet"><h3>Use it without signal</h3><p>Sado, Oirase and the mountain roads have weak spots. Save a copy before you drive. Days, bookings and photos then open offline. The street map and Google links still need signal.</p><div class="row"><button class="btn" data-act="offline">' + (on ? 'Refresh the offline copy' : 'Save for offline') + '</button>' + (on ? '<span class="small muted">Last saved ' + esc(N.fmt(on)) + '</span>' : '') + '</div></section>';
+    return '<section class="panel offline quiet"><h3>Use it without signal</h3><p>Save a copy on Wi-Fi before you drive, about 35 MB. The street map and Google links still need signal.</p>' + (iosTab() ? '<p><b>On an iPhone, add the site to the Home Screen.</b> Safari deletes what a site has saved after 7 days without use.</p><p>' + (C.isF() ? 'The app starts empty, so press the button again there.' : 'The app starts empty. Load your backup file there (On the road page) and press this button again.') + '</p>' : '') + '<div class="row"><button class="btn" data-act="offline">' + (on ? 'Refresh the offline copy' : 'Save for offline') + '</button>' + (on ? '<span class="small muted">Last saved ' + esc(N.fmt(on)) + '</span>' : '') + '</div></section>';
   }
-  return { hero: hero, bindTip: bindTip, posterSheet: posterSheet, posterPng: posterPng, posterSvg: posterSvg, sun: sun, rainHtml: rainHtml, listView: listView, listRows: listRows, startOffline: startOffline, saveOffline: saveOffline, offlinePanel: offlinePanel };
+  return { hero: hero, bindTip: bindTip, posterSheet: posterSheet, posterPng: posterPng, posterSvg: posterSvg, sun: sun, rainHtml: rainHtml, listView: listView, listRows: listRows, startOffline: startOffline, saveOffline: saveOffline, offlinePanel: offlinePanel, iosTab: iosTab };
 };

@@ -288,7 +288,7 @@ window.NBD = function (C) {
   function view(h) {
     var g = groups(), t = TABS.some(function (q) { return q[0] === h.arg; }) ? h.arg : 'route', c = tally(g[t]), nx = TABS.filter(function (q) { return q[0] !== t && g[q[0]].some(function (z) { return !z.done; }); })[0];
     clearTimeout(fillT); fillT = setTimeout(fill, 60);
-    return '<h2>Your choices</h2><p class="lede">Nothing is chosen for you. Each question marks what is on the plan now. Keep it or choose another.</p>' + bar(count(g)) +
+    return '<h2>Your choices</h2><p class="lede">Nothing is chosen for you. Each question marks what is on the plan now. Keep it or choose another.</p>' + (C.iosTab() ? '<p class="small">Safari on an iPhone deletes saved choices after 7 days without use. Add the site to the Home Screen and choose there.</p>' : '') + bar(count(g)) +
       '<nav class="seg dc-tabs" aria-label="Kinds of choices">' + TABS.map(function (q) { var k = tally(g[q[0]]); return '<a href="#/decide/' + q[0] + '"' + (q[0] === t ? ' aria-current="page"' : '') + '>' + q[1] + '<small>' + k.done + '/' + k.n + '</small></a>'; }).join('') + '</nav>' + jump(t, g[t]) +
       { route: routeTab, days: daysTab, sleep: sleepTab, yr: yrTab, extra: extraTab }[t]() + keepBar(t, c) +
       (c.done === c.n && nx ? '<p class="dc-next"><a class="btn primary" href="#/decide/' + nx[0] + '">Next: ' + nx[1] + '</a></p>' : '');
